@@ -1,0 +1,122 @@
+-- Guild-only dungeon listings. Only the listing owner can publish its state.
+local _, OH = ...
+local B = OH:NewModule('DungeonBrowser')
+local U,V = OH.Util,OH.Validation
+B.TTL=180
+B.roles={{key='T',label='Tank'},{key='H',label='Heiler'},{key='D',label='Schaden'}}
+B.styles={'Entspannt','Normal','Schnell','Questlauf','Farmrun'}
+B.voices={'Keiner','Discord','WoW-Sprachchat'}
+-- Suggested ranges, not server-enforced requirements. Custom destinations supported.
+B.catalog={
+ {'Der Flammenschlund',13,18},{'Die Todesminen',17,26},{'Die Höhlen des Wehklagens',17,24},
+ {'Burg Schattenfang',18,25},{'Das Verlies',22,30},{'Die Tiefschwarze Grotte',20,30},
+ {'Gnomeregan',29,38},{'Kral von Razorfen',29,38},{'Scharlachroter Friedhof',30,38},
+ {'Scharlachrote Bibliothek',33,41},{'Die Versunkene Stadt',35,42},{'Scharlachrote Waffenkammer',36,44},
+ {'Scharlachrotes Kloster – Kathedrale',38,45},{'Hügel von Razorfen',37,46},{'Uldaman',40,50},
+ {'Zul’Farrak',44,54},{'Maraudon',45,55},{'Versunkener Tempel',50,60},
+ {'Schwarzfelstiefen',52,60},{'Untere Schwarzfelsspitze',55,60},{'Düsterbruch',55,60},
+ {'Scholomance',58,60},{'Stratholme',58,60}}
+local roles={T=true,H=true,D=true}
+local limits={T=1,H=1,D=3}
+local function txt(s,n) return type(s)=='string' and #s<=n and not s:find('[%c|]') end
+local function integer(x,a,b) return V.Number(x,a,b,true) end
+local function clean(s,n) return U.Clip(U.Trim((s or ''):gsub('[%c|]',' ')),n) end
+local function counts(r)
+ local c={T=0,H=0,D=0}; for _,role in pairs(r.members) do c[role]=c[role]+1 end; return c
+end
+B.Counts=counts
+function B:Validate(r,owner)
+ if type(r)~='table' or not txt(r.id,64) or r.id=='' or not integer(r.rev,1,2147483647) or not integer(r.at,0,2147483647) or math.abs(U.Now()-r.at)>self.TTL then return false end
+ if r.closed==true then return true end
+ if r.closed~=nil or not integer(r.lo,1,100) or not integer(r.hi,r.lo,100) or not txt(r.note,240) or not integer(r.style,1,#self.styles) or not integer(r.voice,1,#self.voices) then return false end
+ if type(r.dungeons)~='table' or #r.dungeons<1 or #r.dungeons>12 then return false end
+ local n=0; for k,v in pairs(r.dungeons) do n=n+1; if not integer(k,1,#r.dungeons) or not txt(v,100) or v=='' then return false end end
+ if n~=#r.dungeons or type(r.members)~='table' or not roles[r.members[owner]] then return false end
+ n=0; for name,role in pairs(r.members) do n=n+1; if n>5 or not V.Name(name) or not roles[role] then return false end end
+ local c=counts(r); return c.T<=1 and c.H<=1 and c.D<=3
+end
+function B:Changed() OH:Fire('DUNGEON_UPDATED') end
+function B:Publish(target)
+ if not OH.guild or not self.own then return false end
+ self.own.at=U.Now(); self.own.rev=self.own.rev+1
+ return OH.Sync:Send({t='DL',r=self.own},target and 'WHISPER' or 'GUILD',target,true)
+end
+function B:Create(dungeons,role,lo,hi,style,voice,note)
+ if not OH.guild or not roles[role] then return false,'Wähle eine Rolle und trete einer Gilde bei.' end
+ if self.own and not self.own.closed then return false,'Schließe zuerst deine aktive Suche.' end
+ local list={}; for _,s in ipairs(dungeons or {}) do if #list<12 then s=clean(s,100); if s~='' then list[#list+1]=s end end end
+ self.serial=(self.serial or 0)+1
+ local r={id=U.Now()..':'..math.floor(GetTime()*1000)..':'..self.serial,rev=1,at=U.Now(),lo=lo,hi=hi,style=style,voice=voice,note=clean(note,240),dungeons=list,members={[OH.playerName]=role}}
+ if not self:Validate(r,OH.playerName) then return false,'Bitte Dungeons, Levelbereich und Spielstil prüfen.' end
+ self.own=r; self.pending={}; self.listings[OH.playerName]=r; self:Publish(); self:Changed(); return true
+end
+function B:Close()
+ if not self.own or self.own.closed then return end
+ self.own={id=self.own.id,rev=self.own.rev,at=U.Now(),closed=true}; self.listings[OH.playerName]=self.own; self.pending={}; self:Publish(); self:Changed()
+end
+function B:Apply(owner,role)
+ local r=self.listings[owner]; if not OH.guild or owner==OH.playerName or not r or r.closed or U.Now()-r.at>self.TTL or not roles[role] or r.members[OH.playerName] then return false end
+ local level=UnitLevel('player'); if level<r.lo or level>r.hi or counts(r)[role]>=limits[role] then return false end
+ local previous=self.applications[owner]; if previous and previous.status=='Angefragt' and U.Now()-previous.at<self.TTL then return false end
+ if not OH.Sync:Send({t='DA',id=r.id,role=role},'WHISPER',owner,true) then return false end
+ self.applications[owner]={id=r.id,role=role,status='Angefragt',at=U.Now()}; self:Changed(); return true
+end
+function B:Withdraw(owner)
+ local r=self.listings[owner]; if not r or r.closed or owner==OH.playerName then return end
+ OH.Sync:Send({t='DW',id=r.id},'WHISPER',owner,true); self.applications[owner]=nil; self:Changed()
+end
+function B:Decide(name,accept)
+ local r,p=self.own,self.pending[name]; if not r or r.closed or not p then return false end
+ local m=OH.Roster:Get(name)
+ if accept and (not m or not m.online or m.level<r.lo or m.level>r.hi or counts(r)[p.role]>=limits[p.role]) then return false end
+ if accept then r.members[name]=p.role end
+ self.pending[name]=nil; OH.Sync:Send({t='DR',id=r.id,ok=accept==true},'WHISPER',name,true)
+ self:Publish(); self:Changed(); return true
+end
+function B:Remove(name)
+ local r=self.own; if not r or r.closed or name==OH.playerName or not r.members[name] then return end
+ r.members[name]=nil; OH.Sync:Send({t='DR',id=r.id,ok=false},'WHISPER',name,true); self:Publish(); self:Changed()
+end
+function B:Receive(kind,d,sender,channel)
+ if not OH.guild or sender==OH.playerName or not OH.Roster:Get(sender) then return end
+ if kind=='DQ' and channel=='GUILD' then
+  if self.own and not self.own.closed and U.Now()-(self.lastReply or 0)>=5 then self.lastReply=U.Now(); self:Publish(sender) end
+ elseif kind=='DL' and (channel=='GUILD' or channel=='WHISPER') then
+  local r=d.r; if not self:Validate(r,sender) then return end
+  local old=self.listings[sender]; if old and ((old.id==r.id and (old.rev>=r.rev or (old.closed and not r.closed))) or (old.id~=r.id and old.at>r.at)) then return end
+  local retired=self.retired[sender] or {}; self.retired[sender]=retired
+  if retired[r.id] then return end
+  if old and old.id~=r.id then retired[old.id]=U.Now() end
+  self.listings[sender]=r
+  local a=self.applications[sender]; if a then if r.closed or a.id~=r.id then self.applications[sender]=nil elseif r.members[OH.playerName] then a.status='Angenommen' elseif a.status=='Angenommen' then a.status='Nicht mehr in Gruppe' end end
+  self:Changed()
+ elseif channel=='WHISPER' and kind=='DA' then
+  local r=self.own; local m=OH.Roster:Get(sender)
+  if r and not r.closed and d.id==r.id and roles[d.role] and not r.members[sender] and m and m.online and m.level>=r.lo and m.level<=r.hi and counts(r)[d.role]<limits[d.role] and (self.pending[sender] or U.Count(self.pending)<50) then self.pending[sender]={role=d.role,at=U.Now()}; self:Changed() end
+ elseif channel=='WHISPER' and kind=='DW' then
+  local r=self.own; if r and not r.closed and d.id==r.id then self.pending[sender]=nil; self:Remove(sender); self:Changed() end
+ elseif channel=='WHISPER' and kind=='DR' and type(d.ok)=='boolean' then
+  local a=self.applications[sender]; if a and a.id==d.id then a.status=d.ok and 'Angenommen' or 'Abgelehnt'; self:Changed() end
+ end
+end
+function B:Query()
+ if not OH.guild or U.Now()-(self.lastQuery or 0)<5 then return end
+ self.lastQuery=U.Now(); OH.Sync:Send({t='DQ'},'GUILD',nil,true)
+end
+function B:Tick()
+ if not OH.guild then return end
+ local now=U.Now(); local changed=false
+ for owner,r in pairs(self.listings) do if owner~=OH.playerName and (now-r.at>self.TTL or not OH.Roster:Get(owner)) then self.listings[owner]=nil; self.applications[owner]=nil; changed=true end end
+ for owner,ids in pairs(self.retired) do for id,at in pairs(ids) do if now-at>self.TTL then ids[id]=nil end end; if not next(ids) then self.retired[owner]=nil end end
+ for name,p in pairs(self.pending) do if now-p.at>self.TTL then self.pending[name]=nil; changed=true end end
+ for owner,a in pairs(self.applications) do if a.status=='Angefragt' and now-a.at>self.TTL then a.status='Keine Antwort'; changed=true end end
+ if self.own and not self.own.closed then self:Publish() end
+ if changed then self:Changed() end
+end
+function B:OnInit()
+ self.listings={}; self.pending={}; self.applications={}; self.retired={}
+ OH:Listen('SYNC_MESSAGE',function(...) self:Receive(...) end)
+ OH:Listen('GUILD_LEFT',function() self.listings={}; self.pending={}; self.applications={}; self.retired={}; self.own=nil; self.lastQuery=nil; self.lastReply=nil; self:Changed() end)
+ OH:RegisterEvent('PLAYER_LOGOUT',function() self:Close() end)
+ self.ticker=OH.Every(45,function() self:Tick() end)
+end

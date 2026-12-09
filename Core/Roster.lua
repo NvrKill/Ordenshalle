@@ -1,0 +1,271 @@
+-- Ordenshalle: the guild roster, read through C_Club (what Blizzard's own
+-- guild UI uses in Forever). Also turns changes into ROSTER_DIFF messages and
+-- tracks who comes online.
+--
+-- In dungeons and encounters roster data becomes secret; we then simply keep
+-- the last good state and refresh once the lockdown ends.
+local _, OH = ...
+local Roster = OH:NewModule("Roster")
+local Util = OH.Util
+
+local PRESENCE_ONLINE = { [1] = true, [2] = true, [4] = true, [5] = true }
+local CONFIRM_LEFT_AFTER = 30
+
+local members, byName, byMemberId = {}, {}, {}
+local loaded = false
+local sessionPrimed = false      -- first build of the session sets the baseline quietly
+local pendingLeft = {}
+local classCache, raceCache = {}, {}
+
+local function guildClubId()
+    return C_Club and C_Club.GetGuildClubId and C_Club.GetGuildClubId()
+end
+
+local function inLockdown()
+    return C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown()
+end
+
+local function classFile(classID)
+    if not classID then return nil end
+    if classCache[classID] == nil then
+        local info = C_CreatureInfo and C_CreatureInfo.GetClassInfo(classID)
+        classCache[classID] = info and info.classFile or false
+    end
+    return classCache[classID] or nil
+end
+
+local function raceFile(raceID)
+    if not raceID then return nil end
+    if raceCache[raceID] == nil then
+        local info = C_CreatureInfo and C_CreatureInfo.GetRaceInfo(raceID)
+        raceCache[raceID] = info and info.clientFileString or false
+    end
+    return raceCache[raceID] or nil
+end
+
+local function lastOnlineTimestamp(info)
+    if not info.lastOnlineYear then return nil end
+    local hours = (info.lastOnlineYear or 0) * 365 * 24 + (info.lastOnlineMonth or 0) * 30 * 24
+        + (info.lastOnlineDay or 0) * 24 + (info.lastOnlineHour or 0)
+    return Util.Now() - hours * 3600
+end
+
+local function buildMember(info, memberId)
+    if type(info) ~= "table" or not info.name or not Util.Accessible(info.name) then return nil end
+    local name = Util.FullName(info.name)
+    if not name then return nil end
+    local member = {
+        name = name,
+        memberId = memberId,
+        guid = info.guid,
+        level = info.level or 0,
+        classID = info.classID,
+        classFile = classFile(info.classID),
+        raceID = info.race,
+        raceFile = raceFile(info.race),
+        rankOrder = info.guildRankOrder,
+        rankName = info.guildRank,
+        zone = info.zone,
+        note = info.memberNote,
+        onote = info.officerNote,
+        presence = info.presence,
+        online = PRESENCE_ONLINE[info.presence] == true,
+        mobile = info.presence == 2,
+        away = info.presence == 4,
+        busy = info.presence == 5,
+        isSelf = info.isSelf,
+        profs = {},
+    }
+    if info.profession1ID and info.profession1ID > 0 then
+        member.profs[#member.profs + 1] = { id = info.profession1ID, rank = info.profession1Rank, name = info.profession1Name }
+    end
+    if info.profession2ID and info.profession2ID > 0 then
+        member.profs[#member.profs + 1] = { id = info.profession2ID, rank = info.profession2Rank, name = info.profession2Name }
+    end
+    if member.online then
+        member.lastSeen = Util.Now()
+    else
+        member.lastSeen = lastOnlineTimestamp(info)
+    end
+    return member
+end
+
+local function updateFacts(member)
+    local facts = OH.guild.members[member.name]
+    if not facts then
+        facts = { firstSeen = Util.Now() }
+        OH.guild.members[member.name] = facts
+    end
+    if member.lastSeen and member.lastSeen > (facts.lastSeen or 0) then facts.lastSeen = member.lastSeen end
+    member.lastSeen = facts.lastSeen
+    member.firstSeen = facts.firstSeen
+    member.joined = facts.joined
+    facts.class, facts.level = member.classFile, member.level
+end
+
+local function diffAgainstSnapshot(fresh)
+    local guild = OH.guild
+    local snapshot = guild.snapshot
+    local diff = { joined = {}, left = {}, ranks = {}, levels = {} }
+    local hadSnapshot = next(snapshot) ~= nil
+
+    for name, member in pairs(fresh) do
+        local old = snapshot[name]
+        if not old then
+            if hadSnapshot then diff.joined[#diff.joined + 1] = name end
+        else
+            if old.r and member.rankOrder and old.r ~= member.rankOrder then
+                diff.ranks[#diff.ranks + 1] = { name = name, from = old.r, to = member.rankOrder }
+            end
+            if old.l and member.level and member.level > old.l then
+                diff.levels[#diff.levels + 1] = { name = name, from = old.l, to = member.level }
+            end
+        end
+        pendingLeft[name] = nil
+    end
+
+    -- A member missing once may just be a partial roster; confirm on a later pass.
+    local freshCount, snapshotCount = Util.Count(fresh), Util.Count(snapshot)
+    local now = GetTime()
+    for name in pairs(snapshot) do
+        if not fresh[name] then
+            if freshCount >= snapshotCount * 0.5 then
+                if not pendingLeft[name] then
+                    pendingLeft[name] = now
+                elseif now - pendingLeft[name] >= CONFIRM_LEFT_AFTER then
+                    diff.left[#diff.left + 1] = name
+                    pendingLeft[name] = nil
+                end
+            end
+        end
+    end
+
+    local nextSnapshot = {}
+    for name, member in pairs(fresh) do nextSnapshot[name] = { l = member.level, r = member.rankOrder } end
+    for name in pairs(pendingLeft) do nextSnapshot[name] = snapshot[name] end
+    guild.snapshot = nextSnapshot
+    return diff
+end
+
+function Roster:Rebuild()
+    if not OH.guild or inLockdown() then return end
+    local clubId = guildClubId()
+    if not clubId then return end
+    local ids = C_Club.GetClubMembers(clubId)
+    if type(ids) ~= "table" or not Util.Accessible(ids) then return end
+
+    local fresh, list, byId = {}, {}, {}
+    for _, memberId in ipairs(ids) do
+        local member = buildMember(C_Club.GetMemberInfo(clubId, memberId), memberId)
+        if member then
+            updateFacts(member)
+            fresh[member.name] = member
+            list[#list + 1] = member
+            byId[memberId] = member
+        end
+    end
+    if #list == 0 then return end
+
+    local previous = byName
+    members, byName, byMemberId = list, fresh, byId
+    loaded = true
+
+    local diff = diffAgainstSnapshot(fresh)
+    if sessionPrimed then
+        for name, member in pairs(fresh) do
+            local before = previous[name]
+            if before and before.online ~= member.online then
+                OH:Fire(member.online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", name)
+            end
+        end
+    end
+    sessionPrimed = true
+
+    OH:Fire("ROSTER_UPDATED")
+    if #diff.joined + #diff.left + #diff.ranks + #diff.levels > 0 then OH:Fire("ROSTER_DIFF", diff) end
+end
+
+local function scheduleRebuild(delay)
+    OH.Debounce("Roster.rebuild", delay or 1, function() Roster:Rebuild() end)
+end
+
+function Roster:Request()
+    if C_GuildInfo and C_GuildInfo.GuildRoster then C_GuildInfo.GuildRoster() end
+end
+
+-- Fast path for log in / log out: only one member changes.
+local function onPresence(_, clubId, memberId, presence)
+    if clubId ~= guildClubId() or not loaded or not Util.Accessible(memberId, presence) then return end
+    local member = byMemberId[memberId]
+    if not member then scheduleRebuild() return end
+    local online = PRESENCE_ONLINE[presence] == true
+    member.presence, member.mobile, member.away, member.busy = presence, presence == 2, presence == 4, presence == 5
+    if member.online ~= online then
+        member.online = online
+        member.lastSeen = Util.Now()
+        updateFacts(member)
+        OH:Fire(online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", member.name)
+        OH:Fire("ROSTER_UPDATED")
+    end
+    scheduleRebuild(3)
+end
+
+---------------------------------------------------------------------------
+-- Queries
+---------------------------------------------------------------------------
+function Roster:IsLoaded() return loaded end
+function Roster:All() return members end
+function Roster:Get(name) return name and byName[name] or nil end
+function Roster:Count() return #members end
+
+function Roster:OnlineCount()
+    local count = 0
+    for _, member in ipairs(members) do if member.online then count = count + 1 end end
+    return count
+end
+
+-- Race file and gender for icons; the addon bundle knows the gender.
+function Roster:RaceAndSex(name)
+    local member = byName[name]
+    local record = OH.guild and OH.guild.records[name]
+    local race = (record and record.race) or (member and member.raceFile)
+    local sex = record and record.sex
+    if not sex and member and member.guid and GetPlayerInfoByGUID then
+        local ok, _, _, _, englishRace, guidSex = pcall(GetPlayerInfoByGUID, member.guid)
+        if ok and guidSex then
+            sex = guidSex
+            race = race or englishRace
+        end
+    end
+    return race, sex
+end
+
+---------------------------------------------------------------------------
+-- Lifecycle
+---------------------------------------------------------------------------
+function Roster:OnGuildReady()
+    loaded, sessionPrimed = false, false
+    members, byName, byMemberId, pendingLeft = {}, {}, {}, {}
+    self:Request()
+    scheduleRebuild(2)
+    if not self.ticker then
+        self.ticker = OH.Every(60, function()
+            if OH.guild then Roster:Request() scheduleRebuild(2) end
+        end)
+    end
+end
+
+function Roster:OnGuildLeft()
+    loaded = false
+    members, byName, byMemberId = {}, {}, {}
+    OH:Fire("ROSTER_UPDATED")
+end
+
+OH:RegisterEvent("GUILD_ROSTER_UPDATE", function() if OH.guild then scheduleRebuild(1) end end)
+OH:RegisterEvent("CLUB_MEMBER_UPDATED", function(_, clubId) if clubId == guildClubId() then scheduleRebuild(1) end end)
+OH:RegisterEvent("CLUB_MEMBER_ADDED", function(_, clubId) if clubId == guildClubId() then scheduleRebuild(1) end end)
+OH:RegisterEvent("CLUB_MEMBER_REMOVED", function(_, clubId) if clubId == guildClubId() then scheduleRebuild(1) end end)
+OH:RegisterEvent("CLUB_MEMBERS_UPDATED", function(_, clubId) if clubId == guildClubId() then scheduleRebuild(1) end end)
+OH:RegisterEvent("CLUB_MEMBER_PRESENCE_UPDATED", onPresence)
+OH:RegisterEvent("ADDON_RESTRICTION_STATE_CHANGED", function() if OH.guild then scheduleRebuild(2) end end)
+OH:RegisterEvent("PLAYER_ENTERING_WORLD", function() if OH.guild then scheduleRebuild(3) end end)

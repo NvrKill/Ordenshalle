@@ -1,0 +1,12 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- The map canvas wires OnMouseEnter/OnMouseLeave and calls OnLoad itself;
+	     it asserts that pin templates define no OnEnter/OnLeave scripts. -->
+	<Frame name="OrdenshalleMapPinTemplate" mixin="OrdenshalleMapPinMixin" enableMouse="true" virtual="true">
+		<Size x="18" y="18"/>
+		<Layers>
+			<Layer level="OVERLAY">
+				<Texture parentKey="Icon" setAllPoints="true"/>
+			</Layer>
+		</Layers>
+	</Frame>
+</Ui>

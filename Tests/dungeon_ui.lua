@@ -1,0 +1,94 @@
+-- Offline frame/widget contract test: exercises real browser UI callbacks.
+-- It does not emulate rendering, game templates, protected calls or WoW layout.
+local count=0
+local function eq(a,b,label) count=count+1; assert(a==b,label..': '..tostring(a)..' ~= '..tostring(b)) end
+local now=1000000
+function GetServerTime() return now end
+function UnitLevel() return 40 end
+local OH={guild={},playerName='Self-Realm',listeners={}}
+function OH:Listen(k,f) self.listeners[k]=self.listeners[k] or {}; table.insert(self.listeners[k],f) end
+function OH:Fire(k) for _,f in ipairs(self.listeners[k] or {}) do f() end end
+local buttons,edits,lists,frames,prints={},{},{},{},{}
+local methods={}
+local function widget(parent,name)
+ local w=setmetatable({parent=parent,name=name,shown=true,enabled=true,text='',scripts={},width=920,level=1},{__index=methods})
+ frames[#frames+1]=w; return w
+end
+function methods:SetText(s) self.text=s end
+function methods:GetText() return self.text end
+function methods:SetEnabled(v) self.enabled=v end
+function methods:SetParent(p) self.parent=p end
+function methods:GetParent() return self.parent end
+function methods:GetFrameStrata() return 'HIGH' end
+function methods:GetFrameLevel() return self.level end
+function methods:SetFrameLevel(n) self.level=n end
+function methods:GetWidth() return self.width end
+function methods:SetWidth(n) self.width=n end
+function methods:SetSize(w,h) self.width=w; self.height=h end
+function methods:SetAllPoints(p) if p then self.width=p.width end end
+function methods:IsShown() return self.shown end
+function methods:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
+function methods:SetShown(v)
+ local old={}; for _,f in ipairs(frames) do old[f]=f:IsVisible() end
+ self.shown=v
+ for _,f in ipairs(frames) do local visible=f:IsVisible(); if visible~=old[f] then for _,cb in ipairs(f.scripts[visible and 'OnShow' or 'OnHide'] or {}) do cb(f) end end end
+end
+function methods:Show() self:SetShown(true) end
+function methods:Hide() self:SetShown(false) end
+function methods:HookScript(k,f) self.scripts[k]=self.scripts[k] or {}; table.insert(self.scripts[k],f) end
+function methods:SetScript(k,f) self.scripts[k]={f} end
+function methods:CreateTexture() return widget(self) end
+for _,k in ipairs({'SetPoint','ClearAllPoints','SetFrameStrata','SetToplevel','SetMovable','EnableMouse','SetClampedToScreen','RegisterForDrag','StartMoving','StopMovingOrSizing','SetTitle','SetHeight','SetJustifyV','SetWordWrap','SetNumeric','SetAtlas','SetResizable','SetResizeBounds','SetNormalTexture','SetHighlightTexture','SetPushedTexture'}) do methods[k]=function() end end
+UIParent=widget(nil,'UIParent'); UISpecialFrames={}; tinsert=table.insert
+function CreateFrame(_,name,parent) local f=widget(parent,name); if name then _G[name]=f end; return f end
+local UI={}; OH.UI=UI
+function UI.Label(p,t) local w=widget(p); w:SetText(t); return w end
+function UI.Button(p,t,_,cb) local w=widget(p); w:SetText(t); w.cb=cb; buttons[#buttons+1]=w; return w end
+function UI.Check(p,t,get,set) local w=widget(p); w:SetText(t); w.get=get; w.set=set; return w end
+function UI.Edit(p) local w=widget(p); edits[#edits+1]=w; return w end
+function UI.List(p,opts)
+ local l={frame=widget(p),opts=opts,headers={},rows={},items={}}
+ for i in ipairs(opts.columns) do l.headers[i]=widget(l.frame) end
+ function l:SetPoint() end
+ function l:SetItems(items) self.items=items end
+ function l:Select(s) self.selected=s end
+ lists[#lists+1]=l; return l
+end
+function UI:NameText(n) return n end
+function UI:ShowMember(n) self.profile=n end
+function UI:RegisterTab(def) self.def=def end
+function UI:Toggle(name) self.opened=name; self.panel:Show() end
+OH.Util={Now=function() return now end,Count=function(t) local n=0 for _ in pairs(t) do n=n+1 end return n end,Trim=function(t) return t end,Print=function(t) prints[#prints+1]=t end,ShortName=function(t) return t end}
+local B={TTL=180,roles={{key='T',label='Tank'},{key='H',label='Heiler'},{key='D',label='Schaden'}},styles={'Entspannt','Normal'},voices={'Keiner','Discord'},catalog={{'Gnomeregan',30,45}},listings={},applications={},pending={},queries=0}
+OH.DungeonBrowser=B
+function B:Query() self.queries=self.queries+1 end
+function B.Counts(r) local c={T=0,H=0,D=0}; for _,v in pairs(r.members) do c[v]=c[v]+1 end return c end
+local function listing(owner,id) return {id=id,at=now,dungeons={'Gnomeregan'},lo=30,hi=45,style=2,voice=1,note='',members={[owner]='T'}} end
+function B:Create(dungeons,role,lo,hi,style,voice,note) self.own=listing(OH.playerName,'self'); self.own.dungeons=dungeons; self.own.members[OH.playerName]=role; self.own.note=note; self.listings[OH.playerName]=self.own; OH:Fire('DUNGEON_UPDATED'); return true end
+function B:Close() self.own.closed=true; self.pending={}; OH:Fire('DUNGEON_UPDATED') end
+function B:Apply(owner,role) self.applications[owner]={id=self.listings[owner].id,status='Angefragt',at=now,role=role}; OH:Fire('DUNGEON_UPDATED'); return true end
+function B:Withdraw(owner) self.applications[owner]=nil; OH:Fire('DUNGEON_UPDATED') end
+assert(loadfile('UI/DungeonBrowser.lua'))('Ordenshalle',OH)
+eq(UI.def.name,'dungeons','tab registered'); eq(UI.def.visible(),true,'guild tab visible')
+eq(UI:DungeonTabLabel(),'Dungeonbrowser (0)','empty count')
+local panel=widget(UIParent); panel:Hide(); UI.panel=panel; UI.def.build(panel); panel:Show(); UI.def.refresh(panel)
+local function get(text) for _,b in ipairs(buttons) do if b.text==text and b:IsVisible() then return b end end error('visible button missing: '..text) end
+local function click(text) local b=get(text); assert(b.enabled,'disabled '..text); b.cb(b) end
+local content=get('Herauslösen').parent; eq(content.parent,panel,'initially docked')
+B.listings['Leader-Realm']=listing('Leader-Realm','leader'); B.listings['Other-Realm']=listing('Other-Realm','other'); OH:Fire('DUNGEON_UPDATED')
+eq(#lists[2].items,2,'browse lists two groups'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (2)','tab count')
+click('Meine Gruppe'); eq(#lists[2].items,0,'my group excludes strangers')
+click('Gruppen finden'); lists[2].opts.onClick(lists[2].items[1],'LeftButton'); eq(lists[2].selected,'Leader-Realm','selection'); lists[2].opts.onClick(lists[2].items[1],'RightButton'); eq(UI.profile,'Leader-Realm','right click profile')
+click('Heiler'); click('Bewerben'); click('Meine Gruppe'); eq(#lists[2].items,1,'my group includes application'); eq(lists[2].selected,'Leader-Realm','application selection')
+click('Zurückziehen'); eq(#lists[2].items,0,'withdraw removes application')
+click('Gruppe erstellen'); edits[1]:SetText('Custom'); edits[4]:SetText('Draft'); click('Herauslösen'); eq(content.parent,OrdenshalleDungeonBrowser,'same content moved'); eq(edits[4]:GetText(),'Draft','draft preserved'); eq(#lists,3,'no duplicate lists'); eq(OrdenshalleDungeonBrowser:IsShown(),true,'floating shown')
+panel:Hide(); eq(content:IsVisible(),true,'floating independent of main'); click('Integrieren'); eq(content.parent,panel,'redocked'); eq(panel:IsShown(),true,'main opened'); eq(edits[1]:GetText(),'Custom','custom destination preserved')
+click('* Heiler'); click('Gruppe ausschreiben'); eq(lists[2].selected,OH.playerName,'publish selects own group'); eq(#lists[2].items,1,'my group excludes unrelated'); eq(B.own.note,'Draft','published draft')
+B.pending['Applicant-Realm']={role='D',at=now}; OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'new applicant alert'); OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'no repeat alert'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (3) !','pending indicator'); eq(#lists[3].items,2,'applicant visible')
+local applicant=lists[3].items[1]; if applicant.name~='Applicant-Realm' then applicant=lists[3].items[2] end
+lists[3].opts.onClick(applicant,'RightButton'); eq(UI.profile,'Applicant-Realm','applicant profile'); eq(get('Annehmen').enabled,true,'accept enabled')
+click('Herauslösen'); OrdenshalleDungeonBrowser:Hide(); eq(content.parent,panel,'close floating redocks'); eq(OrdenshalleDungeonBrowser:IsShown(),false,'floating closed')
+click('Herauslösen'); UI.OpenDungeonBrowser(); eq(UI.opened,'dungeons','open dispatch'); eq(content.parent,panel,'slash-style open redocks'); eq(#lists[2].items,3,'browse restored')
+now=now+181; OH:Fire('DUNGEON_UPDATED'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (0) !','expired listings excluded'); eq(#lists[2].items,0,'expired rows removed'); eq(get('Bewerben').enabled,false,'stale selection disabled')
+OH.guild=nil; OH:Fire('GUILD_LEFT'); eq(UI.def.visible(),false,'hidden outside guild'); eq(edits[1]:GetText(),'','custom cleared on guild leave'); eq(edits[4]:GetText(),'','note cleared on guild leave')
+print('PASS: '..count..' dungeon UI assertions')

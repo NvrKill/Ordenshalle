@@ -1,0 +1,60 @@
+## Interface: 16001
+## Title: |cffffd100Ordenshalle|r
+## Notes: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
+## Notes-deDE: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
+## Author: NvrKill
+## Version: 1.0.1
+## SavedVariables: OrdenshalleDB
+## SavedVariablesPerCharacter: OrdenshalleCharDB
+## IconTexture: Interface\AddOns\Ordenshalle\Media\Emblems\ewiges-wappen.tga
+## AddonCompartmentFunc: Ordenshalle_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: Ordenshalle_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: Ordenshalle_OnAddonCompartmentLeave
+## Category: Gilde
+
+Core\Init.lua
+Core\Util.lua
+Core\Serialize.lua
+Core\Comm.lua
+Core\Guild.lua
+Core\Roster.lua
+Core\Permissions.lua
+Core\Validation.lua
+Core\Maintenance.lua
+Core\Sync.lua
+
+UI\Widgets.lua
+
+Modules\Players.lua
+Modules\Profile.lua
+Modules\Specialization.lua
+Modules\Statistics.lua
+Modules\Professions.lua
+Modules\Chronicle.lua
+Modules\Herald.lua
+Modules\GroupSearch.lua
+Modules\DungeonBrowser.lua
+Modules\Chat.lua
+Modules\Map.lua
+Modules\Map.xml
+Modules\Bank.lua
+Modules\Ranks.lua
+Modules\Tooltip.lua
+
+UI\Main.lua
+UI\MainPicker.lua
+UI\MemberCard.lua
+UI\MembersTab.lua
+UI\PlayersTab.lua
+UI\StatisticsTab.lua
+UI\ProfessionsTab.lua
+UI\ChronicleTab.lua
+UI\BankTab.lua
+UI\DungeonBrowser.lua
+UI\OfficerTab.lua
+UI\OptionsTab.lua
+UI\SyncTab.lua
+UI\SecurityWindow.lua
+UI\ProfileEditor.lua
+UI\Wizard.lua
+UI\MinimapButton.lua
