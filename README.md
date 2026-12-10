@@ -146,7 +146,6 @@ Bug reports, feature requests, and community feedback are always welcome through
 
 ## Credits
 
-- **Robin** — Original creator.
 - **[NvrKill](https://github.com/NvrKill)** — Further development.
 
 ---
