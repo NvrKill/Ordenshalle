@@ -1,0 +1,8 @@
+Ordenshalle 2.0.2 — Crafting Order Hotfix (RC)
+- Accept item IDs, pasted item links, locally resolvable item names and inventory drag/drop in the economy item editor.
+- Increase the item editor's input length for long item links.
+- Explain invalid items, quantities, assignments, missing permissions, slot limits and rejected transmissions.
+- Explain synchronization requests and the existing 120-second cooldown separately; clear active list filters when requesting data or publishing an entry.
+- Detect immediate native transport rejection; report asynchronous transmission failures and allow a failed request to be retried.
+- Verify ordinary member publication and historical retrieval with two simulated clients using the existing protocol-3 transport.
+- Preserve the existing author-owned record model, permissions and SavedVariables. Historical retrieval still requires an online author; actual Forever-client behavior remains unverified.

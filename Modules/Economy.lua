@@ -35,8 +35,14 @@ function E.Gold(v)
 end
 function E.GoldInput(v) return (E.Gold(v):gsub(' g$','')) end
 function E.ItemID(v)
+ if type(v)=='string' then v=U.Trim(v) end
  local n=tonumber(v) or (type(v)=='string' and tonumber(v:match('item:(%d+)')))
- if int(n,1,10000000) then return n end
+ if n~=nil then if int(n,1,10000000) then return n end; return nil end
+ -- Resolve names only if the client can actually identify the item.
+ local lookup=(C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+ if type(v)=='string' and v~='' and type(lookup)=='function' then
+  local ok,id=pcall(lookup,v); if ok and int(id,1,10000000) then return id end
+ end
 end
 function E:ItemName(id)
  local n=C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(id)
@@ -79,18 +85,41 @@ function E:Merge(kind,owner,r)
 end
 function E:Send(t,data,channel,target)
  if not self:Ready() then return false end
- data.t=t; data.g=OH.guildKey; return OH.Comm:Send(self.PREFIX,data,channel or 'GUILD',target)
+ local guild=OH.guildKey; data.t=t; data.g=guild
+ local delivered
+ local accepted=OH.Comm:Send(self.PREFIX,data,channel or 'GUILD',target,false,function(ok)
+  delivered=ok
+  if not ok and OH.guildKey==guild then
+   self.lastSendFailure=(self.lastSendFailure or 0)+1
+   if t=='EC_Q' then self.lastRequest=nil end
+   fire()
+  end
+ end,function() return OH.guildKey==guild and self:Ready() end)
+ -- Comm:Send reports queue admission, not server delivery. An immediate
+ -- native rejection must not be reported as a successful publication.
+ return accepted and delivered~=false
 end
 function E:Save(kind,data,slot)
- if not self:Ready() or not self:CanOwn(kind,OH.playerName) or type(data)~='table' then return false end
+ if not self:Ready() then return false,'EC_ERR_READY' end
+ if not self:CanOwn(kind,OH.playerName) then return false,'EC_ERR_RIGHTS' end
+ if type(data)~='table' then return false,'EC_ERROR' end
  local own=tbl(tbl(self:Public(),kind),OH.playerName)
  if slot==nil then for i=1,self.SLOTS do local r=own[i]; if not r or r.deleted or not valid(kind,r) then slot=i; break end end end
- if not int(slot,1,self.SLOTS) then return false end
+ if not int(slot,1,self.SLOTS) then return false,'EC_ERR_SLOTS' end
  local r={slot=slot,rev=nextrev(own[slot]),deleted=false,note=clean(data.note,160)}
  if kind=='project' then r.title=clean(data.title,80); r.goal=data.goal; r.funded=data.funded
- else r.item=data.item; r.qty=data.qty; if kind=='order' then r.status=data.status; r.crafter=self:MemberName(data.crafter or ''); if r.crafter==nil then return false end end end
- r=valid(kind,r); if not r then return false end
- if not self:Send('EC_UP',{k=kind,r=r}) then return false end
+ else
+  r.item=data.item; r.qty=data.qty
+  if not int(r.item,1,10000000) then return false,'EC_ERR_ITEM' end
+  if not int(r.qty,1,1000000) then return false,'EC_ERR_QTY' end
+  if kind=='order' then
+   r.status=data.status; r.crafter=self:MemberName(data.crafter or '')
+   if not has(self.STATES,r.status) then return false,'EC_ERR_STATUS' end
+   if r.crafter==nil or (r.status=='ASSIGNED' and r.crafter=='') then return false,'EC_ERR_CRAFTER' end
+  end
+ end
+ r=valid(kind,r); if not r then return false,'EC_ERROR' end
+ if not self:Send('EC_UP',{k=kind,r=r}) then return false,'EC_ERR_SEND' end
  if not self:Merge(kind,OH.playerName,r) then return false end; fire(); return true
 end
 function E:Delete(kind,slot)
@@ -107,9 +136,9 @@ function E:List(kind)
  table.sort(out,function(a,b) if a.r.rev==b.r.rev then return a.key<b.key end; return a.r.rev>b.r.rev end); return out
 end
 function E:Request()
- if not self:Ready() then return false end
- local now=U.Now(); if self.lastRequest and now-self.lastRequest<120 then return false end
- if not self:Send('EC_Q',{}) then return false end; self.lastRequest=now; return true
+ if not self:Ready() then return false,'EC_ERR_READY' end
+ local now=U.Now(); if self.lastRequest and now-self.lastRequest<120 then return false,'EC_SYNC_RECENT' end
+ if not self:Send('EC_Q',{}) then return false,'EC_ERR_SEND' end; self.lastRequest=now; return true,'EC_SYNC_REQUESTED'
 end
 function E:ShareOwn(target)
  local p=self:Public(); if not p then return false end
@@ -213,5 +242,5 @@ function E:OnInit()
  OH.Every(120,function() if self:Ready() then self:Purge(); fire() end end)
  OH.Every(300+math.random(0,90),function() if self:Ready() and OH.Comm:Pending(self.PREFIX)<20 then self:Request() end end)
 end
-function E:OnGuildReady() self.primed=nil; self.lastRequest=nil; self.lastToast=nil; self.replies={} end
+function E:OnGuildReady() self.primed=nil; self.lastRequest=nil; self.lastToast=nil; self.lastSendFailure=nil; self.replies={} end
 function E:OnGuildLeft() self:OnGuildReady(); if OH.Comm.DiscardKind then OH.Comm:DiscardKind('EC_UP','EC_Q','EC_S') end; fire() end

@@ -726,3 +726,17 @@ OH.Locales["enUS"]["HQ_SETUP_DONE"] = "Setup saved. Use /oh to open Ordenshalle.
 OH.Locales["enUS"]["HQ_SERIES"] = "+3 weeks (UTC)"
 OH.Locales["enUS"]["HQ_SERIES_DONE"] = "Series: %d created, %d already existed."
 OH.Locales["enUS"]["HQ_SERIES_PARTIAL"] = "Series stopped: %d created, %d already existed. Check event limit and dates."
+
+-- Economy hotfix 2.0.2
+OH.Locales["enUS"]["EC_ERR_READY"] = "Guild roster is not ready yet."
+OH.Locales["enUS"]["EC_ERR_RIGHTS"] = "You lack permission for this action."
+OH.Locales["enUS"]["EC_ERR_SLOTS"] = "All five entry slots are occupied. Remove an existing entry first."
+OH.Locales["enUS"]["EC_ERR_ITEM"] = "Invalid item. Enter an item ID, paste a link or drag an inventory item."
+OH.Locales["enUS"]["EC_ERR_QTY"] = "Enter a whole quantity between 1 and 1,000,000."
+OH.Locales["enUS"]["EC_ERR_STATUS"] = "Select a valid order status."
+OH.Locales["enUS"]["EC_ERR_CRAFTER"] = "Enter a valid guild character for the assignment."
+OH.Locales["enUS"]["EC_ERR_SEND"] = "Transmission could not be queued or was rejected. Please retry."
+OH.Locales["enUS"]["EC_SYNC_RECENT"] = "Sync already requested recently. Waiting for online authors (120 s cooldown)."
+OH.Locales["enUS"]["EC_SYNC_REQUESTED"] = "Sync requested. Online authors can respond; results appear automatically."
+OH.Locales["enUS"]["EC_PUBLIC_QUEUED"] = "Saved locally. Guild transmission requested (delivery not confirmed)."
+OH.Locales["enUS"]["EC_ORDER_INPUT_HELP"] = "Enter an item ID or link, or drag an inventory item into the item field. Leave crafter blank for an open order."

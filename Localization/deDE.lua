@@ -726,3 +726,17 @@ OH.Locales["deDE"]["HQ_SETUP_DONE"] = "Einrichtung gespeichert. /oh öffnet die 
 OH.Locales["deDE"]["HQ_SERIES"] = "+3 Wochen (UTC)"
 OH.Locales["deDE"]["HQ_SERIES_DONE"] = "Terminserie: %d erstellt, %d bereits vorhanden."
 OH.Locales["deDE"]["HQ_SERIES_PARTIAL"] = "Terminserie gestoppt: %d erstellt, %d bereits vorhanden. Terminlimit und Datum prüfen."
+
+-- Economy hotfix 2.0.2
+OH.Locales["deDE"]["EC_ERR_READY"] = "Die Gildenliste ist noch nicht bereit."
+OH.Locales["deDE"]["EC_ERR_RIGHTS"] = "Dir fehlt die Berechtigung für diese Aktion."
+OH.Locales["deDE"]["EC_ERR_SLOTS"] = "Alle fünf Plätze sind belegt. Entferne zuerst einen vorhandenen Eintrag."
+OH.Locales["deDE"]["EC_ERR_ITEM"] = "Ungültiger Gegenstand. Item-ID, Link oder Gegenstand aus dem Inventar verwenden."
+OH.Locales["deDE"]["EC_ERR_QTY"] = "Gib eine ganze Menge zwischen 1 und 1.000.000 ein."
+OH.Locales["deDE"]["EC_ERR_STATUS"] = "Wähle einen gültigen Auftragsstatus."
+OH.Locales["deDE"]["EC_ERR_CRAFTER"] = "Gib für die Zuweisung einen gültigen Gildencharakter an."
+OH.Locales["deDE"]["EC_ERR_SEND"] = "Übertragung nicht möglich oder abgewiesen. Bitte erneut versuchen."
+OH.Locales["deDE"]["EC_SYNC_RECENT"] = "Abgleich bereits angefordert. Warte auf erreichbare Autoren (120 Sek. Sperrzeit)."
+OH.Locales["deDE"]["EC_SYNC_REQUESTED"] = "Abgleich angefordert. Erreichbare Autoren antworten; Ergebnisse erscheinen automatisch."
+OH.Locales["deDE"]["EC_PUBLIC_QUEUED"] = "Lokal gespeichert. Gildenübertragung angefordert (Empfang nicht bestätigt)."
+OH.Locales["deDE"]["EC_ORDER_INPUT_HELP"] = "Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Bei offenen Aufträgen Handwerker leer lassen."

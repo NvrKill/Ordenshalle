@@ -18,8 +18,13 @@ local widgets={}; local W={}
 local function widget(kind,parent,text)
  local f=setmetatable({kind=kind,parent=parent,text=text or '',shown=true},{__index=W}); widgets[#widgets+1]=f; return f
 end
-function W:SetText(v) self.text=v end; function W:GetText() return self.text end; function W:SetShown(v) self.shown=v end; function W:Hide() self.shown=false end; function W:Show() self.shown=true end; function W:SetSelected(v) self.selected=v end
-for _,k in ipairs({'SetPoint','SetWidth','SetHeight','SetWordWrap','SetJustifyH','ClearFocus','HookScript'}) do W[k]=function() end end
+function W:SetText(v) self.text=v end; function W:GetText() return self.text end; function W:SetShown(v) self.shown=v; if not v then self:ClearFocus() end end; function W:Hide() self:SetShown(false) end; function W:Show() self:SetShown(true) end; function W:SetSelected(v) self.selected=v end
+for _,k in ipairs({'SetPoint','SetWidth','SetHeight','SetWordWrap','SetJustifyH'}) do W[k]=function() end end
+function W:HookScript(k,f) self[k]=f end
+function W:IsShown() return self.shown end
+function W:ClearFocus() self.focused=false end
+function W:SetFocus() self.focused=true end
+function W:HasFocus() return self.focused==true end
 local UI={}; OH.UI=UI
 function CreateFrame(_,_,p) return widget('frame',p) end
 function UI:RegisterTab(def) self.def=def end
@@ -36,16 +41,23 @@ local function active(label)
 end
 local function click(label) local w=assert(active(label),'Missing button '..label); w.click(w) end
 local function edit(i,v)
- local n=0; for _,w in ipairs(widgets) do if w.kind=='edit' then n=n+1; if n==i then w:SetText(v); return end end end
+ local n=0; for _,w in ipairs(widgets) do if w.kind=='edit' then n=n+1; if n==i then w:SetText(v); return w end end end
 end
 local function note(v) for _,w in ipairs(widgets) do if w.kind=='note' then w:SetText(v); return end end end
 local function textHas(s) for _,w in ipairs(widgets) do if w.kind=='text' and w.shown and w.text:find(s,1,true) then return true end end return false end
 load('UI/EconomyTab.lua'); eq(UI.def.name,'economy','tab'); local p=widget('panel'); UI.def.build(p); UI.def.refresh(p)
-eq(active('Save')~=nil,true,'officer project form'); edit(1,'Bank tabs'); edit(2,'350'); edit(3,'100'); edit(5,'Guild investment'); click('Save'); eq(#E:List('project'),1,'project UI'); eq(E:List('project')[1].r.goal,3500000,'gold UI'); eq(E:List('project')[1].r.funded,1000000,'funded UI'); click('Bank tabs · Officer'); eq(textHas('100.0000 g / 350.0000 g'),true,'funding display'); edit(3,'200'); click('Save'); eq(E:List('project')[1].r.funded,2000000,'funding update');
-click('Material demand'); edit(1,'123'); edit(2,'25'); edit(5,'Need bars'); click('Save'); eq(#E:List('demand'),1,'demand UI'); click('Thorium Bar (#123) × 25 · Officer'); eq(textHas('Visible bank stock: Unknown'),true,'unknown stock'); bank={tabs={[1]={}}}; UI.def.refresh(p); eq(textHas('Demand less visible stock: 20'),true,'visible deficit');
-click('Crafting orders'); edit(1,'123'); edit(2,'4'); click('Save'); eq(#E:List('order'),1,'crafting UI'); eq(E:List('order')[1].r.status,'OPEN','default open'); click('Thorium Bar (#123) × 4 · Officer · Open'); eq(textHas('Known crafters: Member'),true,'recipe match'); edit(3,'ASSIGNED'); edit(4,'Member'); click('Save'); eq(E:List('order')[1].r.crafter,'Member','assign crafter'); eq(E:List('order')[1].r.status,'ASSIGNED','assigned');
-click('Wishlists'); edit(1,'123'); edit(2,'9'); click('Save'); eq(E:Wishes()[1].qty,9,'wishlist UI'); click('Thorium Bar (#123) · 9'); edit(2,'0'); click('Save'); eq(#E:Wishes(),0,'remove wish UI');
-click('Ledger (local)'); edit(2,'100'); edit(3,'Member'); edit(4,'Bank tabs'); edit(5,'Private'); click('Record entry'); eq(#E:Ledger(),1,'donation UI'); eq(E:Totals().balance,1000000,'balance UI'); click('#1 · Donation · 100.0000 g · Member'); eq(textHas('Private'),true,'private note displayed'); click('Reverse entry'); eq(E:Totals().balance,0,'reverse UI'); eq(#E:Ledger(),2,'reversal appended');
-OH.guild.config={permissions={['2']={ranks=false}}}; UI.def.refresh(p); eq(active('Ledger (local)')==nil,true,'ledger hidden'); eq(textHas('Private'),false,'private detail cleared'); eq(active('Save')==nil,true,'project rights lost'); click('Crafting orders'); eq(active('Save')~=nil,true,'members can order');
-OH.guild.config=nil; UI.def.refresh(p); click('Ledger (local)'); edit(5,'Unsaved private'); OH.guildKey='Other-Realm'; OH.guild={}; UI.def.refresh(p); eq(active('Save')~=nil,true,'reset to project'); eq(#E:Ledger(),0,'guild isolation'); eq(textHas('Unsaved private'),false,'no stale detail');
+eq(active('Save')~=nil,true,'officer project form');
+local draft=edit(1,'Bank tabs'); draft:SetFocus(); UI.def.refresh(p); eq(draft:HasFocus(),true,'project title retains focus on background refresh'); eq(draft:GetText(),'Bank tabs','title retained');
+edit(2,'350'); edit(3,'100'); local memo=edit(5,'Guild investment'); draft:ClearFocus(); memo:SetFocus(); for i=1,5 do UI.def.refresh(p) end; eq(memo:HasFocus(),true,'note retains focus on repeated refresh'); eq(memo:GetText(),'Guild investment','note retained'); click('Save'); eq(#E:List('project'),1,'project UI'); eq(E:List('project')[1].r.goal,3500000,'gold UI'); eq(E:List('project')[1].r.funded,1000000,'funded UI'); click('Bank tabs · Officer'); eq(textHas('100.0000 g / 350.0000 g'),true,'funding display'); edit(3,'200'); click('Save'); eq(E:List('project')[1].r.funded,2000000,'funding update');
+click('Material demand'); edit(1,'123'); local qty=edit(2,'25'); qty:SetFocus(); UI.def.refresh(p); eq(qty:HasFocus(),true,'material quantity retains focus'); edit(5,'Need bars'); click('Save'); eq(#E:List('demand'),1,'demand UI'); click('Thorium Bar (#123) × 25 · Officer'); eq(textHas('Visible bank stock: Unknown'),true,'unknown stock'); bank={tabs={[1]={}}}; UI.def.refresh(p); eq(textHas('Demand less visible stock: 20'),true,'visible deficit');
+click('Crafting orders'); local item=edit(1,'123'); item:SetFocus(); UI.def.refresh(p); eq(item:HasFocus(),true,'order item retains focus'); edit(2,'4'); click('Save'); eq(#E:List('order'),1,'crafting UI'); eq(E:List('order')[1].r.status,'OPEN','default open'); click('Thorium Bar (#123) × 4 · Officer · Open'); eq(textHas('Known crafters: Member'),true,'recipe match'); edit(3,'ASSIGNED'); edit(4,'Member'); click('Save'); eq(E:List('order')[1].r.crafter,'Member','assign crafter'); eq(E:List('order')[1].r.status,'ASSIGNED','assigned');
+click('Wishlists'); edit(1,'123'); local wish=edit(2,'9'); wish:SetFocus(); UI.def.refresh(p); eq(wish:HasFocus(),true,'wishlist quantity retains focus'); click('Save'); eq(E:Wishes()[1].qty,9,'wishlist UI'); click('Thorium Bar (#123) · 9'); edit(2,'0'); click('Save'); eq(#E:Wishes(),0,'remove wish UI');
+click('Ledger (local)'); local amount=edit(2,'100'); amount:SetFocus(); UI.def.refresh(p); eq(amount:HasFocus(),true,'ledger amount retains focus'); eq(amount:GetText(),'100','amount retained'); edit(3,'Member'); edit(4,'Bank tabs'); edit(5,'Private'); click('Record entry'); eq(#E:Ledger(),1,'donation UI'); eq(E:Totals().balance,1000000,'balance UI'); click('#1 · Donation · 100.0000 g · Member'); eq(textHas('Private'),true,'private note displayed'); click('Reverse entry'); eq(E:Totals().balance,0,'reverse UI'); eq(#E:Ledger(),2,'reversal appended');
+click('New'); local restricted=edit(5,'Draft'); restricted:SetFocus(); OH.guild.config={permissions={['2']={ranks=false}}}; UI.def.refresh(p); eq(active('Ledger (local)')==nil,true,'ledger hidden'); eq(restricted:HasFocus(),false,'focus cleared on permission loss'); eq(restricted:GetText(),'','private draft cleared on permission loss'); eq(textHas('Private'),false,'private detail cleared'); eq(active('Save')==nil,true,'project rights lost'); click('Crafting orders'); eq(active('Save')~=nil,true,'members can order');
+OH.guild.config=nil; UI.def.refresh(p); click('Ledger (local)'); local stale=edit(5,'Unsaved private'); stale:SetFocus(); OH.guildKey='Other-Realm'; OH.guild={}; UI.def.refresh(p); eq(active('Save')~=nil,true,'reset to project'); eq(#E:Ledger(),0,'guild isolation'); eq(textHas('Unsaved private'),false,'no stale detail'); eq(stale:HasFocus(),false,'guild change clears focus'); eq(stale:GetText(),'','guild change clears draft');
+-- Reproduce the reported user workflow as an ordinary guild member.
+OH.playerName='Member'; UI.def.refresh(p); click('Crafting orders'); click('Save'); eq(textHas('Invalid item.'),true,'specific missing item feedback')
+local input=edit(1,'123'); click('Save'); eq(textHas('Enter a whole quantity'),true,'specific missing quantity feedback')
+local cleared=false; GetCursorInfo=function() return 'item',123,'item:123:0' end; ClearCursor=function() cleared=true end
+input:OnReceiveDrag(); eq(input:GetText(),'123','dragged item ID'); eq(cleared,true,'accepted cursor cleared'); edit(2,'2'); click('Save'); eq(#E:List('order'),1,'ordinary member order'); eq(textHas('Saved locally.'),true,'publication feedback'); click('Start synchronization'); eq(textHas('Sync requested.'),true,'manual request feedback'); click('Start synchronization'); eq(textHas('Sync already requested'),true,'cooldown not generic error');
 print('PASS: '..count..' economy UI assertions')
