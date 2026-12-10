@@ -235,3 +235,13 @@ OH.Locales["jaJP"]["EC_FUNDED"] = "申告資金"
 OH.Locales["jaJP"]["EC_BALANCE"] = "帳簿残高（ローカル）"
 
 OH.Locales["jaJP"]["RE_TITLE"] = "レイドとイベント"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["jaJP"]["CO_TITLE"] = "コミュニティ"
+OH.Locales["jaJP"]["CO_POLL"] = "投票"
+OH.Locales["jaJP"]["CO_TASK"] = "タスク"
+OH.Locales["jaJP"]["CO_LIBRARY"] = "資料室"
+OH.Locales["jaJP"]["CO_BOARD"] = "掲示板"
+OH.Locales["jaJP"]["CO_MILESTONE"] = "実績"
+OH.Locales["jaJP"]["CO_FAVORITES"] = "お気に入り"
+OH.Locales["jaJP"]["CO_HISTORY"] = "通知"

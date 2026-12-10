@@ -1,0 +1,11 @@
+1.7.0 Beta — Community & Collaboration
+Added Community workspace: polls, tasks, library, bulletin board, milestones, favorites, notifications.
+Added non-anonymous character-based voting, vote changes/withdrawal, deadlines and local results.
+Added volunteer responses, author-controlled task assignment, completion and reopening.
+Added public articles, bulletin posts and manual recognition; author-owned updates and deletion.
+Added opt-in local toast history (100 entries / 30 days) and revision-bound local bookmarks.
+Added OHSocial3 transport, sender/permission/guild validation, versioned records, bounded snapshots and early-response buffering.
+Added dashboard shortcut, sidebar item and /oh community aliases. Reduced sidebar row spacing for new entry.
+Added German/English strings and localized navigation for remaining base locales.
+Existing core sync, raid, economy, management and dungeon modules preserved. No new dependencies.
+Known limitations: no live WoW testing; author-dependent historical sync, partial translations, manual milestones and no anonymous voting. See README-1.7.0.txt.

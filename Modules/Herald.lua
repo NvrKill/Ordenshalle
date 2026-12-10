@@ -108,6 +108,7 @@ function Herald:Show(title, text, icon, sound, onClick)
     active[#active + 1] = toast
     toast:Show()
     self:Layout()
+    if OH.Community then OH.Community:RecordToast(title,text) end
     if sound and OH.settings.herald.sound then PlaySound(sound, "Master") end
 end
 

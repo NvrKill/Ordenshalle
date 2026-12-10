@@ -235,3 +235,13 @@ OH.Locales["esES"]["EC_FUNDED"] = "Financiación declarada"
 OH.Locales["esES"]["EC_BALANCE"] = "Saldo contable (local)"
 
 OH.Locales["esES"]["RE_TITLE"] = "Bandas y eventos"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["esES"]["CO_TITLE"] = "Comunidad"
+OH.Locales["esES"]["CO_POLL"] = "Encuestas"
+OH.Locales["esES"]["CO_TASK"] = "Tareas"
+OH.Locales["esES"]["CO_LIBRARY"] = "Biblioteca"
+OH.Locales["esES"]["CO_BOARD"] = "Tablón"
+OH.Locales["esES"]["CO_MILESTONE"] = "Hitos"
+OH.Locales["esES"]["CO_FAVORITES"] = "Favoritos"
+OH.Locales["esES"]["CO_HISTORY"] = "Avisos"

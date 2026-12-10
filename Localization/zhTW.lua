@@ -235,3 +235,13 @@ OH.Locales["zhTW"]["EC_FUNDED"] = "申報資金"
 OH.Locales["zhTW"]["EC_BALANCE"] = "帳面餘額（本機）"
 
 OH.Locales["zhTW"]["RE_TITLE"] = "團隊副本與活動"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["zhTW"]["CO_TITLE"] = "社群"
+OH.Locales["zhTW"]["CO_POLL"] = "投票"
+OH.Locales["zhTW"]["CO_TASK"] = "任務"
+OH.Locales["zhTW"]["CO_LIBRARY"] = "資料庫"
+OH.Locales["zhTW"]["CO_BOARD"] = "公告板"
+OH.Locales["zhTW"]["CO_MILESTONE"] = "里程碑"
+OH.Locales["zhTW"]["CO_FAVORITES"] = "收藏"
+OH.Locales["zhTW"]["CO_HISTORY"] = "通知"

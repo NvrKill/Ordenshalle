@@ -235,3 +235,13 @@ OH.Locales["koKR"]["EC_FUNDED"] = "보고된 모금액"
 OH.Locales["koKR"]["EC_BALANCE"] = "장부 잔액 (로컬)"
 
 OH.Locales["koKR"]["RE_TITLE"] = "공격대 및 이벤트"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["koKR"]["CO_TITLE"] = "커뮤니티"
+OH.Locales["koKR"]["CO_POLL"] = "투표"
+OH.Locales["koKR"]["CO_TASK"] = "과제"
+OH.Locales["koKR"]["CO_LIBRARY"] = "자료실"
+OH.Locales["koKR"]["CO_BOARD"] = "게시판"
+OH.Locales["koKR"]["CO_MILESTONE"] = "성과"
+OH.Locales["koKR"]["CO_FAVORITES"] = "즐겨찾기"
+OH.Locales["koKR"]["CO_HISTORY"] = "알림"

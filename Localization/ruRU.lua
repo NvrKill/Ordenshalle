@@ -235,3 +235,13 @@ OH.Locales["ruRU"]["EC_FUNDED"] = "Заявленное финансирован
 OH.Locales["ruRU"]["EC_BALANCE"] = "Баланс журнала (локальный)"
 
 OH.Locales["ruRU"]["RE_TITLE"] = "Рейды и события"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["ruRU"]["CO_TITLE"] = "Сообщество"
+OH.Locales["ruRU"]["CO_POLL"] = "Опросы"
+OH.Locales["ruRU"]["CO_TASK"] = "Задачи"
+OH.Locales["ruRU"]["CO_LIBRARY"] = "Библиотека"
+OH.Locales["ruRU"]["CO_BOARD"] = "Доска объявлений"
+OH.Locales["ruRU"]["CO_MILESTONE"] = "Достижения"
+OH.Locales["ruRU"]["CO_FAVORITES"] = "Избранное"
+OH.Locales["ruRU"]["CO_HISTORY"] = "Уведомления"

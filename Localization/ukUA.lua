@@ -235,3 +235,13 @@ OH.Locales["ukUA"]["EC_FUNDED"] = "Заявлене фінансування"
 OH.Locales["ukUA"]["EC_BALANCE"] = "Баланс журналу (локальний)"
 
 OH.Locales["ukUA"]["RE_TITLE"] = "Рейди та події"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["ukUA"]["CO_TITLE"] = "Спільнота"
+OH.Locales["ukUA"]["CO_POLL"] = "Опитування"
+OH.Locales["ukUA"]["CO_TASK"] = "Завдання"
+OH.Locales["ukUA"]["CO_LIBRARY"] = "Бібліотека"
+OH.Locales["ukUA"]["CO_BOARD"] = "Дошка оголошень"
+OH.Locales["ukUA"]["CO_MILESTONE"] = "Досягнення"
+OH.Locales["ukUA"]["CO_FAVORITES"] = "Обране"
+OH.Locales["ukUA"]["CO_HISTORY"] = "Сповіщення"

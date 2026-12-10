@@ -235,3 +235,13 @@ OH.Locales["trTR"]["EC_FUNDED"] = "Bildirilen finansman"
 OH.Locales["trTR"]["EC_BALANCE"] = "Defter bakiyesi (yerel)"
 
 OH.Locales["trTR"]["RE_TITLE"] = "Baskınlar ve etkinlikler"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["trTR"]["CO_TITLE"] = "Topluluk"
+OH.Locales["trTR"]["CO_POLL"] = "Anketler"
+OH.Locales["trTR"]["CO_TASK"] = "Görevler"
+OH.Locales["trTR"]["CO_LIBRARY"] = "Kütüphane"
+OH.Locales["trTR"]["CO_BOARD"] = "Pano"
+OH.Locales["trTR"]["CO_MILESTONE"] = "Başarılar"
+OH.Locales["trTR"]["CO_FAVORITES"] = "Favoriler"
+OH.Locales["trTR"]["CO_HISTORY"] = "Bildirimler"

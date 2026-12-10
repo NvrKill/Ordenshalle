@@ -235,3 +235,13 @@ OH.Locales["zhCN"]["EC_FUNDED"] = "申报资金"
 OH.Locales["zhCN"]["EC_BALANCE"] = "账面余额（本地）"
 
 OH.Locales["zhCN"]["RE_TITLE"] = "团队副本与活动"
+
+-- Community navigation (remaining strings use English fallback)
+OH.Locales["zhCN"]["CO_TITLE"] = "社区"
+OH.Locales["zhCN"]["CO_POLL"] = "投票"
+OH.Locales["zhCN"]["CO_TASK"] = "任务"
+OH.Locales["zhCN"]["CO_LIBRARY"] = "资料库"
+OH.Locales["zhCN"]["CO_BOARD"] = "公告板"
+OH.Locales["zhCN"]["CO_MILESTONE"] = "里程碑"
+OH.Locales["zhCN"]["CO_FAVORITES"] = "收藏"
+OH.Locales["zhCN"]["CO_HISTORY"] = "通知"
