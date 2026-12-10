@@ -140,18 +140,24 @@ function UI.List(parent, opts)
         header:SetSize(column.width, UI.HEADER_HEIGHT)
         header:SetPoint("TOPLEFT", frame, "TOPLEFT", x, 0)
         local left = header:CreateTexture(nil, "BACKGROUND")
-        left:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
-        left:SetTexCoord(0, 0.078125, 0, 0.59375)
+        if UI.Tint then UI:Tint(left, "raised") else
+            left:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
+            left:SetTexCoord(0, 0.078125, 0, 0.59375)
+        end
         left:SetSize(5, UI.HEADER_HEIGHT)
         left:SetPoint("TOPLEFT")
         local right = header:CreateTexture(nil, "BACKGROUND")
-        right:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
-        right:SetTexCoord(0.90625, 0.96875, 0, 0.59375)
+        if UI.Tint then UI:Tint(right, "raised") else
+            right:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
+            right:SetTexCoord(0.90625, 0.96875, 0, 0.59375)
+        end
         right:SetSize(4, UI.HEADER_HEIGHT)
         right:SetPoint("TOPRIGHT")
         local middle = header:CreateTexture(nil, "BACKGROUND")
-        middle:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
-        middle:SetTexCoord(0.078125, 0.90625, 0, 0.59375)
+        if UI.Tint then UI:Tint(middle, "raised") else
+            middle:SetTexture("Interface\\FriendsFrame\\WhoFrame-ColumnTabs")
+            middle:SetTexCoord(0.078125, 0.90625, 0, 0.59375)
+        end
         middle:SetPoint("TOPLEFT", left, "TOPRIGHT")
         middle:SetPoint("BOTTOMRIGHT", right, "BOTTOMLEFT")
         header:SetHighlightTexture("Interface\\PaperDollInfoFrame\\UI-Character-Tab-Highlight", "ADD")
@@ -160,6 +166,7 @@ function UI.List(parent, opts)
         label:SetPoint("RIGHT", -4, 0)
         label:SetJustifyH("LEFT")
         label:SetText(column.title)
+        if UI.Tint then UI:Tint(label, "accent", "text") end
         header.label = label
         if column.sort ~= false then
             header:SetScript("OnClick", function()
@@ -173,6 +180,8 @@ function UI.List(parent, opts)
         x = x + column.width - 2
     end
     list.width = x + 2
+    list.baseWidths = {}
+    for i, column in ipairs(opts.columns) do list.baseWidths[i] = column.width end
 
     local scroll = CreateFrame("ScrollFrame", nil, frame, "FauxScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -UI.HEADER_HEIGHT - 2)
@@ -199,8 +208,10 @@ function List:CreateRow(index)
     highlight:SetBlendMode("ADD")
     highlight:SetAllPoints()
     row.selected = row:CreateTexture(nil, "BACKGROUND")
-    row.selected:SetTexture("Interface\\FriendsFrame\\UI-FriendsFrame-HighlightBar-Blue")
-    row.selected:SetBlendMode("ADD")
+    if UI.Tint then UI:Tint(row.selected,"selected") else
+        row.selected:SetTexture("Interface\\FriendsFrame\\UI-FriendsFrame-HighlightBar-Blue")
+        row.selected:SetBlendMode("ADD")
+    end
     row.selected:SetAllPoints()
     row.selected:Hide()
     row.stripe = row:CreateTexture(nil, "BACKGROUND", nil, -1)
@@ -230,7 +241,28 @@ function List:CreateRow(index)
     return row
 end
 
+function List:FitColumns()
+    if not self.opts.adaptive then return end
+    local available=math.floor(self.frame:GetWidth() or 0)-26
+    if available<=0 then return end
+    local baseTotal=0
+    for _,w in ipairs(self.baseWidths) do baseTotal=baseTotal+w-2 end
+    local extra=available-baseTotal-2
+    -- Keep compact columns stable; distribute extra space across designated text columns.
+    local flexible=self.opts.adaptive
+    local weight=0
+    for _,c in ipairs(self.opts.columns) do if flexible[c.key] then weight=weight+flexible[c.key] end end
+    local x=0
+    for i,c in ipairs(self.opts.columns) do
+        c.width=math.max(35,self.baseWidths[i]+(flexible[c.key] and math.floor(extra*flexible[c.key]/math.max(1,weight)) or 0))
+        local h=self.headers[i]; h:ClearAllPoints(); h:SetPoint("TOPLEFT",self.frame,"TOPLEFT",x,0); h:SetWidth(c.width)
+        for _,r in ipairs(self.rows) do local cell=r.cells[c.key]; cell:ClearAllPoints(); cell:SetPoint("LEFT",r,"LEFT",x+6,0); cell:SetWidth(c.width-8) end
+        x=x+c.width-2
+    end
+end
+
 function List:Layout()
+    self:FitColumns()
     local height = self.frame:GetHeight() - UI.HEADER_HEIGHT - 2
     local count = math.max(1, math.floor(height / self.rowHeight))
     for i = 1, count do

@@ -33,6 +33,7 @@ UI:RegisterTab({
 
         local card
         local list = UI.List(panel, {
+            adaptive = { name=3, online=2, comment=3 },
             identity = function(item) return item.name end,
             columns = {
                 { key = "name", title = T("Spieler"), width = 170, sort = false },
@@ -94,7 +95,7 @@ UI:RegisterTab({
         end
 
         panel.refresh = function()
-            if not OH.guild then list:SetItems({}) return end
+            if not OH.guild then list:SetItems({}) card:SetMember(nil) panel.selected=nil panel.count:SetText("") return end
             local groups = {}
             for _, group in ipairs(OH.Players:All()) do
                 local match = filter == ""

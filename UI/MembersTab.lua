@@ -90,6 +90,7 @@ UI:RegisterTab({
         specButton:SetPoint("LEFT",roleButton,"RIGHT",5,0)
         local card
         local list = UI.List(panel, {
+            adaptive = { name=3, zone=2, rank=1, spec=2, role=2, comment=2 },
             sortKey = "rank",
             identity = function(member) return member.name end,
             columns = {

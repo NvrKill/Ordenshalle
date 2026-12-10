@@ -100,3 +100,53 @@ OH.Locales["ptBR"] = {
     ["Als Main festlegen"] = "Definir como principal",
     ["Offline zeigen"] = "Mostrar offline",
 }
+
+OH.Locales["ptBR"]["Dashboard"] = "Painel"
+
+OH.Locales["ptBR"]["Orden"] = "Guilda"
+
+OH.Locales["ptBR"]["Aktivitäten"] = "Atividades"
+
+OH.Locales["ptBR"]["Wirtschaft"] = "Economia"
+
+OH.Locales["ptBR"]["Verwaltung"] = "Administração"
+
+OH.Locales["ptBR"]["Darstellung"] = "Aparência"
+
+OH.Locales["ptBR"]["Design"] = "Tema"
+
+OH.Locales["ptBR"]["Fenster & Design"] = "Janela e tema"
+
+OH.Locales["ptBR"]["UI-Skalierung"] = "Escala da interface"
+
+OH.Locales["ptBR"]["Fensterverwaltung"] = "Gerenciamento de janelas"
+
+OH.Locales["ptBR"]["Aktive Gruppen"] = "Grupos ativos"
+
+OH.Locales["ptBR"]["Letzte Aktivitäten"] = "Atividade recente"
+
+OH.Locales["ptBR"]["Charaktere"] = "Personagens"
+
+OH.Locales["ptBR"]["Online"] = "Online"
+
+OH.Locales["ptBR"]["Willkommen"] = "Bem-vindo"
+
+OH.Locales["ptBR"]["Keine Ergebnisse"] = "Sem resultados"
+
+OH.Locales["ptBR"]["Keine aktiven Gruppen"] = "Sem grupos ativos"
+
+OH.Locales["ptBR"]["Keine Aktivitäten vorhanden"] = "Sem atividade"
+
+OH.Locales["ptBR"]["Positionsfreigabe"] = "Compartilhar posição"
+
+OH.Locales["ptBR"]["Navigation einklappen"] = "Recolher navegação"
+
+OH.Locales["ptBR"]["Letzte Ansicht merken"] = "Lembrar última página"
+
+OH.Locales["ptBR"]["Schließen"] = "Fechar"
+
+OH.Locales["ptBR"]["Minimieren"] = "Minimizar"
+
+OH.Locales["ptBR"]["Maximieren / Wiederherstellen"] = "Maximizar / restaurar"
+
+OH.Locales["ptBR"]["Fensterlayout zurücksetzen"] = "Redefinir layout"

@@ -100,3 +100,53 @@ OH.Locales["ukUA"] = {
     ["Als Main festlegen"] = "Призначити основним",
     ["Offline zeigen"] = "Показати офлайн",
 }
+
+OH.Locales["ukUA"]["Dashboard"] = "Головна"
+
+OH.Locales["ukUA"]["Orden"] = "Гільдія"
+
+OH.Locales["ukUA"]["Aktivitäten"] = "Активності"
+
+OH.Locales["ukUA"]["Wirtschaft"] = "Економіка"
+
+OH.Locales["ukUA"]["Verwaltung"] = "Керування"
+
+OH.Locales["ukUA"]["Darstellung"] = "Оформлення"
+
+OH.Locales["ukUA"]["Design"] = "Тема"
+
+OH.Locales["ukUA"]["Fenster & Design"] = "Вікно й тема"
+
+OH.Locales["ukUA"]["UI-Skalierung"] = "Масштаб інтерфейсу"
+
+OH.Locales["ukUA"]["Fensterverwaltung"] = "Керування вікном"
+
+OH.Locales["ukUA"]["Aktive Gruppen"] = "Активні групи"
+
+OH.Locales["ukUA"]["Letzte Aktivitäten"] = "Останні події"
+
+OH.Locales["ukUA"]["Charaktere"] = "Персонажі"
+
+OH.Locales["ukUA"]["Online"] = "У мережі"
+
+OH.Locales["ukUA"]["Willkommen"] = "Вітаємо"
+
+OH.Locales["ukUA"]["Keine Ergebnisse"] = "Немає результатів"
+
+OH.Locales["ukUA"]["Keine aktiven Gruppen"] = "Немає активних груп"
+
+OH.Locales["ukUA"]["Keine Aktivitäten vorhanden"] = "Немає подій"
+
+OH.Locales["ukUA"]["Positionsfreigabe"] = "Поширення позиції"
+
+OH.Locales["ukUA"]["Navigation einklappen"] = "Згорнути навігацію"
+
+OH.Locales["ukUA"]["Letzte Ansicht merken"] = "Запам’ятати сторінку"
+
+OH.Locales["ukUA"]["Schließen"] = "Закрити"
+
+OH.Locales["ukUA"]["Minimieren"] = "Згорнути"
+
+OH.Locales["ukUA"]["Maximieren / Wiederherstellen"] = "Розгорнути / відновити"
+
+OH.Locales["ukUA"]["Fensterlayout zurücksetzen"] = "Скинути розташування"

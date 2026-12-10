@@ -100,3 +100,53 @@ OH.Locales["itIT"] = {
     ["Als Main festlegen"] = "Imposta come principale",
     ["Offline zeigen"] = "Mostra offline",
 }
+
+OH.Locales["itIT"]["Dashboard"] = "Pannello"
+
+OH.Locales["itIT"]["Orden"] = "Gilda"
+
+OH.Locales["itIT"]["Aktivitäten"] = "Attività"
+
+OH.Locales["itIT"]["Wirtschaft"] = "Economia"
+
+OH.Locales["itIT"]["Verwaltung"] = "Amministrazione"
+
+OH.Locales["itIT"]["Darstellung"] = "Aspetto"
+
+OH.Locales["itIT"]["Design"] = "Tema"
+
+OH.Locales["itIT"]["Fenster & Design"] = "Finestra e tema"
+
+OH.Locales["itIT"]["UI-Skalierung"] = "Scala interfaccia"
+
+OH.Locales["itIT"]["Fensterverwaltung"] = "Gestione finestre"
+
+OH.Locales["itIT"]["Aktive Gruppen"] = "Gruppi attivi"
+
+OH.Locales["itIT"]["Letzte Aktivitäten"] = "Attività recenti"
+
+OH.Locales["itIT"]["Charaktere"] = "Personaggi"
+
+OH.Locales["itIT"]["Online"] = "Online"
+
+OH.Locales["itIT"]["Willkommen"] = "Benvenuto"
+
+OH.Locales["itIT"]["Keine Ergebnisse"] = "Nessun risultato"
+
+OH.Locales["itIT"]["Keine aktiven Gruppen"] = "Nessun gruppo attivo"
+
+OH.Locales["itIT"]["Keine Aktivitäten vorhanden"] = "Nessuna attività"
+
+OH.Locales["itIT"]["Positionsfreigabe"] = "Condivisione posizione"
+
+OH.Locales["itIT"]["Navigation einklappen"] = "Comprimi navigazione"
+
+OH.Locales["itIT"]["Letzte Ansicht merken"] = "Ricorda ultima pagina"
+
+OH.Locales["itIT"]["Schließen"] = "Chiudi"
+
+OH.Locales["itIT"]["Minimieren"] = "Riduci"
+
+OH.Locales["itIT"]["Maximieren / Wiederherstellen"] = "Ingrandisci / ripristina"
+
+OH.Locales["itIT"]["Fensterlayout zurücksetzen"] = "Ripristina layout"

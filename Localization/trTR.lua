@@ -100,3 +100,53 @@ OH.Locales["trTR"] = {
     ["Als Main festlegen"] = "Ana karakter yap",
     ["Offline zeigen"] = "Çevrimdışı göster",
 }
+
+OH.Locales["trTR"]["Dashboard"] = "Panel"
+
+OH.Locales["trTR"]["Orden"] = "Lonca"
+
+OH.Locales["trTR"]["Aktivitäten"] = "Etkinlikler"
+
+OH.Locales["trTR"]["Wirtschaft"] = "Ekonomi"
+
+OH.Locales["trTR"]["Verwaltung"] = "Yönetim"
+
+OH.Locales["trTR"]["Darstellung"] = "Görünüm"
+
+OH.Locales["trTR"]["Design"] = "Tema"
+
+OH.Locales["trTR"]["Fenster & Design"] = "Pencere ve tema"
+
+OH.Locales["trTR"]["UI-Skalierung"] = "Arayüz ölçeği"
+
+OH.Locales["trTR"]["Fensterverwaltung"] = "Pencere yönetimi"
+
+OH.Locales["trTR"]["Aktive Gruppen"] = "Aktif gruplar"
+
+OH.Locales["trTR"]["Letzte Aktivitäten"] = "Son etkinlikler"
+
+OH.Locales["trTR"]["Charaktere"] = "Karakterler"
+
+OH.Locales["trTR"]["Online"] = "Çevrimiçi"
+
+OH.Locales["trTR"]["Willkommen"] = "Hoş geldiniz"
+
+OH.Locales["trTR"]["Keine Ergebnisse"] = "Sonuç yok"
+
+OH.Locales["trTR"]["Keine aktiven Gruppen"] = "Aktif grup yok"
+
+OH.Locales["trTR"]["Keine Aktivitäten vorhanden"] = "Etkinlik yok"
+
+OH.Locales["trTR"]["Positionsfreigabe"] = "Konum paylaşımı"
+
+OH.Locales["trTR"]["Navigation einklappen"] = "Gezintiyi daralt"
+
+OH.Locales["trTR"]["Letzte Ansicht merken"] = "Son sayfayı hatırla"
+
+OH.Locales["trTR"]["Schließen"] = "Kapat"
+
+OH.Locales["trTR"]["Minimieren"] = "Küçült"
+
+OH.Locales["trTR"]["Maximieren / Wiederherstellen"] = "Büyüt / geri yükle"
+
+OH.Locales["trTR"]["Fensterlayout zurücksetzen"] = "Pencere düzenini sıfırla"

@@ -100,3 +100,53 @@ OH.Locales["zhCN"] = {
     ["Als Main festlegen"] = "设为主号",
     ["Offline zeigen"] = "显示离线",
 }
+
+OH.Locales["zhCN"]["Dashboard"] = "总览"
+
+OH.Locales["zhCN"]["Orden"] = "公会"
+
+OH.Locales["zhCN"]["Aktivitäten"] = "活动"
+
+OH.Locales["zhCN"]["Wirtschaft"] = "经济"
+
+OH.Locales["zhCN"]["Verwaltung"] = "管理"
+
+OH.Locales["zhCN"]["Darstellung"] = "外观"
+
+OH.Locales["zhCN"]["Design"] = "主题"
+
+OH.Locales["zhCN"]["Fenster & Design"] = "窗口和主题"
+
+OH.Locales["zhCN"]["UI-Skalierung"] = "界面缩放"
+
+OH.Locales["zhCN"]["Fensterverwaltung"] = "窗口管理"
+
+OH.Locales["zhCN"]["Aktive Gruppen"] = "活跃队伍"
+
+OH.Locales["zhCN"]["Letzte Aktivitäten"] = "最近活动"
+
+OH.Locales["zhCN"]["Charaktere"] = "角色"
+
+OH.Locales["zhCN"]["Online"] = "在线"
+
+OH.Locales["zhCN"]["Willkommen"] = "欢迎"
+
+OH.Locales["zhCN"]["Keine Ergebnisse"] = "无结果"
+
+OH.Locales["zhCN"]["Keine aktiven Gruppen"] = "没有活跃队伍"
+
+OH.Locales["zhCN"]["Keine Aktivitäten vorhanden"] = "暂无活动"
+
+OH.Locales["zhCN"]["Positionsfreigabe"] = "位置共享"
+
+OH.Locales["zhCN"]["Navigation einklappen"] = "折叠导航"
+
+OH.Locales["zhCN"]["Letzte Ansicht merken"] = "记住上次页面"
+
+OH.Locales["zhCN"]["Schließen"] = "关闭"
+
+OH.Locales["zhCN"]["Minimieren"] = "最小化"
+
+OH.Locales["zhCN"]["Maximieren / Wiederherstellen"] = "最大化 / 还原"
+
+OH.Locales["zhCN"]["Fensterlayout zurücksetzen"] = "重置窗口布局"

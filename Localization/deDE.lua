@@ -297,3 +297,79 @@ OH.Locales["deDE"] = {
     ["Ordenshalle %s · /oh hilfe zeigt alle Befehle"] = "Ordenshalle %s · /oh hilfe zeigt alle Befehle",
     ["/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"] = "/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose",
 }
+
+OH.Locales["deDE"]["Dashboard"] = "Dashboard"
+
+OH.Locales["deDE"]["Orden"] = "Orden"
+
+OH.Locales["deDE"]["Aktivitäten"] = "Aktivitäten"
+
+OH.Locales["deDE"]["Wirtschaft"] = "Wirtschaft"
+
+OH.Locales["deDE"]["Verwaltung"] = "Verwaltung"
+
+OH.Locales["deDE"]["Darstellung"] = "Darstellung"
+
+OH.Locales["deDE"]["Design"] = "Design"
+
+OH.Locales["deDE"]["Fenster & Design"] = "Fenster & Design"
+
+OH.Locales["deDE"]["UI-Skalierung"] = "UI-Skalierung"
+
+OH.Locales["deDE"]["Fensterverwaltung"] = "Fensterverwaltung"
+
+OH.Locales["deDE"]["Aktive Gruppen"] = "Aktive Gruppen"
+
+OH.Locales["deDE"]["Letzte Aktivitäten"] = "Letzte Aktivitäten"
+
+OH.Locales["deDE"]["Charaktere"] = "Charaktere"
+
+OH.Locales["deDE"]["Online"] = "Online"
+
+OH.Locales["deDE"]["Willkommen"] = "Willkommen"
+
+OH.Locales["deDE"]["Keine Ergebnisse"] = "Keine Ergebnisse"
+
+OH.Locales["deDE"]["Keine aktiven Gruppen"] = "Keine aktiven Gruppen"
+
+OH.Locales["deDE"]["Keine Aktivitäten vorhanden"] = "Keine Aktivitäten vorhanden"
+
+OH.Locales["deDE"]["Positionsfreigabe"] = "Positionsfreigabe"
+
+OH.Locales["deDE"]["Navigation einklappen"] = "Navigation einklappen"
+
+OH.Locales["deDE"]["Letzte Ansicht merken"] = "Letzte Ansicht merken"
+
+OH.Locales["deDE"]["Schließen"] = "Schließen"
+
+OH.Locales["deDE"]["Minimieren"] = "Minimieren"
+
+OH.Locales["deDE"]["Maximieren / Wiederherstellen"] = "Maximieren / Wiederherstellen"
+
+OH.Locales["deDE"]["Fensterlayout zurücksetzen"] = "Fensterlayout zurücksetzen"
+
+OH.Locales["deDE"]["Ansicht konnte nicht geladen werden."] = "Ansicht konnte nicht geladen werden."
+
+OH.Locales["deDE"]["Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."] = "Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."
+
+OH.Locales["deDE"]["Einstellungen werden pro Charakter gespeichert."] = "Einstellungen werden pro Charakter gespeichert."
+
+OH.Locales["deDE"]["Fenster bei Kampfbeginn ausblenden"] = "Fenster bei Kampfbeginn ausblenden"
+
+OH.Locales["deDE"]["Fensterposition und Größe fixieren"] = "Fensterposition und Größe fixieren"
+
+OH.Locales["deDE"]["Navigation ein-/ausklappen"] = "Navigation ein-/ausklappen"
+
+OH.Locales["deDE"]["Rollen basieren auf bekannten Skillungen und Selbstauskünften."] = "Rollen basieren auf bekannten Skillungen und Selbstauskünften."
+
+OH.Locales["deDE"]["Rollenverteilung der Mains"] = "Rollenverteilung der Mains"
+
+OH.Locales["deDE"]["Sync: %d ausstehend · %d bekannte Kontakte"] = "Sync: %d ausstehend · %d bekannte Kontakte"
+
+OH.Locales["deDE"]["Modern Dark"] = "Modern Dark"
+
+OH.Locales["deDE"]["Classic Warcraft"] = "Classic Warcraft"
+
+OH.Locales["deDE"]["Alliance"] = "Alliance"
+
+OH.Locales["deDE"]["Horde"] = "Horde"

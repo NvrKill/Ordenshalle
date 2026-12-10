@@ -100,3 +100,53 @@ OH.Locales["frFR"] = {
     ["Als Main festlegen"] = "Définir comme principal",
     ["Offline zeigen"] = "Afficher hors ligne",
 }
+
+OH.Locales["frFR"]["Dashboard"] = "Tableau de bord"
+
+OH.Locales["frFR"]["Orden"] = "Guilde"
+
+OH.Locales["frFR"]["Aktivitäten"] = "Activités"
+
+OH.Locales["frFR"]["Wirtschaft"] = "Économie"
+
+OH.Locales["frFR"]["Verwaltung"] = "Administration"
+
+OH.Locales["frFR"]["Darstellung"] = "Apparence"
+
+OH.Locales["frFR"]["Design"] = "Thème"
+
+OH.Locales["frFR"]["Fenster & Design"] = "Fenêtre et thème"
+
+OH.Locales["frFR"]["UI-Skalierung"] = "Échelle de l’interface"
+
+OH.Locales["frFR"]["Fensterverwaltung"] = "Gestion des fenêtres"
+
+OH.Locales["frFR"]["Aktive Gruppen"] = "Groupes actifs"
+
+OH.Locales["frFR"]["Letzte Aktivitäten"] = "Activités récentes"
+
+OH.Locales["frFR"]["Charaktere"] = "Personnages"
+
+OH.Locales["frFR"]["Online"] = "En ligne"
+
+OH.Locales["frFR"]["Willkommen"] = "Bienvenue"
+
+OH.Locales["frFR"]["Keine Ergebnisse"] = "Aucun résultat"
+
+OH.Locales["frFR"]["Keine aktiven Gruppen"] = "Aucun groupe actif"
+
+OH.Locales["frFR"]["Keine Aktivitäten vorhanden"] = "Aucune activité"
+
+OH.Locales["frFR"]["Positionsfreigabe"] = "Partage de position"
+
+OH.Locales["frFR"]["Navigation einklappen"] = "Réduire la navigation"
+
+OH.Locales["frFR"]["Letzte Ansicht merken"] = "Mémoriser la dernière page"
+
+OH.Locales["frFR"]["Schließen"] = "Fermer"
+
+OH.Locales["frFR"]["Minimieren"] = "Réduire"
+
+OH.Locales["frFR"]["Maximieren / Wiederherstellen"] = "Agrandir / restaurer"
+
+OH.Locales["frFR"]["Fensterlayout zurücksetzen"] = "Réinitialiser la disposition"

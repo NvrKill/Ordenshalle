@@ -100,3 +100,53 @@ OH.Locales["ruRU"] = {
     ["Als Main festlegen"] = "Назначить основным",
     ["Offline zeigen"] = "Показать офлайн",
 }
+
+OH.Locales["ruRU"]["Dashboard"] = "Главная"
+
+OH.Locales["ruRU"]["Orden"] = "Гильдия"
+
+OH.Locales["ruRU"]["Aktivitäten"] = "Активности"
+
+OH.Locales["ruRU"]["Wirtschaft"] = "Экономика"
+
+OH.Locales["ruRU"]["Verwaltung"] = "Управление"
+
+OH.Locales["ruRU"]["Darstellung"] = "Оформление"
+
+OH.Locales["ruRU"]["Design"] = "Тема"
+
+OH.Locales["ruRU"]["Fenster & Design"] = "Окно и тема"
+
+OH.Locales["ruRU"]["UI-Skalierung"] = "Масштаб интерфейса"
+
+OH.Locales["ruRU"]["Fensterverwaltung"] = "Управление окном"
+
+OH.Locales["ruRU"]["Aktive Gruppen"] = "Активные группы"
+
+OH.Locales["ruRU"]["Letzte Aktivitäten"] = "Последние события"
+
+OH.Locales["ruRU"]["Charaktere"] = "Персонажи"
+
+OH.Locales["ruRU"]["Online"] = "В сети"
+
+OH.Locales["ruRU"]["Willkommen"] = "Добро пожаловать"
+
+OH.Locales["ruRU"]["Keine Ergebnisse"] = "Нет результатов"
+
+OH.Locales["ruRU"]["Keine aktiven Gruppen"] = "Нет активных групп"
+
+OH.Locales["ruRU"]["Keine Aktivitäten vorhanden"] = "Нет событий"
+
+OH.Locales["ruRU"]["Positionsfreigabe"] = "Передача позиции"
+
+OH.Locales["ruRU"]["Navigation einklappen"] = "Свернуть навигацию"
+
+OH.Locales["ruRU"]["Letzte Ansicht merken"] = "Запомнить страницу"
+
+OH.Locales["ruRU"]["Schließen"] = "Закрыть"
+
+OH.Locales["ruRU"]["Minimieren"] = "Свернуть"
+
+OH.Locales["ruRU"]["Maximieren / Wiederherstellen"] = "Развернуть / восстановить"
+
+OH.Locales["ruRU"]["Fensterlayout zurücksetzen"] = "Сбросить расположение"

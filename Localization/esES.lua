@@ -100,3 +100,53 @@ OH.Locales["esES"] = {
     ["Als Main festlegen"] = "Marcar como principal",
     ["Offline zeigen"] = "Mostrar desconectados",
 }
+
+OH.Locales["esES"]["Dashboard"] = "Panel"
+
+OH.Locales["esES"]["Orden"] = "Hermandad"
+
+OH.Locales["esES"]["Aktivitäten"] = "Actividades"
+
+OH.Locales["esES"]["Wirtschaft"] = "Economía"
+
+OH.Locales["esES"]["Verwaltung"] = "Administración"
+
+OH.Locales["esES"]["Darstellung"] = "Apariencia"
+
+OH.Locales["esES"]["Design"] = "Tema"
+
+OH.Locales["esES"]["Fenster & Design"] = "Ventana y tema"
+
+OH.Locales["esES"]["UI-Skalierung"] = "Escala de interfaz"
+
+OH.Locales["esES"]["Fensterverwaltung"] = "Gestión de ventanas"
+
+OH.Locales["esES"]["Aktive Gruppen"] = "Grupos activos"
+
+OH.Locales["esES"]["Letzte Aktivitäten"] = "Actividad reciente"
+
+OH.Locales["esES"]["Charaktere"] = "Personajes"
+
+OH.Locales["esES"]["Online"] = "En línea"
+
+OH.Locales["esES"]["Willkommen"] = "Bienvenido"
+
+OH.Locales["esES"]["Keine Ergebnisse"] = "Sin resultados"
+
+OH.Locales["esES"]["Keine aktiven Gruppen"] = "Sin grupos activos"
+
+OH.Locales["esES"]["Keine Aktivitäten vorhanden"] = "Sin actividad"
+
+OH.Locales["esES"]["Positionsfreigabe"] = "Compartir posición"
+
+OH.Locales["esES"]["Navigation einklappen"] = "Contraer navegación"
+
+OH.Locales["esES"]["Letzte Ansicht merken"] = "Recordar última página"
+
+OH.Locales["esES"]["Schließen"] = "Cerrar"
+
+OH.Locales["esES"]["Minimieren"] = "Minimizar"
+
+OH.Locales["esES"]["Maximieren / Wiederherstellen"] = "Maximizar / restaurar"
+
+OH.Locales["esES"]["Fensterlayout zurücksetzen"] = "Restablecer diseño"

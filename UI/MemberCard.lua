@@ -102,6 +102,7 @@ function UI.MemberCard(parent, onSelect)
     local card = CreateFrame("Frame", nil, parent, "BackdropTemplate")
     card:SetBackdrop(BACKDROP_TOAST_12_12 or BACKDROP_DARK_DIALOG_32_32)
     card:SetBackdropColor(0.06, 0.05, 0.04, 0.85)
+    if UI.Tint then UI:Tint(card,"panel","backdrop") end
     card:SetBackdropBorderColor(0.6, 0.5, 0.3, 1)
 
     card.icon = card:CreateTexture(nil, "ARTWORK")

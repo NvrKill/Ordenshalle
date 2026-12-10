@@ -100,3 +100,53 @@ OH.Locales["koKR"] = {
     ["Als Main festlegen"] = "본캐로 지정",
     ["Offline zeigen"] = "오프라인 표시",
 }
+
+OH.Locales["koKR"]["Dashboard"] = "대시보드"
+
+OH.Locales["koKR"]["Orden"] = "길드"
+
+OH.Locales["koKR"]["Aktivitäten"] = "활동"
+
+OH.Locales["koKR"]["Wirtschaft"] = "경제"
+
+OH.Locales["koKR"]["Verwaltung"] = "관리"
+
+OH.Locales["koKR"]["Darstellung"] = "외형"
+
+OH.Locales["koKR"]["Design"] = "테마"
+
+OH.Locales["koKR"]["Fenster & Design"] = "창 및 테마"
+
+OH.Locales["koKR"]["UI-Skalierung"] = "UI 크기"
+
+OH.Locales["koKR"]["Fensterverwaltung"] = "창 관리"
+
+OH.Locales["koKR"]["Aktive Gruppen"] = "활성 파티"
+
+OH.Locales["koKR"]["Letzte Aktivitäten"] = "최근 활동"
+
+OH.Locales["koKR"]["Charaktere"] = "캐릭터"
+
+OH.Locales["koKR"]["Online"] = "접속 중"
+
+OH.Locales["koKR"]["Willkommen"] = "환영합니다"
+
+OH.Locales["koKR"]["Keine Ergebnisse"] = "검색 결과 없음"
+
+OH.Locales["koKR"]["Keine aktiven Gruppen"] = "활성 파티 없음"
+
+OH.Locales["koKR"]["Keine Aktivitäten vorhanden"] = "활동 없음"
+
+OH.Locales["koKR"]["Positionsfreigabe"] = "위치 공유"
+
+OH.Locales["koKR"]["Navigation einklappen"] = "탐색 접기"
+
+OH.Locales["koKR"]["Letzte Ansicht merken"] = "마지막 페이지 기억"
+
+OH.Locales["koKR"]["Schließen"] = "닫기"
+
+OH.Locales["koKR"]["Minimieren"] = "최소화"
+
+OH.Locales["koKR"]["Maximieren / Wiederherstellen"] = "최대화 / 복원"
+
+OH.Locales["koKR"]["Fensterlayout zurücksetzen"] = "창 배치 초기화"

@@ -51,189 +51,256 @@ end
 -- Window
 ---------------------------------------------------------------------------
 local frame
-
-local function setTitle(text)
-    if frame.SetTitle then frame:SetTitle(text)
-    elseif frame.TitleContainer and frame.TitleContainer.TitleText then frame.TitleContainer.TitleText:SetText(text) end
+local groups={
+ {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
+ {title='Aktivitäten',items={{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'}}},
+ {title='Wirtschaft',items={{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
+ {title='Verwaltung',items={{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'}}},
+}
+local function visible(def) return not def.visible or def.visible() end
+local function findTab(name)
+ for i,d in ipairs(UI.tabs) do if d.name==name then return i,d end end
 end
-
-local function updateHeader()
-    if not frame then return end
-    local guildName = OH.Guild.name or T("Keine Gilde")
-    setTitle(guildName .. " · Ordenshalle")
-    if frame.SetPortraitTextureRaw then frame:SetPortraitTextureRaw(UI:EmblemTexture())
-    elseif frame.SetPortraitToAsset then frame:SetPortraitToAsset(UI:EmblemTexture()) end
-
-    if not OH.guild then
-        frame.summary:SetText(T("Du bist in keiner Gilde."))
-        frame.motd:SetText("")
-        return
-    end
-    local roster = OH.Roster
-    frame.summary:SetText(string.format(T("%s online von %d Charakteren · %d Spieler · %d mit Addon"),
-        Util.Colored(roster:OnlineCount(), Util.GREEN), roster:Count(), OH.Players:Count(), UI:AddonUserCount()))
-    local motd = C_GuildInfo and C_GuildInfo.GetMOTD and C_GuildInfo.GetMOTD() or ""
-    if not Util.Accessible(motd) or type(motd) ~= "string" then motd = "" end
-    frame.motd:SetText(motd ~= "" and ("„" .. motd .. "“") or "")
-end
-
 function UI:AddonUserCount()
-    local count = 0
-    for _, member in ipairs(OH.Roster:All()) do
-        if OH.guild.records[member.name] or OH.Sync.peers[member.name] or member.name==OH.playerName then count = count + 1 end
-    end
-    return count
+ if not OH.guild then return 0 end
+ local count=0
+ for _,m in ipairs(OH.Roster:All()) do
+  if OH.guild.records[m.name] or OH.Sync.peers[m.name] or m.name==OH.playerName then count=count+1 end
+ end
+ return count
 end
-
+local function updateHeader()
+ if not frame then return end
+ frame.title:SetText('Ordenshalle  /  '..(OH.Guild.name or T('Keine Gilde')))
+ frame.emblem:SetTexture(UI:EmblemTexture())
+ frame.version:SetText('v'..tostring(OH.version))
+ if not OH.guild then frame.summary:SetText(T('Du bist in keiner Gilde.')); frame.motd:SetText(''); frame.status:SetText(T('Keine Gilde')); return end
+ local roster=OH.Roster
+ frame.summary:SetText(string.format(T('%s online von %d Charakteren · %d Spieler · %d mit Addon'),Util.Colored(roster:OnlineCount(),Util.GREEN),roster:Count(),OH.Players:Count(),UI:AddonUserCount()))
+ local motd=C_GuildInfo and C_GuildInfo.GetMOTD and C_GuildInfo.GetMOTD() or ''
+ if not Util.Accessible(motd) or type(motd)~='string' then motd='' end
+ frame.motd:SetText(motd)
+ frame.status:SetText(string.format(T('Sync: %d ausstehend · %d bekannte Kontakte'),Util.Count(OH.Sync.pending or {}),Util.Count(OH.Sync.peers or {})))
+end
 local function selectTab(index)
-    frame.selectedTabIndex = index
-    PanelTemplates_SetTab(frame, index)
-    for i, def in ipairs(UI.tabs) do
-        if def.panel then def.panel:SetShown(i == index) end
-    end
-    local def = UI.tabs[index]
-    if def and def.panel and def.refresh then OH.SafeCall(def.refresh, def.panel) end
+ if not frame then return end
+ local def=UI.tabs[index]
+ if not def or not visible(def) then index,def=findTab('dashboard') end
+ if not def then return end
+ frame.selectedTabIndex=index
+ UI:Appearance().lastPage=def.name
+ for i,d in ipairs(UI.tabs) do
+  if d.panel then d.panel:SetShown(i==index) end
+  if d.tab then d.tab:SetSelected(i==index) end
+ end
+ frame.pageTitle:SetText(T(def.label))
+ if def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
 end
-
 function UI:SelectTabByName(name)
-    if not frame then return end
-    for i, def in ipairs(self.tabs) do
-        if def.name == name then selectTab(i) return end
-    end
+ local i=findTab(name); if i then
+  if frame and frame.minimized then UI:RestoreWindow() end
+  selectTab(i)
+ end
 end
-
+local function navLabel(def)
+ return def.tabLabel and def.tabLabel() or T(def.label)
+end
 local function updateTabVisibility()
-    local previous
-    for i, def in ipairs(UI.tabs) do
-        local visible = not def.visible or def.visible()
-        PanelTemplates_SetTabShown(frame, i, visible)
-        if not visible and frame.selectedTabIndex == i then selectTab(1) end
-        if visible then
-            if def.tabLabel then
-                local label=def.tabLabel()
-                if def.currentLabel~=label then
-                    def.currentLabel=label; def.tab:SetText(label)
-                    if PanelTemplates_TabResize then PanelTemplates_TabResize(def.tab, 0) end
-                end
-            end
-            def.tab:ClearAllPoints()
-            if previous then
-                def.tab:SetPoint("TOPLEFT", previous, "TOPRIGHT", 3, 0)
-            else
-                def.tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
-            end
-            previous = def.tab
-        end
+ if not frame then return end
+ local compact=UI:Appearance().sidebar
+ local y=-6
+ for _,g in ipairs(groups) do
+  local count=0
+  for _,item in ipairs(g.items) do local _,d=findTab(item[1]); if d and visible(d) then count=count+1 end end
+  g.heading:SetShown(count>0 and not compact)
+  for _,item in ipairs(g.items) do local _,d=findTab(item[1]); if d and d.tab then d.tab:SetShown(visible(d)) end end
+  if count>0 then
+   if not compact then g.heading:ClearAllPoints(); g.heading:SetPoint('TOPLEFT',frame.sidebar,'TOPLEFT',12,y); y=y-22 else y=y-6 end
+   for _,item in ipairs(g.items) do
+    local _,d=findTab(item[1]); if d and d.tab then
+     d.tab:SetShown(visible(d))
+     if visible(d) then
+      d.tab:ClearAllPoints(); d.tab:SetPoint('TOPLEFT',frame.sidebar,'TOPLEFT',6,y); d.tab:SetPoint('RIGHT',frame.sidebar,'RIGHT',-6,0)
+      d.tab:SetText(compact and '' or navLabel(d)); y=y-30
+     end
     end
+   end
+   y=y-7
+  end
+ end
+ local d=UI.tabs[frame.selectedTabIndex or 0]
+ if d and not visible(d) then selectTab(findTab('dashboard')) end
 end
-
+local function savePosition()
+ if not frame then return end
+ local point,_,rp,x,y=frame:GetPoint()
+ if point and rp then OH.charDB.window={point,rp,x,y} end
+end
+local function applyGeometry()
+ if not frame then return end
+ local p=UI:Appearance()
+ local sw,sh=UIParent:GetWidth(),UIParent:GetHeight()
+ if not sw or sw<100 then sw=1280 end; if not sh or sh<100 then sh=720 end
+ local scale=UI:FitScale(p.width,p.height,sw,sh,p.scale)
+ frame:SetScale(scale)
+ frame:SetSize(p.width,frame.minimized and 82 or p.height)
+ frame.sidebar:SetWidth(p.sidebar and 50 or 190)
+ frame.collapse:SetText(p.sidebar and '>' or '<')
+ updateTabVisibility()
+end
+function UI:ApplyAppearance()
+ self:ApplyTheme(); applyGeometry()
+end
+function UI:ResetLayout()
+ if frame and frame.minimized then self:RestoreWindow() end
+ local p=self:Appearance(); p.width=1280; p.height=690; p.scale=1; p.sidebar=false; p.locked=false
+ p.restore=nil; OH.charDB.window=nil
+ if frame then frame:ClearAllPoints(); frame:SetPoint('CENTER',UIParent,'CENTER',0,0) end
+ self:ApplyAppearance()
+end
+local function setMinimized(value)
+ if not frame then return end
+ frame.minimized=value
+ frame.sidebar:SetShown(not value); frame.footer:SetShown(not value); frame.titlebar:SetShown(not value); frame.content:SetShown(not value)
+ if frame.grip then frame.grip:SetShown(not value) end
+ applyGeometry()
+end
+function UI:RestoreWindow() setMinimized(false) end
+local function maximize()
+ if frame.minimized then setMinimized(false) end
+ local p=UI:Appearance()
+ if p.restore then
+  p.width=UI.Clamp(p.restore[1],UI.MIN_WIDTH,UI.MAX_WIDTH,1280); p.height=UI.Clamp(p.restore[2],UI.MIN_HEIGHT,UI.MAX_HEIGHT,690); p.restore=nil
+ else
+  p.restore={p.width,p.height}; p.width=UI.Clamp((UIParent:GetWidth()-36)/p.scale,UI.MIN_WIDTH,UI.MAX_WIDTH,1280); p.height=UI.Clamp((UIParent:GetHeight()-36)/p.scale,UI.MIN_HEIGHT,UI.MAX_HEIGHT,690)
+ end
+ frame:ClearAllPoints(); frame:SetPoint('CENTER',UIParent,'CENTER',0,0); applyGeometry(); savePosition()
+end
+-- Search local navigation and cached roster; never send a query on the wire.
+function UI:SearchResults(query)
+ local q=Util.Lower(Util.Trim(query or '')); local out={}
+ if q=='' then return out end
+ for _,g in ipairs(groups) do for _,item in ipairs(g.items) do
+  local _,d=findTab(item[1]); if d and visible(d) and (Util.Contains(T(d.label),q) or Util.Contains(d.name,q)) then out[#out+1]={label=T(d.label),page=d.name} end
+ end end
+ if OH.guild then
+  for _,m in ipairs(OH.Roster:All()) do if Util.Contains(m.name,q) or Util.Contains(Util.ShortName(m.name),q) then out[#out+1]={label=UI:NameText(m.name,true),member=m.name} end end
+ end
+ return out
+end
 local function createFrame()
-    frame = CreateFrame("Frame", "OrdenshalleFrame", UIParent, "ButtonFrameTemplate")
-    frame:SetSize(1000, 575)
-    frame:SetPoint("CENTER")
-    frame:SetFrameStrata("HIGH")
-    frame:SetToplevel(true)
-    frame:SetMovable(true)
-    frame:EnableMouse(true)
-    frame:SetClampedToScreen(true)
-    frame:RegisterForDrag("LeftButton")
-    frame:SetScript("OnDragStart", frame.StartMoving)
-    frame:SetScript("OnDragStop", function(self)
-        self:StopMovingOrSizing()
-        local point, _, relativePoint, x, y = self:GetPoint()
-        OH.charDB.window = { point, relativePoint, x, y }
-    end)
-    if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(frame) end
-    tinsert(UISpecialFrames, "OrdenshalleFrame")
-
-    local saved = OH.charDB.window
-    if saved then
-        frame:ClearAllPoints()
-        frame:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4])
-    end
-
-    frame.summary = UI.Label(frame, "", "GameFontNormalSmall")
-    frame.summary:SetPoint("TOPLEFT", frame, "TOPLEFT", 64, -32)
-    frame.summary:SetPoint("RIGHT", frame, "RIGHT", -165, 0)
-    frame.summary:SetWordWrap(false)
-    local dungeonButton = UI.Button(frame, T("Dungeonbrowser"), 130, function() UI.OpenDungeonBrowser() end)
-    dungeonButton:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -20, -27)
-    frame.motd = UI.Label(frame, "", "GameFontHighlightSmall")
-    frame.motd:SetPoint("TOPLEFT", frame.summary, "BOTTOMLEFT", 0, -4)
-    frame.motd:SetPoint("RIGHT", frame, "RIGHT", -12, 0)
-    frame.motd:SetWordWrap(false)
-    frame.motd:SetTextColor(0.85, 0.8, 0.6)
-
-    local content = CreateFrame("Frame", nil, frame.Inset or frame)
-    content:SetPoint("TOPLEFT", frame.Inset or frame, "TOPLEFT", 6, -6)
-    content:SetPoint("BOTTOMRIGHT", frame.Inset or frame, "BOTTOMRIGHT", -6, 6)
-    frame.content = content
-
-    for i, def in ipairs(UI.tabs) do
-        local tab = CreateFrame("Button", "OrdenshalleFrameTab" .. i, frame, "PanelTabButtonTemplate")
-        tab:SetID(i)
-        tab:SetText(T(def.label))
-        if i == 1 then
-            tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
-        end
-        tab:SetScript("OnClick", function()
-            PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB or 841)
-            selectTab(i)
-        end)
-        if PanelTemplates_TabResize then PanelTemplates_TabResize(tab, 0) end
-        local panel = CreateFrame("Frame", nil, content)
-        panel:SetAllPoints()
-        panel:Hide()
-        def.panel = panel
-        def.tab = tab
-        OH.SafeCall(def.build, panel)
-    end
-    PanelTemplates_SetNumTabs(frame, #UI.tabs)
-
-    frame:HookScript("OnShow", function()
-        PlaySound(SOUNDKIT.IG_MAINMENU_OPEN or 850)
-        if OH.guild then OH.Roster:Request() end
-        updateHeader()
-        updateTabVisibility()
-        selectTab(frame.selectedTabIndex or 1)
-    end)
-    frame:HookScript("OnHide", function() PlaySound(SOUNDKIT.IG_MAINMENU_CLOSE or 851) end)
-    frame:Hide()
+ frame=CreateFrame('Frame','OrdenshalleFrame',UIParent)
+ frame:SetFrameStrata('HIGH'); frame:SetToplevel(true); frame:SetMovable(true); frame:EnableMouse(true); frame:SetClampedToScreen(true)
+ frame:Hide()
+ tinsert(UISpecialFrames,'OrdenshalleFrame')
+ local p=UI:Appearance()
+ frame:SetSize(p.width,p.height); frame:SetPoint('CENTER',UIParent,'CENTER',0,0)
+ local saved=OH.charDB.window
+ local points={TOP=true,BOTTOM=true,LEFT=true,RIGHT=true,TOPLEFT=true,TOPRIGHT=true,BOTTOMLEFT=true,BOTTOMRIGHT=true,CENTER=true}
+ if type(saved)=='table' and points[saved[1]] and points[saved[2]] and type(saved[3])=='number' and type(saved[4])=='number' then
+  frame:ClearAllPoints(); frame:SetPoint(saved[1],UIParent,saved[2],saved[3],saved[4])
+ end
+ frame.background=UI.Surface(frame,'bg')
+ local header=CreateFrame('Frame',nil,frame); header:SetPoint('TOPLEFT'); header:SetPoint('TOPRIGHT'); header:SetHeight(82); UI.Surface(header,'panel'); header:EnableMouse(true); header:RegisterForDrag('LeftButton')
+ header:SetScript('OnDragStart',function() if not UI:Appearance().locked then frame:StartMoving() end end)
+ header:SetScript('OnDragStop',function() frame:StopMovingOrSizing(); savePosition() end)
+ frame.emblem=header:CreateTexture(nil,'ARTWORK'); frame.emblem:SetSize(48,48); frame.emblem:SetPoint('TOPLEFT',12,-10)
+ frame.title=UI.Text(header,'Ordenshalle','accent','GameFontNormalLarge'); frame.title:SetPoint('TOPLEFT',70,-10); frame.title:SetPoint('RIGHT',-415,0); frame.title:SetWordWrap(false)
+ frame.summary=UI.Text(header,'','muted'); frame.summary:SetPoint('TOPLEFT',70,-37); frame.summary:SetPoint('RIGHT',-15,0); frame.summary:SetWordWrap(false)
+ frame.motd=UI.Text(header,'','muted'); frame.motd:SetPoint('TOPLEFT',70,-57); frame.motd:SetPoint('RIGHT',-15,0); frame.motd:SetWordWrap(false)
+ local close=UI.FlatButton(header,'X',30,26,function() frame:Hide() end); close:SetPoint('TOPRIGHT',-10,-9); UI.Tooltip(close,T('Schließen'))
+ local max=UI.FlatButton(header,'[ ]',36,26,maximize); max:SetPoint('RIGHT',close,'LEFT',-5,0); UI.Tooltip(max,T('Maximieren / Wiederherstellen'))
+ local min=UI.FlatButton(header,'–',30,26,function() setMinimized(not frame.minimized) end); min:SetPoint('RIGHT',max,'LEFT',-5,0); UI.Tooltip(min,T('Minimieren'))
+ local settings=UI.FlatButton(header,'*',30,26,function() UI:SelectTabByName('appearance') end); settings:SetPoint('RIGHT',min,'LEFT',-5,0); UI.Tooltip(settings,T('Darstellung'))
+ local sidebar=CreateFrame('Frame',nil,frame); sidebar:SetPoint('TOPLEFT',frame,'TOPLEFT',0,-83); sidebar:SetPoint('BOTTOMLEFT',frame,'BOTTOMLEFT',0,34); sidebar:SetWidth(190); UI.Surface(sidebar,'panel'); frame.sidebar=sidebar
+ local footer=CreateFrame('Frame',nil,frame); frame.footer=footer; footer:SetPoint('BOTTOMLEFT'); footer:SetPoint('BOTTOMRIGHT'); footer:SetHeight(32); UI.Surface(footer,'panel')
+ frame.collapse=UI.FlatButton(footer,'<',36,24,function() local cfg=UI:Appearance(); cfg.sidebar=not cfg.sidebar; applyGeometry() end); frame.collapse:SetPoint('LEFT',7,0); UI.Tooltip(frame.collapse,T('Navigation ein-/ausklappen'))
+ frame.status=UI.Text(footer,'','muted'); frame.status:SetPoint('LEFT',50,0); frame.status:SetPoint('RIGHT',-150,0); frame.status:SetWordWrap(false)
+ frame.version=UI.Text(footer,'','accent'); frame.version:SetPoint('RIGHT',-29,0)
+ local titlebar=CreateFrame('Frame',nil,frame); frame.titlebar=titlebar; titlebar:SetPoint('TOPLEFT',sidebar,'TOPRIGHT',12,0); titlebar:SetPoint('TOPRIGHT',frame,'TOPRIGHT',-12,-83); titlebar:SetHeight(31)
+ frame.pageTitle=UI.Text(titlebar,'','accent','GameFontNormalLarge'); frame.pageTitle:SetPoint('LEFT',0,0)
+ local content=CreateFrame('Frame',nil,frame); content:SetPoint('TOPLEFT',titlebar,'BOTTOMLEFT',0,-5); content:SetPoint('BOTTOMRIGHT',frame,'BOTTOMRIGHT',-12,39); frame.content=content
+ for _,g in ipairs(groups) do
+  g.heading=UI.Text(sidebar,T(g.title),'muted','GameFontNormalSmall')
+  for _,item in ipairs(g.items) do
+   local index,def=findTab(item[1]); if def then
+    local tab=UI.FlatButton(sidebar,T(def.label),176,27,function() selectTab(index) end)
+    tab.label:ClearAllPoints(); tab.label:SetPoint('LEFT',31,0); tab.label:SetPoint('RIGHT',-4,0); tab.label:SetJustifyH('LEFT')
+    local icon=tab:CreateTexture(nil,'ARTWORK'); icon:SetSize(17,17); icon:SetPoint('LEFT',8,0); icon:SetTexture(item[2]); tab.icon=icon
+    UI.Tooltip(tab,T(def.label)); def.tab=tab
+   end
+  end
+ end
+ -- Build panels once, including legacy frames and the reparentable dungeon browser.
+ for _,def in ipairs(UI.tabs) do
+  local panel=CreateFrame('Frame',nil,content); panel:SetAllPoints(content); panel:Hide(); def.panel=panel
+  local ok=OH.SafeCall(def.build,panel)
+  if not ok then def.failed=true; local err=UI.Text(panel,T('Ansicht konnte nicht geladen werden.'),'accent'); err:SetPoint('TOPLEFT',8,-8) end
+ end
+ local results=CreateFrame('Frame',nil,frame); results:SetFrameStrata('DIALOG'); results:SetSize(295,36); results:SetPoint('TOPRIGHT',header,'TOPRIGHT',-163,-34); UI.Surface(results,'raised'); results:Hide(); results:EnableMouse(true)
+ local resultButtons={}; local resultEntries={}; local search
+ local function dismiss() results:Hide() end
+ for i=1,10 do
+  local btn=UI.FlatButton(results,'',283,27,function()
+   local entry=resultEntries[i]; if not entry then return end
+   dismiss(); search:SetText(''); search:ClearFocus()
+   if entry.page then UI:SelectTabByName(entry.page) elseif entry.member and OH.guild and OH.Roster:Get(entry.member) then UI:ShowMember(entry.member) end
+  end)
+  btn:SetPoint('TOPLEFT',6,-6-(i-1)*29); btn:Hide(); resultButtons[i]=btn
+ end
+ search=UI.Search(header,242,function(text)
+  resultEntries=UI:SearchResults(text)
+  if not frame:IsShown() or not search:HasFocus() or Util.Trim(text)=='' then dismiss(); return end
+  for i,b in ipairs(resultButtons) do local e=resultEntries[i]; b:SetShown(e~=nil or (i==1 and #resultEntries==0)); b:SetText(e and e.label or T('Keine Ergebnisse')) end
+  results:SetHeight(12+math.max(1,math.min(10,#resultEntries))*29); results:Show()
+ end)
+ search:SetPoint('RIGHT',settings,'LEFT',-12,0)
+ frame.clearSearch=function() dismiss(); search:SetText(''); search:ClearFocus() end
+ search:HookScript('OnEscapePressed',dismiss)
+ search:HookScript('OnEditFocusLost',function() OH.After(.15,function() if not search:HasFocus() then dismiss() end end) end)
+ if frame.SetResizable and (frame.SetResizeBounds or frame.SetMinResize) then
+  frame:SetResizable(true)
+  if frame.SetResizeBounds then frame:SetResizeBounds(UI.MIN_WIDTH,UI.MIN_HEIGHT,UI.MAX_WIDTH,UI.MAX_HEIGHT) else frame:SetMinResize(UI.MIN_WIDTH,UI.MIN_HEIGHT); if frame.SetMaxResize then frame:SetMaxResize(UI.MAX_WIDTH,UI.MAX_HEIGHT) end end
+  local grip=CreateFrame('Button',nil,frame); frame.grip=grip; grip:SetSize(18,18); grip:SetPoint('BOTTOMRIGHT',-2,2); grip:SetNormalTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up'); grip:SetHighlightTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight'); grip:SetPushedTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down')
+  grip:SetScript('OnMouseDown',function(_,mouse) if mouse=='LeftButton' and not UI:Appearance().locked then frame:StartSizing('BOTTOMRIGHT') end end)
+  grip:SetScript('OnMouseUp',function() frame:StopMovingOrSizing(); local cfg=UI:Appearance(); cfg.width=UI.Clamp(frame:GetWidth(),UI.MIN_WIDTH,UI.MAX_WIDTH,1280); cfg.height=UI.Clamp(frame:GetHeight(),UI.MIN_HEIGHT,UI.MAX_HEIGHT,690); cfg.restore=nil; applyGeometry(); savePosition() end)
+ end
+ frame:HookScript('OnShow',function()
+  if OH.guild then OH.Roster:Request() end
+  applyGeometry(); updateHeader()
+  local index=frame.selectedTabIndex or findTab(p.remember and p.lastPage or 'dashboard') or findTab('dashboard'); selectTab(index)
+ end)
+ frame:HookScript('OnHide',function() dismiss(); search:ClearFocus(); frame:StopMovingOrSizing() end)
+ applyGeometry()
 end
-
 function UI:Toggle(tabName)
-    if not frame then createFrame() end
-    if frame:IsShown() and not tabName then
-        frame:Hide()
-        return
-    end
-    frame:Show()
-    if tabName then self:SelectTabByName(tabName) end
+ if not frame then createFrame() end
+ if frame:IsShown() and not tabName then
+  if frame.minimized then setMinimized(false) else frame:Hide() end; return
+ end
+ if frame.minimized then setMinimized(false) end
+ if not frame:IsShown() and not tabName and not self:Appearance().remember then frame.selectedTabIndex=nil end
+ frame:Show(); if tabName then self:SelectTabByName(tabName) end
 end
-
-function UI:IsShown()
-    return frame ~= nil and frame:IsShown()
-end
-
--- Refreshes the visible tab (debounced; data changes arrive in bursts).
+function UI:IsShown() return frame~=nil and frame:IsShown() end
 function UI:Refresh()
-    if not frame or not frame:IsShown() then return end
-    OH.Debounce("UI.refresh", 0.25, function()
-        if not frame:IsShown() then return end
-        updateHeader()
-        updateTabVisibility()
-        local def = UI.tabs[frame.selectedTabIndex or 1]
-        if def and def.panel and def.refresh then OH.SafeCall(def.refresh, def.panel) end
-    end)
+ if not self:IsShown() then return end
+ OH.Debounce('UI.refresh',.25,function()
+  if not UI:IsShown() then return end
+  updateHeader(); updateTabVisibility()
+  local def=UI.tabs[frame.selectedTabIndex or 0]
+  if def and def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
+ end)
 end
-
 function Main:OnInit()
     for _, message in ipairs({ "ROSTER_UPDATED", "PLAYERS_UPDATED", "RECORD_UPDATED", "RECIPES_UPDATED",
         "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED" }) do
         OH:Listen(message, function() UI:Refresh() end)
     end
     OH:Listen("GUILD_READY", function() UI:Refresh() end)
-    OH:Listen("GUILD_LEFT", function() UI:Refresh() end)
+    OH:Listen("GUILD_LEFT", function() if frame and frame.clearSearch then frame.clearSearch() end; UI:Refresh() end)
+    OH:RegisterEvent("DISPLAY_SIZE_CHANGED", function() if frame then applyGeometry() end end)
+    OH:RegisterEvent("PLAYER_REGEN_DISABLED", function() if frame and frame:IsShown() and UI:Appearance().hideCombat then frame:Hide() end end)
 end
 
 ---------------------------------------------------------------------------
@@ -303,6 +370,9 @@ SlashCmdList.ORDENSHALLE = function(raw)
     if message == "profil" or message == "profile" then OH.ProfileEditor:Open()
     elseif message == "assistent" or message == "wizard" then OH.Wizard:Open(true)
     elseif message == "settings" or message == "optionen" then UI:Toggle("options")
+    elseif message == "appearance" or message == "design" then UI:Toggle("appearance")
+    elseif message == "dashboard" then UI:Toggle("dashboard")
+    elseif message == "resetui" then UI:ResetLayout()
     elseif message == "language" or message == "sprache" then UI:Toggle("options")
     elseif message:match("^language%s+") or message:match("^sprache%s+") then
         local requested = raw:match("^%S+%s+(%S+)$")

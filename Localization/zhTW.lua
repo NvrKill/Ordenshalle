@@ -100,3 +100,53 @@ OH.Locales["zhTW"] = {
     ["Als Main festlegen"] = "設為主角色",
     ["Offline zeigen"] = "顯示離線",
 }
+
+OH.Locales["zhTW"]["Dashboard"] = "總覽"
+
+OH.Locales["zhTW"]["Orden"] = "公會"
+
+OH.Locales["zhTW"]["Aktivitäten"] = "活動"
+
+OH.Locales["zhTW"]["Wirtschaft"] = "經濟"
+
+OH.Locales["zhTW"]["Verwaltung"] = "管理"
+
+OH.Locales["zhTW"]["Darstellung"] = "外觀"
+
+OH.Locales["zhTW"]["Design"] = "主題"
+
+OH.Locales["zhTW"]["Fenster & Design"] = "視窗與主題"
+
+OH.Locales["zhTW"]["UI-Skalierung"] = "介面縮放"
+
+OH.Locales["zhTW"]["Fensterverwaltung"] = "視窗管理"
+
+OH.Locales["zhTW"]["Aktive Gruppen"] = "活躍隊伍"
+
+OH.Locales["zhTW"]["Letzte Aktivitäten"] = "最近活動"
+
+OH.Locales["zhTW"]["Charaktere"] = "角色"
+
+OH.Locales["zhTW"]["Online"] = "在線"
+
+OH.Locales["zhTW"]["Willkommen"] = "歡迎"
+
+OH.Locales["zhTW"]["Keine Ergebnisse"] = "無結果"
+
+OH.Locales["zhTW"]["Keine aktiven Gruppen"] = "沒有活躍隊伍"
+
+OH.Locales["zhTW"]["Keine Aktivitäten vorhanden"] = "暫無活動"
+
+OH.Locales["zhTW"]["Positionsfreigabe"] = "位置分享"
+
+OH.Locales["zhTW"]["Navigation einklappen"] = "收合導覽"
+
+OH.Locales["zhTW"]["Letzte Ansicht merken"] = "記住上次頁面"
+
+OH.Locales["zhTW"]["Schließen"] = "關閉"
+
+OH.Locales["zhTW"]["Minimieren"] = "最小化"
+
+OH.Locales["zhTW"]["Maximieren / Wiederherstellen"] = "最大化 / 還原"
+
+OH.Locales["zhTW"]["Fensterlayout zurücksetzen"] = "重設視窗配置"

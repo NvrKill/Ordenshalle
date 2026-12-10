@@ -100,3 +100,53 @@ OH.Locales["jaJP"] = {
     ["Als Main festlegen"] = "メインに設定",
     ["Offline zeigen"] = "オフラインを表示",
 }
+
+OH.Locales["jaJP"]["Dashboard"] = "ダッシュボード"
+
+OH.Locales["jaJP"]["Orden"] = "ギルド"
+
+OH.Locales["jaJP"]["Aktivitäten"] = "活動"
+
+OH.Locales["jaJP"]["Wirtschaft"] = "経済"
+
+OH.Locales["jaJP"]["Verwaltung"] = "管理"
+
+OH.Locales["jaJP"]["Darstellung"] = "外観"
+
+OH.Locales["jaJP"]["Design"] = "テーマ"
+
+OH.Locales["jaJP"]["Fenster & Design"] = "ウィンドウとテーマ"
+
+OH.Locales["jaJP"]["UI-Skalierung"] = "UIスケール"
+
+OH.Locales["jaJP"]["Fensterverwaltung"] = "ウィンドウ管理"
+
+OH.Locales["jaJP"]["Aktive Gruppen"] = "募集中のグループ"
+
+OH.Locales["jaJP"]["Letzte Aktivitäten"] = "最近の活動"
+
+OH.Locales["jaJP"]["Charaktere"] = "キャラクター"
+
+OH.Locales["jaJP"]["Online"] = "オンライン"
+
+OH.Locales["jaJP"]["Willkommen"] = "ようこそ"
+
+OH.Locales["jaJP"]["Keine Ergebnisse"] = "結果なし"
+
+OH.Locales["jaJP"]["Keine aktiven Gruppen"] = "募集中のグループなし"
+
+OH.Locales["jaJP"]["Keine Aktivitäten vorhanden"] = "活動なし"
+
+OH.Locales["jaJP"]["Positionsfreigabe"] = "位置共有"
+
+OH.Locales["jaJP"]["Navigation einklappen"] = "ナビゲーションを折りたたむ"
+
+OH.Locales["jaJP"]["Letzte Ansicht merken"] = "最後のページを記憶"
+
+OH.Locales["jaJP"]["Schließen"] = "閉じる"
+
+OH.Locales["jaJP"]["Minimieren"] = "最小化"
+
+OH.Locales["jaJP"]["Maximieren / Wiederherstellen"] = "最大化 / 復元"
+
+OH.Locales["jaJP"]["Fensterlayout zurücksetzen"] = "配置をリセット"

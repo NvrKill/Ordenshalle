@@ -1,0 +1,9 @@
+1.2.0 - Main Window & UI Framework (Beta)
+Added: dashboard, categorized collapsible sidebar, local navigation/roster
+search, per-character appearance settings, faction themes, scalable and
+resizable main window, minimize/maximize/restore and reset commands.
+Improved: themed list headers and selections, adaptive roster/player columns,
+member detail background, hiding officer pages after permission loss,
+clearing stale player details after leaving a guild, new UI localization keys.
+Preserved: existing modules, SavedVariables, protocol 3, dungeon docking,
+privacy choices and slash commands. Older untranslated strings remain.

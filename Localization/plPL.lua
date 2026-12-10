@@ -100,3 +100,53 @@ OH.Locales["plPL"] = {
     ["Als Main festlegen"] = "Ustaw jako główną",
     ["Offline zeigen"] = "Pokaż offline",
 }
+
+OH.Locales["plPL"]["Dashboard"] = "Panel"
+
+OH.Locales["plPL"]["Orden"] = "Gildia"
+
+OH.Locales["plPL"]["Aktivitäten"] = "Aktywności"
+
+OH.Locales["plPL"]["Wirtschaft"] = "Gospodarka"
+
+OH.Locales["plPL"]["Verwaltung"] = "Administracja"
+
+OH.Locales["plPL"]["Darstellung"] = "Wygląd"
+
+OH.Locales["plPL"]["Design"] = "Motyw"
+
+OH.Locales["plPL"]["Fenster & Design"] = "Okno i motyw"
+
+OH.Locales["plPL"]["UI-Skalierung"] = "Skala interfejsu"
+
+OH.Locales["plPL"]["Fensterverwaltung"] = "Zarządzanie oknem"
+
+OH.Locales["plPL"]["Aktive Gruppen"] = "Aktywne grupy"
+
+OH.Locales["plPL"]["Letzte Aktivitäten"] = "Ostatnia aktywność"
+
+OH.Locales["plPL"]["Charaktere"] = "Postacie"
+
+OH.Locales["plPL"]["Online"] = "Online"
+
+OH.Locales["plPL"]["Willkommen"] = "Witaj"
+
+OH.Locales["plPL"]["Keine Ergebnisse"] = "Brak wyników"
+
+OH.Locales["plPL"]["Keine aktiven Gruppen"] = "Brak aktywnych grup"
+
+OH.Locales["plPL"]["Keine Aktivitäten vorhanden"] = "Brak aktywności"
+
+OH.Locales["plPL"]["Positionsfreigabe"] = "Udostępnianie pozycji"
+
+OH.Locales["plPL"]["Navigation einklappen"] = "Zwiń nawigację"
+
+OH.Locales["plPL"]["Letzte Ansicht merken"] = "Zapamiętaj ostatnią stronę"
+
+OH.Locales["plPL"]["Schließen"] = "Zamknij"
+
+OH.Locales["plPL"]["Minimieren"] = "Minimalizuj"
+
+OH.Locales["plPL"]["Maximieren / Wiederherstellen"] = "Maksymalizuj / przywróć"
+
+OH.Locales["plPL"]["Fensterlayout zurücksetzen"] = "Resetuj układ okna"
