@@ -250,8 +250,9 @@ end)
 
 OH:Listen("GUILD_LEFT", function()
     if OH.guild then OH.guild.onotes = {} OH.guild.bank = nil end
+    local oldGuildKey = OH.guildKey
     OH.guild, OH.guildKey = nil, nil
-    forEachModule("OnGuildLeft")
+    forEachModule("OnGuildLeft", oldGuildKey)
 end)
 
 -- Key binding labels (Bindings.xml)

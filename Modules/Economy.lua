@@ -14,8 +14,8 @@ local function tbl(t,k) if type(t[k])~='table' then t[k]={} end return t[k] end
 local function member(n) return OH.guild and OH.Roster:IsLoaded() and type(n)=='string' and OH.Roster:Get(n)~=nil end
 local function fire() OH:Fire('ECONOMY_UPDATED') end
 function E:Ready() return OH.guildKey~=nil and not not member(OH.playerName) end
-function E:CanManage() return self:Ready() and OH.Permissions:Me('ranks') end
-function E:CanOwn(kind,n) return has(self.KINDS,kind) and member(n) and (kind=='order' or OH.Permissions:Can(n,'ranks')) end
+function E:CanManage() return self:Ready() and OH.Permissions:MeScoped('treasury') end
+function E:CanOwn(kind,n) return has(self.KINDS,kind) and member(n) and (kind=='order' or OH.Permissions:Scoped(n,'treasury')) end
 function E:Public() if not self:Ready() then return nil end; return tbl(OH.guild,'economy') end
 -- Kept per character AND guild. Not included in messages or existing Sync bundles.
 function E:LedgerStore()

@@ -92,7 +92,12 @@ local function pump()
             queue.last = now
             while #items > 0 and queue.tokens >= 1 and now >= queue.pausedUntil do
                 local item = items[1]
-                local status = sendRaw(prefix, item.chunks[item.index], item.channel, item.target)
+                local status
+                if item.guard then
+                    local ok, allowed = pcall(item.guard)
+                    if not ok or allowed ~= true then status = "drop" end
+                end
+                status = status or sendRaw(prefix, item.chunks[item.index], item.channel, item.target)
                 if status == "ok" then
                     Comm.stats.sent = Comm.stats.sent + 1
                     queue.tokens = queue.tokens - 1
@@ -132,7 +137,7 @@ end
 
 -- Queues `data` (any serializable value) for `channel` ("GUILD", "OFFICER", "WHISPER").
 -- urgent = true puts small control messages ahead of bulk sync traffic.
-function Comm:Send(prefix, data, channel, target, urgent, onDone)
+function Comm:Send(prefix, data, channel, target, urgent, onDone, guard)
     if channel == "GUILD" or channel == "OFFICER" then
         if not IsInGuild() then return false end
     elseif channel == "WHISPER" then
@@ -142,7 +147,7 @@ function Comm:Send(prefix, data, channel, target, urgent, onDone)
     if not ok then return false end
     payload=envelope(prefix,payload)
     if #payload>MAX_PAYLOAD then return false end
-    local item = { chunks = split(payload), index = 1, channel = channel, target = target, kind=type(data)=="table" and data.t, mid=type(data)=="table" and data.mid, done=onDone }
+    local item = { chunks = split(payload), index = 1, channel = channel, target = target, kind=type(data)=="table" and data.t, mid=type(data)=="table" and data.mid, done=onDone, guard=guard }
     local items = queueFor(prefix).items
     if #items>=2500 then return false end
     if urgent then

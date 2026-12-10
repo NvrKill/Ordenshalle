@@ -25,7 +25,7 @@ function R.ParseUTC(s)
 end
 function R.UTC(ts) return date('!%Y-%m-%d %H:%M',ts) end
 function R:Ready() return OH.guildKey~=nil and not not member(OH.playerName) end
-function R:CanManage(n) return self:Ready() and member(n or OH.playerName) and OH.Permissions:Can(n or OH.playerName,'ranks') end
+function R:CanManage(n) return self:Ready() and member(n or OH.playerName) and OH.Permissions:Scoped(n or OH.playerName,'raid') end
 function R:Store() if not self:Ready() then return nil end; local p=tbl(OH.guild,'raidEvents'); tbl(p,'events'); tbl(p,'signups'); return p end
 local function event(r)
  if type(r)~='table' or not int(r.slot,1,R.SLOTS) or not validRev(r.rev) or not int(r.id,1,r.rev) or not validRev(r.id) or type(r.deleted)~='boolean' then return nil end

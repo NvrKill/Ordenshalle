@@ -55,4 +55,14 @@ status=0 pump()
 -- Clear on guild leave.
 status=3 C:Send("Gildenhalle3",{t="B"},"GUILD") OH.listeners.GUILD_LEFT() eq(C:Pending("Gildenhalle3"),0,"guild leave clears queue")
 eq(C:Send("Gildenhalle3",{t="B",x=string.rep("a",102000)},"GUILD"),false,"oversized packet refused")
+-- Revoked rights after enqueue must stop the actual native send.
+local allowed=true; status=3; done=nil
+local sentBefore=#frames
+eq(C:Send("OHAdmin3",{t="AS_S",x=body},"OFFICER",nil,false,function(v) done=v end,function() return allowed end),true,"guarded send queued")
+eq(C:Pending("OHAdmin3"),1,"guarded message waiting")
+allowed=false; status=0; pump()
+eq(C:Pending("OHAdmin3"),0,"revoked message removed") eq(done,false,"guard cancellation callback") eq(#frames,sentBefore,"revoked payload never sent")
+eq(C:Send("OHAdmin3",{t="AS_S",x="valid"},"OFFICER",nil,false,nil,function() return true end),true,"valid guard")
+pump(); eq(#frames,sentBefore+1,"valid guard sends")
+sentBefore=#frames; C:Send("OHAdmin3",{t="AS_S"},"OFFICER",nil,false,nil,function() error("guard failed") end); pump(); eq(#frames,sentBefore,"guard exception fails closed")
 print("PASS: "..n.." transport assertions")

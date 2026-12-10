@@ -14,7 +14,7 @@ local function clamp(v,lo,hi,default)
  return math.max(lo,math.min(hi,v))
 end
 UI.Clamp=clamp
-UI.MIN_WIDTH,UI.MIN_HEIGHT,UI.MAX_WIDTH,UI.MAX_HEIGHT=1220,640,1800,1000
+UI.MIN_WIDTH,UI.MIN_HEIGHT,UI.MAX_WIDTH,UI.MAX_HEIGHT=1220,660,1800,1000
 function UI:Appearance()
  local db=OH.charDB or {}
  if type(db.appearance)~='table' then db.appearance={} end

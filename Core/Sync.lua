@@ -34,7 +34,16 @@ local reliableKinds={B=true,R=true,J=true,E=true,G=true,K=true,Q=true,Q2=true,DL
 local function transmit(msg,channel,target,urgent)
     msg.pv=PROTOCOL
     if channel~="WHISPER" or not reliableKinds[msg.t] then
-        local ok=rawSend(Comm,PREFIX,msg,channel,target,urgent)
+        local guard
+        if channel=="OFFICER" then
+            local guild,key=OH.guild,OH.guildKey
+            guard=function()
+                if OH.guild~=guild or OH.guildKey~=key or not P:Me("notesRead") then return false end
+                if msg.t=="O" then return type(msg.r)=="table" and P:Can(msg.r.by,"notesWrite") and OH.Roster:Get(msg.o)~=nil end
+                return msg.t=="OQ"
+            end
+        end
+        local ok=rawSend(Comm,PREFIX,msg,channel,target,urgent,nil,guard)
         if not ok then Sync.health.failed=Sync.health.failed+1 end
         return ok
     end

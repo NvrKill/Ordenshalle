@@ -1,0 +1,45 @@
+Ordenshalle 1.8.0 Beta — Synchronization & Security
+
+Added
+- Officer Sync workspace (Administration > Officer Sync, Sync > Officer Sync,
+  /oh adminsync or /oh officersync).
+- Explicit GM publication of read-only recruitment, treasury and raid journal
+  snapshots via a separate OHAdmin3 communication prefix.
+- Applicant names and application states, trial status/deadline; financial
+  transaction IDs, types, amounts, names and reversals; raid attendance, loot
+  IDs, DKP and void state. Freeform notes, applicant roles, project names,
+  event titles and private histories are NOT included.
+- Explicit per-rank scopes: allow view / legacy edit, deny scope, inherit
+  legacy editing without snapshot view. Native officer access is required
+  to receive/view snapshots. Only the current GM can publish or set scopes.
+- Revisioned policy, bounded paged transfers, deterministic checksums,
+  out-of-order assembly, atomic replacement of complete valid snapshots,
+  stale/duplicate rejection, empty replacement and manual local clear.
+- On-demand re-publication by the original GM and cached offline viewing.
+- Local audit entries for policy and snapshot changes, queue/page diagnostics,
+  snapshot cache expiry after 30 days and cleanup after rank/guild changes.
+- New English/German interface strings; English fallback for other locales.
+
+Changed
+- Recruitment, economy and raid administration respect scoped restrictions
+  in addition to the pre-existing ranks permission; scopes never grant edit
+  rights beyond that permission. Older clients do not enforce new scopes.
+- Transport supports a per-chunk authorization guard. Existing officer-note
+  sends also recheck guild context and access before each queued chunk.
+- Main window minimum height increased for the additional navigation entry.
+- Core wire protocol 3, existing prefixes and local originals are retained.
+
+Limitations
+- This is a read-only distribution model, not shared multi-writer editing.
+  The GM explicitly publishes from their own local records; officer-local
+  data is not automatically merged. No unsigned peer relay is accepted.
+- Native OFFICER channel membership defines the actual confidentiality
+  boundary. Other recipients with native officer access can inspect raw
+  messages regardless of UI rank settings. No encryption or cryptographic
+  signatures; checksums detect accidental corruption, not malicious authors.
+- No separate raid-assistant write permission, automatic multi-peer
+  replication, synchronized moderation, or guaranteed delivery/ACKs for
+  snapshots. GM must be reachable for fresh copies; locally cached copies
+  are viewable while valid. Full in-game multiplayer testing remains pending.
+- Empty publication or removal of access does not erase previously copied
+  data on remote computers. Keep sensitive content out of published fields.

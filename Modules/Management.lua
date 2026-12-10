@@ -16,8 +16,8 @@ local function clean(v,n) return U.Trim(U.Clip(v,n) or '') end
 local function enum(v,list) for _,s in ipairs(list) do if v==s then return true end end return false end
 local function member(n) return OH.guild and OH.Roster:IsLoaded() and type(n)=='string' and OH.Roster:Get(n)~=nil end
 function M:Ready() return OH.guildKey~=nil and not not member(OH.playerName) end
-function M:CanManage() return self:Ready() and OH.Permissions:Me('ranks') end
-function M:CanPublish(n) return member(n) and OH.Permissions:Can(n,'ranks') end
+function M:CanManage() return self:Ready() and OH.Permissions:MeScoped('recruitment') end
+function M:CanPublish(n) return member(n) and OH.Permissions:Scoped(n,'recruitment') end
 local function tbl(t,k) if type(t[k])~='table' then t[k]={} end return t[k] end
 function M:Public()
  if not self:Ready() then return nil end

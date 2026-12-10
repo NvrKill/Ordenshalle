@@ -55,7 +55,7 @@ local groups={
  {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
  {title='Aktivitäten',items={{'raidevents','Interface\\Icons\\INV_Misc_Book_11'},{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'},{'community','Interface\\Icons\\INV_Letter_15'}}},
  {title='Wirtschaft',items={{'economy','Interface\\Icons\\INV_Misc_Coin_01'},{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
- {title='Verwaltung',items={{'management','Interface\\Icons\\INV_Misc_Book_11'},{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
+ {title='Verwaltung',items={{'management','Interface\\Icons\\INV_Misc_Book_11'},{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'adminsync','Interface\\Icons\\INV_Misc_Book_11'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
 }
 local function visible(def) return not def.visible or def.visible() end
 local function findTab(name)
@@ -294,7 +294,7 @@ function UI:Refresh()
 end
 function Main:OnInit()
     for _, message in ipairs({ "ROSTER_UPDATED", "PLAYERS_UPDATED", "RECORD_UPDATED", "RECIPES_UPDATED",
-        "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED", "MANAGEMENT_UPDATED", "ECONOMY_UPDATED", "RAID_EVENTS_UPDATED", "COMMUNITY_UPDATED", "BANK_WISHES_UPDATED" }) do
+        "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED", "MANAGEMENT_UPDATED", "ECONOMY_UPDATED", "RAID_EVENTS_UPDATED", "COMMUNITY_UPDATED", "BANK_WISHES_UPDATED", "ADMIN_SYNC_UPDATED" }) do
         OH:Listen(message, function() UI:Refresh() end)
     end
     OH:Listen("GUILD_READY", function() UI:Refresh() end)
@@ -393,6 +393,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         else Util.Print("Unknown language. Use /oh language to select one.") end
     elseif message == "sync" then OH.Sync:Hello() Util.Print(T("Abgleich mit der Gilde gestartet."))
     elseif message == "syncui" then UI:Toggle("sync")
+    elseif message == "adminsync" or message == "officersync" then UI:Toggle("adminsync")
     elseif message == "sicherheit" or message == "security" then UI.OpenSecurityWindow()
     elseif message == "status" then
         local stats = OH.Comm.stats
@@ -411,6 +412,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         diagnose()
     elseif message == "hilfe" or message == "help" then
         Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
+        Util.Print("/oh adminsync – " .. T("AS_TITLE"))
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))
         Util.Print("/oh management – " .. T("Gildenverwaltung"))

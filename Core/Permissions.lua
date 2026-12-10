@@ -70,3 +70,9 @@ function P:SetPublicTab(index,allowed)
     tabs[tostring(index)]=allowed==true
     return OH.Ranks:SaveConfig({publicTabs=tabs})
 end
+
+-- Scoped 1.8 restrictions do not grant rights beyond the legacy ranks permission.
+function P:Scoped(name,scope)
+    return self:Can(name,"ranks") and (not OH.AdminSync or OH.AdminSync:ScopeAllowed(name,scope))
+end
+function P:MeScoped(scope) return self:Scoped(OH.playerName,scope) end
