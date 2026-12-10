@@ -1,0 +1,38 @@
+Ordenshalle v1.4.0 Beta — Guild Management Update
+
+ADDED
+- New Guild Management page with five views: announcements, absences,
+  recruitment, member records, and recruitment needs.
+- Public guild announcements: up to five per authorized author, with editing,
+  removal, 30-day expiration, local unread markers and explicit read receipts.
+- Voluntary character-specific absence notices for 1–90 days; no reason shared.
+- Local applicant records (NEW, REVIEW, ACCEPTED, DECLINED), class/role and notes.
+- Local member trial records, due dates, bounded trial history and existing
+  guild chronicle events; profile shortcut.
+- Local recruitment role targets and deficit calculation using known main roles.
+- Dashboard shortcut with unread count; management summary with active absences,
+  pending applicants, active trials and due trials for authorized users.
+- New commands: /oh management, /oh verwaltung, /oh recruitment.
+- German and English management text; navigation, statuses and key actions
+  in the other locales with the existing English fallback.
+- Offline management logic and UI contract tests.
+
+COMPATIBILITY AND PRIVACY
+- Existing Sync, Comm, Permissions, rank rules and gameplay modules unchanged.
+- Separate OHMgmt3 message prefix using the existing Comm transport.
+- No migration required; new tables are initialized lazily.
+- Publishing and local administration use the existing 'ranks' permission.
+- Public records are bound to their actual guild sender and guild key; old
+  revisions are rejected. Deletions are versioned, and entries expire.
+- Applicant records, private member notes and role targets are stored only
+  in per-character SavedVariables under the guild key; never synchronized.
+- Read receipt is opt-in per notice, whispered to its author, not broadcast.
+- No automatic invitation, promotion, demotion, removal or inactivity exemption.
+
+LIMITATIONS
+- New management data can only be exchanged by 1.4.0+ clients.
+- New peers receive public records from the original author when reachable;
+  there is no offline-author relay or guaranteed delivery/read receipt.
+- Local files are not encrypted; OS users with file access can read them.
+- Translations in other locales may fall back to English.
+- No live WoW Forever client or multiplayer testing performed.

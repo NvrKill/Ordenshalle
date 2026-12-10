@@ -55,7 +55,7 @@ local groups={
  {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
  {title='Aktivitäten',items={{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'}}},
  {title='Wirtschaft',items={{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
- {title='Verwaltung',items={{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
+ {title='Verwaltung',items={{'management','Interface\\Icons\\INV_Misc_Book_11'},{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
 }
 local function visible(def) return not def.visible or def.visible() end
 local function findTab(name)
@@ -294,7 +294,7 @@ function UI:Refresh()
 end
 function Main:OnInit()
     for _, message in ipairs({ "ROSTER_UPDATED", "PLAYERS_UPDATED", "RECORD_UPDATED", "RECIPES_UPDATED",
-        "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED" }) do
+        "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED", "MANAGEMENT_UPDATED" }) do
         OH:Listen(message, function() UI:Refresh() end)
     end
     OH:Listen("GUILD_READY", function() UI:Refresh() end)
@@ -372,6 +372,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "settings" or message == "optionen" then UI:Toggle("options")
     elseif message == "appearance" or message == "design" then UI:Toggle("appearance")
     elseif message == "dashboard" then UI:Toggle("dashboard")
+    elseif message == "management" or message == "verwaltung" or message == "recruitment" then UI:Toggle("management")
     elseif message == "overlay" or message == "interface" then UI:Toggle("immersion")
     elseif message == "hud" or message == "micro" or message == "roster" or message == "radar" then
         local p=OH.Immersion:Settings(); p[message]=not p[message]; OH.Immersion:Apply()
@@ -406,6 +407,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         diagnose()
     elseif message == "hilfe" or message == "help" then
         Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
+        Util.Print("/oh management – " .. T("Gildenverwaltung"))
     else
         UI:Toggle()
     end

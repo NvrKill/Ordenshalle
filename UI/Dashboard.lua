@@ -68,6 +68,7 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
  local sync=UI.FlatButton(shortcut,T('Datenabgleich starten'),185,27,function() if OH.guild then OH.Sync:Hello() end end); sync:SetPoint('LEFT',profile,'RIGHT',8,0)
  local map=UI.FlatButton(shortcut,T('Positionsfreigabe'),180,27,function() UI:SelectTabByName('options') end); map:SetPoint('LEFT',sync,'RIGHT',8,0)
  local appearance=UI.FlatButton(shortcut,T('Darstellung'),150,27,function() UI:SelectTabByName('appearance') end); appearance:SetPoint('LEFT',map,'RIGHT',8,0)
+ local management=UI.FlatButton(shortcut,T('Gildenverwaltung'),170,27,function() UI:SelectTabByName('management') end); management:SetPoint('LEFT',appearance,'RIGHT',8,0)
  panel.refresh=function()
   local data=UI:DashboardSnapshot(); local d=data.stats
   welcome:SetText(OH.guild and (T('Willkommen')..', '..U.ShortName(OH.playerName or '')..'  ·  '..(OH.Guild.name or '')) or T('Du bist in keiner Gilde.'))
@@ -85,6 +86,7 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
    else l:SetText(i==1 and T('Keine aktiven Gruppen') or '') end
   end
   for i,l in ipairs(eventLines) do local e=data.events[i]; l:SetText(e and (U.Ago(e.t)..'  ·  '..OH.Chronicle:Text(e)) or (i==1 and T('Keine Aktivitäten vorhanden') or '')) end
+  if OH.Management then local m=OH.Management:Summary(); management:SetText(T('Gildenverwaltung')..(m.unread>0 and (' ('..m.unread..')') or '')); management:SetShown(OH.guild~=nil) end
   map:SetText(T('Positionsfreigabe')..': '..T(OH.settings.map.share and 'an' or 'aus'))
  end
 end,refresh=function(panel) panel.refresh() end})
