@@ -63,6 +63,7 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
  local eventLines={}
  for i=1,4 do local l=text(recent,'','text',12,-36-(i-1)*23); l:SetPoint('RIGHT',-12,0); l:SetWordWrap(false); eventLines[i]=l end
  local history=UI.FlatButton(recent,T('Chronik'),125,25,function() UI:SelectTabByName('chronicle') end); history:SetPoint('BOTTOMRIGHT',-12,8)
+ local raids=UI.FlatButton(recent,T('RE_TITLE'),155,25,function() UI:SelectTabByName('raidevents') end); raids:SetPoint('BOTTOMLEFT',12,8)
  local shortcut=card(panel); shortcut:SetPoint('BOTTOMLEFT',4,4); shortcut:SetPoint('BOTTOMRIGHT',-4,4); shortcut:SetHeight(49)
  local profile=UI.FlatButton(shortcut,T('Mein Profil …'),130,27,function() OH.ProfileEditor:Open() end); profile:SetPoint('LEFT',12,0)
  local sync=UI.FlatButton(shortcut,T('Datenabgleich starten'),165,27,function() if OH.guild then OH.Sync:Hello() end end); sync:SetPoint('LEFT',profile,'RIGHT',8,0)
@@ -89,6 +90,7 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
   for i,l in ipairs(eventLines) do local e=data.events[i]; l:SetText(e and (U.Ago(e.t)..'  ·  '..OH.Chronicle:Text(e)) or (i==1 and T('Keine Aktivitäten vorhanden') or '')) end
   if OH.Management then local m=OH.Management:Summary(); management:SetText(T('Gildenverwaltung')..(m.unread>0 and (' ('..m.unread..')') or '')); management:SetShown(OH.guild~=nil) end
   if OH.Economy then local e=OH.Economy:Summary(); economy:SetText(T('EC_ECONOMY')..(e.projects>0 and (' ('..e.projects..')') or '')); economy:SetShown(OH.guild~=nil) else economy:Hide() end
+  if OH.RaidEvents then raids:SetText(T('RE_TITLE')..' ('..OH.RaidEvents:Summary()..')'); raids:SetShown(OH.guild~=nil) else raids:Hide() end
   map:SetText(T('Positionsfreigabe')..': '..T(OH.settings.map.share and 'an' or 'aus'))
  end
 end,refresh=function(panel) panel.refresh() end})

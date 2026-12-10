@@ -233,3 +233,5 @@ OH.Locales["trTR"]["EC_CRAFTER"] = "Zanaatkâr"
 OH.Locales["trTR"]["EC_GOAL"] = "Hedef (altın)"
 OH.Locales["trTR"]["EC_FUNDED"] = "Bildirilen finansman"
 OH.Locales["trTR"]["EC_BALANCE"] = "Defter bakiyesi (yerel)"
+
+OH.Locales["trTR"]["RE_TITLE"] = "Baskınlar ve etkinlikler"

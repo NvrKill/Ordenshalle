@@ -233,3 +233,5 @@ OH.Locales["ukUA"]["EC_CRAFTER"] = "Ремісник"
 OH.Locales["ukUA"]["EC_GOAL"] = "Ціль (золото)"
 OH.Locales["ukUA"]["EC_FUNDED"] = "Заявлене фінансування"
 OH.Locales["ukUA"]["EC_BALANCE"] = "Баланс журналу (локальний)"
+
+OH.Locales["ukUA"]["RE_TITLE"] = "Рейди та події"

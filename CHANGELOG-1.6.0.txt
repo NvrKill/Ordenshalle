@@ -1,0 +1,16 @@
+Ordenshalle 1.6.0 Beta — Raid & Events
+Added:
+- Searchable chronological guild agenda with upcoming/history filter.
+- Author-owned raid, dungeon and guild event scheduling (UTC, role quotas).
+- Manual weekly event duplication and cancellation.
+- Member-owned RSVPs, deterministic role-based slots and waiting list.
+- Existing profile raid readiness indicators and opt-in event reminders.
+- Local attendance, loot and DKP journal with voidable entries and player stats.
+- Dashboard shortcut, sidebar tab, slash aliases, English/German localization.
+- OHRaid3 transport, validated snapshots, rate limiting, guild isolation.
+- Offline logic and simulated UI tests.
+Compatibility: existing Protocol 3, SavedVariables, modules and prior prefixes
+are preserved. No new external dependencies. No manual migration.
+Limitations: agenda rather than month grid, manual recurrence, local journal,
+no native loot automation, original senders must be reachable for snapshots,
+no separate raid assistant role; in-game testing outstanding.

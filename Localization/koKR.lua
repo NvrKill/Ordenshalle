@@ -233,3 +233,5 @@ OH.Locales["koKR"]["EC_CRAFTER"] = "제작자"
 OH.Locales["koKR"]["EC_GOAL"] = "목표 (골드)"
 OH.Locales["koKR"]["EC_FUNDED"] = "보고된 모금액"
 OH.Locales["koKR"]["EC_BALANCE"] = "장부 잔액 (로컬)"
+
+OH.Locales["koKR"]["RE_TITLE"] = "공격대 및 이벤트"

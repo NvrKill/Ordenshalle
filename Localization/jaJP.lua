@@ -233,3 +233,5 @@ OH.Locales["jaJP"]["EC_CRAFTER"] = "製作者"
 OH.Locales["jaJP"]["EC_GOAL"] = "目標（ゴールド）"
 OH.Locales["jaJP"]["EC_FUNDED"] = "申告資金"
 OH.Locales["jaJP"]["EC_BALANCE"] = "帳簿残高（ローカル）"
+
+OH.Locales["jaJP"]["RE_TITLE"] = "レイドとイベント"

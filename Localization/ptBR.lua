@@ -233,3 +233,5 @@ OH.Locales["ptBR"]["EC_CRAFTER"] = "Artesão"
 OH.Locales["ptBR"]["EC_GOAL"] = "Meta (ouro)"
 OH.Locales["ptBR"]["EC_FUNDED"] = "Financiamento informado"
 OH.Locales["ptBR"]["EC_BALANCE"] = "Saldo contábil (local)"
+
+OH.Locales["ptBR"]["RE_TITLE"] = "Raides e eventos"

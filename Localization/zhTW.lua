@@ -233,3 +233,5 @@ OH.Locales["zhTW"]["EC_CRAFTER"] = "製造者"
 OH.Locales["zhTW"]["EC_GOAL"] = "目標（金幣）"
 OH.Locales["zhTW"]["EC_FUNDED"] = "申報資金"
 OH.Locales["zhTW"]["EC_BALANCE"] = "帳面餘額（本機）"
+
+OH.Locales["zhTW"]["RE_TITLE"] = "團隊副本與活動"

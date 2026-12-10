@@ -233,3 +233,5 @@ OH.Locales["esES"]["EC_CRAFTER"] = "Artesano"
 OH.Locales["esES"]["EC_GOAL"] = "Objetivo (oro)"
 OH.Locales["esES"]["EC_FUNDED"] = "Financiación declarada"
 OH.Locales["esES"]["EC_BALANCE"] = "Saldo contable (local)"
+
+OH.Locales["esES"]["RE_TITLE"] = "Bandas y eventos"

@@ -233,3 +233,5 @@ OH.Locales["ruRU"]["EC_CRAFTER"] = "Ремесленник"
 OH.Locales["ruRU"]["EC_GOAL"] = "Цель (золото)"
 OH.Locales["ruRU"]["EC_FUNDED"] = "Заявленное финансирование"
 OH.Locales["ruRU"]["EC_BALANCE"] = "Баланс журнала (локальный)"
+
+OH.Locales["ruRU"]["RE_TITLE"] = "Рейды и события"

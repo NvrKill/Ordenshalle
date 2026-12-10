@@ -233,3 +233,5 @@ OH.Locales["zhCN"]["EC_CRAFTER"] = "制造者"
 OH.Locales["zhCN"]["EC_GOAL"] = "目标（金币）"
 OH.Locales["zhCN"]["EC_FUNDED"] = "申报资金"
 OH.Locales["zhCN"]["EC_BALANCE"] = "账面余额（本地）"
+
+OH.Locales["zhCN"]["RE_TITLE"] = "团队副本与活动"
