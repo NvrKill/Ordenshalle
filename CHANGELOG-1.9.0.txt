@@ -1,0 +1,11 @@
+1.9.0 Beta — Performance & Quality Assurance
+- Cancellable debounce timers with stale callback protection and counters.
+- Native event registration retry after failure; session error counter.
+- Cached online roster count; reduced redundant overlay work.
+- Bounded global receive-buffer sweep frequency; precise per-buffer expiry.
+- Reentrant transport pump protection and aggregate queue diagnostics.
+- Session-local name-decoration diagnostics; obsolete saved trace removed.
+- /oh performance and /oh perf commands, memory metric when available.
+- New diagnostics localized across 16 locale IDs, plus officer navigation.
+- New offline quality regression tests. No protocol or schema changes.
+- Full localization, live profiling and multiplayer tests remain outstanding.

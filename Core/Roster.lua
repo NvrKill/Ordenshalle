@@ -12,6 +12,7 @@ local PRESENCE_ONLINE = { [1] = true, [2] = true, [4] = true, [5] = true }
 local CONFIRM_LEFT_AFTER = 30
 
 local members, byName, byMemberId = {}, {}, {}
+local onlineCount = 0
 local loaded = false
 local sessionPrimed = false      -- first build of the session sets the baseline quietly
 local pendingLeft = {}
@@ -154,7 +155,7 @@ function Roster:Rebuild()
     local ids = C_Club.GetClubMembers(clubId)
     if type(ids) ~= "table" or not Util.Accessible(ids) then return end
 
-    local fresh, list, byId = {}, {}, {}
+    local fresh, list, byId, count = {}, {}, {}, 0
     for _, memberId in ipairs(ids) do
         local member = buildMember(C_Club.GetMemberInfo(clubId, memberId), memberId)
         if member then
@@ -162,12 +163,14 @@ function Roster:Rebuild()
             fresh[member.name] = member
             list[#list + 1] = member
             byId[memberId] = member
+            if member.online then count=count+1 end
         end
     end
     if #list == 0 then return end
 
     local previous = byName
     members, byName, byMemberId = list, fresh, byId
+    onlineCount = count
     loaded = true
 
     local diff = diffAgainstSnapshot(fresh)
@@ -202,6 +205,7 @@ local function onPresence(_, clubId, memberId, presence)
     member.presence, member.mobile, member.away, member.busy = presence, presence == 2, presence == 4, presence == 5
     if member.online ~= online then
         member.online = online
+        onlineCount = onlineCount + (online and 1 or -1)
         member.lastSeen = Util.Now()
         updateFacts(member)
         OH:Fire(online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", member.name)
@@ -219,9 +223,7 @@ function Roster:Get(name) return name and byName[name] or nil end
 function Roster:Count() return #members end
 
 function Roster:OnlineCount()
-    local count = 0
-    for _, member in ipairs(members) do if member.online then count = count + 1 end end
-    return count
+    return onlineCount
 end
 
 -- Race file and gender for icons; the addon bundle knows the gender.
@@ -244,7 +246,7 @@ end
 -- Lifecycle
 ---------------------------------------------------------------------------
 function Roster:OnGuildReady()
-    loaded, sessionPrimed = false, false
+    loaded, sessionPrimed, onlineCount = false, false, 0
     members, byName, byMemberId, pendingLeft = {}, {}, {}, {}
     self:Request()
     scheduleRebuild(2)
@@ -256,7 +258,7 @@ function Roster:OnGuildReady()
 end
 
 function Roster:OnGuildLeft()
-    loaded = false
+    loaded, onlineCount = false, 0
     members, byName, byMemberId = {}, {}, {}
     OH:Fire("ROSTER_UPDATED")
 end

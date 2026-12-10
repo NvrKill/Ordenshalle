@@ -668,3 +668,11 @@ OH.Locales["enUS"]["AS_SPEND"] = "DKP deduction"
 OH.Locales["enUS"]["AS_LOOT"] = "Loot"
 OH.Locales["enUS"]["AS_ATTENDED"] = "Attended"
 OH.Locales["enUS"]["AS_ABSENT"] = "Absent"
+
+-- v1.9 performance diagnostics and officer navigation
+OH.Locales["enUS"]["QA_TITLE"] = "Performance diagnostics"
+OH.Locales["enUS"]["QA_QUEUE"] = "Queued messages: %d | remaining chunks: %d | receive buffers: %d"
+OH.Locales["enUS"]["QA_TRANSPORT"] = "Sent: %d | received: %d | throttled: %d | dropped: %d"
+OH.Locales["enUS"]["QA_TIMERS"] = "Timers scheduled: %d | superseded: %d | executed: %d | caught errors: %d"
+OH.Locales["enUS"]["QA_MEMORY"] = "Addon memory: %.1f KiB"
+OH.Locales["enUS"]["QA_MEMORY_UNKNOWN"] = "Addon memory: unavailable"

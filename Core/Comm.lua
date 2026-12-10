@@ -41,6 +41,8 @@ local handlers = {}      -- prefix -> function(data, sender, channel)
 local queues = {}        -- prefix -> { items = {}, tokens, last, pausedUntil }
 local buffers = {}       -- prefix .. sender -> { parts }
 local ticker
+local lastPrune = -math.huge
+local pumping = false
 
 Comm.stats = { sent = 0, received = 0, throttled = 0, dropped = 0 }
 
@@ -81,16 +83,19 @@ local function sendRaw(prefix, text, channel, target)
     return "drop"
 end
 
-local function pump()
+local function pumpImpl()
     local now = GetTime()
     local busy = false
-    for prefix, queue in pairs(queues) do
-        local items = queue.items
+    local prefixes = {}
+    for prefix in pairs(queues) do prefixes[#prefixes+1]=prefix end
+    for _,prefix in ipairs(prefixes) do
+        local queue=queues[prefix]
+        local items = queue and queue.items or {}
         if #items > 0 then
             busy = true
             queue.tokens = math.min(BURST, queue.tokens + (now - queue.last) * RATE)
             queue.last = now
-            while #items > 0 and queue.tokens >= 1 and now >= queue.pausedUntil do
+            while queues[prefix]==queue and #items > 0 and queue.tokens >= 1 and now >= queue.pausedUntil do
                 local item = items[1]
                 local status
                 if item.guard then
@@ -102,7 +107,7 @@ local function pump()
                     Comm.stats.sent = Comm.stats.sent + 1
                     queue.tokens = queue.tokens - 1
                     item.index = item.index + 1
-                    if item.index > #item.chunks then table.remove(items, 1) if item.done then item.done(true) end end
+                    if item.index > #item.chunks then table.remove(items, 1) if item.done then OH.SafeCall(item.done,true) end end
                 elseif status == "throttle" then
                     Comm.stats.throttled = Comm.stats.throttled + 1
                     queue.tokens = 0
@@ -113,7 +118,7 @@ local function pump()
                 else
                     Comm.stats.dropped = Comm.stats.dropped + 1
                     table.remove(items, 1)
-                    if item.done then item.done(false) end
+                    if item.done then OH.SafeCall(item.done,false) end
                 end
             end
         end
@@ -122,6 +127,14 @@ local function pump()
         ticker:Cancel()
         ticker = nil
     end
+end
+
+local function pump()
+    if pumping then return end
+    pumping = true
+    local ok, err = pcall(pumpImpl)
+    pumping = false
+    if not ok then error(err) end
 end
 
 local function ensureTicker()
@@ -194,13 +207,20 @@ local function receive(prefix, text, channel, sender)
     local control, body = sub(text, 1, 1), sub(text, 2)
     local key = prefix .. "\31" .. sender .. "\31" .. channel
     local now=GetTime()
-    Comm:Prune()
+    -- Sweep globally at most every five seconds; the active buffer is checked
+    -- on every chunk so expiry semantics do not depend on the sweep interval.
+    if now-lastPrune >= 5 or now<lastPrune then Comm:Prune(); lastPrune=now end
+    local existing=buffers[key]
+    if existing and now-(existing.at or 0)>90 then buffers[key]=nil end
     local payload
     if control == C_SINGLE then
         buffers[key] = nil
         payload = body
     elseif control == C_FIRST then
-        if not buffers[key] and OH.Util.Count(buffers)>=200 then return end
+        if not buffers[key] and OH.Util.Count(buffers)>=200 then
+            Comm:Prune(); lastPrune=now
+            if OH.Util.Count(buffers)>=200 then return end
+        end
         buffers[key] = { body, at=now }
     elseif control == C_MIDDLE then
         local parts = buffers[key]
@@ -231,9 +251,19 @@ OH:RegisterEvent("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender)
 end)
 
 OH:Listen("GUILD_LEFT",function()
-    queues={} buffers={}
+    queues={} buffers={} lastPrune=-math.huge
     if ticker then ticker:Cancel() ticker=nil end
 end)
+
+-- Local aggregate diagnostics; no payloads, names or private notes.
+function Comm:Diagnostics()
+    local messages,chunks=0,0
+    for _,q in pairs(queues) do
+        messages=messages+#q.items
+        for _,item in ipairs(q.items) do chunks=chunks+#item.chunks-item.index+1 end
+    end
+    return messages,chunks,OH.Util.Count(buffers)
+end
 
 -- Exposed for the offline test harness.
 Comm._receive = receive

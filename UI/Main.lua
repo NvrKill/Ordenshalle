@@ -327,11 +327,11 @@ local function diagnose()
     local probe = OH.guild and OH.Chat.DecorateName("CHAT_MSG_GUILD", Util.BaseName(OH.playerName), OH.playerName)
     line("Chat-Probe: " .. tostring(probe or "(leer, nicht in der Gildenliste)") .. ", Rassen-Icons an: " .. yes(OH.settings.chat.raceIcons))
     if probe then line("  roh: " .. probe:gsub("|", "||")) end
-    for _, entry in ipairs(OH.db.trace or {}) do
+    for _, entry in ipairs(OH.Chat.trace or {}) do
         line(string.format("Gildenchat %s von %s: %s", Util.DateTime(entry.t), entry.s, entry.r))
         line("  roh: " .. entry.r:gsub("|", "||"))
     end
-    if not OH.db.trace then line("Noch keine Gildenchat-Zeile gesehen: Blizzards Namensfilter hat das Addon nie aufgerufen.") end
+    if not OH.Chat.trace then line("Noch keine Gildenchat-Zeile gesehen: Blizzards Namensfilter hat das Addon nie aufgerufen.") end
 
     -- Which icon combinations survive inside a real player link?
     local race = raceFile and OH.Chat:RaceIcon(raceFile, sex) or ""
@@ -408,10 +408,13 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message:match("^gruppe") then
         local text = raw:match("^%S+%s+(.+)$")
         if text then OH.GroupSearch:Send(text) else UI.OpenDungeonBrowser() end
+    elseif message == "performance" or message == "perf" then
+        if OH.Quality then OH.Quality:Print() end
     elseif message == "diagnose" then
         diagnose()
     elseif message == "hilfe" or message == "help" then
         Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
+        Util.Print("/oh performance – " .. T("QA_TITLE"))
         Util.Print("/oh adminsync – " .. T("AS_TITLE"))
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))

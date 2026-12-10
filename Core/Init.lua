@@ -12,7 +12,9 @@ local unpack, select, type, pairs, ipairs = unpack, select, type, pairs, ipairs
 ---------------------------------------------------------------------------
 -- Error-safe calls: one broken module must not take the others down.
 ---------------------------------------------------------------------------
+OH.runtimeStats = { errors = 0, debounceScheduled = 0, debounceCancelled = 0, debounceExecuted = 0 }
 local function errorHandler(err)
+    OH.runtimeStats.errors = OH.runtimeStats.errors + 1
     local handler = geterrorhandler and geterrorhandler()
     if handler then return handler(err) end
     print("|cffff5555Ordenshalle Fehler:|r " .. tostring(err))
@@ -41,9 +43,9 @@ function OH:RegisterEvent(event, fn)
     local list = eventHandlers[event]
     if not list then
         list = {}
-        eventHandlers[event] = list
         local ok = pcall(eventFrame.RegisterEvent, eventFrame, event)
         if not ok then return false end
+        eventHandlers[event] = list
     end
     list[#list + 1] = fn
     return true
@@ -80,11 +82,22 @@ end
 local debounced = {}
 -- Runs fn once, `seconds` after the last call with the same key.
 function OH.Debounce(key, seconds, fn)
-    local token = (debounced[key] or 0) + 1
-    debounced[key] = token
-    C_Timer.After(seconds, function()
-        if debounced[key] == token then OH.SafeCall(fn) end
-    end)
+    local previous = debounced[key]
+    if previous then
+        if previous.timer then previous.timer:Cancel() end
+        OH.runtimeStats.debounceCancelled = OH.runtimeStats.debounceCancelled + 1
+    end
+    local entry = {}
+    debounced[key] = entry
+    OH.runtimeStats.debounceScheduled = OH.runtimeStats.debounceScheduled + 1
+    local function run()
+        if debounced[key] ~= entry then return end
+        debounced[key] = nil
+        OH.runtimeStats.debounceExecuted = OH.runtimeStats.debounceExecuted + 1
+        OH.SafeCall(fn)
+    end
+    if C_Timer.NewTimer then entry.timer = C_Timer.NewTimer(seconds, run)
+    else C_Timer.After(seconds, run) end
 end
 
 ---------------------------------------------------------------------------
@@ -165,6 +178,7 @@ function OH:InitDB()
     db.mains = db.mains or {}
     db.settings = db.settings or {}
     applyDefaults(db.settings, DEFAULT_SETTINGS)
+    db.trace = nil -- obsolete persisted diagnostic trace; new trace is session-local
     self.db = db
     self.settings = db.settings
     if OH.InitLanguage then OH.InitLanguage() end

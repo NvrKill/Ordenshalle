@@ -668,3 +668,11 @@ OH.Locales["deDE"]["AS_SPEND"] = "DKP-Abzug"
 OH.Locales["deDE"]["AS_LOOT"] = "Beute"
 OH.Locales["deDE"]["AS_ATTENDED"] = "Anwesend"
 OH.Locales["deDE"]["AS_ABSENT"] = "Abwesend"
+
+-- v1.9 performance diagnostics and officer navigation
+OH.Locales["deDE"]["QA_TITLE"] = "Performance-Diagnose"
+OH.Locales["deDE"]["QA_QUEUE"] = "Nachrichten in Warteschlange: %d | übrige Teilpakete: %d | Empfangspuffer: %d"
+OH.Locales["deDE"]["QA_TRANSPORT"] = "Gesendet: %d | empfangen: %d | gedrosselt: %d | verworfen: %d"
+OH.Locales["deDE"]["QA_TIMERS"] = "Timer geplant: %d | ersetzt: %d | ausgeführt: %d | abgefangene Fehler: %d"
+OH.Locales["deDE"]["QA_MEMORY"] = "AddOn-Speicher: %.1f KiB"
+OH.Locales["deDE"]["QA_MEMORY_UNKNOWN"] = "AddOn-Speicher: nicht verfügbar"

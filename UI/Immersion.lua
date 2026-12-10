@@ -122,17 +122,21 @@ function I:Refresh()
  local h,m,r,rad=frames.hud,frames.micro,frames.roster,frames.radar
  local hv=h and h:IsShown(); local mv=m and m:IsShown(); local rv=r and r:IsShown()
  if hv or mv or rv then
-  local online=OH.Roster:OnlineCount(); local groups=self:Groups(); local apps=U.Count(OH.DungeonBrowser.pending or {}); local sync=U.Count(OH.Sync.pending or {})
-  if hv then
+  local online=OH.Roster:OnlineCount()
+  local groups,apps,sync
+  if hv or mv then groups=self:Groups(); apps=U.Count(OH.DungeonBrowser.pending or {}); sync=U.Count(OH.Sync.pending or {}) end
+  local onlineMembers
+  if (hv and not p.collapsed) or rv then onlineMembers=self:Online() end
+  if hv and not p.collapsed then
    h.summary:SetText(string.format(T('%d online / %d Charaktere'),online,OH.Roster:Count()))
-   local roles={T=0,H=0,D=0,['?']=0}; for _,member in ipairs(self:Online()) do local role=OH.Specialization:Of(member.name).role; if role=='M' or role=='R' then role='D' end; roles[role]=(roles[role] or 0)+1 end
+   local roles={T=0,H=0,D=0,['?']=0}; for _,member in ipairs(onlineMembers) do local role=OH.Specialization:Of(member.name).role; if role=='M' or role=='R' then role='D' end; roles[role]=(roles[role] or 0)+1 end
    h.roles:SetText(T('Tank')..': '..roles.T..'  '..T('Heiler')..': '..roles.H..'  DD: '..roles.D..'  ?: '..roles['?'])
    h.groups:SetText(T('Aktive Gruppen')..': '..#groups..'  ·  '..T('Bewerbungen')..': '..apps)
    for n,l in ipairs(h.lines) do local g=groups[n]; if g then local c=OH.DungeonBrowser.Counts(g.r); l:SetText(self:GroupText(g.r)..'  '..(c.T+c.H+c.D)..'/5') else l:SetText('') end end
    h.sync:SetText(T('Sync')..': '..sync..'  ·  '..T('Positionsfreigabe')..': '..T(OH.settings.map.share and 'an' or 'aus'))
   end
   if mv then for n,v in ipairs({T('Online')..': '..online,T('Aktive Gruppen')..': '..#groups,T('Bewerbungen')..': '..apps,'Sync: '..sync,T('Karte')..': '..T(OH.settings.map.share and 'an' or 'aus')}) do m.buttons[n]:SetText(v) end end
-  if rv then local list=self:Online(); r.offset=math.min(r.offset,math.max(0,math.floor((#list-1)/9)*9)); for n,b in ipairs(r.rows) do local member=list[r.offset+n]; b.member=member and member.name; b:SetShown(member~=nil); if member then b:SetText(UI:NameText(member.name,true)..'  '..member.level..'  '..(member.zone or '')) end end; r.page:SetText(#list==0 and '0' or (r.offset+1)..'–'..math.min(#list,r.offset+9)..' / '..#list) end
+  if rv then local list=onlineMembers; r.offset=math.min(r.offset,math.max(0,math.floor((#list-1)/9)*9)); for n,b in ipairs(r.rows) do local member=list[r.offset+n]; b.member=member and member.name; b:SetShown(member~=nil); if member then b:SetText(UI:NameText(member.name,true)..'  '..member.level..'  '..(member.zone or '')) end end; r.page:SetText(#list==0 and '0' or (r.offset+1)..'–'..math.min(#list,r.offset+9)..' / '..#list) end
  end
  if rad and rad:IsShown() then
   local list={}; if (not IsInInstance or not IsInInstance()) and UnitPosition then local x,y,_,id=UnitPosition('player'); list=self:Nearby(x,y,id,p.radius) end
@@ -189,7 +193,7 @@ function I:OnInit()
  OH:Listen('DUNGEON_UPDATED',function() self:NoticeGroups(); self:Refresh() end)
  OH:Listen('ROSTER_UPDATED',function() self:RefreshPlates() end)
 end
-function I:OnLogin() BINDING_NAME_ORDENSHALLE_HUD=T("Hauptoverlay (HUD)"); BINDING_NAME_ORDENSHALLE_DUNGEON=T("Dungeonbrowser"); self:Apply(); self.ticker=OH.Every(2,function() self:Refresh() end) end
+function I:OnLogin() BINDING_NAME_ORDENSHALLE_HUD=T("Hauptoverlay (HUD)"); BINDING_NAME_ORDENSHALLE_DUNGEON=T("Dungeonbrowser"); self:Apply(); self.ticker=OH.Every(2,function() for _,f in pairs(frames) do if f:IsShown() then self:Refresh(); break end end end) end
 function I:OnGuildReady() self:Apply() end
 function I:OnGuildLeft() self:NoticeGroups(); self:Apply() end
 

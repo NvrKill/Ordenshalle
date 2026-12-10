@@ -87,14 +87,14 @@ local function decorateName(event, decoratedName, senderName)
 end
 
 -- Blizzard swallows errors of name filters, so the last guild lines are kept
--- (also in the saved variables) for /oh diagnose.
+-- in session memory only for /oh diagnose.
 local MAX_TRACE = 5
 local function decorate(event, decoratedName, _, senderName)
     if not GUILD_EVENTS[event] or not OH.guild then return nil end
     local ok, result = pcall(decorateName, event, decoratedName, senderName)
     if Util.Accessible(senderName) then
-        OH.db.trace = OH.db.trace or {}
-        local trace = OH.db.trace
+        Chat.trace = Chat.trace or {}
+        local trace = Chat.trace
         trace[#trace + 1] = { t = Util.Now(), s = tostring(senderName), r = ok and tostring(result) or ("Fehler: " .. tostring(result)) }
         while #trace > MAX_TRACE do table.remove(trace, 1) end
     end
@@ -313,6 +313,7 @@ function Chat:OnGuildReady()
     self.trimTicker=OH.Every(300,function() if OH.guild then trimLog(OH.guild.chat) end end)
 end
 function Chat:OnGuildLeft()
+    self.trace=nil
     if self.trimTicker then self.trimTicker:Cancel() self.trimTicker=nil end
     missedQueue={} askedPartner=nil missedShown=false
 end
