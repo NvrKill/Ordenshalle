@@ -1,0 +1,14 @@
+Ordenshalle 2.0.1 - Guild Economy Input Focus Hotfix (Release Candidate)
+
+Fixed:
+- Economy background refresh no longer temporarily hides active editor fields.
+- Apply only the final field, picker, note and action visibility for the current view.
+- Preserve keyboard focus and unsaved input during ordinary background updates.
+- Preserve the existing reset behavior when switching context or losing ledger access.
+
+Testing:
+- Regression test reproduces focus loss with the previous implementation.
+- Economy UI checks cover project, material demand, crafting order, wishlist and ledger input, repeated refreshes, permission loss and guild changes.
+- Offline Lua test suite passed. Actual WoW client validation remains pending.
+
+Installation: incremental update for 2.0.0. No deletions or SavedVariables changes.
