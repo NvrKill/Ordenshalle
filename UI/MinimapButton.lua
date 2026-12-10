@@ -1,6 +1,7 @@
 -- Ordenshalle: the guild emblem at the minimap edge. Left click opens the
 -- hall, right click a quick menu, drag moves it around the minimap.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 local Button = OH:NewModule("MinimapButton")
@@ -28,7 +29,7 @@ local function showTooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     if not OH.guild then
         GameTooltip:SetText("Ordenshalle", 1, 0.82, 0)
-        GameTooltip:AddLine("Du bist in keiner Gilde.", 1, 1, 1)
+        GameTooltip:AddLine(T("Du bist in keiner Gilde."), 1, 1, 1)
         GameTooltip:Show()
         return
     end
@@ -56,8 +57,8 @@ local function showTooltip(self)
         if suggestions > 0 then GameTooltip:AddLine(suggestions .. " Rang-Vorschläge warten", 1, 0.5, 0) end
     end
     GameTooltip:AddLine(" ")
-    GameTooltip:AddLine("Linksklick: Ordenshalle · Rechtsklick: Menü", 0.6, 0.6, 0.6)
-    GameTooltip:AddLine("Ziehen: verschieben", 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(T("Linksklick: Ordenshalle · Rechtsklick: Menü"), 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(T("Ziehen: verschieben"), 0.6, 0.6, 0.6)
     GameTooltip:Show()
 end
 
@@ -65,24 +66,24 @@ local function quickMenu(owner)
     if not MenuUtil then return end
     MenuUtil.CreateContextMenu(owner, function(_, root)
         root:CreateTitle("Ordenshalle")
-        root:CreateButton("Mitglieder", function() UI:Toggle("members") end)
-        root:CreateButton("Spieler & Twinks", function() UI:Toggle("players") end)
-        root:CreateButton("Berufe", function() UI:Toggle("professions") end)
-        root:CreateButton("Gildenbank", function() UI:Toggle("bank") end)
-        root:CreateButton("Chronik", function() UI:Toggle("chronicle") end)
+        root:CreateButton(T("Mitglieder"), function() UI:Toggle("members") end)
+        root:CreateButton(T("Spieler & Twinks"), function() UI:Toggle("players") end)
+        root:CreateButton(T("Berufe"), function() UI:Toggle("professions") end)
+        root:CreateButton(T("Gildenbank"), function() UI:Toggle("bank") end)
+        root:CreateButton(T("Chronik"), function() UI:Toggle("chronicle") end)
         root:CreateDivider()
-        root:CreateButton("Dungeonbrowser …", function() UI.OpenDungeonBrowser() end)
-        root:CreateButton("Schnelle Gruppensuche …", function() OH.GroupSearch:Open() end)
-        root:CreateCheckbox("Position teilen", function() return OH.settings.map.share end, function()
+        root:CreateButton(T("Dungeonbrowser …"), function() UI.OpenDungeonBrowser() end)
+        root:CreateButton(T("Schnelle Gruppensuche …"), function() OH.GroupSearch:Open() end)
+        root:CreateCheckbox(T("Position teilen"), function() return OH.settings.map.share end, function()
             OH.settings.map.share = not OH.settings.map.share
             OH.Map:SettingsChanged()
         end)
-        root:CreateCheckbox("Gildies auf der Karte", function() return OH.settings.map.world end, function()
+        root:CreateCheckbox(T("Gildies auf der Karte"), function() return OH.settings.map.world end, function()
             OH.settings.map.world = not OH.settings.map.world
             OH.settings.map.minimap = OH.settings.map.world
             OH.Map:SettingsChanged()
         end)
-        root:CreateButton("Mein Profil …", function() OH.ProfileEditor:Open() end)
+        root:CreateButton(T("Mein Profil …"), function() OH.ProfileEditor:Open() end)
     end)
 end
 

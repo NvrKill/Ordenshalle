@@ -1,5 +1,6 @@
 -- Ordenshalle: "Chronik" tab – the guild's history plus the level race.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -51,9 +52,9 @@ UI:RegisterTab({
     name = "chronicle",
     label = "Chronik",
     build = function(panel)
-        local title = UI.Label(panel, "Gildenchronik", "GameFontNormalLarge")
+        local title = UI.Label(panel, T("Gildenchronik"), "GameFontNormalLarge")
         title:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -4)
-        local write = UI.Button(panel, "Eintrag schreiben", 130, function()
+        local write = UI.Button(panel, T("Eintrag schreiben"), 130, function()
             StaticPopup_Show("ORDENSHALLE_CHRONICLE_NOTE")
         end)
         write:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -262, -2)
@@ -62,8 +63,8 @@ UI:RegisterTab({
         local events = UI.List(panel, {
             rowHeight = 20,
             columns = {
-                { key = "date", title = "Datum", width = 82, sort = false },
-                { key = "text", title = "Ereignis", width = 436, sort = false },
+                { key = "date", title = T("Datum"), width = 82, sort = false },
+                { key = "text", title = T("Ereignis"), width = 436, sort = false },
             },
             render = function(row, event)
                 row.cells.date:SetText(Util.Colored(Util.Date(event.t), Util.GREY))
@@ -79,13 +80,13 @@ UI:RegisterTab({
         events:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -28)
         events:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -256, 0)
 
-        local raceTitle = UI.Label(panel, "Level-Rennen", "GameFontNormalLarge")
+        local raceTitle = UI.Label(panel, T("Level-Rennen"), "GameFontNormalLarge")
         raceTitle:SetPoint("TOPLEFT", panel, "TOPRIGHT", -246, -4)
         local race = UI.List(panel, {
             columns = {
                 { key = "pos", title = "#", width = 26, align = "CENTER", sort = false },
-                { key = "name", title = "Spieler", width = 130, sort = false },
-                { key = "level", title = "Level", width = 66, sort = false },
+                { key = "name", title = T("Spieler"), width = 130, sort = false },
+                { key = "level", title = T("Level"), width = 66, sort = false },
             },
             render = function(row, entry)
                 local medal = ({ "ffd700", "c0c0c0", "cd7f32" })[entry.pos]

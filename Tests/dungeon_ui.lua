@@ -68,15 +68,24 @@ function B:Create(dungeons,role,lo,hi,style,voice,note) self.own=listing(OH.play
 function B:Close() self.own.closed=true; self.pending={}; OH:Fire('DUNGEON_UPDATED') end
 function B:Apply(owner,role) self.applications[owner]={id=self.listings[owner].id,status='Angefragt',at=now,role=role}; OH:Fire('DUNGEON_UPDATED'); return true end
 function B:Withdraw(owner) self.applications[owner]=nil; OH:Fire('DUNGEON_UPDATED') end
+-- Optional locale run exercises the same UI callbacks under a real translation table.
+local locale=arg and arg[1]
+if locale then
+ OH.settings={language=locale}
+ assert(loadfile('Core/Localization.lua'))('Ordenshalle',OH)
+ for _,entry in ipairs(OH.LanguageChoices) do if entry[1]~='auto' then assert(loadfile('Localization/'..entry[1]..'.lua'))('Ordenshalle',OH) end end
+ OH.InitLanguage()
+end
+local T=OH.T or function(k) return k end
 assert(loadfile('UI/DungeonBrowser.lua'))('Ordenshalle',OH)
 eq(UI.def.name,'dungeons','tab registered'); eq(UI.def.visible(),true,'guild tab visible')
-eq(UI:DungeonTabLabel(),'Dungeonbrowser (0)','empty count')
+eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (0)','empty count')
 local panel=widget(UIParent); panel:Hide(); UI.panel=panel; UI.def.build(panel); panel:Show(); UI.def.refresh(panel)
-local function get(text) for _,b in ipairs(buttons) do if b.text==text and b:IsVisible() then return b end end error('visible button missing: '..text) end
+local function get(text) text=text:sub(1,2)=='* ' and ('* '..T(text:sub(3))) or T(text); for _,b in ipairs(buttons) do if b.text==text and b:IsVisible() then return b end end error('visible button missing: '..text) end
 local function click(text) local b=get(text); assert(b.enabled,'disabled '..text); b.cb(b) end
 local content=get('Herauslösen').parent; eq(content.parent,panel,'initially docked')
 B.listings['Leader-Realm']=listing('Leader-Realm','leader'); B.listings['Other-Realm']=listing('Other-Realm','other'); OH:Fire('DUNGEON_UPDATED')
-eq(#lists[2].items,2,'browse lists two groups'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (2)','tab count')
+eq(#lists[2].items,2,'browse lists two groups'); eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (2)','tab count')
 click('Meine Gruppe'); eq(#lists[2].items,0,'my group excludes strangers')
 click('Gruppen finden'); lists[2].opts.onClick(lists[2].items[1],'LeftButton'); eq(lists[2].selected,'Leader-Realm','selection'); lists[2].opts.onClick(lists[2].items[1],'RightButton'); eq(UI.profile,'Leader-Realm','right click profile')
 click('Heiler'); click('Bewerben'); click('Meine Gruppe'); eq(#lists[2].items,1,'my group includes application'); eq(lists[2].selected,'Leader-Realm','application selection')
@@ -84,11 +93,11 @@ click('Zurückziehen'); eq(#lists[2].items,0,'withdraw removes application')
 click('Gruppe erstellen'); edits[1]:SetText('Custom'); edits[4]:SetText('Draft'); click('Herauslösen'); eq(content.parent,OrdenshalleDungeonBrowser,'same content moved'); eq(edits[4]:GetText(),'Draft','draft preserved'); eq(#lists,3,'no duplicate lists'); eq(OrdenshalleDungeonBrowser:IsShown(),true,'floating shown')
 panel:Hide(); eq(content:IsVisible(),true,'floating independent of main'); click('Integrieren'); eq(content.parent,panel,'redocked'); eq(panel:IsShown(),true,'main opened'); eq(edits[1]:GetText(),'Custom','custom destination preserved')
 click('* Heiler'); click('Gruppe ausschreiben'); eq(lists[2].selected,OH.playerName,'publish selects own group'); eq(#lists[2].items,1,'my group excludes unrelated'); eq(B.own.note,'Draft','published draft')
-B.pending['Applicant-Realm']={role='D',at=now}; OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'new applicant alert'); OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'no repeat alert'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (3) !','pending indicator'); eq(#lists[3].items,2,'applicant visible')
+B.pending['Applicant-Realm']={role='D',at=now}; OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'new applicant alert'); OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'no repeat alert'); eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (3) !','pending indicator'); eq(#lists[3].items,2,'applicant visible')
 local applicant=lists[3].items[1]; if applicant.name~='Applicant-Realm' then applicant=lists[3].items[2] end
 lists[3].opts.onClick(applicant,'RightButton'); eq(UI.profile,'Applicant-Realm','applicant profile'); eq(get('Annehmen').enabled,true,'accept enabled')
 click('Herauslösen'); OrdenshalleDungeonBrowser:Hide(); eq(content.parent,panel,'close floating redocks'); eq(OrdenshalleDungeonBrowser:IsShown(),false,'floating closed')
 click('Herauslösen'); UI.OpenDungeonBrowser(); eq(UI.opened,'dungeons','open dispatch'); eq(content.parent,panel,'slash-style open redocks'); eq(#lists[2].items,3,'browse restored')
-now=now+181; OH:Fire('DUNGEON_UPDATED'); eq(UI:DungeonTabLabel(),'Dungeonbrowser (0) !','expired listings excluded'); eq(#lists[2].items,0,'expired rows removed'); eq(get('Bewerben').enabled,false,'stale selection disabled')
+now=now+181; OH:Fire('DUNGEON_UPDATED'); eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (0) !','expired listings excluded'); eq(#lists[2].items,0,'expired rows removed'); eq(get('Bewerben').enabled,false,'stale selection disabled')
 OH.guild=nil; OH:Fire('GUILD_LEFT'); eq(UI.def.visible(),false,'hidden outside guild'); eq(edits[1]:GetText(),'','custom cleared on guild leave'); eq(edits[4]:GetText(),'','note cleared on guild leave')
 print('PASS: '..count..' dungeon UI assertions')

@@ -1,5 +1,6 @@
 -- Ordenshalle: "Mitglieder" tab – the classic roster, much richer.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -40,14 +41,14 @@ UI:RegisterTab({
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
 
-        local offline = UI.Check(panel, "Offline zeigen", function() return viewSettings().offline end,
+        local offline = UI.Check(panel, T("Offline zeigen"), function() return viewSettings().offline end,
             function(value) viewSettings().offline = value panel.refresh() end)
         offline:SetPoint("LEFT", search, "RIGHT", 10, 0)
-        local mains = UI.Check(panel, "Nur Mains", function() return viewSettings().mainsOnly end,
+        local mains = UI.Check(panel, T("Nur Mains"), function() return viewSettings().mainsOnly end,
             function(value) viewSettings().mainsOnly = value panel.refresh() end,
             "Twinks ausblenden, jeder Spieler erscheint nur einmal.")
         mains:SetPoint("LEFT", offline, "RIGHT", 80, 0)
-        local nearMe = UI.Check(panel, "Levelbereich", function() return viewSettings().nearMe end,
+        local nearMe = UI.Check(panel, T("Levelbereich"), function() return viewSettings().nearMe end,
             function(value) viewSettings().nearMe = value panel.refresh() end,
             "Nur Gildies, die höchstens 5 Level von dir entfernt sind.")
         nearMe:SetPoint("LEFT", mains, "RIGHT", 62, 0)
@@ -58,29 +59,29 @@ UI:RegisterTab({
 
         local S=OH.Specialization
         local specButton
-        local classButton=UI.Button(panel,"Alle Klassen",145,function(owner)
-            UI.ChoiceMenu(owner,"Klasse",S:ClassChoices(),function() return classFilter end,function(v)
-                classFilter=v specFilter="*" specButton:SetText("Alle Skillungen")
-                owner:SetText(v=="*" and "Alle Klassen" or S:ClassLabel(v)) panel.refresh()
+        local classButton=UI.Button(panel,T("Alle Klassen"),145,function(owner)
+            UI.ChoiceMenu(owner,T("Klasse"),S:ClassChoices(),function() return classFilter end,function(v)
+                classFilter=v specFilter="*" specButton:SetText(T("Alle Skillungen"))
+                owner:SetText(v=="*" and T("Alle Klassen") or S:ClassLabel(v)) panel.refresh()
             end)
         end)
         classButton:SetPoint("TOPLEFT",8,-28)
-        local roleButton=UI.Button(panel,"Alle Rollen",145,function(owner)
-            local choices={{label="Alle Rollen",value="*"}}
-            for _,r in ipairs(S.ROLE_ORDER) do choices[#choices+1]={label=S.ROLE_LABELS[r],value=r} end
-            UI.ChoiceMenu(owner,"Rolle",choices,function() return roleFilter end,function(v)
-                roleFilter=v owner:SetText(v=="*" and "Alle Rollen" or S.ROLE_LABELS[v]) panel.refresh()
+        local roleButton=UI.Button(panel,T("Alle Rollen"),145,function(owner)
+            local choices={{label=T("Alle Rollen"),value="*"}}
+            for _,r in ipairs(S.ROLE_ORDER) do choices[#choices+1]={label=T(S.ROLE_LABELS[r]),value=r} end
+            UI.ChoiceMenu(owner,T("Rolle"),choices,function() return roleFilter end,function(v)
+                roleFilter=v owner:SetText(v=="*" and T("Alle Rollen") or T(S.ROLE_LABELS[v])) panel.refresh()
             end)
         end)
         roleButton:SetPoint("LEFT",classButton,"RIGHT",5,0)
-        specButton=UI.Button(panel,"Alle Skillungen",160,function(owner)
-            local choices={{label="Alle Skillungen",value="*"},{label="Unbekannt",value="?"},{label="Hybrid",value="hybrid"}}
+        specButton=UI.Button(panel,T("Alle Skillungen"),160,function(owner)
+            local choices={{label=T("Alle Skillungen"),value="*"},{label=T("Unbekannt"),value="?"},{label=T("Hybrid"),value="hybrid"}}
             if classFilter~="*" and classFilter~="?" then
                 for i=1,3 do choices[#choices+1]={label=S:SpecLabel(classFilter,i),value=tostring(i)} end
             else
-                for _,c in ipairs(S.CLASSES) do for i=1,3 do choices[#choices+1]={label=c[2]..": "..c[3][i],value=c[1]..":"..i} end end
+                for _,c in ipairs(S.CLASSES) do for i=1,3 do choices[#choices+1]={label=S:ClassLabel(c[1])..": "..S:SpecLabel(c[1],i),value=c[1]..":"..i} end end
             end
-            UI.ChoiceMenu(owner,"Skillung",choices,function() return specFilter end,function(v)
+            UI.ChoiceMenu(owner,T("Skillung"),choices,function() return specFilter end,function(v)
                 specFilter=v
                 for _,c in ipairs(choices) do if c.value==v then owner:SetText(c.label) break end end
                 panel.refresh()
@@ -92,23 +93,23 @@ UI:RegisterTab({
             sortKey = "rank",
             identity = function(member) return member.name end,
             columns = {
-                { key = "name", title = "Name", width = 156, sort = function(a, b) return a.name < b.name end },
+                { key = "name", title = T("Name"), width = 156, sort = function(a, b) return a.name < b.name end },
                 { key = "level", title = "Lvl", width = 34, align = "CENTER", sort = function(a, b)
                     if a.level ~= b.level then return a.level < b.level end
                     return a.name < b.name end },
-                { key = "zone", title = "Zone / Zuletzt", width = 94, sort = function(a, b)
+                { key = "zone", title = T("Zone / Zuletzt"), width = 94, sort = function(a, b)
                     if a.online ~= b.online then return a.online end
                     if a.online then return (a.zone or "") < (b.zone or "") end
                     return (a.lastSeen or 0) > (b.lastSeen or 0) end },
-                { key = "rank", title = "Rang", width = 72, sort = function(a, b)
+                { key = "rank", title = T("Rang"), width = 72, sort = function(a, b)
                     if a.rankOrder ~= b.rankOrder then return (a.rankOrder or 99) < (b.rankOrder or 99) end
                     return a.name < b.name end },
-                { key = "profs", title = "Berufe", width = 76, sort = function(a, b)
+                { key = "profs", title = T("Berufe"), width = 76, sort = function(a, b)
                     local pa, pb = OH.Professions:Of(a.name), OH.Professions:Of(b.name)
                     return (pa[1] and pa[1].rank or 0) < (pb[1] and pb[1].rank or 0) end },
-                { key = "spec", title = "Skillung", width = 95, sort = function(a,b) return S:Of(a.name).label < S:Of(b.name).label end },
-                { key = "role", title = "Rolle", width = 90, sort = function(a,b) return S:Of(a.name).role < S:Of(b.name).role end },
-                { key = "comment", title = "Kommentar", width = 78, sort = function(a, b)
+                { key = "spec", title = T("Skillung"), width = 95, sort = function(a,b) return S:Of(a.name).label < S:Of(b.name).label end },
+                { key = "role", title = T("Rolle"), width = 90, sort = function(a,b) return S:Of(a.name).role < S:Of(b.name).role end },
+                { key = "comment", title = T("Kommentar"), width = 78, sort = function(a, b)
                     return (OH.Profile:Comment(a.name) or "~") < (OH.Profile:Comment(b.name) or "~") end },
             },
             render = function(row, member)
@@ -123,7 +124,7 @@ UI:RegisterTab({
                 row.cells.name:SetText(name)
                 local spec=S:Of(member.name)
                 row.cells.spec:SetText(spec.label)
-                row.cells.role:SetText(S.ROLE_LABELS[spec.role])
+                row.cells.role:SetText(T(S.ROLE_LABELS[spec.role]))
                 row.cells.level:SetText(member.online and member.level or Util.Colored(member.level, Util.GREY))
                 if member.online then
                     local state = member.away and Util.Colored("AFK ", "ffd100") or member.busy and Util.Colored("DND ", "ff5050") or ""
@@ -160,7 +161,7 @@ UI:RegisterTab({
         end
 
         panel.refresh = function()
-            if not OH.guild then list:SetItems({}) card:SetMember(nil) panel.count:SetText("0 angezeigt") return end
+            if not OH.guild then list:SetItems({}) card:SetMember(nil) panel.count:SetText(T("0 angezeigt")) return end
             local view = viewSettings()
             local myLevel = UnitLevel("player")
             local items = {}

@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: |cffffd100Ordenshalle|r
-## Notes: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
+## Notes: Guild management, character statistics, dungeon finder and automatic synchronization.
 ## Notes-deDE: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
 ## Author: NvrKill
-## Version: 1.0.1
+## Version: 1.1.0
 ## SavedVariables: OrdenshalleDB
 ## SavedVariablesPerCharacter: OrdenshalleCharDB
 ## IconTexture: Interface\AddOns\Ordenshalle\Media\Emblems\ewiges-wappen.tga
@@ -13,6 +13,23 @@
 ## Category: Gilde
 
 Core\Init.lua
+Core\Localization.lua
+Localization\enUS.lua
+Localization\frFR.lua
+Localization\esES.lua
+Localization\ptBR.lua
+Localization\itIT.lua
+Localization\ruRU.lua
+Localization\zhCN.lua
+Localization\zhTW.lua
+Localization\koKR.lua
+Localization\jaJP.lua
+Localization\plPL.lua
+Localization\ukUA.lua
+Localization\trTR.lua
+Localization\deDE.lua
+Localization\enGB.lua
+Localization\esMX.lua
 Core\Util.lua
 Core\Serialize.lua
 Core\Comm.lua

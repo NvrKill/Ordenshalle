@@ -1,6 +1,7 @@
 -- Ordenshalle: "Gildenbank" tab – browse the last bank snapshot from anywhere
 -- and keep a wish list.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -23,14 +24,14 @@ local function wishMenu(owner, itemID)
     if not MenuUtil then return end
     local current = OH.Bank:MyWishes()[itemID]
     MenuUtil.CreateContextMenu(owner, function(_, root)
-        root:CreateTitle("Auf die Wunschliste")
+        root:CreateTitle(T("Auf die Wunschliste"))
         for _, amount in ipairs({ 1, 5, 10, 20, 50 }) do
             root:CreateRadio(amount .. "×", function() return current == amount end,
                 function() OH.Bank:SetWish(itemID, amount) end)
         end
         if current then
             root:CreateDivider()
-            root:CreateButton("Wunsch löschen", function() OH.Bank:SetWish(itemID, nil) end)
+            root:CreateButton(T("Wunsch löschen"), function() OH.Bank:SetWish(itemID, nil) end)
         end
     end)
 end
@@ -47,14 +48,14 @@ UI:RegisterTab({
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
 
-        local tabButton = UI.Button(panel, "Alle Fächer", 130, function(self)
+        local tabButton = UI.Button(panel, T("Alle Fächer"), 130, function(self)
             local snapshot = OH.Bank:Snapshot()
-            local choices = { { label = "Alle Fächer", value = 0 } }
+            local choices = { { label = T("Alle Fächer"), value = 0 } }
             for index, tab in pairs(snapshot and snapshot.tabs or {}) do
                 choices[#choices + 1] = { label = tab.n or ("Fach " .. index), value = index }
             end
             table.sort(choices, function(a, b) return a.value < b.value end)
-            UI.ChoiceMenu(self, "Fach", choices, function() return tabFilter or 0 end, function(value)
+            UI.ChoiceMenu(self, T("Fach"), choices, function() return tabFilter or 0 end, function(value)
                 tabFilter = value ~= 0 and value or nil
                 self:SetText(value == 0 and "Alle Fächer" or (snapshot.tabs[value].n or ("Fach " .. value)))
                 panel.refresh()
@@ -69,9 +70,9 @@ UI:RegisterTab({
         local items = UI.List(panel, {
             sortKey = "name",
             columns = {
-                { key = "name", title = "Gegenstand", width = 300, sort = function(a, b) return (a.name or "") < (b.name or "") end },
-                { key = "count", title = "Anzahl", width = 60, align = "CENTER", sort = function(a, b) return a.count < b.count end },
-                { key = "tabs", title = "Fach", width = 150, sort = false },
+                { key = "name", title = T("Gegenstand"), width = 300, sort = function(a, b) return (a.name or "") < (b.name or "") end },
+                { key = "count", title = T("Anzahl"), width = 60, align = "CENTER", sort = function(a, b) return a.count < b.count end },
+                { key = "tabs", title = T("Fach"), width = 150, sort = false },
             },
             render = function(row, entry)
                 local wish = OH.Bank:MyWishes()[entry.itemID]
@@ -89,19 +90,19 @@ UI:RegisterTab({
             onEnter = function(entry, row)
                 GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
                 GameTooltip:SetItemByID(entry.itemID)
-                GameTooltip:AddLine("Rechtsklick: auf die Wunschliste", 0.6, 0.6, 0.6)
+                GameTooltip:AddLine(T("Rechtsklick: auf die Wunschliste"), 0.6, 0.6, 0.6)
                 GameTooltip:Show()
             end,
         })
         items:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -28)
         items:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -256, 24)
 
-        local wishTitle = UI.Label(panel, "Wunschliste der Gilde", "GameFontNormal")
+        local wishTitle = UI.Label(panel, T("Wunschliste der Gilde"), "GameFontNormal")
         wishTitle:SetPoint("TOPLEFT", panel, "TOPRIGHT", -248, -6)
         local wishes = UI.List(panel, {
             columns = {
-                { key = "item", title = "Wunsch", width = 150, sort = false },
-                { key = "who", title = "Wer", width = 84, sort = false },
+                { key = "item", title = T("Wunsch"), width = 150, sort = false },
+                { key = "who", title = T("Wer"), width = 84, sort = false },
             },
             render = function(row, entry)
                 local have = OH.Bank:Count(entry.itemID)
@@ -133,7 +134,7 @@ UI:RegisterTab({
                 panel.status:SetText(string.format("Lokales Gold: %s · Stand %s von %s",
                     snapshot.money~=nil and money(snapshot.money) or "nicht erfasst", Util.Ago(newest), Util.ShortName(snapshot.by or "?")))
             else
-                panel.status:SetText("Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.")
+                panel.status:SetText(T("Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt."))
             end
         end
         OH:Listen("BANK_WISHES_UPDATED", function() if panel:IsVisible() then panel.refresh() end end)

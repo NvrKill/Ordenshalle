@@ -1,5 +1,6 @@
 -- Ordenshalle: the profile card shown next to the member and player lists.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -119,22 +120,22 @@ function UI.MemberCard(parent, onSelect)
     card.stack.scroll:SetPoint("BOTTOMRIGHT", card, "BOTTOMRIGHT", -28, 64)
 
     local function selected() return card.memberName end
-    card.whisper = UI.Button(card, "Flüstern", 80, function()
+    card.whisper = UI.Button(card, T("Flüstern"), 80, function()
         if selected() and ChatFrameUtil and ChatFrameUtil.SendTell then ChatFrameUtil.SendTell(Util.ShortName(selected())) end
     end)
     card.whisper:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 8, 34)
-    card.invite = UI.Button(card, "Einladen", 80, function()
+    card.invite = UI.Button(card, T("Einladen"), 80, function()
         if selected() then C_PartyInfo.InviteUnit(Util.ShortName(selected())) end
     end)
     card.invite:SetPoint("LEFT", card.whisper, "RIGHT", 4, 0)
-    card.edit = UI.Button(card, "Mein Profil bearbeiten", 90, function() OH.ProfileEditor:Open() end)
+    card.edit = UI.Button(card, T("Mein Profil bearbeiten"), 90, function() OH.ProfileEditor:Open() end)
     card.edit:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 8, 34)
 
-    card.officer = UI.Button(card, "Offizier …", 120, function(self)
+    card.officer = UI.Button(card, T("Offizier …"), 120, function(self)
         if selected() then UI.OfficerMenu(self, selected()) end
     end)
     card.officer:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 8, 8)
-    card.onote = UI.Button(card, "Offiziersnotiz", 120, function()
+    card.onote = UI.Button(card, T("Offiziersnotiz"), 120, function()
         if selected() then UI.EditOfficerNote(selected()) end
     end)
     card.onote:SetPoint("LEFT", card.officer, "RIGHT", 4, 0)
@@ -200,7 +201,7 @@ function UI.RenderMemberCard(card, name)
     if not member then
         card.icon:SetTexture(UI:EmblemTexture())
         card.name:SetText(OH.Guild.name or "Ordenshalle")
-        card.sub:SetText("Wähle links jemanden aus.")
+        card.sub:SetText(T("Wähle links jemanden aus."))
         stack:Finish()
         return
     end
@@ -247,7 +248,7 @@ function UI.RenderMemberCard(card, name)
     local spec=OH.Specialization:Of(name)
     stack:Section("Skillung & Rolle")
     stack:Line(spec.label..(spec.manual and " (manuell)" or ""))
-    stack:Line(OH.Specialization.ROLE_LABELS[spec.role]..(spec.override and " (Rollenangabe)" or ""))
+    stack:Line(T(OH.Specialization.ROLE_LABELS[spec.role])..(spec.override and " (Rollenangabe)" or ""))
     if spec.points then
         for i=1,3 do stack:Line(OH.Specialization:SpecLabel(spec.class,i)..": "..spec.points[i]) end
         stack:Line("Aktive Skillung: "..tostring(spec.active or "?"))
@@ -308,15 +309,15 @@ function UI.OfficerMenu(owner, name)
     MenuUtil.CreateContextMenu(owner, function(_, root)
         root:CreateTitle(Util.ShortName(name))
         if OH.Permissions:Me("ranks") then
-        local rankMenu = root:CreateButton("Rang setzen")
+        local rankMenu = root:CreateButton(T("Rang setzen"))
         for order = 1, OH.Guild:NumRanks() do
             local label = OH.Guild:RankName(order) .. (order == member.rankOrder and " (aktuell)" or "")
             rankMenu:CreateButton(label, function() OH.Ranks:SetRank(name, order) end)
         end
         end
-        if OH.Permissions:Me("links") then root:CreateButton("Main / Twink zuordnen …", function() UI.OpenOfficerMainPicker(name) end) end
+        if OH.Permissions:Me("links") then root:CreateButton(T("Main / Twink zuordnen …"), function() UI.OpenOfficerMainPicker(name) end) end
         root:CreateDivider()
-        if OH.Permissions:Me("ranks") then root:CreateButton("|cffff5050Aus der Gilde entfernen|r", function() OH.Ranks:Remove(name) end) end
+        if OH.Permissions:Me("ranks") then root:CreateButton(T("|cffff5050Aus der Gilde entfernen|r"), function() OH.Ranks:Remove(name) end) end
     end)
 end
 

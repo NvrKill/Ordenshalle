@@ -1,5 +1,6 @@
 -- Ordenshalle: "Spieler" tab – one row per human, twinks folded underneath.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -16,12 +17,12 @@ UI:RegisterTab({
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
 
-        local expandAll = UI.Button(panel, "Alle aufklappen", 110, function()
+        local expandAll = UI.Button(panel, T("Alle aufklappen"), 110, function()
             for _, group in ipairs(OH.Players:All()) do expanded[group.main] = true end
             panel.refresh()
         end)
         expandAll:SetPoint("LEFT", search, "RIGHT", 10, 0)
-        local collapseAll = UI.Button(panel, "Alle zuklappen", 110, function()
+        local collapseAll = UI.Button(panel, T("Alle zuklappen"), 110, function()
             wipe(expanded)
             panel.refresh()
         end)
@@ -34,11 +35,11 @@ UI:RegisterTab({
         local list = UI.List(panel, {
             identity = function(item) return item.name end,
             columns = {
-                { key = "name", title = "Spieler", width = 170, sort = false },
+                { key = "name", title = T("Spieler"), width = 170, sort = false },
                 { key = "chars", title = "Chars", width = 44, align = "CENTER", sort = false },
                 { key = "level", title = "Lvl", width = 36, align = "CENTER", sort = false },
-                { key = "online", title = "Gerade auf / Zuletzt", width = 140, sort = false },
-                { key = "comment", title = "Kommentar", width = 176, sort = false },
+                { key = "online", title = T("Gerade auf / Zuletzt"), width = 140, sort = false },
+                { key = "comment", title = T("Kommentar"), width = 176, sort = false },
             },
             render = function(row, item)
                 local member = OH.Roster:Get(item.name)

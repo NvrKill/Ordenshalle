@@ -109,13 +109,14 @@ end
 -- Saved variables
 ---------------------------------------------------------------------------
 local DEFAULT_SETTINGS = {
+    language = "auto",
     minimap = { show = true, angle = 200 },
     chat = {
         classColors = true, raceIcons = true, rankBadges = true, mainNames = true,
         levels = false, mentions = true, mentionSound = true, missed = true, log = false, shareHistory = false,
     },
     herald = { login = true, logout = false, ding = true, sound = true, groups = true },
-    map = { share = true, world = true, minimap = true },
+    map = { share = false, world = true, minimap = true },
     tooltip = { unit = true, item = true },
     privacy = { profile = true, contact = false },
 }
@@ -166,6 +167,8 @@ function OH:InitDB()
     applyDefaults(db.settings, DEFAULT_SETTINGS)
     self.db = db
     self.settings = db.settings
+    if OH.InitLanguage then OH.InitLanguage() end
+    if OH.T then BINDING_NAME_GILDENHALLE_TOGGLE = OH.T("Ordenshalle öffnen/schließen") end
     OH.Maintenance:Migrate(db)
 
     if type(OrdenshalleCharDB) ~= "table" then

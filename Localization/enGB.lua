@@ -1,0 +1,3 @@
+local _, OH = ...
+OH.Locales["enGB"] = {
+}

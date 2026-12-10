@@ -1,5 +1,6 @@
 -- One guild dungeon browser view, docked by default; optionally reparented to a movable window.
 local _, OH=...
+local T = OH.T or function(key) return key end
 local UI,U,B=OH.UI,OH.Util,OH.DungeonBrowser
 local frame,create,find,catalog,groups,people,details,summary,ownStatus,applyButton,withdrawButton,acceptButton,declineButton
 local selected,selectedOwner,selectedPerson,role,style,voice = {},nil,nil,nil,2,1
@@ -19,7 +20,7 @@ function UI:DungeonTabLabel()
  local n=0
  for _,r in pairs(B.listings or {}) do if live(r) then n=n+1 end end
  local pending=U.Count(B.pending or {})
- return "Dungeonbrowser ("..n..")"..(pending>0 and " !" or "")
+ return T("Dungeonbrowser").." ("..n..")"..(pending>0 and " !" or "")
 end
 local function label(parent,text,x,y,font)
  local l=UI.Label(parent,text,font); l:SetPoint('TOPLEFT',x,y); return l
@@ -28,22 +29,31 @@ local function button(parent,text,w,x,y,fn)
  local b=UI.Button(parent,text,w,fn); b:SetPoint('TOPLEFT',x,y); return b
 end
 local function choices(parent,values,x,y,width,prefix,get,set)
- local function update(b) b:SetText(prefix..': '..values[get()]) end
+ local function update(b) b:SetText(T(prefix)..': '..T(values[get()])) end
  local b=button(parent,'',width,x,y,function(owner)
-  local opts={}; for i,v in ipairs(values) do opts[#opts+1]={label=v,value=i} end
+  local opts={}; for i,v in ipairs(values) do opts[#opts+1]={label=T(v),value=i} end
   UI.ChoiceMenu(owner,prefix,opts,get,function(i) set(i); update(owner) end)
  end); update(b); return b
 end
-local function roleLabel(r) for _,v in ipairs(B.roles) do if v.key==r then return v.label end end return '–' end
+local function roleLabel(r) for _,v in ipairs(B.roles) do if v.key==r then return T(v.label) end end return '–' end
 local function roleControls(parent,x,y)
  for i,v in ipairs(B.roles) do
   local r=v.key
-  local b=button(parent,v.label,110,x+(i-1)*118,y,function() role=r; refresh() end)
+  local b=button(parent,T(v.label),110,x+(i-1)*118,y,function() role=r; refresh() end)
   local icon=b:CreateTexture(nil,'ARTWORK'); icon:SetSize(22,22); icon:SetPoint('CENTER',b,'CENTER',-38,0)
   local atlas=({T='roleicon-tiny-tank',H='roleicon-tiny-healer',D='roleicon-tiny-dps'})[r]
   if icon.SetAtlas then pcall(icon.SetAtlas,icon,atlas) end
   roleButtons[#roleButtons+1]={b=b,r=r,label=v.label}
  end
+end
+-- The legacy wire format stores the original catalog name. Render only exact known catalog entries.
+local function dungeonNames(list)
+ local out={}
+ for i,name in ipairs(list or {}) do
+  out[i]=name
+  for _,d in ipairs(B.catalog) do if d[1]==name then out[i]=T(name); break end end
+ end
+ return table.concat(out,', ')
 end
 local function catalogRefresh()
  local rows={}; local lvl=UnitLevel('player') or 1
@@ -69,10 +79,10 @@ end
 refresh=function()
  if not frame or not frame:IsVisible() then return end
  if not OH.guild then return end
- for _,v in ipairs(roleButtons) do v.b:SetText((role==v.r and '* ' or '')..v.label) end
+ for _,v in ipairs(roleButtons) do v.b:SetText((role==v.r and '* ' or '')..T(v.label)) end
  catalogRefresh()
  local own=B.own; local active=OH.guild and own and not own.closed
- ownStatus:SetText(active and ('Aktive Suche: '..table.concat(own.dungeons,', ')) or 'Keine eigene aktive Suche.')
+ ownStatus:SetText(active and (T('Aktive Suche: ')..dungeonNames(own.dungeons)) or T('Keine eigene aktive Suche.'))
  create.publish:SetEnabled(OH.guild~=nil and not active and role~=nil)
  create.close:SetEnabled(active and true or false)
  local rows={}; local lvl=UnitLevel('player') or 1
@@ -87,10 +97,10 @@ refresh=function()
  local p={}; local mine=r and selectedOwner==OH.playerName
  if r then
   local c=B.Counts(r); local a=B.applications[selectedOwner]
-  details:SetText(table.concat(r.dungeons,', ')..'\nSpielstil: '..B.styles[r.style]..' · Voice: '..B.voices[r.voice]..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or 'Keine weiteren Details.')..'\nTank '..c.T..'/1 · Heiler '..c.H..'/1 · Schaden '..c.D..'/3'..(a and (' · '..a.status) or ''))
+  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · Voice: '..T(B.voices[r.voice])..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..(a and (' · '..T(a.status)) or ''))
   for n,rr in pairs(r.members) do p[#p+1]={name=n,role=rr,state=n==selectedOwner and 'Leitung' or 'Angenommen'} end
   if mine then for n,v in pairs(B.pending) do p[#p+1]={name=n,role=v.role,state='Bewerbung'} end end
- else details:SetText('Wähle eine Gruppe aus der Liste aus.') end
+ else details:SetText(T('Wähle eine Gruppe aus der Liste aus.')) end
  table.sort(p,function(a,b) if a.state~=b.state then return a.state<b.state end return a.name<b.name end)
  local personVisible=false; for _,entry in ipairs(p) do if entry.name==selectedPerson then personVisible=true end end
  if not personVisible then selectedPerson=nil end
@@ -102,7 +112,7 @@ refresh=function()
  local pending=mine and selectedPerson and B.pending[selectedPerson]
  acceptButton:SetEnabled(pending and true or false)
  declineButton:SetEnabled(mine and selectedPerson~=nil and (pending~=nil and pending~=false or (r.members[selectedPerson]~=nil and selectedPerson~=OH.playerName)) and true or false)
- summary:SetText(#rows..(page=='mine' and ' eigene / beworbene Gruppen' or ' sichtbare Gruppenausschreibungen')..' · '..U.Count(B.pending or {})..' offene Bewerbungen · nur Gilde')
+ summary:SetText(#rows..T(page=='mine' and ' eigene / beworbene Gruppen' or ' sichtbare Gruppenausschreibungen')..' · '..U.Count(B.pending or {})..T(' offene Bewerbungen · nur Gilde'))
  find.allCheck:SetShown(page~='mine')
  find.endButton:SetEnabled(active and true or false)
  find.profileButton:SetEnabled(selectedPerson~=nil or selectedOwner~=nil)
@@ -110,60 +120,60 @@ end
 local function build(panel)
  host=panel
  placeholder=CreateFrame('Frame',nil,panel); placeholder:SetAllPoints(panel)
- local placeholderText=UI.Label(placeholder,'Der Dungeonbrowser ist in einem separaten Fenster geöffnet.','GameFontNormal'); placeholderText:SetPoint('CENTER',0,24)
- local attach=UI.Button(placeholder,'Wieder integrieren',180,function() dock(true) end); attach:SetPoint('CENTER',0,-8)
+ local placeholderText=UI.Label(placeholder,T('Der Dungeonbrowser ist in einem separaten Fenster geöffnet.'),'GameFontNormal'); placeholderText:SetPoint('CENTER',0,24)
+ local attach=UI.Button(placeholder,T('Wieder integrieren'),180,function() dock(true) end); attach:SetPoint('CENTER',0,-8)
  placeholder:Hide()
  frame=CreateFrame('Frame',nil,panel); frame:SetAllPoints(panel)
  local parent=frame
- navigation.find=button(parent,'Gruppen finden',130,12,-10,function() showPage('find') end)
- navigation.create=button(parent,'Gruppe erstellen',130,150,-10,function() showPage('create') end)
- navigation.mine=button(parent,'Meine Gruppe',130,288,-10,function() showPage('mine') end)
- button(parent,'Aktualisieren',105,426,-10,function() B:Query(); refresh() end)
- detachButton=UI.Button(parent,'Herauslösen',130,function() if floating and frame:GetParent()~=host then dock(true) else undock() end end)
+ navigation.find=button(parent,T('Gruppen finden'),130,12,-10,function() showPage('find') end)
+ navigation.create=button(parent,T('Gruppe erstellen'),130,150,-10,function() showPage('create') end)
+ navigation.mine=button(parent,T('Meine Gruppe'),130,288,-10,function() showPage('mine') end)
+ button(parent,T('Aktualisieren'),105,426,-10,function() B:Query(); refresh() end)
+ detachButton=UI.Button(parent,T('Herauslösen'),130,function() if floating and frame:GetParent()~=host then dock(true) else undock() end end)
  detachButton:SetPoint('TOPRIGHT',-12,-10)
  create=CreateFrame('Frame',nil,parent); create:SetPoint('TOPLEFT',0,-42); create:SetPoint('BOTTOMRIGHT',0,0)
  find=CreateFrame('Frame',nil,parent); find:SetAllPoints(create)
- label(create,'Deine Rolle',12,-5,'GameFontNormal'); roleControls(create,12,-24)
+ label(create,T('Deine Rolle'),12,-5,'GameFontNormal'); roleControls(create,12,-24)
  choices(create,B.styles,380,-24,160,'Spielstil',function() return style end,function(v) style=v end)
- local all=UI.Check(create,'Alle Stufen anzeigen',function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
- label(create,'Dungeons auswählen (Mehrfachauswahl)',12,-58,'GameFontNormal')
- catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[1] end,columns={{key='check',title='Auswahl',width=76,sort=false},{key='name',title='Dungeon',width=475,sort=false},{key='level',title='Stufen (ca.)',width=114,sort=false}},render=function(row,d)
-  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(d[1]); row.cells.level:SetText(d[2]..' – '..d[3])
+ local all=UI.Check(create,T('Alle Stufen anzeigen'),function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
+ label(create,T('Dungeons auswählen (Mehrfachauswahl)'),12,-58,'GameFontNormal')
+ catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[1] end,columns={{key='check',title=T('Auswahl'),width=76,sort=false},{key='name',title=T('Dungeon'),width=475,sort=false},{key='level',title=T('Stufen (ca.)'),width=114,sort=false}},render=function(row,d)
+  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])); row.cells.level:SetText(d[2]..' – '..d[3])
  end,onClick=function(d) if selected[d[1]] then selected[d[1]]=nil elseif U.Count(selected)<12 then selected[d[1]]=true end; refresh() end})
  catalog:SetPoint('TOPLEFT',12,-80); catalog:SetPoint('BOTTOMRIGHT',-12,190)
- local l=UI.Label(create,'Anderes Ziel:'); l:SetPoint('BOTTOMLEFT',12,161)
+ local l=UI.Label(create,T('Anderes Ziel:')); l:SetPoint('BOTTOMLEFT',12,161)
  create.custom=UI.Edit(create,285,100); create.custom:SetPoint('LEFT',l,'RIGHT',8,0)
- local ll=UI.Label(create,'Level von / bis:'); ll:SetPoint('BOTTOMLEFT',12,130)
+ local ll=UI.Label(create,T('Level von / bis:')); ll:SetPoint('BOTTOMLEFT',12,130)
  create.lo=UI.Edit(create,48,3); create.lo:SetNumeric(true); create.lo:SetPoint('LEFT',ll,'RIGHT',12,0)
  create.hi=UI.Edit(create,48,3); create.hi:SetNumeric(true); create.hi:SetPoint('LEFT',create.lo,'RIGHT',8,0)
  local voiceButton=choices(create,B.voices,0,0,200,'Voicechat',function() return voice end,function(v) voice=v end); voiceButton:ClearAllPoints(); voiceButton:SetPoint('BOTTOMRIGHT',-18,125)
- local noteLabel=UI.Label(create,'Mehr Details über Eure Gruppe (optional):'); noteLabel:SetPoint('BOTTOMLEFT',12,105)
+ local noteLabel=UI.Label(create,T('Mehr Details über Eure Gruppe (optional):')); noteLabel:SetPoint('BOTTOMLEFT',12,105)
  local note=UI.Edit(create,690,240); note:SetPoint('BOTTOMLEFT',16,78); note:SetPoint('BOTTOMRIGHT',create,'BOTTOMRIGHT',-16,78); create.note=note
  ownStatus=UI.Label(create,''); ownStatus:SetPoint('BOTTOMLEFT',12,51); ownStatus:SetPoint('BOTTOMRIGHT',-12,51); ownStatus:SetWordWrap(false)
- create.publish=UI.Button(create,'Gruppe ausschreiben',170,function()
-  local list=getSelected(); if #list>12 then U.Print('Maximal 12 Ziele auswählen.'); return end; local ok,err=B:Create(list,role,tonumber(create.lo:GetText()),tonumber(create.hi:GetText()),style,voice,create.note:GetText()); if ok then showPage('mine'); selectedOwner=OH.playerName; refresh() else U.Print(err) end
+ create.publish=UI.Button(create,T('Gruppe ausschreiben'),170,function()
+  local list=getSelected(); if #list>12 then U.Print(T('Maximal 12 Ziele auswählen.')); return end; local ok,err=B:Create(list,role,tonumber(create.lo:GetText()),tonumber(create.hi:GetText()),style,voice,create.note:GetText()); if ok then showPage('mine'); selectedOwner=OH.playerName; refresh() else U.Print(T(err)) end
  end); create.publish:SetPoint('BOTTOMRIGHT',-12,12)
- create.close=UI.Button(create,'Suche beenden',150,function() B:Close() end); create.close:SetPoint('BOTTOMLEFT',12,12)
- label(find,'Deine Bewerbungsrolle',12,-5,'GameFontNormal'); roleControls(find,12,-24)
- local all2=UI.Check(find,'Alle Stufen anzeigen',function() return find.all end,function(v) find.all=v; refresh() end); all2:SetPoint('TOPLEFT',552,-24); find.allCheck=all2
+ create.close=UI.Button(create,T('Suche beenden'),150,function() B:Close() end); create.close:SetPoint('BOTTOMLEFT',12,12)
+ label(find,T('Deine Bewerbungsrolle'),12,-5,'GameFontNormal'); roleControls(find,12,-24)
+ local all2=UI.Check(find,T('Alle Stufen anzeigen'),function() return find.all end,function(v) find.all=v; refresh() end); all2:SetPoint('TOPLEFT',552,-24); find.allCheck=all2
  summary=label(find,'',12,-56)
- groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title='Dungeon',width=280,sort=false},{key='leader',title='Gruppenleiter',width=175,sort=false},{key='levels',title='Level',width=80,sort=false},{key='slots',title='T / H / DD',width=116,sort=false}},render=function(row,x)
-  local c=B.Counts(x.r); row.cells.dungeon:SetText(table.concat(x.r.dungeons,', ')); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.level:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3')
+ groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title=T('Dungeon'),width=280,sort=false},{key='leader',title=T('Gruppenleiter'),width=175,sort=false},{key='levels',title=T('Level'),width=80,sort=false},{key='slots',title=T('T / H / DD'),width=116,sort=false}},render=function(row,x)
+  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.level:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3')
  end,onClick=function(x,mouse) selectedOwner=x.owner; selectedPerson=nil; refresh(); if mouse=='RightButton' then UI:ShowMember(x.owner) end end})
  groups:SetPoint('TOPLEFT',12,-76); groups:SetPoint('BOTTOMRIGHT',-12,285)
  details=UI.Label(find,'','GameFontHighlightSmall'); details:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,280); details:SetPoint('TOPRIGHT',find,'BOTTOMRIGHT',-14,280); details:SetHeight(84); details:SetJustifyV('TOP'); details:SetWordWrap(true)
- people=UI.List(find,{identity=function(x) return x.name end,columns={{key='name',title='Teilnehmer / Bewerber',width=320,sort=false},{key='role',title='Rolle',width=130,sort=false},{key='state',title='Status',width=210,sort=false}},render=function(row,x)
-  row.cells.name:SetText(UI:NameText(x.name,true)); row.cells.role:SetText(roleLabel(x.role)); row.cells.state:SetText(x.state)
+ people=UI.List(find,{identity=function(x) return x.name end,columns={{key='name',title=T('Teilnehmer / Bewerber'),width=320,sort=false},{key='role',title=T('Rolle'),width=130,sort=false},{key='state',title=T('Status'),width=210,sort=false}},render=function(row,x)
+  row.cells.name:SetText(UI:NameText(x.name,true)); row.cells.role:SetText(roleLabel(x.role)); row.cells.state:SetText(T(x.state))
  end,onClick=function(x,mouse) selectedPerson=x.name; refresh(); if mouse=='RightButton' then UI:ShowMember(x.name) end end})
   people:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,192); people:SetPoint('BOTTOMRIGHT',find,'BOTTOMRIGHT',-12,58)
- applyButton=UI.Button(find,'Bewerben',125,function() if not B:Apply(selectedOwner,role) then U.Print('Bewerbung derzeit nicht möglich.') end end); applyButton:SetPoint('BOTTOMLEFT',12,30)
- withdrawButton=UI.Button(find,'Zurückziehen',125,function() B:Withdraw(selectedOwner) end); withdrawButton:SetPoint('LEFT',applyButton,'RIGHT',4,0)
- acceptButton=UI.Button(find,'Annehmen',110,function() if not B:Decide(selectedPerson,true) then U.Print('Bewerbung nicht mehr verfügbar oder Rolle voll.') end end); acceptButton:SetPoint('LEFT',withdrawButton,'RIGHT',4,0)
- declineButton=UI.Button(find,'Ablehnen / entfernen',145,function() if B.pending[selectedPerson] then B:Decide(selectedPerson,false) else B:Remove(selectedPerson) end end); declineButton:SetPoint('LEFT',acceptButton,'RIGHT',4,0)
- local whisper=UI.Button(find,'Flüstern',100,function() if selectedOwner and ChatFrameUtil and ChatFrameUtil.SendTell then ChatFrameUtil.SendTell(U.ShortName(selectedPerson or selectedOwner)) end end); whisper:SetPoint('LEFT',declineButton,'RIGHT',4,0)
- local hint=UI.Label(find,'Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.'); hint:SetPoint('BOTTOMLEFT',12,7)
- find.profileButton=UI.Button(find,'Profil',90,function() local n=selectedPerson or selectedOwner; if n then UI:ShowMember(n) end end); find.profileButton:SetPoint('LEFT',whisper,'RIGHT',4,0)
- find.endButton=UI.Button(find,'Eigene Suche beenden',155,function() B:Close() end); find.endButton:SetPoint('TOPRIGHT',-12,-53)
+ applyButton=UI.Button(find,T('Bewerben'),125,function() if not B:Apply(selectedOwner,role) then U.Print(T('Bewerbung derzeit nicht möglich.')) end end); applyButton:SetPoint('BOTTOMLEFT',12,30)
+ withdrawButton=UI.Button(find,T('Zurückziehen'),125,function() B:Withdraw(selectedOwner) end); withdrawButton:SetPoint('LEFT',applyButton,'RIGHT',4,0)
+ acceptButton=UI.Button(find,T('Annehmen'),110,function() if not B:Decide(selectedPerson,true) then U.Print(T('Bewerbung nicht mehr verfügbar oder Rolle voll.')) end end); acceptButton:SetPoint('LEFT',withdrawButton,'RIGHT',4,0)
+ declineButton=UI.Button(find,T('Ablehnen / entfernen'),145,function() if B.pending[selectedPerson] then B:Decide(selectedPerson,false) else B:Remove(selectedPerson) end end); declineButton:SetPoint('LEFT',acceptButton,'RIGHT',4,0)
+ local whisper=UI.Button(find,T('Flüstern'),100,function() if selectedOwner and ChatFrameUtil and ChatFrameUtil.SendTell then ChatFrameUtil.SendTell(U.ShortName(selectedPerson or selectedOwner)) end end); whisper:SetPoint('LEFT',declineButton,'RIGHT',4,0)
+ local hint=UI.Label(find,T('Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.')); hint:SetPoint('BOTTOMLEFT',12,7)
+ find.profileButton=UI.Button(find,T('Profil'),90,function() local n=selectedPerson or selectedOwner; if n then UI:ShowMember(n) end end); find.profileButton:SetPoint('LEFT',whisper,'RIGHT',4,0)
+ find.endButton=UI.Button(find,T('Eigene Suche beenden'),155,function() B:Close() end); find.endButton:SetPoint('TOPRIGHT',-12,-53)
  local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
  find.all=false; create:Hide(); find:Show(); navigation.find:SetEnabled(false)
  frame:HookScript('OnShow',function() resizeLists(); if page=='find' then B:Query() end; refresh() end)
@@ -202,7 +212,7 @@ dock=function(openMain)
  moving=true
  if frame:GetParent()~=host then moveTo(host) end
  if floating then floating:Hide() end
- placeholder:Hide(); detachButton:SetText('Herauslösen')
+ placeholder:Hide(); detachButton:SetText(T('Herauslösen'))
  moving=false
  if openMain and OH.guild then UI:Toggle('dungeons') end
 end
@@ -214,7 +224,7 @@ undock=function()
   floating:SetSize(850,625); floating:SetPoint('CENTER'); floating:SetFrameStrata('DIALOG'); floating:SetToplevel(true); floating:SetMovable(true); floating:EnableMouse(true); floating:SetClampedToScreen(true)
   floating:RegisterForDrag('LeftButton'); floating:SetScript('OnDragStart',floating.StartMoving); floating:SetScript('OnDragStop',floating.StopMovingOrSizing)
   if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(floating) end
-  if floating.SetTitle then floating:SetTitle('Ordenshalle – Dungeonbrowser') end
+  if floating.SetTitle then floating:SetTitle(T('Ordenshalle – Dungeonbrowser')) end
   if floating.SetResizable and (floating.SetResizeBounds or floating.SetMinResize) then
    floating:SetResizable(true)
    if floating.SetResizeBounds then floating:SetResizeBounds(800,560,1200,850)
@@ -231,7 +241,7 @@ undock=function()
   floating:Hide()
  end
  moving=true
- floating:Show(); moveTo(floating.Inset or floating); placeholder:Show(); detachButton:SetText('Integrieren'); moving=false
+ floating:Show(); moveTo(floating.Inset or floating); placeholder:Show(); detachButton:SetText(T('Integrieren')); moving=false
 end
 UI:RegisterTab({name='dungeons',label='Dungeonbrowser (0)',tabLabel=function() return UI:DungeonTabLabel() end,visible=function() return OH.guild~=nil end,build=build,refresh=function() refresh() end})
 function UI.OpenDungeonBrowser()

@@ -1,5 +1,6 @@
 -- Ordenshalle: edit your own profile card.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 local Editor = OH:NewModule("ProfileEditor")
@@ -26,7 +27,7 @@ local function create()
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(frame) end
-    if frame.SetTitle then frame:SetTitle("Mein Profil") end
+    if frame.SetTitle then frame:SetTitle(T("Mein Profil")) end
     if frame.SetPortraitTextureRaw then frame:SetPortraitTextureRaw(UI:EmblemTexture()) end
     tinsert(UISpecialFrames, "OrdenshalleProfileEditor")
 
@@ -58,25 +59,25 @@ local function create()
 
     for _, field in ipairs(OH.Profile.CHAR_FIELDS) do addField(field) end
 
-    local roleLabel=UI.Label(parent,"Rolle (automatisch oder manuell)","GameFontNormalSmall")
+    local roleLabel=UI.Label(parent,T("Rolle (automatisch oder manuell)"),"GameFontNormalSmall")
     roleLabel:SetPoint("TOPLEFT",14,y)
-    frame.roleButton=UI.Button(parent,"Automatisch",170,function(owner)
-        local choices={{label="Automatisch",value=""}}
-        for _,r in ipairs(OH.Specialization.ROLE_ORDER) do if r~="?" then choices[#choices+1]={label=OH.Specialization.ROLE_LABELS[r],value=r} end end
-        UI.ChoiceMenu(owner,"Rolle",choices,function() return selectedRole or "" end,function(v)
-            setRole(v~="" and v or nil) owner:SetText(OH.Specialization.ROLE_LABELS[v] or "Automatisch")
+    frame.roleButton=UI.Button(parent,T("Automatisch"),170,function(owner)
+        local choices={{label=T("Automatisch"),value=""}}
+        for _,r in ipairs(OH.Specialization.ROLE_ORDER) do if r~="?" then choices[#choices+1]={label=T(OH.Specialization.ROLE_LABELS[r]),value=r} end end
+        UI.ChoiceMenu(owner,T("Rolle"),choices,function() return selectedRole or "" end,function(v)
+            setRole(v~="" and v or nil) owner:SetText(T(OH.Specialization.ROLE_LABELS[v]) or T("Automatisch"))
         end)
     end) frame.roleButton:SetPoint("TOPLEFT",18,y-16)
-    frame.specButton=UI.Button(parent,"Skillung: Automatisch",205,function(owner)
+    frame.specButton=UI.Button(parent,T("Skillung: Automatisch"),205,function(owner)
         local class=select(2,UnitClass("player"))
-        local choices={{label="Automatisch",value=0}}
+        local choices={{label=T("Automatisch"),value=0}}
         for i=1,3 do choices[#choices+1]={label=OH.Specialization:SpecLabel(class,i),value=i} end
-        UI.ChoiceMenu(owner,"Skillung",choices,function() return frame.spec or 0 end,function(v)
-            frame.spec=v owner:SetText("Skillung: "..(v==0 and "Automatisch" or OH.Specialization:SpecLabel(class,v)))
+        UI.ChoiceMenu(owner,T("Skillung"),choices,function() return frame.spec or 0 end,function(v)
+            frame.spec=v owner:SetText(T("Skillung")..": "..(v==0 and T("Automatisch") or OH.Specialization:SpecLabel(class,v)))
         end)
     end) frame.specButton:SetPoint("LEFT",frame.roleButton,"RIGHT",8,0)
     y=y-42
-    frame.readyCheck=UI.Check(parent,"Raidbereit (Selbstauskunft)",function() return frame.ready end,function(v) frame.ready=v end)
+    frame.readyCheck=UI.Check(parent,T("Raidbereit (Selbstauskunft)"),function() return frame.ready end,function(v) frame.ready=v end)
     frame.readyCheck:SetPoint("TOPLEFT",14,y+3)
     y=y-29
 
@@ -106,9 +107,9 @@ function Editor:Open()
     local own = OH.Profile:Own()
     for key, edit in pairs(fields) do edit:SetText(own[key] or "") edit:SetCursorPosition(0) end
     setRole(own.r)
-    frame.roleButton:SetText(OH.Specialization.ROLE_LABELS[own.r] or "Automatisch")
+    frame.roleButton:SetText(T(OH.Specialization.ROLE_LABELS[own.r]) or T("Automatisch"))
     frame.spec=own.sp or 0
-    frame.specButton:SetText("Skillung: "..(frame.spec==0 and "Automatisch" or OH.Specialization:SpecLabel(select(2,UnitClass("player")),frame.spec)))
+    frame.specButton:SetText(T("Skillung")..": "..(frame.spec==0 and T("Automatisch") or OH.Specialization:SpecLabel(select(2,UnitClass("player")),frame.spec)))
     frame.ready=own.rr==true frame.readyCheck:Refresh()
     frame:Show()
 end

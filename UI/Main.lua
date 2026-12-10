@@ -1,6 +1,7 @@
 -- Ordenshalle: the main window (portrait = guild emblem, tabs at the bottom
 -- like the classic social frame).
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 local Main = OH:NewModule("MainWindow")
@@ -58,18 +59,18 @@ end
 
 local function updateHeader()
     if not frame then return end
-    local guildName = OH.Guild.name or "Keine Gilde"
+    local guildName = OH.Guild.name or T("Keine Gilde")
     setTitle(guildName .. " · Ordenshalle")
     if frame.SetPortraitTextureRaw then frame:SetPortraitTextureRaw(UI:EmblemTexture())
     elseif frame.SetPortraitToAsset then frame:SetPortraitToAsset(UI:EmblemTexture()) end
 
     if not OH.guild then
-        frame.summary:SetText("Du bist in keiner Gilde.")
+        frame.summary:SetText(T("Du bist in keiner Gilde."))
         frame.motd:SetText("")
         return
     end
     local roster = OH.Roster
-    frame.summary:SetText(string.format("%s online von %d Charakteren · %d Spieler · %d mit Addon",
+    frame.summary:SetText(string.format(T("%s online von %d Charakteren · %d Spieler · %d mit Addon"),
         Util.Colored(roster:OnlineCount(), Util.GREEN), roster:Count(), OH.Players:Count(), UI:AddonUserCount()))
     local motd = C_GuildInfo and C_GuildInfo.GetMOTD and C_GuildInfo.GetMOTD() or ""
     if not Util.Accessible(motd) or type(motd) ~= "string" then motd = "" end
@@ -155,7 +156,7 @@ local function createFrame()
     frame.summary:SetPoint("TOPLEFT", frame, "TOPLEFT", 64, -32)
     frame.summary:SetPoint("RIGHT", frame, "RIGHT", -165, 0)
     frame.summary:SetWordWrap(false)
-    local dungeonButton = UI.Button(frame, "Dungeonbrowser", 130, function() UI.OpenDungeonBrowser() end)
+    local dungeonButton = UI.Button(frame, T("Dungeonbrowser"), 130, function() UI.OpenDungeonBrowser() end)
     dungeonButton:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -20, -27)
     frame.motd = UI.Label(frame, "", "GameFontHighlightSmall")
     frame.motd:SetPoint("TOPLEFT", frame.summary, "BOTTOMLEFT", 0, -4)
@@ -171,7 +172,7 @@ local function createFrame()
     for i, def in ipairs(UI.tabs) do
         local tab = CreateFrame("Button", "OrdenshalleFrameTab" .. i, frame, "PanelTabButtonTemplate")
         tab:SetID(i)
-        tab:SetText(def.label)
+        tab:SetText(T(def.label))
         if i == 1 then
             tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
         end
@@ -299,19 +300,29 @@ SLASH_ORDENSHALLE4 = "/gildenhalle"
 SlashCmdList.ORDENSHALLE = function(raw)
     raw = Util.Trim(raw)
     local message = Util.Lower(raw)
-    if message == "profil" then OH.ProfileEditor:Open()
+    if message == "profil" or message == "profile" then OH.ProfileEditor:Open()
     elseif message == "assistent" or message == "wizard" then OH.Wizard:Open(true)
-    elseif message == "sync" then OH.Sync:Hello() Util.Print("Abgleich mit der Gilde gestartet.")
+    elseif message == "settings" or message == "optionen" then UI:Toggle("options")
+    elseif message == "language" or message == "sprache" then UI:Toggle("options")
+    elseif message:match("^language%s+") or message:match("^sprache%s+") then
+        local requested = raw:match("^%S+%s+(%S+)$")
+        local chosen
+        for _, entry in ipairs(OH.LanguageChoices or {}) do
+            if requested and entry[1]:lower() == requested:lower() then chosen = entry[1] break end
+        end
+        if chosen and OH.SetLanguage(chosen) then Util.Print(T("Sprache gespeichert. /reload zum Anwenden."))
+        else Util.Print("Unknown language. Use /oh language to select one.") end
+    elseif message == "sync" then OH.Sync:Hello() Util.Print(T("Abgleich mit der Gilde gestartet."))
     elseif message == "syncui" then UI:Toggle("sync")
-    elseif message == "sicherheit" then UI.OpenSecurityWindow()
+    elseif message == "sicherheit" or message == "security" then UI.OpenSecurityWindow()
     elseif message == "status" then
         local stats = OH.Comm.stats
         Util.Print(string.format("Version %s · %d Datensätze · gesendet %d, empfangen %d, gedrosselt %d · Partner: %s",
             OH.version, OH.Sync:RecordCount(), stats.sent, stats.received, stats.throttled, OH.Sync.partner or "keiner"))
-    elseif message == "karte" then
+    elseif message == "karte" or message == "map" then
         OH.settings.map.share = not OH.settings.map.share
         OH.Map:SettingsChanged()
-        Util.Print("Position teilen: " .. (OH.settings.map.share and "an" or "aus"))
+        Util.Print(T("Position teilen: ") .. T(OH.settings.map.share and "an" or "aus"))
     elseif message == "dungeon" or message == "dungeons" or message == "browser" then
         UI.OpenDungeonBrowser()
     elseif message:match("^gruppe") then
@@ -320,7 +331,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "diagnose" then
         diagnose()
     elseif message == "hilfe" or message == "help" then
-        Util.Print("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose")
+        Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
     else
         UI:Toggle()
     end

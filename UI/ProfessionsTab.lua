@@ -1,5 +1,6 @@
 -- Ordenshalle: "Berufe" tab – who has which profession, recipe search, cooldowns.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -15,9 +16,9 @@ UI:RegisterTab({
             panel.refresh()
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
-        if search.Instructions then search.Instructions:SetText("Rezept oder Gegenstand suchen …") end
+        if search.Instructions then search.Instructions:SetText(T("Rezept oder Gegenstand suchen …")) end
 
-        local cooldownButton = UI.Button(panel, "Abklingzeiten", 110, function()
+        local cooldownButton = UI.Button(panel, T("Abklingzeiten"), 110, function()
             mode = (mode == "cooldowns") and "profession" or "cooldowns"
             panel.refresh()
         end)
@@ -33,8 +34,8 @@ UI:RegisterTab({
         local professions = UI.List(panel, {
             identity = function(entry) return entry.name end,
             columns = {
-                { key = "name", title = "Beruf", width = 160, sort = false },
-                { key = "count", title = "Anzahl", width = 54, align = "CENTER", sort = false },
+                { key = "name", title = T("Beruf"), width = 160, sort = false },
+                { key = "count", title = T("Anzahl"), width = 54, align = "CENTER", sort = false },
             },
             render = function(row, entry)
                 row.cells.name:SetText(Util.Texture(UI:ProfessionIcon(entry), 14) .. " " .. entry.name)
@@ -58,10 +59,10 @@ UI:RegisterTab({
         local members = UI.List(panel, {
             sortKey = "rank", sortAsc = false,
             columns = {
-                { key = "name", title = "Name", width = 170, sort = function(a, b) return a.name < b.name end },
+                { key = "name", title = T("Name"), width = 170, sort = function(a, b) return a.name < b.name end },
                 { key = "rank", title = "Skill", width = 60, align = "CENTER", sort = function(a, b) return a.rank < b.rank end },
-                { key = "state", title = "Status", width = 110, sort = false },
-                { key = "comment", title = "Kommentar / Biete", width = 190, sort = false },
+                { key = "state", title = T("Status"), width = 110, sort = false },
+                { key = "comment", title = T("Kommentar / Biete"), width = 190, sort = false },
             },
             render = function(row, entry)
                 local member = OH.Roster:Get(entry.name)
@@ -77,8 +78,8 @@ UI:RegisterTab({
         -- Right (b): recipe search results
         local recipes = UI.List(panel, {
             columns = {
-                { key = "name", title = "Rezept", width = 220, sort = false },
-                { key = "crafters", title = "Hersteller (mit Addon)", width = 310, sort = false },
+                { key = "name", title = T("Rezept"), width = 220, sort = false },
+                { key = "crafters", title = T("Hersteller (mit Addon)"), width = 310, sort = false },
             },
             render = function(row, entry)
                 local icon = entry.itemID ~= 0 and C_Item.GetItemIconByID(entry.itemID)
@@ -115,9 +116,9 @@ UI:RegisterTab({
         -- Right (c): crafting cooldowns
         local cooldowns = UI.List(panel, {
             columns = {
-                { key = "name", title = "Name", width = 170, sort = false },
-                { key = "label", title = "Abklingzeit", width = 200, sort = false },
-                { key = "ready", title = "Bereit", width = 160, sort = false },
+                { key = "name", title = T("Name"), width = 170, sort = false },
+                { key = "label", title = T("Abklingzeit"), width = 200, sort = false },
+                { key = "ready", title = T("Bereit"), width = 160, sort = false },
             },
             render = function(row, entry)
                 row.cells.name:SetText(memberRowName(entry.name))

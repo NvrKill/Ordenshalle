@@ -1,6 +1,7 @@
 -- Ordenshalle: "Offiziere" tab – rank rules (guild master), suggestion queue,
 -- who runs which addon version, and the guild chat log.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 
@@ -21,7 +22,7 @@ end
 -- A button that shows the chosen rank and opens a menu to pick another.
 local function rankPicker(parent, get, set)
     local button = UI.Button(parent, "", 120, function(self)
-        UI.ChoiceMenu(self, "Rang", rankChoices(true), get, function(value) set(value) end)
+        UI.ChoiceMenu(self, T("Rang"), rankChoices(true), get, function(value) set(value) end)
     end)
     button.Refresh = function(self) self:SetText(rankLabel(get())) end
     return button
@@ -46,7 +47,7 @@ UI:RegisterTab({
         local controls = {}
 
         -- Rules (guild master edits, officers read)
-        local rulesTitle = UI.Section(panel, "Rang-Regeln")
+        local rulesTitle = UI.Section(panel, T("Rang-Regeln"))
         rulesTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -4)
         panel.rulesHint = UI.Label(panel, "", "GameFontDisableSmall")
         panel.rulesHint:SetPoint("LEFT", rulesTitle, "RIGHT", 10, 0)
@@ -67,7 +68,7 @@ UI:RegisterTab({
         end
 
         -- Probation
-        local probationOn = UI.Check(panel, "Probezeit:", function() return rule("probation").on end,
+        local probationOn = UI.Check(panel, T("Probezeit:"), function() return rule("probation").on end,
             function(value) setRule("probation", "on", value) end)
         probationOn:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, y)
         rowLabel("von", 110)
@@ -83,7 +84,7 @@ UI:RegisterTab({
         y = y - 26
 
         -- Twinks
-        local twinksOn = UI.Check(panel, "Twinks:", function() return rule("twinks").on end,
+        local twinksOn = UI.Check(panel, T("Twinks:"), function() return rule("twinks").on end,
             function(value) setRule("twinks", "on", value) end)
         twinksOn:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, y)
         rowLabel("bekommen Rang", 110)
@@ -92,7 +93,7 @@ UI:RegisterTab({
         y = y - 26
 
         -- Inactive
-        local inactiveOn = UI.Check(panel, "Inaktiv:", function() return rule("inactive").on end,
+        local inactiveOn = UI.Check(panel, T("Inaktiv:"), function() return rule("inactive").on end,
             function(value) setRule("inactive", "on", value) end)
         inactiveOn:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, y)
         rowLabel("nach", 110)
@@ -124,11 +125,11 @@ UI:RegisterTab({
             inactiveOn, inactiveDays, inactiveTo, kickDays, officerRanks }
 
         -- Queue / addon status switch
-        local queueButton = UI.Button(panel, "Vorschläge", 110, function() mode = "queue" panel.refresh() end)
+        local queueButton = UI.Button(panel, T("Vorschläge"), 110, function() mode = "queue" panel.refresh() end)
         queueButton:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, y)
-        local addonButton = UI.Button(panel, "Addon-Status", 110, function() mode = "addon" panel.refresh() end)
+        local addonButton = UI.Button(panel, T("Addon-Status"), 110, function() mode = "addon" panel.refresh() end)
         addonButton:SetPoint("LEFT", queueButton, "RIGHT", 4, 0)
-        local logButton = UI.Button(panel, "Gildenchat-Log", 120, function() mode = "log" panel.refresh() end)
+        local logButton = UI.Button(panel, T("Gildenchat-Log"), 120, function() mode = "log" panel.refresh() end)
         logButton:SetPoint("LEFT", addonButton, "RIGHT", 4, 0)
         local logFilter = ""
         local logSearch = UI.Search(panel, 150, function(text)
@@ -143,9 +144,9 @@ UI:RegisterTab({
 
         local queue = UI.List(panel, {
             columns = {
-                { key = "name", title = "Name", width = 170, sort = false },
-                { key = "action", title = "Vorschlag", width = 200, sort = false },
-                { key = "reason", title = "Grund", width = 360, sort = false },
+                { key = "name", title = T("Name"), width = 170, sort = false },
+                { key = "action", title = T("Vorschlag"), width = 200, sort = false },
+                { key = "reason", title = T("Grund"), width = 360, sort = false },
             },
             render = function(row, suggestion)
                 row.cells.name:SetText(UI:NameText(suggestion.name, true, true))
@@ -159,18 +160,18 @@ UI:RegisterTab({
             onClick = function(suggestion, mouse, row)
                 MenuUtil.CreateContextMenu(row, function(_, root)
                     root:CreateTitle(Util.ShortName(suggestion.name))
-                    root:CreateButton("Ausführen", function() OH.Ranks:Apply(suggestion) end)
-                    root:CreateButton("14 Tage ignorieren", function() OH.Ranks:Dismiss(suggestion) end)
-                    root:CreateButton("Profil zeigen", function() UI:ShowMember(suggestion.name) end)
+                    root:CreateButton(T("Ausführen"), function() OH.Ranks:Apply(suggestion) end)
+                    root:CreateButton(T("14 Tage ignorieren"), function() OH.Ranks:Dismiss(suggestion) end)
+                    root:CreateButton(T("Profil zeigen"), function() UI:ShowMember(suggestion.name) end)
                 end)
             end,
         })
         local addons = UI.List(panel, {
             sortKey = "state",
             columns = {
-                { key = "name", title = "Name", width = 170, sort = function(a, b) return a.name < b.name end },
+                { key = "name", title = T("Name"), width = 170, sort = function(a, b) return a.name < b.name end },
                 { key = "state", title = "Ordenshalle", width = 150, sort = function(a, b) return a.order < b.order end },
-                { key = "seen", title = "Zuletzt online", width = 200, sort = false },
+                { key = "seen", title = T("Zuletzt online"), width = 200, sort = false },
             },
             render = function(row, entry)
                 row.cells.name:SetText(UI:NameText(entry.name, true, true))
@@ -183,9 +184,9 @@ UI:RegisterTab({
             sortKey = "time",
             sortAsc = false,
             columns = {
-                { key = "time", title = "Zeit", width = 96, sort = function(a, b) return a.t < b.t end },
-                { key = "name", title = "Name", width = 140, sort = function(a, b) return a.n < b.n end },
-                { key = "text", title = "Nachricht", width = 500, sort = false },
+                { key = "time", title = T("Zeit"), width = 96, sort = function(a, b) return a.t < b.t end },
+                { key = "name", title = T("Name"), width = 140, sort = function(a, b) return a.n < b.n end },
+                { key = "text", title = T("Nachricht"), width = 500, sort = false },
             },
             render = function(row, line)
                 -- Grey time: we were offline, another member passed the line on.

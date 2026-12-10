@@ -1,5 +1,6 @@
 -- Shared scrollable chooser for officer links, wizard and own account settings.
 local _, OH=...
+local T = OH.T or function(key) return key end
 local UI,Util=OH.UI,OH.Util
 local frame,list,search,classButton,caption,status,save,selfButton,resetButton
 local state
@@ -45,15 +46,15 @@ local function create()
     status=UI.Label(parent,"", "GameFontNormalSmall")
     status:SetPoint("TOPLEFT",12,-9) status:SetPoint("RIGHT",-12,0) status:SetWordWrap(true)
     search=UI.Search(parent,240,refresh) search:SetPoint("TOPLEFT",12,-42)
-    classButton=UI.Button(parent,"Alle Klassen",170,function(owner)
-        UI.ChoiceMenu(owner,"Klasse",OH.Specialization:ClassChoices(),function() return state.class end,function(v)
-            state.class=v owner:SetText(v=="*" and "Alle Klassen" or OH.Specialization:ClassLabel(v)) refresh()
+    classButton=UI.Button(parent,T("Alle Klassen"),170,function(owner)
+        UI.ChoiceMenu(owner,T("Klasse"),OH.Specialization:ClassChoices(),function() return state.class end,function(v)
+            state.class=v owner:SetText(v=="*" and T("Alle Klassen") or OH.Specialization:ClassLabel(v)) refresh()
         end)
     end)
     classButton:SetPoint("LEFT",search,"RIGHT",8,0)
     list=UI.List(parent,{identity=function(r) return r.name end,columns={
-        {key="name",title="Charakter",width=220,sort=function(a,b) return a.name<b.name end},
-        {key="class",title="Klasse",width=135,sort=function(a,b) return a.class<b.class end},
+        {key="name",title=T("Charakter"),width=220,sort=function(a,b) return a.name<b.name end},
+        {key="class",title=T("Klasse"),width=135,sort=function(a,b) return a.class<b.class end},
         {key="level",title="Lvl",width=50,sort=function(a,b) return a.level<b.level end}},
         render=function(row,r)
             row.cells.name:SetText(Util.ClassColored(Util.ShortName(r.name),r.class))
@@ -61,11 +62,11 @@ local function create()
         end,onClick=function(r) state.selected=r.name refresh() end})
     list:SetPoint("TOPLEFT",parent,"TOPLEFT",8,-70) list:SetPoint("BOTTOMRIGHT",parent,"BOTTOMRIGHT",-8,56)
     caption=UI.Label(parent,"") caption:SetPoint("BOTTOMLEFT",12,31)
-    selfButton=UI.Button(parent,"Als Main festlegen",145,function() submit(state.subject) end)
+    selfButton=UI.Button(parent,T("Als Main festlegen"),145,function() submit(state.subject) end)
     selfButton:SetPoint("BOTTOMLEFT",8,5)
-    resetButton=UI.Button(parent,"Automatisch",105,function() submit(nil) end)
+    resetButton=UI.Button(parent,T("Automatisch"),105,function() submit(nil) end)
     resetButton:SetPoint("LEFT",selfButton,"RIGHT",4,0)
-    save=UI.Button(parent,"Speichern",115,function() if state.selected then submit(state.selected) end end)
+    save=UI.Button(parent,T("Speichern"),115,function() if state.selected then submit(state.selected) end end)
     save:SetPoint("BOTTOMRIGHT",-8,5)
     frame:Hide()
 end
@@ -75,7 +76,7 @@ function UI.OpenMainPicker(subject,names,current,callback,officer,allowSelf)
     state={subject=subject,names=names,selected=current,callback=callback,guild=OH.guildKey,class="*"}
     status:SetText(Util.ShortName(subject).."\nAktuell: "..(current and Util.ShortName(current) or "nicht festgelegt"))
     selfButton:SetShown(allowSelf~=false) resetButton:SetShown(officer==true)
-    classButton:SetText("Alle Klassen") search:SetText("")
+    classButton:SetText(T("Alle Klassen")) search:SetText("")
     frame:Show() list:Layout() refresh()
 end
 function UI.OpenOfficerMainPicker(name)

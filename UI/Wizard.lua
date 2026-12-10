@@ -1,6 +1,7 @@
 -- Ordenshalle: one-time welcome per character (main or twink, role, comment,
 -- map sharing). Three questions, then never again.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local UI = OH.UI
 local Util = OH.Util
 local Wizard = OH:NewModule("Wizard")
@@ -31,14 +32,14 @@ local function create()
     local y = -126
     frame.mainQuestion = UI.Label(frame, "", "GameFontHighlight")
     frame.mainQuestion:SetPoint("TOPLEFT", 28, y)
-    frame.isMain = UI.Check(frame, "Ja, das ist mein Main", function() return choice.main == OH.playerName end,
+    frame.isMain = UI.Check(frame, T("Ja, das ist mein Main"), function() return choice.main == OH.playerName end,
         function(value)
             choice.main = value and OH.playerName or nil
             frame.isMain:Refresh()
             frame.twinkOf:SetText(choice.main and choice.main ~= OH.playerName and ("Twink von " .. Util.ShortName(choice.main)) or "Twink von …")
         end)
     frame.isMain:SetPoint("TOPLEFT", 26, y - 16)
-    frame.twinkOf = UI.Button(frame, "Twink von …", 150, function(self)
+    frame.twinkOf = UI.Button(frame, T("Twink von …"), 150, function(self)
         UI.OpenMainPicker(OH.playerName,function()
             local names={}
             for _,name in ipairs(OH.Players:AccountChars()) do if name~=OH.playerName then names[#names+1]=name end end
@@ -52,7 +53,7 @@ local function create()
     frame.twinkOf:SetPoint("TOPLEFT", 230, y - 16)
 
     y = y - 52
-    local roleLabel = UI.Label(frame, "Was spielst du am liebsten?", "GameFontHighlight")
+    local roleLabel = UI.Label(frame, T("Was spielst du am liebsten?"), "GameFontHighlight")
     roleLabel:SetPoint("TOPLEFT", 28, y)
     frame.roles = {}
     local x = 26
@@ -69,17 +70,17 @@ local function create()
     end
 
     y = y - 52
-    local commentLabel = UI.Label(frame, "Ein Satz über dich (sieht die Gilde in der Liste):", "GameFontHighlight")
+    local commentLabel = UI.Label(frame, T("Ein Satz über dich (sieht die Gilde in der Liste):"), "GameFontHighlight")
     commentLabel:SetPoint("TOPLEFT", 28, y)
     frame.comment = UI.Edit(frame, 360, 80)
     frame.comment:SetPoint("TOPLEFT", 34, y - 16)
 
     y = y - 44
-    frame.share = UI.Check(frame, "Meine Position auf der Gildenkarte teilen", function() return choice.share end,
+    frame.share = UI.Check(frame, T("Meine Position auf der Gildenkarte teilen"), function() return choice.share end,
         function(value) choice.share = value end, "Nie in Dungeons. Jederzeit umschaltbar mit /oh karte.")
     frame.share:SetPoint("TOPLEFT", 26, y)
 
-    local done = UI.Button(frame, "Fertig", 120, function()
+    local done = UI.Button(frame, T("Fertig"), 120, function()
         if choice.main and choice.main ~= OH.playerName then
             OH.Players:SetMyMain(choice.main)
         elseif choice.main == OH.playerName then
@@ -93,7 +94,7 @@ local function create()
         Util.Print("Willkommen! /oh öffnet die Ordenshalle, oder klick auf das Wappen an der Minimap.")
     end)
     done:SetPoint("BOTTOMRIGHT", -24, 20)
-    local later = UI.Button(frame, "Später", 100, function()
+    local later = UI.Button(frame, T("Später"), 100, function()
         OH.charDB.wizardDone = true
         frame:Hide()
     end)

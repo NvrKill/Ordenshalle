@@ -1,5 +1,6 @@
 -- Ordenshalle 0.2: read-only Forever talent groups. Never changes talents.
 local _, OH = ...
+local T = OH.T or function(key) return key end
 local S = OH:NewModule("Specialization")
 local Util = OH.Util
 S.CLASSES = {
@@ -17,15 +18,15 @@ S.ROLE_LABELS = {T="Tank", H="Heiler", M="Nahkampf-DD", R="Fernkampf-DD", D="DD 
 S.ROLE_ORDER = {"T","H","M","R","D","?"}
 local byClass = {}
 for _, c in ipairs(S.CLASSES) do byClass[c[1]] = c end
-function S:ClassLabel(key) return byClass[key] and byClass[key][2] or "Unbekannt" end
+function S:ClassLabel(key) return T(byClass[key] and byClass[key][2] or "Unbekannt") end
 function S:ClassChoices()
-    local list = {{label="Alle Klassen",value="*"}}
-    for _, c in ipairs(self.CLASSES) do list[#list+1] = {label=c[2],value=c[1]} end
-    list[#list+1] = {label="Unbekannt",value="?"}
+    local list = {{label=T("Alle Klassen"),value="*"}}
+    for _, c in ipairs(self.CLASSES) do list[#list+1] = {label=self:ClassLabel(c[1]),value=c[1]} end
+    list[#list+1] = {label=T("Unbekannt"),value="?"}
     return list
 end
 function S:SpecLabel(class, index)
-    return (byClass[class] and byClass[class][3][index]) or (index == 0 and "Hybrid" or "Unbekannt")
+    return T((byClass[class] and byClass[class][3][index]) or (index == 0 and "Hybrid" or "Unbekannt"))
 end
 local function validPoints(p)
     if type(p) ~= "table" then return false end
