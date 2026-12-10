@@ -60,6 +60,24 @@ function R:Save(data,slot)
  if not self:Send('RE_E',{r=r}) or not self:MergeEvent(OH.playerName,r) then return false end; fire(); return true,r
 end
 function R:Repeat(r) if type(r)~='table' then return false end; local d={}; for k,v in pairs(r) do d[k]=v end; d.start=r.start+7*86400; return self:Save(d) end
+-- Explicit finite weekly series, not an unattended scheduler. Existing matching occurrences are skipped.
+function R:RepeatSeries(id,count)
+ if not self:CanManage() or not int(count,1,8) then return 0,0,false end
+ local source=self:Find(OH.playerName,id); if not source then return 0,0,false end
+ local created,skipped=0,0; local now=U.Now(); local dates={}
+ for _,e in ipairs(self:List()) do if e.owner==OH.playerName and e.r.title==source.title and e.r.kind==source.kind then dates[e.r.start]=true end end
+ for i=1,count do
+  local start=source.start+i*7*86400
+  if dates[start] then skipped=skipped+1
+  elseif start<now or start>now+60*86400 then return created,skipped,false
+  else
+   local d={}; for k,v in pairs(source) do d[k]=v end; d.start=start
+   if not self:Save(d) then return created,skipped,false end
+   created=created+1; dates[start]=true
+  end
+ end
+ return created,skipped,true
+end
 function R:Cancel(slot)
  if not self:CanManage() or not int(slot,1,self.SLOTS) then return false end; local old=(self:Store().events[OH.playerName] or {})[slot]; if not old or old.deleted or not event(old) then return false end
  local r={slot=slot,id=old.id,rev=revision(old.rev),deleted=true}; if not self:Send('RE_E',{r=r}) or not self:MergeEvent(OH.playerName,r) then return false end; fire(); return true

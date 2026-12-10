@@ -183,6 +183,7 @@ function UI:SearchResults(query)
  for _,g in ipairs(groups) do for _,item in ipairs(g.items) do
   local _,d=findTab(item[1]); if d and visible(d) and (Util.Contains(T(d.label),q) or Util.Contains(d.name,q)) then out[#out+1]={label=T(d.label),page=d.name} end
  end end
+ for _,id in ipairs({'calendar','quality'}) do local _,d=findTab(id); if d and visible(d) and (Util.Contains(T(d.label),q) or Util.Contains(d.name,q)) then out[#out+1]={label=T(d.label),page=d.name} end end
  if OH.guild then
   for _,m in ipairs(OH.Roster:All()) do if Util.Contains(m.name,q) or Util.Contains(Util.ShortName(m.name),q) then out[#out+1]={label=UI:NameText(m.name,true),member=m.name} end end
  end
@@ -374,7 +375,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "appearance" or message == "design" then UI:Toggle("appearance")
     elseif message == "dashboard" then UI:Toggle("dashboard")
     elseif message == "community" or message == "gemeinschaft" or message == "polls" or message == "tasks" then UI:Toggle("community")
-    elseif message == "events" or message == "raid" or message == "calendar" or message == "kalender" or message == "dkp" then UI:Toggle("raidevents")
+    elseif message == "calendar" or message == "kalender" then UI:Toggle("calendar")
+    elseif message == "events" or message == "raid" or message == "dkp" then UI:Toggle("raidevents")
     elseif message == "economy" or message == "wirtschaft" or message == "treasury" or message == "crafting" then UI:Toggle("economy")
     elseif message == "management" or message == "verwaltung" or message == "recruitment" then UI:Toggle("management")
     elseif message == "overlay" or message == "interface" then UI:Toggle("immersion")
@@ -408,6 +410,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message:match("^gruppe") then
         local text = raw:match("^%S+%s+(.+)$")
         if text then OH.GroupSearch:Send(text) else UI.OpenDungeonBrowser() end
+    elseif message == "perfui" or message == "quality" then UI:Toggle("quality")
     elseif message == "performance" or message == "perf" then
         if OH.Quality then OH.Quality:Print() end
     elseif message == "diagnose" then
@@ -415,6 +418,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "hilfe" or message == "help" then
         Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
         Util.Print("/oh performance – " .. T("QA_TITLE"))
+        Util.Print("/oh perfui – " .. T("QA_TITLE"))
+        Util.Print("/oh calendar – " .. T("HQ_CALENDAR"))
         Util.Print("/oh adminsync – " .. T("AS_TITLE"))
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))

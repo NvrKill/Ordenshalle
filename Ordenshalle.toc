@@ -3,7 +3,7 @@
 ## Notes: Guild management, character statistics, dungeon finder and automatic synchronization.
 ## Notes-deDE: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
 ## Author: NvrKill
-## Version: 1.9.0
+## Version: 2.0.0
 ## SavedVariables: OrdenshalleDB
 ## SavedVariablesPerCharacter: OrdenshalleCharDB
 ## IconTexture: Interface\AddOns\Ordenshalle\Media\Emblems\ewiges-wappen.tga
@@ -61,6 +61,7 @@ Modules\Ranks.lua
 Modules\Management.lua
 Modules\Economy.lua
 Modules\RaidEvents.lua
+Modules\Calendar.lua
 Modules\Community.lua
 Core\AdminSync.lua
 Modules\Tooltip.lua
@@ -73,6 +74,8 @@ UI\ImmersionTab.lua
 UI\ManagementTab.lua
 UI\EconomyTab.lua
 UI\RaidEventsTab.lua
+UI\CalendarTab.lua
+UI\QualityTab.lua
 UI\CommunityTab.lua
 UI\MainPicker.lua
 UI\MemberCard.lua

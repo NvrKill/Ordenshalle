@@ -4,13 +4,23 @@ local UI,T,R,U=OH.UI,OH.T,OH.RaidEvents,OH.Util
 local function tr(v) return T('RE_'..v) end
 local function short(n) return U.ShortName(n or '') end
 UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.guild~=nil end,build=function(panel)
- local mode,page,selected,context='agenda',1,nil,nil; local entries,rows,fields,actions={}, {}, {}, {}
+ local mode,page,selected,context='agenda',1,nil,nil; local formZone; local C=OH.Calendar
+ local function zone() return C and C:Zone() or 'UTC' end
+ local function fmt(ts) return C and C:Format(ts,zone()) or R.UTC(ts) end
+ local function parse(s) if C then return C:Parse(s,formZone) end; return R.ParseUTC(s) end
+ local function zoneLabel() return zone()=='LOCAL' and T('HQ_LOCAL') or 'UTC' end
+  local entries,rows,fields,actions={}, {}, {}, {}
  local refresh,loadEditor,reset
  local header=UI.Text(panel,'','muted'); header:SetPoint('TOPLEFT',8,-6); header:SetPoint('RIGHT',-8,0)
  local agenda=UI.FlatButton(panel,tr('AGENDA'),150,26,function() mode='agenda'; reset(); refresh() end); agenda:SetPoint('TOPLEFT',8,-30)
  local roster=UI.FlatButton(panel,tr('ROSTER'),150,26,function() mode='roster'; page=1; loadEditor(); refresh() end); roster:SetPoint('LEFT',agenda,'RIGHT',5,0)
  local journal=UI.FlatButton(panel,tr('JOURNAL'),150,26,function() mode='journal'; page=1; loadEditor(); refresh() end); journal:SetPoint('LEFT',roster,'RIGHT',5,0)
  local reminder=UI.FlatButton(panel,'',210,26,function() R:ToggleReminder(); refresh() end); reminder:SetPoint('LEFT',journal,'RIGHT',5,0)
+ local calendar=UI.FlatButton(panel,T('HQ_CALENDAR'),150,26,function() UI:SelectTabByName('calendar') end); calendar:SetPoint('LEFT',reminder,'RIGHT',5,0); calendar:SetShown(C~=nil)
+ local series=UI.FlatButton(panel,T('HQ_SERIES'),125,26,function()
+  if context~=OH.guildKey or not selected or selected.owner~=OH.playerName then return end
+  local created,skipped,ok=R:RepeatSeries(selected.r.id,3); refresh(); U.Print(string.format(T(ok and 'HQ_SERIES_DONE' or 'HQ_SERIES_PARTIAL'),created,skipped))
+ end); series:SetPoint('LEFT',calendar,'RIGHT',5,0); series:Hide()
  local left=CreateFrame('Frame',nil,panel); left:SetPoint('TOPLEFT',8,-66); left:SetPoint('BOTTOMLEFT',8,6); left:SetWidth(338); UI.Surface(left,'panel')
  local right=CreateFrame('Frame',nil,panel); right:SetPoint('TOPLEFT',left,'TOPRIGHT',8,0); right:SetPoint('BOTTOMRIGHT',-8,6); UI.Surface(right,'panel')
  local filter=UI.Search(left,314,function() page=1; refresh() end); filter:SetPoint('TOPLEFT',12,-10)
@@ -46,11 +56,12 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
  local function field(i,label,choices) local f=fields[i]; f.label:SetText(label and tr(label) or ''); f.label:SetShown(label~=nil); f.edit:SetShown(label~=nil and not choices); f.choices=choices; f.pick:SetShown(label~=nil and choices~=nil); if choices then f.pick:SetText(tr(val(i))) end end
  local function action(i,label,fn) local b=actions[i]; b.fn=fn; b:SetText(label and tr(label) or ''); b:SetShown(fn~=nil) end
  loadEditor=function()
+  formZone=zone()
   for i=1,8 do set(i,''); fields[i].edit:ClearFocus() end; msg:SetText('')
   local e=selected and selected.r
   if mode=='agenda' then
    if e and selected.owner~=OH.playerName then return end
-   set(1,e and e.title); set(2,e and e.kind or 'RAID'); set(3,R.UTC(e and e.start or (math.floor(U.Now()/3600)+1)*3600)); set(4,e and e.duration or 120); set(5,e and e.t or 2); set(6,e and e.h or 5); set(7,e and e.d or 13); set(8,e and e.note)
+   set(1,e and e.title); set(2,e and e.kind or 'RAID'); set(3,fmt(e and e.start or (math.floor(U.Now()/3600)+1)*3600)); set(4,e and e.duration or 120); set(5,e and e.t or 2); set(6,e and e.h or 5); set(7,e and e.d or 13); set(8,e and e.note)
   elseif mode=='roster' then
    set(1,'D'); set(2,'YES'); if selected then for _,r in ipairs(R:Roster(selected.owner,selected.r.id)) do if r.name==OH.playerName then set(1,r.role); set(2,r.status) end end end
   else set(1,'AWARD'); set(2,panel.person or ''); set(3,10) end
@@ -58,7 +69,7 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
  reset=function() selected=nil; panel.entry=nil; panel.person=nil; page=1; loadEditor(); return true end
  local function list()
   local all={}; local old=selected; if old then local r=R:Find(old.owner,old.r.id); selected=r and {owner=old.owner,r=r,key=old.key} or nil; if not selected then panel.person=nil; panel.entry=nil; loadEditor() end end
-  if mode=='agenda' then for _,e in ipairs(R:List()) do if panel.historyRange or e.r.start+e.r.duration*60>U.Now() then e.label=R.UTC(e.r.start)..' · '..e.r.title; all[#all+1]=e end end
+  if mode=='agenda' then for _,e in ipairs(R:List()) do if panel.historyRange or e.r.start+e.r.duration*60>U.Now() then e.label=fmt(e.r.start)..' · '..e.r.title; all[#all+1]=e end end
   elseif mode=='roster' and selected then for _,r in ipairs(R:Roster(selected.owner,selected.r.id)) do local profile=OH.Profile and OH.Profile:Get(r.name); r.label=short(r.name)..' · '..tr(r.role)..' · '..tr(r.position)..(profile and profile.rr and ' · '..tr('READY') or ''); all[#all+1]=r end
   elseif mode=='journal' then for _,r in ipairs(R:History()) do all[#all+1]={id=r.id,r=r,label='#'..r.id..' · '..tr(r.kind)..' · '..short(r.person)..(r.void and ' · '..tr('VOIDED') or '')} end end
   entries={}; local q=U.Lower(U.Trim(filter:GetText())); for _,e in ipairs(all) do if U.Contains(e.label,q) then entries[#entries+1]=e end end
@@ -68,16 +79,20 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
  end
  refresh=function()
   if context~=OH.guildKey then context=OH.guildKey; mode='agenda'; panel.historyRange=false; reset(); filter:SetText('') end
+  if formZone~=zone() then loadEditor() end
   if mode=='journal' and not R:CanManage() then mode='agenda'; reset() end
   agenda:SetSelected(mode=='agenda'); roster:SetSelected(mode=='roster'); journal:SetSelected(mode=='journal'); journal:SetShown(R:CanManage()); reminder:SetText(tr('REMINDERS')..': '..T(R:ReminderEnabled() and 'an' or 'aus')); range:SetShown(mode=='agenda'); range:SetText(tr(panel.historyRange and 'ALL' or 'UPCOMING'))
   header:SetText(string.format(tr('SUMMARY'),R:Summary())); for i=1,8 do field(i) end; for i=1,4 do action(i) end; head:SetText(''); detail:SetText(''); list()
+  series:Hide()
   if not R:Ready() then detail:SetText(T('Gildenliste wird geladen.')); return end
   local e=selected; local r=e and e.r
+  series:SetShown(C~=nil and mode=='agenda' and e~=nil and e.owner==OH.playerName and R:CanManage())
   if mode=='agenda' then
-   head:SetText(r and r.title or tr('NEW_EVENT')); detail:SetText(r and (R.UTC(r.start)..' UTC · '..short(e.owner)..' · '..tr(r.kind)..'\n'..tr('CAPACITY')..': '..r.t..'/'..r.h..'/'..r.d..'\n'..r.note) or tr('HELP'))
+   head:SetText(r and r.title or tr('NEW_EVENT')); detail:SetText(r and (fmt(r.start)..' '..zoneLabel()..' · '..short(e.owner)..' · '..tr(r.kind)..'\n'..tr('CAPACITY')..': '..r.t..'/'..r.h..'/'..r.d..'\n'..r.note) or (zone()=='LOCAL' and T('HQ_LOCAL_HELP') or tr('HELP')))
    if R:CanManage() and (not e or e.owner==OH.playerName) then
     for i,k in ipairs({'EVENT_NAME','TYPE','DATE','DURATION','TANKS','HEALERS','DAMAGE','NOTE'}) do field(i,k,i==2 and R.KINDS or nil) end
-    action(1,'SAVE',function() local ok=R:Save({title=val(1),kind=val(2),start=R.ParseUTC(val(3)),duration=tonumber(val(4)),t=tonumber(val(5)),h=tonumber(val(6)),d=tonumber(val(7)),note=val(8)},e and r.slot); if ok then reset() end; return ok end)
+    if zone()=='LOCAL' then fields[3].label:SetText(T('HQ_LOCAL_START')) end
+    action(1,'SAVE',function() local ok=R:Save({title=val(1),kind=val(2),start=parse(val(3)),duration=tonumber(val(4)),t=tonumber(val(5)),h=tonumber(val(6)),d=tonumber(val(7)),note=val(8)},e and r.slot); if ok then reset() end; return ok end)
     if e then action(2,'CANCEL_EVENT',function() if R:Cancel(r.slot) then return reset() end end); action(3,'REPEAT',function() return R:Repeat(r) end) else action(3,'SYNC',function() return R:Request() end) end
    end
    if e and (e.owner~=OH.playerName or not R:CanManage()) then action(1,'ROSTER',function() mode='roster'; page=1; loadEditor(); return true end) end
@@ -86,7 +101,7 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
   elseif mode=='roster' then
    head:SetText(r and r.title or tr('SELECT_EVENT')); if not r then detail:SetText(tr('SELECT_EVENT')); action(1,'AGENDA',function() mode='agenda'; reset(); return true end); return end
    local counts={T=0,H=0,D=0}; local wait=0; for _,a in ipairs(R:Roster(e.owner,r.id)) do if a.position=='CONFIRMED' then counts[a.role]=counts[a.role]+1 elseif a.position=='WAITLIST' then wait=wait+1 end end
-   detail:SetText(R.UTC(r.start)..' UTC\n'..tr('CAPACITY')..': '..counts.T..'/'..r.t..' · '..counts.H..'/'..r.h..' · '..counts.D..'/'..r.d..'\n'..tr('WAITLIST')..': '..wait..' · '..(panel.person or ''))
+   detail:SetText(fmt(r.start)..' '..zoneLabel()..'\n'..tr('CAPACITY')..': '..counts.T..'/'..r.t..' · '..counts.H..'/'..r.h..' · '..counts.D..'/'..r.d..'\n'..tr('WAITLIST')..': '..wait..' · '..(panel.person or ''))
    if r.start>U.Now() then field(1,'ROLE',R.ROLES); field(2,'RESPONSE',R.STATES); action(1,'RSVP',function() return R:Respond(e.owner,r.id,val(1),val(2)) end) end
    if R:CanManage() then action(2,'JOURNAL',function() mode='journal'; page=1; panel.entry=nil; loadEditor(); return true end) end
    action(3,'SYNC',function() return R:Request() end); action(4,'AGENDA',function() mode='agenda'; page=1; loadEditor(); return true end)
@@ -100,4 +115,9 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
   end
  end
  panel.refresh=refresh; reset()
+ function UI:OpenRaidEvent(owner,id)
+  self:Toggle('raidevents'); if context~=OH.guildKey then refresh() end
+  local r=R:Find(owner,id); if not r then return false end
+  selected={owner=owner,r=r,key=owner..':'..string.format('%.0f',id)}; mode='roster'; page=1; panel.person=nil; panel.entry=nil; loadEditor(); refresh(); return true
+ end
 end,refresh=function(panel) panel.refresh() end})

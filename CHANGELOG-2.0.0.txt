@@ -1,0 +1,25 @@
+Ordenshalle 2.0.0 - Guild Headquarters (Release Candidate)
+
+Added
+- Graphical six-week monthly calendar with daily event counts, date selection and paginated event list.
+- Direct navigation from a calendar event to its registration view.
+- Optional per-character local time for the calendar and event editor, retaining UTC timestamps on the wire.
+- Local-time parsing rejects ambiguous and nonexistent DST times; UTC input remains available.
+- Finite weekly event series (+3 weeks from the editor), with matching occurrence detection and partial failure reporting.
+- Graphical on-demand performance diagnostics, preserving chat diagnostics.
+- Redesigned setup wizard with explicit main selection, role, comment, profile and map-sharing options.
+- German/English translations for new text, plus essential calendar/wizard labels in all supported language families.
+
+Changed
+- /oh calendar and /oh kalender open the monthly calendar; /oh raid and /oh events still open the event agenda.
+- /oh perfui and /oh quality open the graphical diagnostics; /oh perf and /oh performance retain chat output.
+- Wizard postponement no longer marks setup completed, and stale guild/picker callbacks are ignored.
+- Switching time zone resets the event editor; existing scheduled timestamps are not changed.
+- Existing synchronization protocol 3, communication prefixes, SavedVariables and module functionality are retained.
+
+Limitations
+- Release candidate only: actual WoW Forever rendering, multiplayer synchronization, CPU and memory measurements remain unverified.
+- No new writable shared officer ledgers, collaborative DKP editing, multi-peer replication, encryption or separate raid assistant privileges; the 1.8 read-only snapshot model is unchanged.
+- Series are explicitly created, independent events with fixed UTC intervals (local wall time may shift at DST). No unattended recurring scheduler or series-wide edits.
+- Local time uses the client date/time API, not realm time. Unavailable API falls back to UTC.
+- New English/German dictionaries cover new keys; other languages have partial coverage and English fallback. Full legacy UI localization remains outstanding.

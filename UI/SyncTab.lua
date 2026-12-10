@@ -17,6 +17,7 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
     local full=UI.Button(panel,T("Vollabgleich …"),130,function() StaticPopup_Show("OH3_FULL_SYNC") end) full:SetPoint("LEFT",start,"RIGHT",5,0)
     local security=UI.Button(panel,T("Rechte …"),100,function() UI.OpenSecurityWindow() end) security:SetPoint("LEFT",full,"RIGHT",5,0)
     local officer=UI.Button(panel,T("AS_TITLE"),175,function() UI:SelectTabByName("adminsync") end) officer:SetPoint("TOPRIGHT",-10,-5)
+    local quality=UI.Button(panel,T("QA_TITLE"),180,function() UI:SelectTabByName("quality") end) quality:SetPoint("RIGHT",officer,"LEFT",-8,0)
     local mode="peers"
     local peers=UI.Button(panel,T("Gildenmitglieder"),130,function() mode="peers" panel.refresh() end) peers:SetPoint("LEFT",security,"RIGHT",8,0)
     local audit=UI.Button(panel,"Audit-Log",110,function() mode="audit" panel.refresh() end) audit:SetPoint("LEFT",peers,"RIGHT",8,0)
