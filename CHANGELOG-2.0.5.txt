@@ -1,0 +1,12 @@
+Ordenshalle 2.0.5 - Memory & UI Optimization (Release Candidate)
+Incremental update from 2.0.4; no deletions or manual SavedVariables migration.
+
+* Build main window tabs only on first selection, not all at first open.
+* Reuse constructed tabs to preserve editor drafts, selection and UI state.
+* Direct page shortcuts open their target without building the dashboard first.
+* Allocate list row frames only for occupied visible slots; reuse allocated rows and release unused row item references, including on resize.
+* Reuse theme binding tables instead of allocating replacements on every tint.
+* Display loaded/registered tab counts in the graphical and chat performance diagnostics (German and English).
+* No change to communication, background data collection, permissions or saved guild data. No forced garbage collection. Already created WoW frames remain allocated for the session.
+
+Validation: 25 offline test files, 2,396 assertions; syntax validation of 103 Lua files. Actual in-game memory savings, CPU performance and rendering have not been measured. Based on reconstructed 2.0.4 archive state, not a live GitHub checkout.

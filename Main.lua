@@ -82,19 +82,36 @@ local function updateHeader()
  frame.motd:SetText(motd)
  frame.status:SetText(string.format(T('Sync: %d ausstehend · %d bekannte Kontakte'),Util.Count(OH.Sync.pending or {}),Util.Count(OH.Sync.peers or {})))
 end
+-- WoW frames cannot be destroyed reliably during a session. Build each page
+-- only when actually selected; retain it afterwards to preserve drafts and state.
+local function ensurePanel(def)
+ if def.panel then return def.panel end
+ local panel=CreateFrame('Frame',nil,frame.content); panel:SetAllPoints(frame.content); panel:Hide(); def.panel=panel
+ def.building=true
+ local ok=OH.SafeCall(def.build,panel)
+ def.building=nil
+ if not ok then def.failed=true; local err=UI.Text(panel,T('Ansicht konnte nicht geladen werden.'),'accent'); err:SetPoint('TOPLEFT',8,-8) end
+ return panel
+end
+function UI:PanelCounts()
+ local count=0
+ for _,def in ipairs(self.tabs) do if def.panel then count=count+1 end end
+ return count,#self.tabs
+end
 local function selectTab(index)
  if not frame then return end
  local def=UI.tabs[index]
  if not def or not visible(def) then index,def=findTab('dashboard') end
- if not def then return end
+ if not def or def.building then return end
  frame.selectedTabIndex=index
  UI:Appearance().lastPage=def.name
+ ensurePanel(def)
  for i,d in ipairs(UI.tabs) do
   if d.panel then d.panel:SetShown(i==index) end
   if d.tab then d.tab:SetSelected(i==index) end
  end
  frame.pageTitle:SetText(def.tabLabel and def.tabLabel() or T(def.label))
- if def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
+ if def.panel and def.refresh and not def.failed and not def.building then OH.SafeCall(def.refresh,def.panel) end
 end
 function UI:SelectTabByName(name)
  local i=findTab(name); if i then
@@ -233,12 +250,6 @@ local function createFrame()
    end
   end
  end
- -- Build panels once, including legacy frames and the reparentable dungeon browser.
- for _,def in ipairs(UI.tabs) do
-  local panel=CreateFrame('Frame',nil,content); panel:SetAllPoints(content); panel:Hide(); def.panel=panel
-  local ok=OH.SafeCall(def.build,panel)
-  if not ok then def.failed=true; local err=UI.Text(panel,T('Ansicht konnte nicht geladen werden.'),'accent'); err:SetPoint('TOPLEFT',8,-8) end
- end
  local results=CreateFrame('Frame',nil,frame); results:SetFrameStrata('DIALOG'); results:SetSize(295,36); results:SetPoint('TOPRIGHT',header,'TOPRIGHT',-163,-34); UI.Surface(results,'raised'); results:Hide(); results:EnableMouse(true)
  local resultButtons={}; local resultEntries={}; local search
  local function dismiss() results:Hide() end
@@ -281,8 +292,11 @@ function UI:Toggle(tabName)
   if frame.minimized then setMinimized(false) else frame:Hide() end; return
  end
  if frame.minimized then setMinimized(false) end
- if not frame:IsShown() and not tabName and not self:Appearance().remember then frame.selectedTabIndex=nil end
- frame:Show(); if tabName then self:SelectTabByName(tabName) end
+ if not frame:IsShown() then
+  if tabName then frame.selectedTabIndex=findTab(tabName) or frame.selectedTabIndex
+  elseif not self:Appearance().remember then frame.selectedTabIndex=nil end
+  frame:Show() -- OnShow selects the requested page without building the dashboard first.
+ elseif tabName then self:SelectTabByName(tabName) end
 end
 function UI:IsShown() return frame~=nil and frame:IsShown() end
 function UI:Refresh()
@@ -291,7 +305,7 @@ function UI:Refresh()
   if not UI:IsShown() then return end
   updateHeader(); updateTabVisibility()
   local def=UI.tabs[frame.selectedTabIndex or 0]
-  if def and def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
+  if def and def.panel and def.refresh and not def.failed and not def.building then OH.SafeCall(def.refresh,def.panel) end
  end)
 end
 function Main:OnInit()

@@ -801,3 +801,5 @@ OH.Locales["enUS"]["vor %d Tagen"] = "%d days ago"
 OH.Locales["enUS"]["vor %d Monaten"] = "%d months ago"
 OH.Locales["enUS"]["MAP_SHARE_HINT"] = "Opt-in only, never in dungeons/raids. /oh mapstatus shows the status."
 OH.Locales["enUS"]["MAP_VIEW_HINT"] = "Only members with position sharing enabled and available coordinates are shown."
+
+OH.Locales["enUS"]["QA_PANELS"] = "Loaded tabs: %d / %d"

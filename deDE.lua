@@ -801,3 +801,5 @@ OH.Locales["deDE"]["vor %d Tagen"] = "vor %d Tagen"
 OH.Locales["deDE"]["vor %d Monaten"] = "vor %d Monaten"
 OH.Locales["deDE"]["MAP_SHARE_HINT"] = "Nur freiwillig, nie in Dungeons/Raids. /oh mapstatus zeigt den Zustand."
 OH.Locales["deDE"]["MAP_VIEW_HINT"] = "Nur Mitglieder mit aktiver Positionsfreigabe und verfügbaren Koordinaten werden angezeigt."
+
+OH.Locales["deDE"]["QA_PANELS"] = "Geladene Registerkarten: %d / %d"
