@@ -1,0 +1,30 @@
+Ordenshalle 1.5.0 Beta — Guild Economy
+
+Added
+- Guild economy workspace and dashboard shortcut.
+- Local manual ledger with opening balance, donations, income, expenses,
+  append-only reversal entries, contributor totals and project-name references.
+- Author-owned public investment projects with manual funding progress.
+- Guild material demand board with accessible-bank stock comparison.
+- Author-owned crafting orders with status, crafter assignment and recipe matches.
+- Aggregated guild wishlists and personal wishlist editing using existing sync.
+- Optional live assignment notifications, disabled by default.
+- Item tooltip lines for guild material demand and open crafting order quantities.
+- Separate, bounded OHEcon3 transport, expiry, tombstones and periodic requests.
+- Localized economy strings and additional logic/UI regression tests.
+
+Compatibility and privacy
+- Interface 16001; core Protocol 3 unchanged.
+- Existing SavedVariables, bank access policy, management and dungeon transport preserved.
+- Ledger and private notes are local only, per character and guild, unencrypted.
+- Project funding is manually reported, not an actual bank balance.
+- No automatic crafting, gold transfers or item transactions.
+- Only authors modify their public records; projects and demand require ranks rights.
+- No external dependencies; no manual migration needed.
+
+Known limitations
+- No shared authoritative ledger or automatic bank transaction import.
+- Public records require reachable authors for historical retrieval.
+- Crafting assignments and status changes are managed by the requester.
+- New English/German texts complete, other locales partially translated.
+- Live Forever-client and multiplayer tests are still required.

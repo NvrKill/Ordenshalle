@@ -64,11 +64,12 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
  for i=1,4 do local l=text(recent,'','text',12,-36-(i-1)*23); l:SetPoint('RIGHT',-12,0); l:SetWordWrap(false); eventLines[i]=l end
  local history=UI.FlatButton(recent,T('Chronik'),125,25,function() UI:SelectTabByName('chronicle') end); history:SetPoint('BOTTOMRIGHT',-12,8)
  local shortcut=card(panel); shortcut:SetPoint('BOTTOMLEFT',4,4); shortcut:SetPoint('BOTTOMRIGHT',-4,4); shortcut:SetHeight(49)
- local profile=UI.FlatButton(shortcut,T('Mein Profil …'),150,27,function() OH.ProfileEditor:Open() end); profile:SetPoint('LEFT',12,0)
- local sync=UI.FlatButton(shortcut,T('Datenabgleich starten'),185,27,function() if OH.guild then OH.Sync:Hello() end end); sync:SetPoint('LEFT',profile,'RIGHT',8,0)
- local map=UI.FlatButton(shortcut,T('Positionsfreigabe'),180,27,function() UI:SelectTabByName('options') end); map:SetPoint('LEFT',sync,'RIGHT',8,0)
- local appearance=UI.FlatButton(shortcut,T('Darstellung'),150,27,function() UI:SelectTabByName('appearance') end); appearance:SetPoint('LEFT',map,'RIGHT',8,0)
- local management=UI.FlatButton(shortcut,T('Gildenverwaltung'),170,27,function() UI:SelectTabByName('management') end); management:SetPoint('LEFT',appearance,'RIGHT',8,0)
+ local profile=UI.FlatButton(shortcut,T('Mein Profil …'),130,27,function() OH.ProfileEditor:Open() end); profile:SetPoint('LEFT',12,0)
+ local sync=UI.FlatButton(shortcut,T('Datenabgleich starten'),165,27,function() if OH.guild then OH.Sync:Hello() end end); sync:SetPoint('LEFT',profile,'RIGHT',8,0)
+ local map=UI.FlatButton(shortcut,T('Positionsfreigabe'),155,27,function() UI:SelectTabByName('options') end); map:SetPoint('LEFT',sync,'RIGHT',8,0)
+ local appearance=UI.FlatButton(shortcut,T('Darstellung'),125,27,function() UI:SelectTabByName('appearance') end); appearance:SetPoint('LEFT',map,'RIGHT',8,0)
+ local management=UI.FlatButton(shortcut,T('Gildenverwaltung'),150,27,function() UI:SelectTabByName('management') end); management:SetPoint('LEFT',appearance,'RIGHT',8,0)
+ local economy=UI.FlatButton(shortcut,T('EC_ECONOMY'),145,27,function() UI:SelectTabByName('economy') end); economy:SetPoint('LEFT',management,'RIGHT',8,0)
  panel.refresh=function()
   local data=UI:DashboardSnapshot(); local d=data.stats
   welcome:SetText(OH.guild and (T('Willkommen')..', '..U.ShortName(OH.playerName or '')..'  ·  '..(OH.Guild.name or '')) or T('Du bist in keiner Gilde.'))
@@ -87,6 +88,7 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
   end
   for i,l in ipairs(eventLines) do local e=data.events[i]; l:SetText(e and (U.Ago(e.t)..'  ·  '..OH.Chronicle:Text(e)) or (i==1 and T('Keine Aktivitäten vorhanden') or '')) end
   if OH.Management then local m=OH.Management:Summary(); management:SetText(T('Gildenverwaltung')..(m.unread>0 and (' ('..m.unread..')') or '')); management:SetShown(OH.guild~=nil) end
+  if OH.Economy then local e=OH.Economy:Summary(); economy:SetText(T('EC_ECONOMY')..(e.projects>0 and (' ('..e.projects..')') or '')); economy:SetShown(OH.guild~=nil) else economy:Hide() end
   map:SetText(T('Positionsfreigabe')..': '..T(OH.settings.map.share and 'an' or 'aus'))
  end
 end,refresh=function(panel) panel.refresh() end})

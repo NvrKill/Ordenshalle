@@ -81,6 +81,11 @@ local function itemPostCall(tooltip, data)
     if OH.Immersion and OH.Immersion:Settings().extendedTips then
         local wanted=0; for owner,r in pairs(OH.guild.records or {}) do if OH.Roster:Get(owner) and type(r.w)=="table" and (r.w[itemID] or r.w[tostring(itemID)]) then wanted=wanted+1 end end
         if wanted>0 then tooltip:AddLine(T("Auf Wunschlisten")..": "..wanted,unpack(GOLD)) end
+        if OH.Economy then
+            local demand,orders=OH.Economy:ItemDemand(itemID)
+            if demand>0 then tooltip:AddLine(T("EC_DEMAND")..": "..demand,unpack(GOLD)) end
+            if orders>0 then tooltip:AddLine(T("EC_OPEN_ORDER_QTY")..": "..orders,unpack(GOLD)) end
+        end
     end
 end
 

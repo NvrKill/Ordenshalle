@@ -2,7 +2,7 @@
 local _, OH = ...
 local UI,U,T=OH.UI,OH.Util,OH.T
 local I=OH:NewModule('Immersion')
-local defaults={hud=false,micro=false,roster=false,radar=false,nameplates=false,toasts=true,groupToasts=true,applicationToasts=true,extendedTips=true,hideCombat=true,hideInstance=false,locked=true,clickThrough=false,collapsed=false,scale=1,alpha=.9,duration=5,radius=300}
+local defaults={hud=false,micro=false,roster=false,radar=false,nameplates=false,toasts=true,groupToasts=true,applicationToasts=true,economyToasts=false,extendedTips=true,hideCombat=true,hideInstance=false,locked=true,clickThrough=false,collapsed=false,scale=1,alpha=.9,duration=5,radius=300}
 local frames,plates,units,seenGroups,seenApps,seenDecisions={},{},{},{},{},{}
 local anchors={hud={'TOPRIGHT','TOPRIGHT',-30,-210},micro={'TOP','TOP',0,-32},roster={'LEFT','LEFT',30,0},radar={'BOTTOMRIGHT','BOTTOMRIGHT',-35,170}}
 local validPoints={TOP=true,BOTTOM=true,LEFT=true,RIGHT=true,TOPLEFT=true,TOPRIGHT=true,BOTTOMLEFT=true,BOTTOMRIGHT=true,CENTER=true}
