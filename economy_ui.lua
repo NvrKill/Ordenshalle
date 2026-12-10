@@ -19,7 +19,9 @@ local function widget(kind,parent,text)
  local f=setmetatable({kind=kind,parent=parent,text=text or '',shown=true},{__index=W}); widgets[#widgets+1]=f; return f
 end
 function W:SetText(v) self.text=v end; function W:GetText() return self.text end; function W:SetShown(v) self.shown=v; if not v then self:ClearFocus() end end; function W:Hide() self:SetShown(false) end; function W:Show() self:SetShown(true) end; function W:SetSelected(v) self.selected=v end
-for _,k in ipairs({'SetPoint','SetWidth','SetHeight','SetWordWrap','SetJustifyH','HookScript'}) do W[k]=function() end end
+for _,k in ipairs({'SetPoint','SetWidth','SetHeight','SetWordWrap','SetJustifyH'}) do W[k]=function() end end
+function W:HookScript(k,f) self[k]=f end
+function W:IsShown() return self.shown end
 function W:ClearFocus() self.focused=false end
 function W:SetFocus() self.focused=true end
 function W:HasFocus() return self.focused==true end
@@ -53,4 +55,27 @@ click('Wishlists'); edit(1,'123'); local wish=edit(2,'9'); wish:SetFocus(); UI.d
 click('Ledger (local)'); local amount=edit(2,'100'); amount:SetFocus(); UI.def.refresh(p); eq(amount:HasFocus(),true,'ledger amount retains focus'); eq(amount:GetText(),'100','amount retained'); edit(3,'Member'); edit(4,'Bank tabs'); edit(5,'Private'); click('Record entry'); eq(#E:Ledger(),1,'donation UI'); eq(E:Totals().balance,1000000,'balance UI'); click('#1 · Donation · 100.0000 g · Member'); eq(textHas('Private'),true,'private note displayed'); click('Reverse entry'); eq(E:Totals().balance,0,'reverse UI'); eq(#E:Ledger(),2,'reversal appended');
 click('New'); local restricted=edit(5,'Draft'); restricted:SetFocus(); OH.guild.config={permissions={['2']={ranks=false}}}; UI.def.refresh(p); eq(active('Ledger (local)')==nil,true,'ledger hidden'); eq(restricted:HasFocus(),false,'focus cleared on permission loss'); eq(restricted:GetText(),'','private draft cleared on permission loss'); eq(textHas('Private'),false,'private detail cleared'); eq(active('Save')==nil,true,'project rights lost'); click('Crafting orders'); eq(active('Save')~=nil,true,'members can order');
 OH.guild.config=nil; UI.def.refresh(p); click('Ledger (local)'); local stale=edit(5,'Unsaved private'); stale:SetFocus(); OH.guildKey='Other-Realm'; OH.guild={}; UI.def.refresh(p); eq(active('Save')~=nil,true,'reset to project'); eq(#E:Ledger(),0,'guild isolation'); eq(textHas('Unsaved private'),false,'no stale detail'); eq(stale:HasFocus(),false,'guild change clears focus'); eq(stale:GetText(),'','guild change clears draft');
+-- Reproduce the reported user workflow as an ordinary guild member.
+OH.playerName='Member'; UI.def.refresh(p); click('Crafting orders'); click('Save'); eq(textHas('Invalid item.'),true,'specific missing item feedback')
+local input=edit(1,'123'); click('Save'); eq(textHas('Enter a whole quantity'),true,'specific missing quantity feedback')
+local cleared=false; GetCursorInfo=function() return 'item',123,'item:123:0' end; ClearCursor=function() cleared=true end
+input:OnReceiveDrag(); eq(input:GetText(),'123','dragged item ID'); eq(cleared,true,'accepted cursor cleared'); edit(2,'2'); click('Save'); eq(#E:List('order'),1,'ordinary member order'); eq(textHas('Saved locally.'),true,'publication feedback'); click('Start synchronization'); eq(textHas('Sync requested.'),true,'manual request feedback'); click('Start synchronization'); eq(textHas('Sync already requested'),true,'cooldown not generic error');
+-- Exercise each actual editor under both client languages. The stricter mock
+-- simulates clients where touching visibility during focus can lose keyboard input.
+local originalShown=W.SetShown
+function W:SetShown(v) if self.kind=='edit' and self:HasFocus() then self:ClearFocus() end; originalShown(self,v) end
+for _,locale in ipairs({'enUS','deDE'}) do
+ OH.settings.language=locale; OH.InitLanguage(); OH.playerName='Officer'; OH.guildKey='Focus-'..locale; OH.guild={events={}}; wishes={}; widgets={}
+ local panel=widget('panel'); UI.def.build(panel); UI.def.refresh(panel)
+ for _,mode in ipairs({'EC_PROJECTS','EC_DEMAND','EC_ORDERS','EC_WISHES','EC_LEDGER'}) do
+  click(OH.T(mode)); local input
+  for _,w in ipairs(widgets) do if w.kind=='edit' and w.shown then input=w; break end end
+  eq(input~=nil,true,locale..' '..mode..' editor visible')
+  local draft=string.rep('x',65); input:SetText(draft); input:SetFocus()
+  for i=1,20 do UI.def.refresh(panel) end
+  eq(input:HasFocus(),true,locale..' '..mode..' repeated refresh retains keyboard focus')
+  eq(input:GetText(),draft,locale..' '..mode..' draft unchanged')
+  input:ClearFocus(); input:OnEditFocusLost(); eq(input:GetText(),draft,locale..' '..mode..' deferred refresh retains draft')
+ end
+end
 print('PASS: '..count..' economy UI assertions')

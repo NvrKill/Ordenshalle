@@ -1,0 +1,12 @@
+Ordenshalle 2.0.4 - Reliability Hotfix (Release Candidate)
+Incremental update from 2.0.3; no deletions or manual SavedVariables migration.
+
+Fixed / improved
+* Online notifications: preserve known presence during transient unknown states, use client-localized native system messages as a fallback for known guild characters, coalesce roster refreshes, queue rapid login notices, suppress duplicate state transitions. Hidden login notices are bounded and may expire; toast settings still apply.
+* Guild Economy: defer background form refresh while editing, keep field visibility stable, flush pending refresh after focus loss; retain guild/permission checks. Existing field length limits remain unchanged.
+* Professions: merge roster and synchronized skills by stable profession ID; localize displayed profession names, support missing roster names, retry the own-skill scan after login. Recipes still require available game/addon data.
+* Sync: show explicit discovery, busy, failure and no-peer states; begin discovery response window after the transport reports completion; retry known reachable peers and request public module records from the manual sync action. /oh sync, dashboard shortcut and sync tab use the new action. Protocol 3 and existing prefixes remain unchanged.
+* World map: allow normalized map coordinates without requiring UnitPosition; preserve old full-coordinate packets, validate positions, support late map provider setup, refresh on map open, coalesce continuous updates. /oh mapstatus reports live received position count, local send state and provider readiness. Position sharing is still opt-in and disabled in instances; only upgraded receivers understand packets with no absolute coordinates. Radar/minimap still need absolute coordinates.
+* Localized changed UI/status text in English and German.
+
+Validation: 24 offline Lua test files, 2,364 assertions including cross-locale, presence, map, sync and form-focus tests. In-game and real multiplayer validation are outstanding. Based on reconstructed 2.0.3 archive state; no live repository diff.

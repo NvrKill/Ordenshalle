@@ -11,6 +11,8 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local mode,page,selected,context='project',1,nil,nil
  local entries,nav,rows,fields,actions={},{},{},{},{}
  local refresh,reset,loadEditor,filter
+ local seenFailure
+ local pendingRefresh=false
  local summary=UI.Text(panel,'','muted'); summary:SetPoint('TOPLEFT',8,-6); summary:SetPoint('RIGHT',-8,0); summary:SetWordWrap(false)
  for i,d in ipairs(modes) do
   local b=UI.FlatButton(panel,T(d[2]),178,26,function() mode=d[1]; reset(); filter:SetText(''); refresh() end); b:SetPoint('TOPLEFT',8+(i-1)*184,-28); nav[i]=b
@@ -18,7 +20,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local hint=UI.Text(panel,'','muted'); hint:SetPoint('TOPLEFT',8,-61); hint:SetPoint('RIGHT',-8,0); hint:SetWordWrap(true)
  local left=CreateFrame('Frame',nil,panel); left:SetPoint('TOPLEFT',8,-104); left:SetPoint('BOTTOMLEFT',8,6); left:SetWidth(350); UI.Surface(left,'panel')
  local right=CreateFrame('Frame',nil,panel); right:SetPoint('TOPLEFT',left,'TOPRIGHT',10,0); right:SetPoint('BOTTOMRIGHT',-8,6); UI.Surface(right,'panel')
- filter=UI.Search(left,324,function() page=1; refresh() end); filter:SetPoint('TOPLEFT',12,-10)
+ filter=UI.Search(left,324,function() page=1; if panel.refresh then panel.refresh() else refresh() end end); filter:SetPoint('TOPLEFT',12,-10)
  for i=1,9 do local b=UI.FlatButton(left,'',326,23,function()
    if context~=OH.guildKey or not E:Ready() or (mode=='ledger' and not E:CanManage()) then refresh(); return end
    selected=entries[(page-1)*9+i]; loadEditor(); refresh()
@@ -30,7 +32,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local detail=UI.Text(right,'','text'); detail:SetPoint('TOPLEFT',12,-34); detail:SetPoint('RIGHT',-12,0); detail:SetHeight(99); detail:SetWordWrap(true); detail:SetJustifyH('LEFT'); if detail.SetJustifyV then detail:SetJustifyV('TOP') end
  for i=1,4 do
   local label=UI.Text(right,'','muted'); label:SetPoint('TOPLEFT',12,-143-(i-1)*30); label:SetWidth(145); label:SetWordWrap(false)
-  local edit=UI.Edit(right,250,120); edit:SetPoint('TOPLEFT',162,-139-(i-1)*30); edit:SetPoint('RIGHT',-14,0)
+  local edit=UI.Edit(right,250,i==1 and 1024 or 120); edit:SetPoint('TOPLEFT',162,-139-(i-1)*30); edit:SetPoint('RIGHT',-14,0)
   local picker=UI.FlatButton(right,'',250,23,function(owner)
    local choices=fields[i].choices; if not choices then return end
    if MenuUtil and MenuUtil.CreateContextMenu then
@@ -42,13 +44,24 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  end
  local noteLabel=UI.Text(right,'','muted'); noteLabel:SetPoint('TOPLEFT',12,-261)
  local note=UI.Edit(right,430,160); note:SetPoint('TOPLEFT',162,-257); note:SetPoint('RIGHT',-14,0)
- local message=UI.Text(right,'','accent'); message:SetPoint('BOTTOMLEFT',12,37); message:SetPoint('RIGHT',-12,0); message:SetWordWrap(false)
+ local message=UI.Text(right,'','accent'); message:SetPoint('BOTTOMLEFT',12,37); message:SetPoint('RIGHT',-12,0); message:SetWordWrap(true)
  for i=1,3 do
   local b=UI.FlatButton(right,'',174,25,function(self)
    if context~=OH.guildKey or not E:Ready() then refresh(); return end
-   if self.fn then local ok=self.fn(); message:SetText(T(ok and 'EC_SAVED' or 'EC_ERROR')); refresh() end
+   if self.fn then local ok,reason=self.fn(); message:SetText(T(reason or (ok and 'EC_SAVED' or 'EC_ERROR'))); refresh() end
   end); b:SetPoint('BOTTOMLEFT',12+(i-1)*181,8); actions[i]=b
  end
+ -- A dragged inventory item becomes its numeric ID; the cursor is cleared
+ -- only after a valid item was accepted into a visible item editor.
+ local function receiveItem(self)
+  if mode~='order' and mode~='demand' and mode~='wish' then return end
+  if context~=OH.guildKey or not E:Ready() or not GetCursorInfo or not self:IsShown() then return end
+  local kind,id,link=GetCursorInfo(); if kind~='item' then return end
+  id=E.ItemID(id) or E.ItemID(link); if not id then return end
+  self:SetText(tostring(id)); if ClearCursor then ClearCursor() end
+ end
+ fields[1].edit:HookScript('OnReceiveDrag',receiveItem)
+ fields[1].edit:HookScript('OnMouseUp',function(self,button) if button=='LeftButton' then receiveItem(self) end end)
  local function val(i) return fields[i].edit:GetText() or '' end
  local function set(i,v) fields[i].edit:SetText(tostring(v or '')) end
  -- Compute the final layout first. Hiding every EditBox during a refresh
@@ -61,7 +74,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   for i,f in ipairs(fields) do
    local spec=fieldLayout[i] or {}; local label,choices=spec.label,spec.choices
    f.label:SetText(T(label or '')); f.label:SetShown(label~=nil)
-   f.choices=choices; f.edit:SetShown(label~=nil and not choices)
+   f.choices=choices; local show=label~=nil and not choices; if f.edit:IsShown()~=show then f.edit:SetShown(show) end
    f.picker:SetShown(label~=nil and choices~=nil)
    if choices then f.picker:SetText(state(val(i))) end
   end
@@ -69,7 +82,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
    local spec=actionLayout[i] or {}; b.fn=spec.fn
    b:SetText(spec.label and T(spec.label) or ''); b:SetShown(spec.fn~=nil)
   end
-  noteLabel:SetText(T(noteLayout or '')); noteLabel:SetShown(noteLayout~=nil); note:SetShown(noteLayout~=nil)
+  noteLabel:SetText(T(noteLayout or '')); noteLabel:SetShown(noteLayout~=nil); if note:IsShown()~=(noteLayout~=nil) then note:SetShown(noteLayout~=nil) end
  end
  local function clearFields() for i=1,4 do set(i,''); fields[i].edit:ClearFocus() end; note:SetText(''); note:ClearFocus(); message:SetText('') end
  loadEditor=function()
@@ -101,10 +114,13 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   local d={note=note:GetText()}
   if mode=='project' then d.title=val(1); d.goal=E.ParseGold(val(2)); d.funded=E.ParseGold(val(3))
   else d.item=E.ItemID(val(1)); d.qty=tonumber(val(2)); if mode=='order' then d.status=val(3); d.crafter=val(4) end end
-  if E:Save(mode,d,e and e.slot) then return reset() end; return false
+  local ok,reason=E:Save(mode,d,e and e.slot)
+  if ok then reset(); filter:SetText(''); return true,'EC_PUBLIC_QUEUED' end
+  return false,reason
  end
  refresh=function()
-  if context~=OH.guildKey then context=OH.guildKey; mode='project'; reset(); filter:SetText('') end
+  if context~=OH.guildKey then context=OH.guildKey; seenFailure=E.lastSendFailure; mode='project'; reset(); filter:SetText('') end
+  if E.lastSendFailure~=seenFailure then seenFailure=E.lastSendFailure; if seenFailure then message:SetText(T('EC_ERR_SEND')) end end
   local admin=E:CanManage(); if mode=='ledger' and not admin then mode='project'; reset(); filter:SetText('') end
   local s=E:Summary(); summary:SetText(string.format(T('EC_SUMMARY'),s.projects,s.demands,s.orders,s.wishes))
   for i,d in ipairs(modes) do nav[i]:SetShown(i~=5 or admin); nav[i]:SetSelected(d[1]==mode) end
@@ -131,16 +147,35 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
     else lines[#lines+1]=T('EC_QTY')..': '..r.qty..' · '..stock(r.item); if mode=='demand' then local n=E:Stock(r.item); if n then lines[#lines+1]=T('EC_MISSING_VISIBLE')..': '..math.max(0,r.qty-n) end
      else lines[#lines+1]=state(r.status)..' · '..T('EC_CRAFTER')..': '..short(r.crafter); local names={}; for i,n in ipairs(E:Crafters(r.item)) do if i>5 then break end; names[#names+1]=short(n) end; lines[#lines+1]=T('EC_KNOWN_CRAFTERS')..': '..table.concat(names,', ') end end
     lines[#lines+1]=r.note; detail:SetText(table.concat(lines,'\n'))
-   else detail:SetText(T('EC_PUBLIC_HELP')) end
+   else detail:SetText(T('EC_PUBLIC_HELP')..(mode=='order' and ('\n'..T('EC_ORDER_INPUT_HELP')) or '')) end
    if E:CanOwn(mode,OH.playerName) and (not e or e.owner==OH.playerName) then
     if mode=='project' then field(1,'Titel'); field(2,'EC_GOAL'); field(3,'EC_FUNDED')
     else field(1,'EC_ITEM'); field(2,'EC_QTY'); if mode=='order' then field(3,'Status',E.STATES); field(4,'EC_CRAFTER') end end
     showNote('EC_PUBLIC_NOTE'); action(1,'Speichern',savePublic)
-    if e then action(2,'Entfernen',function() if E:Delete(mode,e.slot) then return reset() end end) else action(2,'Datenabgleich starten',function() return E:Request() end) end
-   else action(2,'Datenabgleich starten',function() return E:Request() end) end
+    if e then action(2,'Entfernen',function() if E:Delete(mode,e.slot) then return reset() end end) else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request() end) end
+   else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request() end) end
    action(3,'Neu',function() return reset() end)
   end
   applyLayout()
  end
- panel.refresh=refresh; reset()
+ -- Background events can arrive every few seconds (sync, roster and item cache).
+ -- Keep the editor untouched while typing. A guild/permission change is never deferred.
+ local function editing()
+  if note.HasFocus and note:HasFocus() then return true end
+  for _,f in ipairs(fields) do if f.edit.HasFocus and f.edit:HasFocus() then return true end end
+  return false
+ end
+ local function flush()
+  if pendingRefresh and not editing() then pendingRefresh=false; refresh() end
+ end
+ local function onBlur() if OH.After then OH.After(0,flush) else flush() end end
+ for _,f in ipairs(fields) do f.edit:HookScript('OnEditFocusLost',onBlur) end
+ note:HookScript('OnEditFocusLost',onBlur)
+ panel.refresh=function()
+  local safe=context==OH.guildKey and E:Ready() and (mode~='ledger' or E:CanManage())
+    and ((mode~='project' and mode~='demand') or E:CanOwn(mode,OH.playerName))
+  if safe and editing() then pendingRefresh=true; return end
+  pendingRefresh=false; refresh()
+ end
+ reset()
 end,refresh=function(panel) panel.refresh() end})
