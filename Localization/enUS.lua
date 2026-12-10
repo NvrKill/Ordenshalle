@@ -740,3 +740,7 @@ OH.Locales["enUS"]["EC_SYNC_RECENT"] = "Sync already requested recently. Waiting
 OH.Locales["enUS"]["EC_SYNC_REQUESTED"] = "Sync requested. Online authors can respond; results appear automatically."
 OH.Locales["enUS"]["EC_PUBLIC_QUEUED"] = "Saved locally. Guild transmission requested (delivery not confirmed)."
 OH.Locales["enUS"]["EC_ORDER_INPUT_HELP"] = "Enter an item ID or link, or drag an inventory item into the item field. Leave crafter blank for an open order."
+
+-- Dungeon browser hotfix 2.0.3
+OH.Locales["enUS"][" insgesamt"] = " total"
+OH.Locales["enUS"]["%d durch Stufenfilter ausgeblendet"] = "%d hidden by level filter"

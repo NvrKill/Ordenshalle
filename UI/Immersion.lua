@@ -172,16 +172,16 @@ function I:NoticeGroups()
   if seenGroups[g.owner]~=id and g.owner~=OH.playerName and p.groupToasts then
    local level=UnitLevel('player'); local role=OH.Specialization:Of(OH.playerName).role; if role=='M' or role=='R' then role='D' end
    local c=B.Counts(g.r); local cap=({T=1,H=1,D=3})[role]
-   if level>=g.r.lo and level<=g.r.hi and cap and c[role]<cap then OH.Herald:Show(T('Neue Gruppenausschreibung'),self:GroupText(g.r),nil,nil,function() UI.OpenDungeonBrowser() end) end
+   if level>=g.r.lo and level<=g.r.hi and cap and c[role]<cap then local owner=g.owner; OH.Herald:Show(T('Neue Gruppenausschreibung'),self:GroupText(g.r),nil,nil,function() UI.OpenDungeonBrowser('find',owner) end) end
   end
  end
  for name,a in pairs(B.pending or {}) do
   nextApps[name]=B.own and B.own.id or true
-  if seenApps[name]~=nextApps[name] and p.applicationToasts then OH.Herald:Show(T('Neue Bewerbung'),UI:NameText(name,true),nil,nil,function() UI.OpenDungeonBrowser() end) end
+  if seenApps[name]~=nextApps[name] and p.applicationToasts then local applicant=name; OH.Herald:Show(T('Neue Bewerbung'),UI:NameText(name,true),nil,nil,function() UI.OpenDungeonBrowser('mine',OH.playerName,applicant) end) end
  end
  for name,a in pairs(B.applications or {}) do
   nextDecisions[name]=a.id..':'..a.status
-  if seenDecisions[name]~=nextDecisions[name] and p.applicationToasts and (a.status=='Angenommen' or a.status=='Abgelehnt') then OH.Herald:Show(T(a.status),UI:NameText(name,true),nil,nil,function() UI.OpenDungeonBrowser() end) end
+  if seenDecisions[name]~=nextDecisions[name] and p.applicationToasts and (a.status=='Angenommen' or a.status=='Abgelehnt') then local owner=name; local page=a.status=='Angenommen' and 'mine' or 'find'; OH.Herald:Show(T(a.status),UI:NameText(name,true),nil,nil,function() UI.OpenDungeonBrowser(page,owner) end) end
  end
  seenGroups,seenApps,seenDecisions=nextGroups,nextApps,nextDecisions
 end

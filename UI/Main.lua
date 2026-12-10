@@ -93,7 +93,7 @@ local function selectTab(index)
   if d.panel then d.panel:SetShown(i==index) end
   if d.tab then d.tab:SetSelected(i==index) end
  end
- frame.pageTitle:SetText(T(def.label))
+ frame.pageTitle:SetText(def.tabLabel and def.tabLabel() or T(def.label))
  if def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
 end
 function UI:SelectTabByName(name)
@@ -129,7 +129,8 @@ local function updateTabVisibility()
   end
  end
  local d=UI.tabs[frame.selectedTabIndex or 0]
- if d and not visible(d) then selectTab(findTab('dashboard')) end
+ if d and not visible(d) then selectTab(findTab('dashboard'))
+ elseif d then frame.pageTitle:SetText(navLabel(d)) end
 end
 local function savePosition()
  if not frame then return end

@@ -4,7 +4,7 @@ local T = OH.T or function(key) return key end
 local UI,U,B=OH.UI,OH.Util,OH.DungeonBrowser
 local frame,create,find,catalog,groups,people,details,summary,ownStatus,applyButton,withdrawButton,acceptButton,declineButton
 local selected,selectedOwner,selectedPerson,role,style,voice = {},nil,nil,nil,2,1
-local showAll=false
+local showAll=false -- creation catalog only
 local roleButtons={}
 local refresh, dock, undock, resizeLists
 local host, floating, placeholder, detachButton
@@ -79,15 +79,22 @@ end
 refresh=function()
  if not frame or not frame:IsVisible() then return end
  if not OH.guild then return end
+ for name,b in pairs(navigation) do b:SetEnabled(name~=page) end
  for _,v in ipairs(roleButtons) do v.b:SetText((role==v.r and '* ' or '')..T(v.label)) end
  catalogRefresh()
  local own=B.own; local active=OH.guild and own and not own.closed
  ownStatus:SetText(active and (T('Aktive Suche: ')..dungeonNames(own.dungeons)) or T('Keine eigene aktive Suche.'))
  create.publish:SetEnabled(OH.guild~=nil and not active and role~=nil)
  create.close:SetEnabled(active and true or false)
- local rows={}; local lvl=UnitLevel('player') or 1
+ local rows={}; local lvl=UnitLevel('player') or 1; local total,hidden=0,0
  for owner,r in pairs(B.listings or {}) do
-  if live(r) and ((page=='mine' and mineOrApplied(owner,r)) or (page~='mine' and (find.all or (lvl>=r.lo and lvl<=r.hi) or owner==OH.playerName))) then rows[#rows+1]={owner=owner,r=r} end
+  if live(r) then
+   total=total+1
+   local involved=mineOrApplied(owner,r)
+   if (page=='mine' and involved) or (page~='mine' and (find.all or (lvl>=r.lo and lvl<=r.hi) or involved)) then
+    rows[#rows+1]={owner=owner,r=r}
+   elseif page~='mine' then hidden=hidden+1 end
+  end
  end
  table.sort(rows,function(a,b) return a.owner<b.owner end)
  local visible={}; for _,entry in ipairs(rows) do visible[entry.owner]=entry.r end
@@ -112,7 +119,9 @@ refresh=function()
  local pending=mine and selectedPerson and B.pending[selectedPerson]
  acceptButton:SetEnabled(pending and true or false)
  declineButton:SetEnabled(mine and selectedPerson~=nil and (pending~=nil and pending~=false or (r.members[selectedPerson]~=nil and selectedPerson~=OH.playerName)) and true or false)
- summary:SetText(#rows..T(page=='mine' and ' eigene / beworbene Gruppen' or ' sichtbare Gruppenausschreibungen')..' · '..U.Count(B.pending or {})..T(' offene Bewerbungen · nur Gilde'))
+ local status=#rows..T(page=='mine' and ' eigene / beworbene Gruppen' or ' sichtbare Gruppenausschreibungen')..' / '..total..T(' insgesamt')..' · '..U.Count(B.pending or {})..T(' offene Bewerbungen · nur Gilde')
+ if hidden>0 then status=status..' · '..string.format(T('%d durch Stufenfilter ausgeblendet'),hidden) end
+ summary:SetText(status)
  find.allCheck:SetShown(page~='mine')
  find.endButton:SetEnabled(active and true or false)
  find.profileButton:SetEnabled(selectedPerson~=nil or selectedOwner~=nil)
@@ -132,7 +141,7 @@ local function build(panel)
  detachButton=UI.Button(parent,T('Herauslösen'),130,function() if floating and frame:GetParent()~=host then dock(true) else undock() end end)
  detachButton:SetPoint('TOPRIGHT',-12,-10)
  create=CreateFrame('Frame',nil,parent); create:SetPoint('TOPLEFT',0,-42); create:SetPoint('BOTTOMRIGHT',0,0)
- find=CreateFrame('Frame',nil,parent); find:SetAllPoints(create)
+ find=CreateFrame('Frame',nil,parent); find:SetPoint('TOPLEFT',0,-42); find:SetPoint('BOTTOMRIGHT',0,0); find.all=true
  label(create,T('Deine Rolle'),12,-5,'GameFontNormal'); roleControls(create,12,-24)
  choices(create,B.styles,380,-24,160,'Spielstil',function() return style end,function(v) style=v end)
  local all=UI.Check(create,T('Alle Stufen anzeigen'),function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
@@ -158,7 +167,7 @@ local function build(panel)
  local all2=UI.Check(find,T('Alle Stufen anzeigen'),function() return find.all end,function(v) find.all=v; refresh() end); all2:SetPoint('TOPLEFT',552,-24); find.allCheck=all2
  summary=label(find,'',12,-56)
  groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title=T('Dungeon'),width=280,sort=false},{key='leader',title=T('Gruppenleiter'),width=175,sort=false},{key='levels',title=T('Level'),width=80,sort=false},{key='slots',title=T('T / H / DD'),width=116,sort=false}},render=function(row,x)
-  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.level:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3')
+  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.levels:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3')
  end,onClick=function(x,mouse) selectedOwner=x.owner; selectedPerson=nil; refresh(); if mouse=='RightButton' then UI:ShowMember(x.owner) end end})
  groups:SetPoint('TOPLEFT',12,-76); groups:SetPoint('BOTTOMRIGHT',-12,285)
  details=UI.Label(find,'','GameFontHighlightSmall'); details:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,280); details:SetPoint('TOPRIGHT',find,'BOTTOMRIGHT',-14,280); details:SetHeight(84); details:SetJustifyV('TOP'); details:SetWordWrap(true)
@@ -175,8 +184,12 @@ local function build(panel)
  find.profileButton=UI.Button(find,T('Profil'),90,function() local n=selectedPerson or selectedOwner; if n then UI:ShowMember(n) end end); find.profileButton:SetPoint('LEFT',whisper,'RIGHT',4,0)
  find.endButton=UI.Button(find,T('Eigene Suche beenden'),155,function() B:Close() end); find.endButton:SetPoint('TOPRIGHT',-12,-53)
  local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
- find.all=false; create:Hide(); find:Show(); navigation.find:SetEnabled(false)
- frame:HookScript('OnShow',function() resizeLists(); if page=='find' then B:Query() end; refresh() end)
+ create:Hide(); find:Show(); navigation.find:SetEnabled(false)
+ frame:HookScript('OnShow',function()
+  -- Some clients do not dispatch a useful size event until the view is shown.
+  for _,list in ipairs({catalog,groups,people}) do if list.Layout and not list.visibleRows then list:Layout() end end
+  resizeLists(); if page=='find' then B:Query() end; refresh()
+ end)
  for _,list in ipairs({catalog,groups,people}) do list.frame:HookScript('OnSizeChanged',function() resizeLists() end) end
  frame:HookScript('OnSizeChanged',function() resizeLists() end)
 end
@@ -244,11 +257,34 @@ undock=function()
  floating:Show(); moveTo(floating.Inset or floating); placeholder:Show(); detachButton:SetText(T('Integrieren')); moving=false
 end
 UI:RegisterTab({name='dungeons',label='Dungeonbrowser (0)',tabLabel=function() return UI:DungeonTabLabel() end,visible=function() return OH.guild~=nil end,build=build,refresh=function() refresh() end})
-function UI.OpenDungeonBrowser()
+function UI.OpenDungeonBrowser(which,owner,person)
  if not OH.guild then U.Print('Der Dungeonbrowser ist nur für Gildenmitglieder verfügbar.'); return end
  UI:Toggle('dungeons')
  if frame and frame:GetParent()~=host then dock(false) end
- if frame then showPage('find') end
+ if frame then
+  showPage(which=='mine' and 'mine' or 'find')
+  if owner and live(B.listings[owner]) then
+   if page=='find' then
+    find.all=true
+    if find.allCheck.Refresh then find.allCheck:Refresh() end
+   end
+   selectedOwner=owner; selectedPerson=person
+   refresh()
+   -- Bring specifically requested entries into view even in a long list.
+   local function reveal(list,key,field)
+    if not key or not list.scroll or not list.visibleRows or not FauxScrollFrame_GetOffset or not FauxScrollFrame_SetOffset then return end
+    for index,entry in ipairs(list.items) do if entry[field]==key then
+     local offset=FauxScrollFrame_GetOffset(list.scroll)
+     if index<=offset or index>offset+list.visibleRows then
+      offset=math.max(0,math.min(index-1,#list.items-list.visibleRows))
+      FauxScrollFrame_SetOffset(list.scroll,offset); list.scroll:SetVerticalScroll(offset*list.rowHeight); list:Update()
+     end
+     break
+    end end
+   end
+   reveal(groups,selectedOwner,'owner'); reveal(people,selectedPerson,'name')
+  end
+ end
 end
 OH:Listen('DUNGEON_UPDATED',function()
  local current={}
@@ -260,9 +296,11 @@ OH:Listen('DUNGEON_UPDATED',function()
  notified=current
  refresh()
 end)
+OH:Listen('ROSTER_UPDATED',function() refresh() end)
+OH:RegisterEvent('PLAYER_LEVEL_UP',function() refresh() end)
 OH:Listen('GUILD_LEFT',function()
  if frame then
-  dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=false; find.all=false
+  dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=false; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
   create.custom:SetText(''); create.note:SetText('')
   local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
   page='find'; showPage('find')

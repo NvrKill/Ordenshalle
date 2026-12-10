@@ -740,3 +740,7 @@ OH.Locales["deDE"]["EC_SYNC_RECENT"] = "Abgleich bereits angefordert. Warte auf 
 OH.Locales["deDE"]["EC_SYNC_REQUESTED"] = "Abgleich angefordert. Erreichbare Autoren antworten; Ergebnisse erscheinen automatisch."
 OH.Locales["deDE"]["EC_PUBLIC_QUEUED"] = "Lokal gespeichert. Gildenübertragung angefordert (Empfang nicht bestätigt)."
 OH.Locales["deDE"]["EC_ORDER_INPUT_HELP"] = "Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Bei offenen Aufträgen Handwerker leer lassen."
+
+-- Dungeon browser hotfix 2.0.3
+OH.Locales["deDE"][" insgesamt"] = " insgesamt"
+OH.Locales["deDE"]["%d durch Stufenfilter ausgeblendet"] = "%d durch Stufenfilter ausgeblendet"

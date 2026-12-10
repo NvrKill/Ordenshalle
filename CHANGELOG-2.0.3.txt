@@ -1,0 +1,16 @@
+Ordenshalle 2.0.3 – Dungeon Browser Hotfix (Release Candidate)
+
+Fixed:
+- Group row renderer uses the declared 'levels' column instead of the nonexistent 'level' cell. This prevents a Lua error from interrupting list and applicant refreshes when a listing exists.
+- Main page heading updates with the current listing count, rather than remaining at (0).
+- All active level ranges are visible by default; the optional level filter reports hidden listings. Existing application level restrictions remain enforced.
+- Group and application notifications open the relevant listing and applicant. Accepted decisions open My Group; declined decisions open Browse.
+- Browser refreshes when roster or player level changes, also in its detached window.
+- Browser list initialization no longer relies solely on size-change notifications.
+
+Tests:
+- Dungeon UI mock executes actual row render callbacks using the declared column keys.
+- Added regression coverage for level filters, targeted notification navigation, roster and level updates, and dynamic page titles.
+- In-game rendering and multiplayer validation remain pending.
+
+Compatibility: Protocol 3 and existing SavedVariables unchanged. Apply on top of 2.0.2. No files removed.

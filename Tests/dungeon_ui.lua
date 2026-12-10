@@ -4,8 +4,10 @@ local count=0
 local function eq(a,b,label) count=count+1; assert(a==b,label..': '..tostring(a)..' ~= '..tostring(b)) end
 local now=1000000
 function GetServerTime() return now end
-function UnitLevel() return 40 end
+local level=40
+function UnitLevel() return level end
 local OH={guild={},playerName='Self-Realm',listeners={}}
+function OH:RegisterEvent(k,f) self.events=self.events or {}; self.events[k]=f end
 function OH:Listen(k,f) self.listeners[k]=self.listeners[k] or {}; table.insert(self.listeners[k],f) end
 function OH:Fire(k) for _,f in ipairs(self.listeners[k] or {}) do f() end end
 local buttons,edits,lists,frames,prints={},{},{},{},{}
@@ -50,7 +52,11 @@ function UI.List(p,opts)
  local l={frame=widget(p),opts=opts,headers={},rows={},items={}}
  for i in ipairs(opts.columns) do l.headers[i]=widget(l.frame) end
  function l:SetPoint() end
- function l:SetItems(items) self.items=items end
+ function l:SetItems(items)
+  self.items=items
+  -- Exercise the production row renderer, not just the list model.
+  for _,item in ipairs(items) do local row={cells={}}; for _,col in ipairs(opts.columns) do row.cells[col.key]=widget(l.frame) end; opts.render(row,item) end
+ end
  function l:Select(s) self.selected=s end
  lists[#lists+1]=l; return l
 end
@@ -98,6 +104,20 @@ local applicant=lists[3].items[1]; if applicant.name~='Applicant-Realm' then app
 lists[3].opts.onClick(applicant,'RightButton'); eq(UI.profile,'Applicant-Realm','applicant profile'); eq(get('Annehmen').enabled,true,'accept enabled')
 click('Herauslösen'); OrdenshalleDungeonBrowser:Hide(); eq(content.parent,panel,'close floating redocks'); eq(OrdenshalleDungeonBrowser:IsShown(),false,'floating closed')
 click('Herauslösen'); UI.OpenDungeonBrowser(); eq(UI.opened,'dungeons','open dispatch'); eq(content.parent,panel,'slash-style open redocks'); eq(#lists[2].items,3,'browse restored')
+-- Reproduce the reported mismatch: a remote listing exists, but its range differs.
+local remote=listing('Higher-Realm','high'); remote.lo=55; remote.hi=60
+B.listings['Higher-Realm']=remote; OH:Fire('DUNGEON_UPDATED')
+eq(#lists[2].items,4,'default shows other level ranges')
+local levelCheck
+for _,f in ipairs(frames) do if f.get and f:IsVisible() and f.text==T('Alle Stufen anzeigen') then levelCheck=f end end
+assert(levelCheck,'browse level checkbox'); eq(levelCheck.get(),true,'all levels default')
+levelCheck.set(false); eq(#lists[2].items,3,'explicit level filter hides only mismatches')
+local function hasText(text) for _,f in ipairs(frames) do if f:IsVisible() and f.text:find(text,1,true) then return true end end return false end
+eq(hasText(string.format(T('%d durch Stufenfilter ausgeblendet'),1)),true,'hidden count is explicit')
+UI.OpenDungeonBrowser('find','Higher-Realm'); eq(#lists[2].items,4,'toast clears restrictive filter'); eq(lists[2].selected,'Higher-Realm','toast selects exact listing'); eq(get('Bewerben').enabled,false,'out of range application remains blocked')
+levelCheck.set(false); level=55; OH.events.PLAYER_LEVEL_UP(); eq(#lists[2].items,2,'level change refreshes filtered rows'); level=40; OH:Fire('ROSTER_UPDATED'); eq(#lists[2].items,3,'roster refresh re-evaluates filters')
+UI.OpenDungeonBrowser('mine',OH.playerName,'Applicant-Realm'); eq(lists[2].selected,OH.playerName,'application toast selects own listing'); eq(lists[3].selected,'Applicant-Realm','application toast selects applicant'); eq(get('Annehmen').enabled,true,'accept actionable immediately'); eq(#lists[3].items,2,'pending application remains visible')
+UI.OpenDungeonBrowser('find','Higher-Realm'); eq(lists[2].selected,'Higher-Realm','explicit group selection from mine')
 now=now+181; OH:Fire('DUNGEON_UPDATED'); eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (0) !','expired listings excluded'); eq(#lists[2].items,0,'expired rows removed'); eq(get('Bewerben').enabled,false,'stale selection disabled')
 OH.guild=nil; OH:Fire('GUILD_LEFT'); eq(UI.def.visible(),false,'hidden outside guild'); eq(edits[1]:GetText(),'','custom cleared on guild leave'); eq(edits[4]:GetText(),'','note cleared on guild leave')
 print('PASS: '..count..' dungeon UI assertions')
