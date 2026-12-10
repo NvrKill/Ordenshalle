@@ -55,7 +55,7 @@ local groups={
  {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
  {title='Aktivitäten',items={{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'}}},
  {title='Wirtschaft',items={{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
- {title='Verwaltung',items={{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'}}},
+ {title='Verwaltung',items={{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
 }
 local function visible(def) return not def.visible or def.visible() end
 local function findTab(name)
@@ -121,7 +121,7 @@ local function updateTabVisibility()
      d.tab:SetShown(visible(d))
      if visible(d) then
       d.tab:ClearAllPoints(); d.tab:SetPoint('TOPLEFT',frame.sidebar,'TOPLEFT',6,y); d.tab:SetPoint('RIGHT',frame.sidebar,'RIGHT',-6,0)
-      d.tab:SetText(compact and '' or navLabel(d)); y=y-30
+      d.tab:SetText(compact and '' or navLabel(d)); y=y-27
      end
     end
    end
@@ -224,7 +224,7 @@ local function createFrame()
   g.heading=UI.Text(sidebar,T(g.title),'muted','GameFontNormalSmall')
   for _,item in ipairs(g.items) do
    local index,def=findTab(item[1]); if def then
-    local tab=UI.FlatButton(sidebar,T(def.label),176,27,function() selectTab(index) end)
+    local tab=UI.FlatButton(sidebar,T(def.label),176,24,function() selectTab(index) end)
     tab.label:ClearAllPoints(); tab.label:SetPoint('LEFT',31,0); tab.label:SetPoint('RIGHT',-4,0); tab.label:SetJustifyH('LEFT')
     local icon=tab:CreateTexture(nil,'ARTWORK'); icon:SetSize(17,17); icon:SetPoint('LEFT',8,0); icon:SetTexture(item[2]); tab.icon=icon
     UI.Tooltip(tab,T(def.label)); def.tab=tab
@@ -372,6 +372,10 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "settings" or message == "optionen" then UI:Toggle("options")
     elseif message == "appearance" or message == "design" then UI:Toggle("appearance")
     elseif message == "dashboard" then UI:Toggle("dashboard")
+    elseif message == "overlay" or message == "interface" then UI:Toggle("immersion")
+    elseif message == "hud" or message == "micro" or message == "roster" or message == "radar" then
+        local p=OH.Immersion:Settings(); p[message]=not p[message]; OH.Immersion:Apply()
+    elseif message == "resetoverlay" then OH.Immersion:Reset()
     elseif message == "resetui" then UI:ResetLayout()
     elseif message == "language" or message == "sprache" then UI:Toggle("options")
     elseif message:match("^language%s+") or message:match("^sprache%s+") then

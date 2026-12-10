@@ -2,6 +2,7 @@
 local _, OH = ...
 local Herald = OH:NewModule("Herald")
 local Util = OH.Util
+local T = OH.T or function(k) return k end
 
 local MAX_TOASTS = 3
 local SHOW_SECONDS = 5
@@ -66,6 +67,7 @@ local function createToast()
         toasts[#toasts + 1] = self
         Herald:Layout()
     end)
+    toast.pooled = true
     toast:Hide()
     return toast
 end
@@ -78,9 +80,18 @@ function Herald:Layout()
 end
 
 -- icon: texture path/fileID or { atlas = "..." }; onClick runs when the toast is clicked.
+function Herald:Clear()
+    for i=#active,1,-1 do
+        local toast=table.remove(active,i); toast.pooled=true; toast.onClick=nil; toast:Hide(); toasts[#toasts+1]=toast
+    end
+end
+
 function Herald:Show(title, text, icon, sound, onClick)
+    if OH.Immersion and not OH.Immersion:CanToast() then return end
     if not anchor then createAnchor() end
-    if #active >= MAX_TOASTS then active[1]:Hide() end
+    if #active >= MAX_TOASTS then
+        local oldest=table.remove(active,1); oldest.pooled=true; oldest.onClick=nil; oldest:Hide(); toasts[#toasts+1]=oldest
+    end
     local toast = table.remove(toasts) or createToast()
     toast.title:SetText(title)
     toast.text:SetText(text or "")
@@ -92,7 +103,7 @@ function Herald:Show(title, text, icon, sound, onClick)
     toast.onClick = onClick
     toast.pooled = false
     toast.shown = GetTime()
-    toast.expires = GetTime() + SHOW_SECONDS
+    toast.expires = GetTime() + (OH.Immersion and OH.Immersion:Settings().duration or SHOW_SECONDS)
     toast:SetAlpha(0)
     active[#active + 1] = toast
     toast:Show()
@@ -112,7 +123,7 @@ local function onOnline(name)
     if not OH.settings.herald.login or Util.IsMe(name) then return end
     if GetTime() - loginTime < QUIET_AFTER_LOGIN then return end
     local main = OH.Players:MainOf(name)
-    local title = OH.UI:NameText(main, true) .. " ist online"
+    local title = OH.UI:NameText(main, true) .. " " .. T("ist online")
     local text = main ~= name and ("auf " .. OH.UI:NameText(name, false)) or (OH.Roster:Get(name) and OH.Roster:Get(name).zone or "")
     local comment = OH.Profile:Comment(main)
     if comment and main == name then text = comment end
@@ -121,7 +132,7 @@ end
 
 local function onOffline(name)
     if not OH.settings.herald.logout or Util.IsMe(name) then return end
-    Herald:Show(OH.UI:NameText(name, true) .. " ist offline", "", classIcon(name))
+    Herald:Show(OH.UI:NameText(name, true) .. " " .. T("ist offline"), "", classIcon(name))
 end
 
 function Herald:Ding(name, level)
@@ -131,7 +142,7 @@ function Herald:Ding(name, level)
     if Util.IsMe(name) then return end
     local main = OH.Players:MainOf(name)
     local suffix = main ~= name and (" (Twink von " .. OH.UI:NameText(main, false) .. ")") or ""
-    Herald:Show("Ding! Level " .. level, OH.UI:NameText(name, true) .. suffix, classIcon(name), SOUNDKIT.UI_EPICLOOT_TOAST)
+    Herald:Show(T("Ding! Level") .. " " .. level, OH.UI:NameText(name, true) .. suffix, classIcon(name), SOUNDKIT.UI_EPICLOOT_TOAST)
 end
 
 local function onRosterDiff(diff)

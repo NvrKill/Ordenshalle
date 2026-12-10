@@ -1,0 +1,8 @@
+1.3.0 Beta – Interface & Immersion
++ Local HUD, MicroBar, online roster quick access and north-up guild radar.
++ Central overlay settings with position, lock, click-through, scale, opacity and combat/instance visibility.
++ New dungeon listing/application/decision toasts using existing Herald; configurable duration and master switch.
++ Enhanced member/item/minimap tooltips; experimental optional friendly guild nameplate emblems.
++ HUD and dungeon finder key bindings, slash commands, localized overlay settings.
+* Fix toast pool initialization and safe clearing; clear guild map cache on guild leave.
+* Existing SavedVariables, gameplay modules and sync protocol preserved except local presentation and cache changes.

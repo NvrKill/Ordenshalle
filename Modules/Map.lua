@@ -297,3 +297,10 @@ function Map:OnGuildReady()
 end
 
 OH:Listen("MEMBER_OFFLINE", function(name) Map.positions[name] = nil end)
+
+-- Do not retain location caches across guild changes.
+function Map:OnGuildLeft()
+    self.positions = {}
+    lastSent = { at = 0 }; sharingAnnounced = false
+    self:RefreshWorldMap(); updateMinimap()
+end

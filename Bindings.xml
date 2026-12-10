@@ -2,4 +2,10 @@
 	<Binding name="GILDENHALLE_TOGGLE" header="GILDENHALLE" category="ADDONS">
 		Ordenshalle.UI:Toggle()
 	</Binding>
+    <Binding name="ORDENSHALLE_HUD" header="GILDENHALLE" category="ADDONS">
+        Ordenshalle.Immersion:ToggleHUD()
+    </Binding>
+    <Binding name="ORDENSHALLE_DUNGEON" header="GILDENHALLE" category="ADDONS">
+        Ordenshalle.UI.OpenDungeonBrowser()
+    </Binding>
 </Bindings>

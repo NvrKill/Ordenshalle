@@ -56,6 +56,10 @@ local function showTooltip(self)
         local suggestions = #OH.Ranks:Suggestions()
         if suggestions > 0 then GameTooltip:AddLine(suggestions .. " Rang-Vorschläge warten", 1, 0.5, 0) end
     end
+    if OH.Immersion then
+        GameTooltip:AddLine(T("Aktive Gruppen")..": "..#OH.Immersion:Groups().."  ·  "..T("Bewerbungen")..": "..Util.Count(OH.DungeonBrowser.pending or {}),1,.82,0)
+        GameTooltip:AddLine("Sync: "..Util.Count(OH.Sync.pending or {}).."  ·  "..T("Positionsfreigabe")..": "..T(OH.settings.map.share and "an" or "aus"),.7,.7,.7)
+    end
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(T("Linksklick: Ordenshalle · Rechtsklick: Menü"), 0.6, 0.6, 0.6)
     GameTooltip:AddLine(T("Ziehen: verschieben"), 0.6, 0.6, 0.6)
@@ -83,6 +87,7 @@ local function quickMenu(owner)
             OH.settings.map.minimap = OH.settings.map.world
             OH.Map:SettingsChanged()
         end)
+        if OH.Immersion then root:CreateButton(T("Interface & Overlay"),function() UI:Toggle("immersion") end) end
         root:CreateButton(T("Mein Profil …"), function() OH.ProfileEditor:Open() end)
     end)
 end

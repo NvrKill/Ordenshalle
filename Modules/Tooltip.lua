@@ -2,6 +2,7 @@
 local _, OH = ...
 local Tooltip = OH:NewModule("Tooltip")
 local Util = OH.Util
+local T = OH.T or function(k) return k end
 
 local GOLD = { 1, 0.82, 0 }
 local WHITE = { 1, 1, 1 }
@@ -27,6 +28,13 @@ function Tooltip:AddMemberLines(tooltip, name, withHeader)
         if group and #group.chars > 1 then
             tooltip:AddLine(string.format("Main · %d Twinks", #group.chars - 1), unpack(GOLD))
         end
+    end
+    if OH.Immersion and OH.Immersion:Settings().extendedTips then
+        local spec=OH.Specialization:Of(name)
+        tooltip:AddLine(T("Skillung")..": "..spec.label..(spec.points and (" ("..table.concat(spec.points,"/")..")") or ""),unpack(GOLD))
+        tooltip:AddLine(T("Rolle")..": "..T(OH.Specialization.ROLE_LABELS[spec.role] or "Unbekannt"),unpack(GREY))
+        tooltip:AddLine(T("Raidbereit")..": "..T(spec.ready and "Ja" or "Nein"),unpack(GREY))
+        local peer=OH.Sync.peers[name]; if peer and peer.ver then tooltip:AddLine("Ordenshalle v"..tostring(peer.ver),unpack(GREY)) end
     end
     local profile = OH.Profile:Get(name)
     if profile.c then tooltip:AddLine("„" .. profile.c .. "“", 0.9, 0.85, 0.6, true) end
@@ -69,7 +77,11 @@ local function itemPostCall(tooltip, data)
         if online > 0 then tooltip:AddLine(string.format("  %d davon online", online), unpack(GREY)) end
     end
     local inBank = OH.Bank:Count(itemID)
-    if inBank > 0 then tooltip:AddLine("Gildenbank: " .. inBank, unpack(GOLD)) end
+    if inBank > 0 then tooltip:AddLine(T("Gildenbank")..": " .. inBank, unpack(GOLD)) end
+    if OH.Immersion and OH.Immersion:Settings().extendedTips then
+        local wanted=0; for owner,r in pairs(OH.guild.records or {}) do if OH.Roster:Get(owner) and type(r.w)=="table" and (r.w[itemID] or r.w[tostring(itemID)]) then wanted=wanted+1 end end
+        if wanted>0 then tooltip:AddLine(T("Auf Wunschlisten")..": "..wanted,unpack(GOLD)) end
+    end
 end
 
 function Tooltip:OnInit()
