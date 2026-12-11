@@ -3,7 +3,7 @@
 ## Notes: Guild management, character statistics, dungeon finder and automatic synchronization.
 ## Notes-deDE: Die Gilde auf einen Blick: Mitglieder, Twinks, Berufe, Profile, Gildenkarte, Chronik, Gildenbank und Rang-Pflege.
 ## Author: NvrKill
-## Version: 2.0.5
+## Version: 2.0.6
 ## SavedVariables: OrdenshalleDB
 ## SavedVariablesPerCharacter: OrdenshalleCharDB
 ## IconTexture: Interface\AddOns\Ordenshalle\Media\Emblems\ewiges-wappen.tga

@@ -739,7 +739,7 @@ OH.Locales["enUS"]["EC_ERR_SEND"] = "Transmission could not be queued or was rej
 OH.Locales["enUS"]["EC_SYNC_RECENT"] = "Sync already requested recently. Waiting for online authors (120 s cooldown)."
 OH.Locales["enUS"]["EC_SYNC_REQUESTED"] = "Sync requested. Online authors can respond; results appear automatically."
 OH.Locales["enUS"]["EC_PUBLIC_QUEUED"] = "Saved locally. Guild transmission requested (delivery not confirmed)."
-OH.Locales["enUS"]["EC_ORDER_INPUT_HELP"] = "Enter an item ID or link, or drag an inventory item into the item field. Leave crafter blank for an open order."
+OH.Locales["enUS"]["EC_ORDER_INPUT_HELP"] = "Enter an item ID or link, or drag an inventory item into the item field. Select Assigned for a firm assignment. The crafter is optional for open orders."
 
 -- Dungeon browser hotfix 2.0.3
 OH.Locales["enUS"][" insgesamt"] = " total"
@@ -803,3 +803,12 @@ OH.Locales["enUS"]["MAP_SHARE_HINT"] = "Opt-in only, never in dungeons/raids. /o
 OH.Locales["enUS"]["MAP_VIEW_HINT"] = "Only members with position sharing enabled and available coordinates are shown."
 
 OH.Locales["enUS"]["QA_PANELS"] = "Loaded tabs: %d / %d"
+
+-- 2.0.6: economy outbox and transport diagnostics
+OH.Locales["enUS"]["EC_PUBLIC_PENDING"] = "Saved locally. Transmission failed; start synchronization again."
+OH.Locales["enUS"]["EC_PENDING_COUNT"] = "Not submitted to game API: %d"
+OH.Locales["enUS"]["EC_TRANSPORT_CODE"] = "Technical code: %s"
+OH.Locales["enUS"]["EC_RETRY_QUEUED"] = "Retransmission requested (delivery not confirmed)."
+OH.Locales["enUS"]["EC_RETRY_FAILED"] = "Some entries could not be submitted. Saved locally; retry."
+OH.Locales["enUS"]["EC_STATUS_LINE"] = "Economy: %d pending entries, last send failure: %s"
+OH.Locales["enUS"]["EC_NO_SEND_ERROR"] = "no failure in this session"

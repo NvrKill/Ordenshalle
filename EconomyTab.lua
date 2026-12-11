@@ -13,6 +13,13 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local refresh,reset,loadEditor,filter
  local seenFailure
  local pendingRefresh=false
+ local function feedback(reason)
+  local text=T(reason)
+  if E.lastSendReason and (reason=='EC_ERR_SEND' or reason=='EC_PUBLIC_PENDING' or reason=='EC_RETRY_FAILED') then
+   text=text..' · '..string.format(T('EC_TRANSPORT_CODE'),E.lastSendReason)
+  end
+  return text
+ end
  local summary=UI.Text(panel,'','muted'); summary:SetPoint('TOPLEFT',8,-6); summary:SetPoint('RIGHT',-8,0); summary:SetWordWrap(false)
  for i,d in ipairs(modes) do
   local b=UI.FlatButton(panel,T(d[2]),178,26,function() mode=d[1]; reset(); filter:SetText(''); refresh() end); b:SetPoint('TOPLEFT',8+(i-1)*184,-28); nav[i]=b
@@ -48,7 +55,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  for i=1,3 do
   local b=UI.FlatButton(right,'',174,25,function(self)
    if context~=OH.guildKey or not E:Ready() then refresh(); return end
-   if self.fn then local ok,reason=self.fn(); message:SetText(T(reason or (ok and 'EC_SAVED' or 'EC_ERROR'))); refresh() end
+   if self.fn then local ok,reason=self.fn(); message:SetText(feedback(reason or (ok and 'EC_SAVED' or 'EC_ERROR'))); refresh() end
   end); b:SetPoint('BOTTOMLEFT',12+(i-1)*181,8); actions[i]=b
  end
  -- A dragged inventory item becomes its numeric ID; the cursor is cleared
@@ -115,14 +122,14 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   if mode=='project' then d.title=val(1); d.goal=E.ParseGold(val(2)); d.funded=E.ParseGold(val(3))
   else d.item=E.ItemID(val(1)); d.qty=tonumber(val(2)); if mode=='order' then d.status=val(3); d.crafter=val(4) end end
   local ok,reason=E:Save(mode,d,e and e.slot)
-  if ok then reset(); filter:SetText(''); return true,'EC_PUBLIC_QUEUED' end
+  if ok then reset(); filter:SetText(''); return true,reason or 'EC_PUBLIC_QUEUED' end
   return false,reason
  end
  refresh=function()
   if context~=OH.guildKey then context=OH.guildKey; seenFailure=E.lastSendFailure; mode='project'; reset(); filter:SetText('') end
-  if E.lastSendFailure~=seenFailure then seenFailure=E.lastSendFailure; if seenFailure then message:SetText(T('EC_ERR_SEND')) end end
+  if E.lastSendFailure~=seenFailure then seenFailure=E.lastSendFailure; if seenFailure then message:SetText(feedback(E:PendingCount()>0 and 'EC_PUBLIC_PENDING' or 'EC_ERR_SEND')) end end
   local admin=E:CanManage(); if mode=='ledger' and not admin then mode='project'; reset(); filter:SetText('') end
-  local s=E:Summary(); summary:SetText(string.format(T('EC_SUMMARY'),s.projects,s.demands,s.orders,s.wishes))
+  local s=E:Summary(); summary:SetText(string.format(T('EC_SUMMARY'),s.projects,s.demands,s.orders,s.wishes)..' · '..string.format(T('EC_PENDING_COUNT'),E:PendingCount()))
   for i,d in ipairs(modes) do nav[i]:SetShown(i~=5 or admin); nav[i]:SetSelected(d[1]==mode) end
   fieldLayout,actionLayout,noteLayout={},{},nil; head:SetText(''); detail:SetText(''); buildList()
   if not E:Ready() then hint:SetText(T('Gildenliste wird geladen.')); applyLayout(); return end
@@ -152,8 +159,8 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
     if mode=='project' then field(1,'Titel'); field(2,'EC_GOAL'); field(3,'EC_FUNDED')
     else field(1,'EC_ITEM'); field(2,'EC_QTY'); if mode=='order' then field(3,'Status',E.STATES); field(4,'EC_CRAFTER') end end
     showNote('EC_PUBLIC_NOTE'); action(1,'Speichern',savePublic)
-    if e then action(2,'Entfernen',function() if E:Delete(mode,e.slot) then return reset() end end) else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request() end) end
-   else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request() end) end
+    if e then action(2,'Entfernen',function() local ok,reason=E:Delete(mode,e.slot); if ok then reset() end; return ok,reason end) else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request(true) end) end
+   else action(2,'Datenabgleich starten',function() filter:SetText(''); page=1; return E:Request(true) end) end
    action(3,'Neu',function() return reset() end)
   end
   applyLayout()

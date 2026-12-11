@@ -416,6 +416,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
         local stats = OH.Comm.stats
         Util.Print(string.format("Version %s · %d Datensätze · gesendet %d, empfangen %d, gedrosselt %d · Partner: %s",
             OH.version, OH.Sync:RecordCount(), stats.sent, stats.received, stats.throttled, OH.Sync.partner or "keiner"))
+    elseif message == "economystatus" then
+        Util.Print(string.format(T("EC_STATUS_LINE"),OH.Economy:PendingCount(),OH.Economy.lastSendReason or T("EC_NO_SEND_ERROR")))
     elseif message == "mapstatus" then
         local n,state,provider=OH.Map:Status()
         Util.Print(string.format(T("MAP_STATUS"),n,T(state),T(provider and "an" or "aus")))
@@ -441,6 +443,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         Util.Print("/oh adminsync – " .. T("AS_TITLE"))
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))
+        Util.Print("/oh economystatus – " .. T("EC_ECONOMY"))
         Util.Print("/oh management – " .. T("Gildenverwaltung"))
     else
         UI:Toggle()

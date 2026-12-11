@@ -739,7 +739,7 @@ OH.Locales["deDE"]["EC_ERR_SEND"] = "Übertragung nicht möglich oder abgewiesen
 OH.Locales["deDE"]["EC_SYNC_RECENT"] = "Abgleich bereits angefordert. Warte auf erreichbare Autoren (120 Sek. Sperrzeit)."
 OH.Locales["deDE"]["EC_SYNC_REQUESTED"] = "Abgleich angefordert. Erreichbare Autoren antworten; Ergebnisse erscheinen automatisch."
 OH.Locales["deDE"]["EC_PUBLIC_QUEUED"] = "Lokal gespeichert. Gildenübertragung angefordert (Empfang nicht bestätigt)."
-OH.Locales["deDE"]["EC_ORDER_INPUT_HELP"] = "Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Bei offenen Aufträgen Handwerker leer lassen."
+OH.Locales["deDE"]["EC_ORDER_INPUT_HELP"] = "Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Für eine feste Zuweisung Status Zugewiesen wählen. Bei offenen Aufträgen ist der Handwerker optional."
 
 -- Dungeon browser hotfix 2.0.3
 OH.Locales["deDE"][" insgesamt"] = " insgesamt"
@@ -803,3 +803,12 @@ OH.Locales["deDE"]["MAP_SHARE_HINT"] = "Nur freiwillig, nie in Dungeons/Raids. /
 OH.Locales["deDE"]["MAP_VIEW_HINT"] = "Nur Mitglieder mit aktiver Positionsfreigabe und verfügbaren Koordinaten werden angezeigt."
 
 OH.Locales["deDE"]["QA_PANELS"] = "Geladene Registerkarten: %d / %d"
+
+-- 2.0.6: economy outbox and transport diagnostics
+OH.Locales["deDE"]["EC_PUBLIC_PENDING"] = "Lokal gespeichert. Versand fehlgeschlagen; Datenabgleich erneut starten."
+OH.Locales["deDE"]["EC_PENDING_COUNT"] = "Nicht an Spiel-API übergeben: %d"
+OH.Locales["deDE"]["EC_TRANSPORT_CODE"] = "Technischer Code: %s"
+OH.Locales["deDE"]["EC_RETRY_QUEUED"] = "Erneute Übertragung angefordert (Empfang nicht bestätigt)."
+OH.Locales["deDE"]["EC_RETRY_FAILED"] = "Nicht alle Einträge übergeben. Lokal gespeichert; erneut versuchen."
+OH.Locales["deDE"]["EC_STATUS_LINE"] = "Wirtschaft: %d ausstehende Einträge, letzter Sendefehler: %s"
+OH.Locales["deDE"]["EC_NO_SEND_ERROR"] = "kein Fehler in dieser Sitzung"

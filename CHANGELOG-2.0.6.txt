@@ -1,0 +1,13 @@
+Ordenshalle 2.0.6 - Economy Persistence & Transport Diagnostics (Hotfix RC)
+Incremental update from 2.0.5; no files removed.
+
+* Save valid author-owned public projects, material demands, crafting orders and deletion tombstones locally before attempting transport.
+* Retain pending revision references in the existing guild SavedVariables; retry them during manual economy sync or periodic economy requests. Only the latest valid, authorized revision is retried.
+* Manual economy sync can also republish existing own valid records, including tombstones, at most once per 30 seconds; existing discovery cooldown remains 120 seconds.
+* Distinguish locally saved records from API submission; an API acceptance is not a peer receipt confirmation.
+* Preserve the last result of the native SendAddonMessage call, including transitional boolean + numeric return signatures. Omit unused whisper target for guild sends; return diagnostic codes for refused submissions without recording message contents.
+* Add pending submission count and specific technical failure codes to the economy interface; /oh economystatus displays local pending count and last failure.
+* Clarify that an open order may name a crafter, while Assigned is used for a firm assignment. German and English interface strings updated.
+* Preserve protocol 3, existing permissions, local private ledger, record limits and existing 90-day public record retention. No forced migration.
+
+Validation: 25 offline test files, 2,430 assertions, syntax validation of 103 Lua files. Tests include exact reported input with a simulated native failure, persistence after reconstructed reload, later peer receipt, superseded pending revisions, deletion tombstones and UI feedback. Actual Forever API rejection reason and live cross-client delivery remain unverified. Based on reconstructed 2.0.5 archives, not a live GitHub checkout.

@@ -7,7 +7,8 @@ function OH:Fire() end
 local roster={Officer={name='Officer',rankOrder=2,level=60},Member={name='Member',rankOrder=3,level=42}}
 OH.Roster={IsLoaded=function() return true end,Get=function(_,n) return roster[n] end,All=function() return {roster.Officer,roster.Member} end}
 OH.Guild={IsOfficer=function(_,n) return n=='Officer' end,RankName=function(_,r) return 'Rank '..r end}; OH.Players={MainOf=function(_,n) return n end}; OH.Statistics={Collect=function() return {roles={T=1,H=1}} end}
-OH.Comm={Send=function(_,p,d,c,target) OH.sent[#OH.sent+1]={p,d,c,target}; return true end}
+local reject=false
+OH.Comm={Send=function(_,p,d,c,target,urgent,done) if reject then if done then done(false,"API_9") end; return true end; OH.sent[#OH.sent+1]={p,d,c,target}; if done then done(true) end; return true end}
 local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
 load('Core/Util.lua'); load('Core/Localization.lua'); load('Localization/enUS.lua'); load('Localization/deDE.lua'); load('Core/Permissions.lua'); load('Modules/Economy.lua'); local E=OH.Economy
 local wishes={}; local bank=nil
@@ -60,6 +61,9 @@ OH.playerName='Member'; UI.def.refresh(p); click('Crafting orders'); click('Save
 local input=edit(1,'123'); click('Save'); eq(textHas('Enter a whole quantity'),true,'specific missing quantity feedback')
 local cleared=false; GetCursorInfo=function() return 'item',123,'item:123:0' end; ClearCursor=function() cleared=true end
 input:OnReceiveDrag(); eq(input:GetText(),'123','dragged item ID'); eq(cleared,true,'accepted cursor cleared'); edit(2,'2'); click('Save'); eq(#E:List('order'),1,'ordinary member order'); eq(textHas('Saved locally.'),true,'publication feedback'); click('Start synchronization'); eq(textHas('Sync requested.'),true,'manual request feedback'); click('Start synchronization'); eq(textHas('Sync already requested'),true,'cooldown not generic error');
+-- The live report: valid form, native rejection, local order must remain visible.
+reject=true; edit(1,'2870'); edit(2,'1'); edit(4,'Officer'); edit(5,'Materials only'); click('Save')
+eq(#E:List('order'),2,'failed transport still saves locally'); eq(E:PendingCount(),1,'pending publication visible'); eq(textHas('Saved locally. Transmission failed'),true,'accurate failure message'); eq(textHas('API_9'),true,'numeric API reason visible'); reject=false; click('Start synchronization'); eq(E:PendingCount(),0,'manual retry bypasses discovery cooldown'); eq(textHas('Retransmission requested'),true,'manual retry feedback')
 -- Exercise each actual editor under both client languages. The stricter mock
 -- simulates clients where touching visibility during focus can lose keyboard input.
 local originalShown=W.SetShown
