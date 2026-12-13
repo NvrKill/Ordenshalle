@@ -1,0 +1,10 @@
+Ordenshalle 2.0.7 - Offline Peer & Whisper Protection
+
+- Validate guild membership and online presence before queueing every WHISPER and before sending every chunk. Mobile-only peers are excluded.
+- Purge queued whispers, pending acknowledgements and stale partner/discovery state on MEMBER_OFFLINE, with roster-update and periodic retry safeguards.
+- Prevent delayed HELLO and digest callbacks from addressing a logged-out peer after the session is invalidated.
+- Preserve GUILD/OFFICER traffic, full Forever character names and protocol 3. No saved-variable migration.
+- No files removed.
+
+Validation: 48 new transport assertions passed using the GitHub Core/Comm.lua, Core/Sync.lua and Core/Roster.lua baseline; complete GitHub tree not reconstructed.
+Live WoW Forever verification remains outstanding.
