@@ -30,13 +30,8 @@ Sync.health={acked=0,failed=0,retries=0,rejected=0,conflicts=0}
 Sync.receivedIDs={}
 Sync.sequence=0
 local rawSend=Comm.Send
-local reliableKinds={B=true,R=true,J=true,E=true,G=true,K=true,Q=true,Q2=true,DL=true,DA=true,DW=true,DR=true}
-local function transmit(msg,channel,target,urgent)
-    if channel == "WHISPER" then
-        local name, reason = Comm:CanWhisper(target)
-        if not name then return false, reason end
-        target = name
-    end
+local reliableKinds={B=true,R=true,J=true,E=true,G=true,K=true,Q=true,Q2=true,DL=true,DA=true,DW=true,DR=true,DPR=true}
+local function transmit(msg,channel,target,urgent,onDone)
     msg.pv=PROTOCOL
     if channel~="WHISPER" or not reliableKinds[msg.t] then
         local guard
@@ -48,7 +43,7 @@ local function transmit(msg,channel,target,urgent)
                 return msg.t=="OQ"
             end
         end
-        local ok=rawSend(Comm,PREFIX,msg,channel,target,urgent,nil,guard)
+        local ok=rawSend(Comm,PREFIX,msg,channel,target,urgent,onDone,guard)
         if not ok then Sync.health.failed=Sync.health.failed+1 end
         return ok
     end
@@ -63,24 +58,9 @@ local function transmit(msg,channel,target,urgent)
     return Sync:TrySend(id,entry)
 end
 function Sync:TrySend(id,entry)
-    local name, reason = Comm:CanWhisper(entry.target)
-    if not name then
-        if self.pending[id] == entry then
-            self.pending[id] = nil
-            self.health.failed = self.health.failed + 1
-            if Comm.DiscardID then Comm:DiscardID(id) end
-        end
-        return false, reason
-    end
-    entry.target = name
     entry.attempt=entry.attempt+1 entry.queued=true entry.at=nil
-    local ok=rawSend(Comm,PREFIX,entry.msg,"WHISPER",entry.target,entry.urgent,function(success, reason)
+    local ok=rawSend(Comm,PREFIX,entry.msg,"WHISPER",entry.target,entry.urgent,function(success)
         if Sync.pending[id]~=entry then return end
-        if not success and (reason == "PEER_OFFLINE" or reason == "INVALID_TARGET" or reason == "ROSTER_NOT_READY") then
-            Sync.pending[id] = nil
-            Sync.health.failed = Sync.health.failed + 1
-            return
-        end
         entry.queued=false entry.at=GetTime()
         if not success then entry.at=entry.at-90 end
     end)
@@ -96,14 +76,11 @@ function Sync:Tick()
     local now=GetTime()
     if Comm.Prune then Comm:Prune() end
     for id,entry in pairs(self.pending) do
-        if OH.Roster:IsLoaded() and not Comm:CanWhisper(entry.target) then
-            self.pending[id]=nil self.health.failed=self.health.failed+1
-            if Comm.DiscardID then Comm:DiscardID(id) end
-        elseif entry.queued and now-entry.created>1800 then
+        if entry.queued and now-entry.created>1800 then
             self.pending[id]=nil self.health.failed=self.health.failed+1
             if Comm.DiscardID then Comm:DiscardID(id) end
         elseif not entry.queued and entry.at and now-entry.at>=90 then
-            if entry.attempt>=3 or not Comm:CanWhisper(entry.target) then
+            if entry.attempt>=3 or not OH.Roster:Get(entry.target) or not OH.Roster:Get(entry.target).online then
                 self.pending[id]=nil self.health.failed=self.health.failed+1
                 local peer=self.peers[entry.target] or {} peer.failed=(peer.failed or 0)+1 self.peers[entry.target]=peer
             elseif Comm:Pending(PREFIX)<100 then
@@ -125,48 +102,6 @@ Sync.peers = {}          -- [name] = { ver, seen } for addon users seen this ses
 local candidates         -- replies to our hello while we choose a sync partner
 local heardEvents = {}   -- [key] = true once someone else announced that event
 local heardNotes = {}    -- [name] = { v, at }: last officer note seen on the officer channel
-
--- Drop in-flight ACK tracking and stale discovery state as soon as the
--- roster reports a peer offline. The transport queue is cleaned independently.
-function Sync:DropPeer(target)
-    local name = Util.FullName(target)
-    if not name then return end
-    local changed = false
-    for id, entry in pairs(self.pending) do
-        if Util.FullName(entry.target) == name then
-            self.pending[id] = nil
-            self.health.failed = self.health.failed + 1
-            if Comm.DiscardID then Comm:DiscardID(id) end
-            changed = true
-        end
-    end
-    if self.peers[name] then self.peers[name] = nil; changed = true end
-    if candidates then
-        for i = #candidates, 1, -1 do
-            if candidates[i].name == name then table.remove(candidates, i); changed = true end
-        end
-    end
-    if self.partners then
-        for i = #self.partners, 1, -1 do
-            if self.partners[i] == name then table.remove(self.partners, i); changed = true end
-        end
-        if self.partner == name then self.partner = self.partners[1]; changed = true end
-    end
-    if changed then OH:Fire("SYNC_STATUS") end
-end
-
-function Sync:PruneOfflinePeers()
-    if not OH.Roster or not OH.Roster:IsLoaded() then return end
-    local names = {}
-    for _, entry in pairs(self.pending) do names[entry.target] = true end
-    for name in pairs(self.peers) do names[name] = true end
-    for _, entry in ipairs(candidates or {}) do names[entry.name] = true end
-    for _, name in ipairs(self.partners or {}) do names[name] = true end
-    for name in pairs(names) do
-        if not Comm:CanWhisper(name) then self:DropPeer(name) end
-    end
-end
-
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -606,13 +541,29 @@ function Sync:RequestPeer(name)
 end
 
 function Sync:Hello(full)
-    if not store() then return end
-    if candidates or not OH.Roster:IsLoaded() or not OH.Roster:Get(OH.playerName) then return end
+    if not store() then return false,"SYNC_NO_GUILD" end
+    if candidates then return false,"SYNC_BUSY" end
+    if not OH.Roster:IsLoaded() or not OH.Roster:Get(OH.playerName) then
+        if OH.Roster.Request then OH.Roster:Request() end
+        return false,"SYNC_WAIT_ROSTER"
+    end
     candidates = {}
+    local current,guild=candidates,store()
     self.fullRequested=full==true
-    transmit({ t = "H", ver = OH.version, n = self:RecordCount() }, "GUILD", nil, true)
+    self.discoveryState="SYNC_DISCOVERING"
+    local function finish(success)
+        if store()~=guild or candidates~=current then return end
+        if not success then
+            candidates=nil; self.fullRequested=false; self.discoveryState="SYNC_SEND_FAILED"; OH:Fire("SYNC_STATUS"); return
+        end
+        OH.After(8,function() if store()==guild and candidates==current then Sync:ChoosePartner() end end)
+    end
+    if not transmit({t="H",ver=OH.version,n=self:RecordCount()},"GUILD",nil,true,finish) then finish(false) end
+    if candidates~=current then return false,"SYNC_SEND_FAILED" end
+    -- Watchdog also covers clients where the queued message never completes.
+    OH.After(120,function() if store()==guild and candidates==current then finish(false) end end)
+    OH:Fire("SYNC_STATUS")
     self:BroadcastOwn()
-    local guild = store()
     local recipes=guild.recipes[OH.playerName]
     if recipes and V.Recipes(recipes) then transmit({t="R",o=OH.playerName,r=recipes},"GUILD") end
     transmit({ t = "JQ", d = guild.linkEntries or {} }, "GUILD")
@@ -625,14 +576,33 @@ function Sync:Hello(full)
         for name, note in pairs(guild.onotes) do digest[name] = note.v end
         transmit({ t = "OQ", d = digest }, "OFFICER")
     end
-    OH.After(5, function() if store()==guild then Sync:ChoosePartner() end end)
+    return true,"SYNC_DISCOVERING"
+end
+
+function Sync:Manual(full)
+    local ok,reason=self:Hello(full)
+    if reason=="SYNC_WAIT_ROSTER" then self.waitForRoster={full=full==true} end
+    if ok then
+        for _,module in ipairs({"Economy","Management","RaidEvents","Community"}) do
+            local m=OH[module]; if m and m.Request then OH.SafeCall(m.Request,m) end
+        end
+    end
+    return ok,reason
 end
 
 function Sync:ChoosePartner()
     local list = candidates
     candidates = nil
     self.partners={} self.partner=nil
-    if not list or #list == 0 then OH:Fire("SYNC_STATUS") return end
+    if not list or #list==0 then
+        list={}
+        -- A hello reply may be delayed or dropped. Only previously observed online peers qualify.
+        for name,peer in pairs(self.peers) do local member=OH.Roster:Get(name)
+            if name~=OH.playerName and member and member.online and peer.seen and Util.Now()-peer.seen<600 then list[#list+1]={name=name,n=0} end
+        end
+    end
+    if #list==0 then self.fullRequested=false; self.discoveryState="SYNC_NO_PEERS"; OH:Fire("SYNC_STATUS"); return end
+    self.discoveryState="SYNC_PARTNERS"
     table.sort(list,function(a,b)
         local ga,gb=OH.Guild:IsGuildMaster(a.name),OH.Guild:IsGuildMaster(b.name)
         if ga~=gb then return ga end
@@ -640,7 +610,7 @@ function Sync:ChoosePartner()
     end)
     local guild=store() local used={} self.partners={}
     for _,candidate in ipairs(list) do
-        if not used[candidate.name] and #self.partners<3 and Comm:CanWhisper(candidate.name) then
+        if not used[candidate.name] and #self.partners<3 then
             used[candidate.name]=true self.partners[#self.partners+1]=candidate.name
         end
     end
@@ -648,10 +618,7 @@ function Sync:ChoosePartner()
     local full=self.fullRequested self.fullRequested=false
     for i,name in ipairs(self.partners) do
         local index,target=i,name
-        local peer, selected = self.peers[target], self.partners
-        OH.After((index-1)*12,function() if store()==guild and
-            self.partners == selected and peer and self.peers[target] == peer and
-            Comm:CanWhisper(target) then
+        OH.After((index-1)*12,function() if store()==guild then
             local digest=(full and index==1) and {b={},r={},j={},e=0,k={},g=0,full=true} or self:Digest()
             transmit({t="Q",d=digest},"WHISPER",target,true)
         end end)
@@ -671,11 +638,8 @@ local function dispatch(data, sender, channel)
     local kind = data.t
     if (kind=="J" or kind=="JQ") and not OH.Roster:IsLoaded() then return end
     if kind == "H" then
-        local peer = Sync.peers[sender]
         OH.After(0.3 + math.random() * 2.5, function()
-            if store()==guild and peer and Sync.peers[sender] == peer and Comm:CanWhisper(sender) then
-                transmit({ t = "I", ver = OH.version, n = Sync:RecordCount() }, "WHISPER", sender, true)
-            end
+            if store()==guild then transmit({ t = "I", ver = OH.version, n = Sync:RecordCount() }, "WHISPER", sender, true) end
         end)
         OH:Fire("PEER_HELLO", sender)
     elseif kind == "I" then
@@ -688,7 +652,7 @@ local function dispatch(data, sender, channel)
         Sync:SendNewer(sender, data.d)
     elseif accept[kind] then
         return accept[kind](guild, data, sender, channel)
-    elseif kind=="D" or kind=="GS" or kind=="DL" or kind=="DQ" or kind=="DA" or kind=="DW" or kind=="DR" then
+    elseif kind=="D" or kind=="GS" or kind=="DL" or kind=="DQ" or kind=="DA" or kind=="DW" or kind=="DR" or kind=="DPR" then
         OH:Fire("SYNC_MESSAGE", kind, data, sender, channel)
     else return false end
     return true
@@ -733,8 +697,11 @@ function Sync:Send(data, channel, target, urgent)
 end
 
 function Sync:OnInit()
-    OH:Listen("MEMBER_OFFLINE", function(name) Sync:DropPeer(name) end)
-    OH:Listen("ROSTER_UPDATED", function() Sync:PruneOfflinePeers() end)
+    OH:Listen("ROSTER_UPDATED",function()
+        if Sync.waitForRoster and OH.Roster:IsLoaded() and OH.Roster:Get(OH.playerName) then
+            local full=Sync.waitForRoster.full; Sync.waitForRoster=nil; Sync:Manual(full)
+        end
+    end)
     Comm:Register(PREFIX, onMessage)
     Comm:Register("Gildenhalle",function(data,sender)
         if store() and OH.Roster:IsLoaded() and OH.Roster:Get(sender) and type(data)=="table" and (data.t=="H" or data.t=="I") then
@@ -744,7 +711,7 @@ function Sync:OnInit()
 end
 
 function Sync:OnGuildReady()
-    candidates = nil
+    candidates = nil; self.discoveryState=nil
     local guild = store()
     OH.After(6, function() if store() == guild then Sync:Hello() end end)
     OH.After(30, function() if store()==guild and not Sync.lastReceived then Sync:Hello() end end)
@@ -760,7 +727,7 @@ end
 
 function Sync:OnGuildLeft()
     if self.linkTicker then self.linkTicker:Cancel() self.linkTicker = nil end
-    candidates = nil
+    candidates = nil; self.discoveryState=nil; self.fullRequested=false; self.waitForRoster=nil
     if self.healthTicker then self.healthTicker:Cancel() self.healthTicker=nil end
     self.pending={} self.receivedIDs={} self.partners={} self.lastAck=nil self.lastReceived=nil
     self.peers = {}

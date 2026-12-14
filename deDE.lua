@@ -812,3 +812,15 @@ OH.Locales["deDE"]["EC_RETRY_QUEUED"] = "Erneute Übertragung angefordert (Empfa
 OH.Locales["deDE"]["EC_RETRY_FAILED"] = "Nicht alle Einträge übergeben. Lokal gespeichert; erneut versuchen."
 OH.Locales["deDE"]["EC_STATUS_LINE"] = "Wirtschaft: %d ausstehende Einträge, letzter Sendefehler: %s"
 OH.Locales["deDE"]["EC_NO_SEND_ERROR"] = "kein Fehler in dieser Sitzung"
+
+-- 2.0.7: existing party integration
+OH.Locales["deDE"]["DB_ROLE_CHECK"] = "Rollenabfrage"
+OH.Locales["deDE"]["DB_ROLE_PICK"] = "Rolle wählen"
+OH.Locales["deDE"]["DB_ROLE_PROMPT"] = "%s hat eure Gruppe ausgeschrieben. Welche Rolle übernimmst du?"
+OH.Locales["deDE"]["DB_ROLE_ASSIGN_PROMPT"] = "Rolle für %s festlegen."
+OH.Locales["deDE"]["DB_ROLE_LATER"] = "Später"
+OH.Locales["deDE"]["DB_ROLE_SENT"] = "Rollenwahl gesendet. Warte auf Bestätigung der Gruppenanzeige."
+OH.Locales["deDE"]["DB_ROLE_UNAVAILABLE"] = "Rolle nicht verfügbar oder Gruppe geändert."
+OH.Locales["deDE"]["DB_ROLE_PENDING"] = "Rollenwahl offen"
+OH.Locales["deDE"]["DB_OCCUPIED"] = "Plätze: %d/5"
+OH.Locales["deDE"]["DB_EXTERNAL"] = "%d gildenfremde Mitspieler"

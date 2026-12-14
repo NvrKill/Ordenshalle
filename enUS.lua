@@ -812,3 +812,15 @@ OH.Locales["enUS"]["EC_RETRY_QUEUED"] = "Retransmission requested (delivery not 
 OH.Locales["enUS"]["EC_RETRY_FAILED"] = "Some entries could not be submitted. Saved locally; retry."
 OH.Locales["enUS"]["EC_STATUS_LINE"] = "Economy: %d pending entries, last send failure: %s"
 OH.Locales["enUS"]["EC_NO_SEND_ERROR"] = "no failure in this session"
+
+-- 2.0.7: existing party integration
+OH.Locales["enUS"]["DB_ROLE_CHECK"] = "Role check"
+OH.Locales["enUS"]["DB_ROLE_PICK"] = "Choose role"
+OH.Locales["enUS"]["DB_ROLE_PROMPT"] = "%s listed your party. Which role will you play?"
+OH.Locales["enUS"]["DB_ROLE_ASSIGN_PROMPT"] = "Assign a role to %s."
+OH.Locales["enUS"]["DB_ROLE_LATER"] = "Later"
+OH.Locales["enUS"]["DB_ROLE_SENT"] = "Role choice sent. Await confirmation in the group list."
+OH.Locales["enUS"]["DB_ROLE_UNAVAILABLE"] = "Role unavailable or party has changed."
+OH.Locales["enUS"]["DB_ROLE_PENDING"] = "Awaiting role"
+OH.Locales["enUS"]["DB_OCCUPIED"] = "Seats: %d/5"
+OH.Locales["enUS"]["DB_EXTERNAL"] = "%d non-guild party members"

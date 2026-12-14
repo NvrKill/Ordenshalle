@@ -1,10 +1,14 @@
-Ordenshalle 2.0.7 - Offline Peer & Whisper Protection
+Ordenshalle 2.0.7 - Dungeon Browser Party Integration
 
-- Validate guild membership and online presence before queueing every WHISPER and before sending every chunk. Mobile-only peers are excluded.
-- Purge queued whispers, pending acknowledgements and stale partner/discovery state on MEMBER_OFFLINE, with roster-update and periodic retry safeguards.
-- Prevent delayed HELLO and digest callbacks from addressing a logged-out peer after the session is invalidated.
-- Preserve GUILD/OFFICER traffic, full Forever character names and protocol 3. No saved-variable migration.
-- No files removed.
+- Import existing guild party members into the organizer's dungeon listing.
+- Ask unassigned guild party members to choose Tank, Healer or Damage, even when the main window is closed.
+- Add role selection in My Group, including organizer-controlled manual assignment for guild members without the addon.
+- Count unassigned party members and anonymous non-guild seats towards the five-player capacity.
+- Reconcile native party joins and departures on roster events and periodic updates.
+- Preserve browser-only reservations unless real party members need the seats; notify displaced applicants.
+- Validate role choices against listing ID, sender, current party membership and available role capacity.
+- Keep existing application workflow and protocol 3; add optional listing fields and a DPR role response message.
+- Update dashboard and HUD seat counts; suppress irrelevant group adverts for existing party members.
+- Add German and English strings and regression tests for role selection, party reconciliation and the actual synchronization dispatcher.
 
-Validation: 48 new transport assertions passed using the GitHub Core/Comm.lua, Core/Sync.lua and Core/Roster.lua baseline; complete GitHub tree not reconstructed.
-Live WoW Forever verification remains outstanding.
+Limitations: Both participants need 2.0.7 for automatic role selection. Guild members without the addon can be assigned a role manually by the organizer. Non-guild party members occupy anonymous seats. The integration targets normal five-player parties, not raid groups. No protected native role checks, invitations or group changes are triggered. Native API delivery and in-game layout require practical testing. Based on reconstructed 2.0.6 archives, not an independently verified GitHub checkout.

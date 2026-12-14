@@ -81,11 +81,11 @@ UI:RegisterTab({name='dashboard',label='Dashboard',build=function(panel)
   for i,r in ipairs(roleRows) do local n=data.roles[i]; r.val:SetText(tostring(n)); r.bar:SetWidth(math.max(1,(r.track:GetWidth() or 0)*n/math.max(1,total))); r.bar:SetShown(n>0) end
   for i,l in ipairs(groupLines) do
    local g=data.groups[i]; if g then
-    local c=OH.DungeonBrowser.Counts(g.r); local names={}; for _,name in ipairs(g.r.dungeons) do
+    local names={}; for _,name in ipairs(g.r.dungeons) do
      local display=name; for _,entry in ipairs(OH.DungeonBrowser.catalog or {}) do if entry[1]==name then display=T(name); break end end
      names[#names+1]=display
     end
-    l:SetText(table.concat(names,', ')..'  ·  '..UI:NameText(g.owner,true)..'  ·  '..(c.T+c.H+c.D)..'/5')
+    l:SetText(table.concat(names,', ')..'  ·  '..UI:NameText(g.owner,true)..'  ·  '..OH.DungeonBrowser.Slots(g.r)..'/5')
    else l:SetText(i==1 and T('Keine aktiven Gruppen') or '') end
   end
   for i,l in ipairs(eventLines) do local e=data.events[i]; l:SetText(e and (U.Ago(e.t)..'  ·  '..OH.Chronicle:Text(e)) or (i==1 and T('Keine Aktivitäten vorhanden') or '')) end

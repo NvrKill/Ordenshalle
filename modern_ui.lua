@@ -61,6 +61,7 @@ OH.Roster={All=function() return members end,Get=function(_,n) for _,m in ipairs
 OH.Players={Count=function() return 1 end}; OH.Sync={pending={},peers={}}
 OH.Statistics={Collect=function(_,mode) return {players=OH.guild and 1 or 0,total=OH.guild and 2 or 0,online=OH.guild and 1 or 0,roles=OH.guild and {T=1,H=1,['?']=1} or {}} end}
 OH.DungeonBrowser={TTL=180,listings={Main={at=950,dungeons={'Gnomeregan'},members={Main='T'}},Alt={at=700,dungeons={'Uldaman'},members={Alt='H'}},Closed={at=999,closed=true}},Counts=function() return {T=1,H=0,D=0} end}
+function OH.DungeonBrowser.Slots(r) return OH.Util.Count(r.members or {})+OH.Util.Count(r.party or {})+(r.outside or 0) end
 OH.Chronicle={Text=function(_,e) return e.n end}; OH.ProfileEditor={Open=function() end}
 local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
 load('Core/Localization.lua'); for _,e in ipairs(OH.LanguageChoices) do if e[1]~='auto' then load('Localization/'..e[1]..'.lua') end end; OH.InitLanguage()
