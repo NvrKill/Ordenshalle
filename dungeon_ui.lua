@@ -10,8 +10,11 @@ local OH={guild={},playerName='Self-Realm',listeners={}}
 function OH:RegisterEvent(k,f) self.events=self.events or {}; self.events[k]=f end
 function OH:Listen(k,f) self.listeners[k]=self.listeners[k] or {}; table.insert(self.listeners[k],f) end
 function OH:Fire(k,...) for _,f in ipairs(self.listeners[k] or {}) do f(...) end end
+function OH.SafeCall(f,...) f(...); return true end
 local buttons,edits,lists,frames,prints={},{},{},{},{}
-local methods={}
+local methods={}; local focused; local timers={}
+function OH.After(_,fn) timers[#timers+1]=fn end
+local function tick() local jobs=timers; timers={}; for _,fn in ipairs(jobs) do fn() end end
 local function widget(parent,name)
  local w=setmetatable({parent=parent,name=name,shown=true,enabled=true,text='',scripts={},width=920,level=1},{__index=methods})
  frames[#frames+1]=w; return w
@@ -21,6 +24,9 @@ function methods:GetText() return self.text end
 function methods:SetEnabled(v) self.enabled=v end
 function methods:SetParent(p) self.parent=p end
 function methods:GetParent() return self.parent end
+function methods:HasFocus() return focused==self end
+function methods:ClearFocus() if focused==self then focused=nil; for _,fn in ipairs(self.scripts.OnEditFocusLost or {}) do fn(self) end end end
+function methods:SetFocus() if focused then focused:ClearFocus() end; focused=self end
 function methods:GetFrameStrata() return 'HIGH' end
 function methods:GetFrameLevel() return self.level end
 function methods:SetFrameLevel(n) self.level=n end
@@ -33,6 +39,7 @@ function methods:IsVisible() return self.shown and (not self.parent or self.pare
 function methods:SetShown(v)
  local old={}; for _,f in ipairs(frames) do old[f]=f:IsVisible() end
  self.shown=v
+ if focused and not focused:IsVisible() then focused:ClearFocus() end
  for _,f in ipairs(frames) do local visible=f:IsVisible(); if visible~=old[f] then for _,cb in ipairs(f.scripts[visible and 'OnShow' or 'OnHide'] or {}) do cb(f) end end end
 end
 function methods:Show() self:SetShown(true) end
@@ -47,13 +54,13 @@ local UI={}; OH.UI=UI
 function UI.Label(p,t) local w=widget(p); w:SetText(t); return w end
 function UI.Button(p,t,_,cb) local w=widget(p); w:SetText(t); w.cb=cb; buttons[#buttons+1]=w; return w end
 function UI.Check(p,t,get,set) local w=widget(p); w:SetText(t); w.get=get; w.set=set; return w end
-function UI.Edit(p) local w=widget(p); edits[#edits+1]=w; return w end
+function UI.Edit(p) local w=widget(p); edits[#edits+1]=w; return UI.TrackInput(w) end
 function UI.List(p,opts)
  local l={frame=widget(p),opts=opts,headers={},rows={},items={}}
  for i in ipairs(opts.columns) do l.headers[i]=widget(l.frame) end
  function l:SetPoint() end
  function l:SetItems(items)
-  self.items=items
+  self.renderCount=(self.renderCount or 0)+1; self.items=items
   -- Exercise the production row renderer, not just the list model.
   for _,item in ipairs(items) do local row={cells={}}; for _,col in ipairs(opts.columns) do row.cells[col.key]=widget(l.frame) end; opts.render(row,item) end
  end
@@ -90,6 +97,7 @@ if locale then
  OH.InitLanguage()
 end
 local T=OH.T or function(k) return k end
+assert(loadfile('UI/Focus.lua'))('Ordenshalle',OH)
 assert(loadfile('UI/DungeonBrowser.lua'))('Ordenshalle',OH)
 eq(UI.def.name,'dungeons','tab registered'); eq(UI.def.visible(),true,'guild tab visible')
 eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (0)','empty count')
@@ -104,6 +112,11 @@ click('Gruppen finden'); lists[2].opts.onClick(lists[2].items[1],'LeftButton'); 
 click('Heiler'); click('Bewerben'); click('Meine Gruppe'); eq(#lists[2].items,1,'my group includes application'); eq(lists[2].selected,'Leader-Realm','application selection')
 click('Zurückziehen'); eq(#lists[2].items,0,'withdraw removes application')
 click('Gruppe erstellen'); edits[1]:SetText('Custom'); edits[4]:SetText('Draft'); click('Herauslösen'); eq(content.parent,OrdenshalleDungeonBrowser,'same content moved'); eq(edits[4]:GetText(),'Draft','draft preserved'); eq(#lists,3,'no duplicate lists'); eq(OrdenshalleDungeonBrowser:IsShown(),true,'floating shown')
+-- The detached browser also receives native events independently of Main.
+edits[4]:SetFocus(); local before=lists[1].renderCount
+for i=1,20 do OH:Fire('DUNGEON_UPDATED'); OH.events.GROUP_ROSTER_UPDATE(); UI.def.refresh(panel) end
+eq(lists[1].renderCount,before,'detached background refresh deferred'); eq(edits[4]:HasFocus(),true,'detached editor retains focus'); eq(edits[4]:GetText(),'Draft','detached draft retained')
+edits[4]:ClearFocus(); tick(); eq(lists[1].renderCount,before+1,'detached events coalesced after blur')
 panel:Hide(); eq(content:IsVisible(),true,'floating independent of main'); click('Integrieren'); eq(content.parent,panel,'redocked'); eq(panel:IsShown(),true,'main opened'); eq(edits[1]:GetText(),'Custom','custom destination preserved')
 click('* Heiler'); click('Gruppe ausschreiben'); eq(lists[2].selected,OH.playerName,'publish selects own group'); eq(#lists[2].items,1,'my group excludes unrelated'); eq(B.own.note,'Draft','published draft')
 B.pending['Applicant-Realm']={role='D',at=now}; OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'new applicant alert'); OH:Fire('DUNGEON_UPDATED'); eq(#prints,1,'no repeat alert'); eq(UI:DungeonTabLabel(),T('Dungeonbrowser')..' (3) !','pending indicator'); eq(#lists[3].items,2,'applicant visible')

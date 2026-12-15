@@ -9,6 +9,7 @@ OH.Roster={IsLoaded=function() return true end,Get=function(_,n) return roster[n
 OH.Guild={IsOfficer=function(_,n) return n=='Officer' end,RankName=function(_,r) return 'Rank '..r end}; OH.Players={MainOf=function(_,n) return n end}; OH.Statistics={Collect=function() return {roles={T=1,H=1}} end}
 local reject=false
 OH.Comm={Send=function(_,p,d,c,target,urgent,done) if reject then if done then done(false,"API_9") end; return true end; OH.sent[#OH.sent+1]={p,d,c,target}; if done then done(true) end; return true end}
+OH.Guild.AmIGuildMaster=OH.Guild.AmIGuildMaster or function() return false end
 local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
 load('Core/Util.lua'); load('Core/Localization.lua'); load('Localization/enUS.lua'); load('Localization/deDE.lua'); load('Core/Permissions.lua'); load('Modules/Economy.lua'); local E=OH.Economy
 local wishes={}; local bank=nil
@@ -27,13 +28,18 @@ function W:ClearFocus() self.focused=false end
 function W:SetFocus() self.focused=true end
 function W:HasFocus() return self.focused==true end
 local UI={}; OH.UI=UI
+load('UI/Focus.lua')
+function OH.SafeCall(fn,...) fn(...); return true end
+function OH.After(_,fn) fn() end
+function W:GetParent() return self.parent end
+function W:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
 function CreateFrame(_,_,p) return widget('frame',p) end
 function UI:RegisterTab(def) self.def=def end
 function UI.Text(p,t) return widget('text',p,t) end
 function UI.FlatButton(p,t,w,h,fn) local f=widget('button',p,t); f.label=widget('label',f,t); f.click=fn; return f end
 function UI.Surface() end
 function UI.Search(p,w,fn) local f=widget('search',p); f.change=fn; return f end
-function UI.Edit(p) return widget('edit',p) end
+function UI.Edit(p) return UI.TrackInput(widget('edit',p)) end
 function UI.MultiEdit(p) return widget('scroll',p),widget('note',p) end
 function UI:ShowMember(n) self.profile=n end
 function UI.ChoiceMenu() end
@@ -76,10 +82,14 @@ for _,locale in ipairs({'enUS','deDE'}) do
   for _,w in ipairs(widgets) do if w.kind=='edit' and w.shown then input=w; break end end
   eq(input~=nil,true,locale..' '..mode..' editor visible')
   local draft=string.rep('x',65); input:SetText(draft); input:SetFocus()
-  for i=1,20 do UI.def.refresh(panel) end
+  local updates=0; local function redraw() updates=updates+1; UI.def.refresh(panel) end
+  local function stamp() return UI.InputContext(panel) end
+  UI.RefreshInputScope(panel,redraw,stamp,true); updates=0
+  for i=1,20 do UI.RefreshInputScope(panel,redraw,stamp,false) end
+  eq(updates,0,locale..' '..mode..' shared background protection')
   eq(input:HasFocus(),true,locale..' '..mode..' repeated refresh retains keyboard focus')
   eq(input:GetText(),draft,locale..' '..mode..' draft unchanged')
-  input:ClearFocus(); input:OnEditFocusLost(); eq(input:GetText(),draft,locale..' '..mode..' deferred refresh retains draft')
+  input:ClearFocus(); input:OnEditFocusLost(); eq(updates,1,locale..' '..mode..' deferred update resumes'); eq(input:GetText(),draft,locale..' '..mode..' deferred refresh retains draft')
  end
 end
 print('PASS: '..count..' economy UI assertions')

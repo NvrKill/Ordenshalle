@@ -12,7 +12,6 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local entries,nav,rows,fields,actions={},{},{},{},{}
  local refresh,reset,loadEditor,filter
  local seenFailure
- local pendingRefresh=false
  local function feedback(reason)
   local text=T(reason)
   if E.lastSendReason and (reason=='EC_ERR_SEND' or reason=='EC_PUBLIC_PENDING' or reason=='EC_RETRY_FAILED') then
@@ -27,7 +26,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
  local hint=UI.Text(panel,'','muted'); hint:SetPoint('TOPLEFT',8,-61); hint:SetPoint('RIGHT',-8,0); hint:SetWordWrap(true)
  local left=CreateFrame('Frame',nil,panel); left:SetPoint('TOPLEFT',8,-104); left:SetPoint('BOTTOMLEFT',8,6); left:SetWidth(350); UI.Surface(left,'panel')
  local right=CreateFrame('Frame',nil,panel); right:SetPoint('TOPLEFT',left,'TOPRIGHT',10,0); right:SetPoint('BOTTOMRIGHT',-8,6); UI.Surface(right,'panel')
- filter=UI.Search(left,324,function() page=1; if panel.refresh then panel.refresh() else refresh() end end); filter:SetPoint('TOPLEFT',12,-10)
+ filter=UI.Search(left,324,function() page=1; refresh() end); filter:SetPoint('TOPLEFT',12,-10)
  for i=1,9 do local b=UI.FlatButton(left,'',326,23,function()
    if context~=OH.guildKey or not E:Ready() or (mode=='ledger' and not E:CanManage()) then refresh(); return end
    selected=entries[(page-1)*9+i]; loadEditor(); refresh()
@@ -81,7 +80,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   for i,f in ipairs(fields) do
    local spec=fieldLayout[i] or {}; local label,choices=spec.label,spec.choices
    f.label:SetText(T(label or '')); f.label:SetShown(label~=nil)
-   f.choices=choices; local show=label~=nil and not choices; if f.edit:IsShown()~=show then f.edit:SetShown(show) end
+   f.choices=choices; local show=label~=nil and not choices; UI.SetInputShown(f.edit,show)
    f.picker:SetShown(label~=nil and choices~=nil)
    if choices then f.picker:SetText(state(val(i))) end
   end
@@ -89,7 +88,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
    local spec=actionLayout[i] or {}; b.fn=spec.fn
    b:SetText(spec.label and T(spec.label) or ''); b:SetShown(spec.fn~=nil)
   end
-  noteLabel:SetText(T(noteLayout or '')); noteLabel:SetShown(noteLayout~=nil); if note:IsShown()~=(noteLayout~=nil) then note:SetShown(noteLayout~=nil) end
+  noteLabel:SetText(T(noteLayout or '')); noteLabel:SetShown(noteLayout~=nil); UI.SetInputShown(note,noteLayout~=nil)
  end
  local function clearFields() for i=1,4 do set(i,''); fields[i].edit:ClearFocus() end; note:SetText(''); note:ClearFocus(); message:SetText('') end
  loadEditor=function()
@@ -165,24 +164,12 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   end
   applyLayout()
  end
- -- Background events can arrive every few seconds (sync, roster and item cache).
- -- Keep the editor untouched while typing. A guild/permission change is never deferred.
- local function editing()
-  if note.HasFocus and note:HasFocus() then return true end
-  for _,f in ipairs(fields) do if f.edit.HasFocus and f.edit:HasFocus() then return true end end
-  return false
+ -- Background updates are protected by the same scope guard as other tabs.
+ panel.inputContext=function()
+  if not selected or not selected.owner or not selected.slot then return '' end
+  local p=E:Public(); local r=p and ((p[mode] or {})[selected.owner] or {})[selected.slot]
+  return tostring(r and not r.deleted and E:CanOwn(mode,selected.owner) and r.rev or 'missing')
  end
- local function flush()
-  if pendingRefresh and not editing() then pendingRefresh=false; refresh() end
- end
- local function onBlur() if OH.After then OH.After(0,flush) else flush() end end
- for _,f in ipairs(fields) do f.edit:HookScript('OnEditFocusLost',onBlur) end
- note:HookScript('OnEditFocusLost',onBlur)
- panel.refresh=function()
-  local safe=context==OH.guildKey and E:Ready() and (mode~='ledger' or E:CanManage())
-    and ((mode~='project' and mode~='demand') or E:CanOwn(mode,OH.playerName))
-  if safe and editing() then pendingRefresh=true; return end
-  pendingRefresh=false; refresh()
- end
+ panel.refresh=refresh
  reset()
 end,refresh=function(panel) panel.refresh() end})

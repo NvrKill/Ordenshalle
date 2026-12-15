@@ -56,7 +56,7 @@ function UI.Edit(parent, width, maxBytes)
     if maxBytes then edit:SetMaxBytes(maxBytes + 1) end
     edit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     edit:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
-    return edit
+    return UI.TrackInput(edit)
 end
 
 function UI.MultiEdit(parent, width, height, maxBytes)
@@ -66,7 +66,7 @@ function UI.MultiEdit(parent, width, height, maxBytes)
     scroll.EditBox:SetFontObject("ChatFontNormal")
     if maxBytes then scroll.EditBox:SetMaxBytes(maxBytes + 1) end
     if scroll.CharCount then scroll.CharCount:Hide() end
-    return scroll, scroll.EditBox
+    return scroll, UI.TrackInput(scroll.EditBox)
 end
 
 function UI.Search(parent, width, onChange)
@@ -75,7 +75,7 @@ function UI.Search(parent, width, onChange)
     box:HookScript("OnTextChanged", function(self)
         OH.Debounce("UI.search." .. tostring(self), 0.15, function() onChange(self:GetText() or "") end)
     end)
-    return box
+    return UI.TrackInput(box)
 end
 
 function UI.Section(parent, text)

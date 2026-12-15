@@ -1,289 +1,372 @@
--- Guild-only dungeon listings. Only the listing owner can publish its state.
-local _, OH = ...
-local B = OH:NewModule('DungeonBrowser')
-local U,V = OH.Util,OH.Validation
-B.TTL=180
-B.roles={{key='T',label='Tank'},{key='H',label='Heiler'},{key='D',label='Schaden'}}
-B.styles={'Entspannt','Normal','Schnell','Questlauf','Farmrun'}
-B.voices={'Keiner','Discord','WoW-Sprachchat'}
--- Suggested ranges, not server-enforced requirements. Custom destinations supported.
-B.catalog={
- {'Der Flammenschlund',13,18},{'Die Todesminen',17,26},{'Die Höhlen des Wehklagens',17,24},
- {'Burg Schattenfang',18,25},{'Das Verlies',22,30},{'Die Tiefschwarze Grotte',20,30},
- {'Gnomeregan',29,38},{'Kral von Razorfen',29,38},{'Scharlachroter Friedhof',30,38},
- {'Scharlachrote Bibliothek',33,41},{'Die Versunkene Stadt',35,42},{'Scharlachrote Waffenkammer',36,44},
- {'Scharlachrotes Kloster – Kathedrale',38,45},{'Hügel von Razorfen',37,46},{'Uldaman',40,50},
- {'Zul’Farrak',44,54},{'Maraudon',45,55},{'Versunkener Tempel',50,60},
- {'Schwarzfelstiefen',52,60},{'Untere Schwarzfelsspitze',55,60},{'Düsterbruch',55,60},
- {'Scholomance',58,60},{'Stratholme',58,60}}
-local roles={T=true,H=true,D=true}
-local limits={T=1,H=1,D=3}
-local function txt(s,n) return type(s)=='string' and #s<=n and not s:find('[%c|]') end
-local function integer(x,a,b) return V.Number(x,a,b,true) end
-local function clean(s,n) return U.Clip(U.Trim((s or ''):gsub('[%c|]',' ')),n) end
-local function counts(r)
- local c={T=0,H=0,D=0}; for _,role in pairs(r.members) do c[role]=c[role]+1 end; return c
+-- One guild dungeon browser view, docked by default; optionally reparented to a movable window.
+local _, OH=...
+local T = OH.T or function(key) return key end
+local UI,U,B=OH.UI,OH.Util,OH.DungeonBrowser
+local frame,create,find,catalog,groups,people,details,summary,ownStatus,applyButton,withdrawButton,acceptButton,declineButton
+local selected,selectedOwner,selectedPerson,role,style,voice = {},nil,nil,nil,2,1
+local showAll=true -- creation catalog only
+local roleButtons={}
+local refresh, dock, undock, resizeLists
+local host, floating, placeholder, detachButton
+local page, browseOwner = "find", nil
+local navigation = {}
+local notified = {}
+local picker, pickerOwner, pickerID, pickerMember
+local showRolePicker, refreshRolePicker
+local function live(r) return r and not r.closed and U.Now()-r.at<=B.TTL end
+local function mineOrApplied(owner,r)
+ local a=B.applications[owner]
+ return owner==OH.playerName or r.members[OH.playerName]~=nil or (r.party and r.party[OH.playerName]) or (a and a.id==r.id and (a.status=="Angefragt" or a.status=="Angenommen"))
 end
-B.Counts=counts
--- Unassigned party members reserve real seats without inventing combat roles.
-function B.Slots(r)
- return U.Count(r.members or {})+U.Count(r.party or {})+(r.outside or 0)
+function UI:DungeonTabLabel()
+ local n=0
+ for _,r in pairs(B.listings or {}) do if live(r) then n=n+1 end end
+ local pending=U.Count(B.pending or {})
+ return T("Dungeonbrowser").." ("..n..")"..(pending>0 and " !" or "")
 end
-function B:CanApplyRole(r,role)
- return roles[role] and self.Slots(r)<5 and counts(r)[role]<limits[role]
+local function label(parent,text,x,y,font)
+ local l=UI.Label(parent,text,font); l:SetPoint('TOPLEFT',x,y); return l
 end
--- Only guild character names are published. Other party members count as seats.
--- nil denotes an unavailable/incomplete snapshot, never an empty party.
--- Forever's second UnitName return is a surname, not a realm. Resolve
--- against canonical roster identities, never guess from a first name alone.
-local function readAPI(fn,...)
- if type(fn)~='function' then return nil end
- local ok,a,b=pcall(fn,...)
- if ok and U.Accessible(a,b) then return a,b end
+local function button(parent,text,w,x,y,fn)
+ local b=UI.Button(parent,text,w,fn); b:SetPoint('TOPLEFT',x,y); return b
 end
-local function validName(s)
- return type(s)=='string' and s~='' and s~=UNKNOWNOBJECT and s~=UNKNOWN and not s:find('[%c|]')
+local function choices(parent,values,x,y,width,prefix,get,set)
+ local function update(b) b:SetText(T(prefix)..': '..T(values[get()])) end
+ local b=button(parent,'',width,x,y,function(owner)
+  local opts={}; for i,v in ipairs(values) do opts[#opts+1]={label=T(v),value=i} end
+  UI.ChoiceMenu(owner,prefix,opts,get,function(i) set(i); update(owner) end)
+ end); update(b); return b
 end
-function B:ResolvePartyUnit(unit)
- local guid=readAPI(UnitGUID,unit)
- if type(guid)=='string' and guid~='' and OH.Roster.All then
-  for _,m in ipairs(OH.Roster:All()) do
-   if U.Accessible(m.guid) and type(m.guid)=='string' and m.guid==guid and V.Name(m.name) then return m.name,true,'GUID' end
+local function roleLabel(r) for _,v in ipairs(B.roles) do if v.key==r then return T(v.label) end end return '–' end
+local function roleControls(parent,x,y)
+ for i,v in ipairs(B.roles) do
+  local r=v.key
+  local b=button(parent,T(v.label),110,x+(i-1)*118,y,function() role=r; refresh() end)
+  local icon=b:CreateTexture(nil,'ARTWORK'); icon:SetSize(22,22); icon:SetPoint('CENTER',b,'CENTER',-38,0)
+  local atlas=({T='roleicon-tiny-tank',H='roleicon-tiny-healer',D='roleicon-tiny-dps'})[r]
+  if icon.SetAtlas then pcall(icon.SetAtlas,icon,atlas) end
+  roleButtons[#roleButtons+1]={b=b,r=r,label=v.label}
+ end
+end
+-- Independent prompt: the main window need not be open. No native group
+-- invitation, combat action or Blizzard role setting is changed.
+refreshRolePicker=function()
+ if not picker or not picker:IsShown() then return end
+ local r=B.listings[pickerOwner]
+ local name=pickerMember or OH.playerName
+ if not live(r) or r.id~=pickerID or not r.party or not r.party[name] or not B:IsPartyPeer(pickerMember or pickerOwner) then picker:Hide(); return end
+ local c=B.Counts(r)
+ for _,b in ipairs(picker.roles) do b.button:SetEnabled(c[b.role]<({T=1,H=1,D=3})[b.role]) end
+end
+showRolePicker=function(owner,id,member)
+ local r=B.listings[owner]; local name=member or OH.playerName
+ if not live(r) or r.id~=id or not r.party or not r.party[name] or not B:IsPartyPeer(member or owner) then return end
+ if not picker then
+  picker=CreateFrame('Frame','OrdenshalleDungeonRolePicker',UIParent,'ButtonFrameTemplate')
+  picker:SetSize(430,170); picker:SetPoint('CENTER',0,120); picker:SetFrameStrata('DIALOG'); picker:SetToplevel(true); picker:EnableMouse(true); picker:SetClampedToScreen(true)
+  if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(picker) end
+  if picker.SetTitle then picker:SetTitle(T('DB_ROLE_CHECK')) end
+  picker.message=UI.Label(picker,'','GameFontNormal'); picker.message:SetPoint('TOPLEFT',20,-38); picker.message:SetPoint('TOPRIGHT',-20,-38); picker.message:SetHeight(42); picker.message:SetWordWrap(true)
+  picker.roles={}
+  for i,v in ipairs(B.roles) do
+   local chosen=v.key
+   local b=button(picker,T(v.label),118,28+(i-1)*126,-86,function()
+    local ok
+    if pickerMember then ok=B:SetPartyRole(pickerMember,chosen) else ok=B:ReplyPartyRole(pickerOwner,chosen) end
+    if ok then
+     if not pickerMember then U.Print(T('DB_ROLE_SENT')) end
+     picker:Hide()
+    else U.Print(T('DB_ROLE_UNAVAILABLE')); refreshRolePicker() end
+   end)
+   picker.roles[#picker.roles+1]={role=chosen,button=b}
   end
+  local later=UI.Button(picker,T('DB_ROLE_LATER'),120,function() picker:Hide() end); later:SetPoint('BOTTOM',0,12)
+  if UISpecialFrames then table.insert(UISpecialFrames,'OrdenshalleDungeonRolePicker') end
+  picker:Hide()
  end
- local display=readAPI(GetUnitName,unit,true)
- local first,last=readAPI(UnitName,unit)
- local split
- if validName(first) and validName(last) and not first:find(' ',1,true) and not first:find('-',1,true) then split=first..' '..last end
- -- Prefer an explicit surname over any API returning only a first name.
- local full=split or (validName(display) and display) or (validName(first) and first)
- if not full then
-  local name=readAPI(NameUtil and NameUtil.GetUnmodifiedUnitFullName,unit)
-  if validName(name) then full=name end
+ pickerOwner,pickerID,pickerMember=owner,id,member
+ picker.message:SetText(string.format(T(member and 'DB_ROLE_ASSIGN_PROMPT' or 'DB_ROLE_PROMPT'),U.ShortName(member or owner)))
+ picker:Show(); refreshRolePicker()
+end
+-- The legacy wire format stores the original catalog name. Render only exact known catalog entries.
+local function dungeonNames(list)
+ local out={}
+ for i,name in ipairs(list or {}) do
+  out[i]=name
+  -- The old generic Dire Maul wire key remains readable after splitting its wings.
+  if name=='Düsterbruch' or name=='Stratholme' then out[i]=T(name) end
+  for _,d in ipairs(B.catalog) do if d[1]==name then out[i]=T(name); break end end
  end
- if not full then return nil,false,'UNAVAILABLE' end
- local name=U.FullName(full)
- if not V.Name(name) then return nil,false,'UNAVAILABLE' end
- if OH.Roster:Get(name) then return name,true,split and 'SPLIT' or 'NAME' end
- -- Realm suffixes can differ between APIs; match an exact full character
- -- name only when it uniquely identifies a guild member.
- if OH.Roster.All and U.BaseName(name):find(' ',1,true) then
-  local match
-  for _,m in ipairs(OH.Roster:All()) do
-   if V.Name(m.name) and U.BaseName(m.name)==U.BaseName(name) then
-    if match and match~=m.name then return name,false,'AMBIGUOUS' end
-    match=m.name
-   end
-  end
-  if match then return match,true,'FULL_NAME' end
- end
- return name,false,'NOT_IN_ROSTER'
+ return table.concat(out,', ')
 end
-function B:PartyMembers()
- self.partyStatus={state='UNAVAILABLE',rows={}}
- if readAPI(IsInRaid)==true then self.partyStatus.state='RAID'; return nil end
- if OH.Roster.IsLoaded and not OH.Roster:IsLoaded() then self.partyStatus.state='ROSTER'; return nil end
- local n=readAPI(GetNumSubgroupMembers)
- if not integer(n,0,4) then
-  local total=readAPI(GetNumGroupMembers)
-  if integer(total,0,5) then n=math.max(0,total-1) end
- end
- if not integer(n,0,4) then return nil end
- self.partyStatus.count=n
- local members,outside,seen={},0,{}
- for i=1,n do
-  local name,inGuild,source=self:ResolvePartyUnit('party'..i)
-  self.partyStatus.rows[i]={name=name,source=source}
-  if not name or name==OH.playerName or seen[name] then return nil end
-  seen[name]=true
-  if inGuild then members[name]=true else outside=outside+1 end
- end
- self.partyStatus.state='READY'
- return members,outside
+local function catalogRefresh()
+ local rows={}; local lvl=UnitLevel('player') or 1
+ for _,d in ipairs(B.catalog) do if showAll or selected[d[1]] or (lvl>=d[2] and lvl<=d[3]) then rows[#rows+1]=d end end
+ catalog:SetItems(rows)
 end
-function B:PrintPartyStatus()
- self:PartyMembers()
- local T=OH.T or function(k) return k end
- local s=self.partyStatus
- U.Print(string.format(T('DB_PARTY_STATUS'),s.state,s.count or 0))
- for i,row in ipairs(s.rows) do U.Print('party'..i..': '..(row.name or '?')..' ['..row.source..']') end
- local r=self.own
- if r and not r.closed then U.Print(string.format(T('DB_PARTY_LISTING'),self.Slots(r),U.Count(r.party or {}))) end
+local function getSelected()
+ local out={}; for _,d in ipairs(B.catalog) do if selected[d[1]] then out[#out+1]=d[1] end end
+ local custom=U.Trim(create.custom:GetText() or ''); if custom~='' then out[#out+1]=custom end
+ return out
 end
-function B:IsPartyPeer(name)
- local members=self:PartyMembers(); return members and members[name]==true
+local function showPage(which)
+ if which~='create' and which~='find' and which~='mine' then return end
+ if page=='find' then browseOwner=selectedOwner end
+ if which=='find' and page~='find' then selectedOwner=browseOwner; selectedPerson=nil end
+ if which=='mine' and page~='mine' then selectedOwner=live(B.own) and OH.playerName or nil; selectedPerson=nil end
+ page=which
+ create:SetShown(which=='create'); find:SetShown(which~='create')
+ for name,b in pairs(navigation) do b:SetEnabled(name~=page) end
+ if which=='find' and OH.guild then B:Query() end
+ refresh()
 end
-function B:ReconcileParty()
- local r=self.own; if not r or r.closed then return false end
- local actual,outside=self:PartyMembers(); if not actual then return false end
- local changed=false
- self.trackedParty=self.trackedParty or {}
- r.party=r.party or {}
- for name in pairs(self.trackedParty) do
-  if not actual[name] then
-   if r.members[name] or r.party[name] then changed=true end
-   r.members[name]=nil; r.party[name]=nil; self.trackedParty[name]=nil
-  end
- end
- if (r.outside or 0)~=outside then r.outside=outside; changed=true end
- for name in pairs(actual) do
-  self.trackedParty[name]=true
-  if self.pending[name] then self.pending[name]=nil; changed=true end
-  if not r.members[name] and not r.party[name] then r.party[name]=true; changed=true end
- end
- -- Real party seats take precedence over browser-only reservations. Notify
- -- displaced applicants; never silently overbook the five-player party.
- if self.Slots(r)>5 then
-  local reservations={}
-  for name in pairs(r.members) do if name~=OH.playerName and not actual[name] then reservations[#reservations+1]=name end end
-  table.sort(reservations)
-  for _,name in ipairs(reservations) do
-   if self.Slots(r)<=5 then break end
-   r.members[name]=nil; changed=true
-   OH.Sync:Send({t='DR',id=r.id,ok=false},'WHISPER',name,true)
-  end
- end
- return changed
-end
-function B:CanChoosePartyRole(owner,role)
- local r=self.listings[owner]
- return roles[role] and r and not r.closed and U.Now()-r.at<=self.TTL and r.party and r.party[OH.playerName] and self:IsPartyPeer(owner) and counts(r)[role]<limits[role]
-end
-function B:ReplyPartyRole(owner,role)
- if not self:CanChoosePartyRole(owner,role) then return false end
- return OH.Sync:Send({t='DPR',id=self.listings[owner].id,role=role},'WHISPER',owner,true)
-end
-function B:SetPartyRole(name,role)
- local r=self.own
- if not r or r.closed or not roles[role] or not r.party or not r.party[name] or not self:IsPartyPeer(name) or counts(r)[role]>=limits[role] then return false end
- r.party[name]=nil; r.members[name]=role; self.pending[name]=nil
- self:Publish(); self:Changed(); return true
-end
-function B:FindRoleRequest()
- for owner,r in pairs(self.listings) do
-  if owner~=OH.playerName and not r.closed and U.Now()-r.at<=self.TTL and r.party and r.party[OH.playerName] and self:IsPartyPeer(owner) then return owner,r.id end
- end
-end
-function B:CheckRoleRequests()
- local current={}
- for owner,r in pairs(self.listings) do
-  if owner~=OH.playerName and not r.closed and U.Now()-r.at<=self.TTL and r.party and r.party[OH.playerName] and self:IsPartyPeer(owner) then
-   local key=owner..':'..r.id; current[key]=true
-   if not self.roleNotified[key] then OH:Fire('DUNGEON_ROLE_REQUEST',owner,r.id) end
-  end
- end
- self.roleNotified=current
-end
-function B:Validate(r,owner)
- if type(r)~='table' or not txt(r.id,64) or r.id=='' or not integer(r.rev,1,2147483647) or not integer(r.at,0,2147483647) or math.abs(U.Now()-r.at)>self.TTL then return false end
- if r.closed==true then return true end
- if r.closed~=nil or not integer(r.lo,1,100) or not integer(r.hi,r.lo,100) or not txt(r.note,240) or not integer(r.style,1,#self.styles) or not integer(r.voice,1,#self.voices) then return false end
- if type(r.dungeons)~='table' or #r.dungeons<1 or #r.dungeons>12 then return false end
- local n=0; for k,v in pairs(r.dungeons) do n=n+1; if not integer(k,1,#r.dungeons) or not txt(v,100) or v=='' then return false end end
- if n~=#r.dungeons or type(r.members)~='table' or not roles[r.members[owner]] then return false end
- n=0; for name,role in pairs(r.members) do n=n+1; if n>5 or not V.Name(name) or not roles[role] then return false end end
- if r.party~=nil then
-  if type(r.party)~='table' then return false end
-  for name,pending in pairs(r.party) do n=n+1; if n>5 or not V.Name(name) or pending~=true or r.members[name] then return false end end
- end
- if r.outside~=nil and not integer(r.outside,0,4) then return false end
- local c=counts(r); return n+(r.outside or 0)<=5 and c.T<=1 and c.H<=1 and c.D<=3
-end
-function B:Changed() OH:Fire('DUNGEON_UPDATED') end
-function B:Publish(target)
- if not OH.guild or not self.own then return false end
- self.own.at=U.Now(); self.own.rev=self.own.rev+1
- return OH.Sync:Send({t='DL',r=self.own},target and 'WHISPER' or 'GUILD',target,true)
-end
-function B:Create(dungeons,role,lo,hi,style,voice,note)
- if not OH.guild or not roles[role] then return false,'Wähle eine Rolle und trete einer Gilde bei.' end
- if self.own and not self.own.closed then return false,'Schließe zuerst deine aktive Suche.' end
- local list={}; for _,s in ipairs(dungeons or {}) do if #list<12 then s=clean(s,100); if s~='' then list[#list+1]=s end end end
- self.serial=(self.serial or 0)+1
- local r={id=U.Now()..':'..math.floor(GetTime()*1000)..':'..self.serial,rev=1,at=U.Now(),lo=lo,hi=hi,style=style,voice=voice,note=clean(note,240),dungeons=list,members={[OH.playerName]=role}}
- if not self:Validate(r,OH.playerName) then return false,'Bitte Dungeons, Levelbereich und Spielstil prüfen.' end
- self.own=r; self.pending={}; self.trackedParty={}; self.listings[OH.playerName]=r; self:ReconcileParty(); self:Publish(); self:Changed(); return true
-end
-function B:Close()
- if not self.own or self.own.closed then return end
- self.own={id=self.own.id,rev=self.own.rev,at=U.Now(),closed=true}; self.listings[OH.playerName]=self.own; self.pending={}; self:Publish(); self:Changed()
-end
-function B:Apply(owner,role)
- local r=self.listings[owner]; if not OH.guild or owner==OH.playerName or not r or r.closed or U.Now()-r.at>self.TTL or not roles[role] or r.members[OH.playerName] or (r.party and r.party[OH.playerName]) then return false end
- local level=UnitLevel('player'); if level<r.lo or level>r.hi or not self:CanApplyRole(r,role) then return false end
- local previous=self.applications[owner]; if previous and previous.status=='Angefragt' and U.Now()-previous.at<self.TTL then return false end
- if not OH.Sync:Send({t='DA',id=r.id,role=role},'WHISPER',owner,true) then return false end
- self.applications[owner]={id=r.id,role=role,status='Angefragt',at=U.Now()}; self:Changed(); return true
-end
-function B:Withdraw(owner)
- local r=self.listings[owner]; if not r or r.closed or owner==OH.playerName then return end
- OH.Sync:Send({t='DW',id=r.id},'WHISPER',owner,true); self.applications[owner]=nil; self:Changed()
-end
-function B:Decide(name,accept)
- local r,p=self.own,self.pending[name]; if not r or r.closed or not p then return false end
- local m=OH.Roster:Get(name)
- if accept and (not m or not m.online or m.level<r.lo or m.level>r.hi or not self:CanApplyRole(r,p.role)) then return false end
- if accept then r.members[name]=p.role end
- self.pending[name]=nil; OH.Sync:Send({t='DR',id=r.id,ok=accept==true},'WHISPER',name,true)
- self:Publish(); self:Changed(); return true
-end
-function B:Remove(name)
- local r=self.own; if not r or r.closed or name==OH.playerName or not r.members[name] then return end
- r.members[name]=nil; if self:IsPartyPeer(name) then r.party=r.party or {}; r.party[name]=true end; OH.Sync:Send({t='DR',id=r.id,ok=false},'WHISPER',name,true); self:Publish(); self:Changed()
-end
-function B:Receive(kind,d,sender,channel)
- if not OH.guild or sender==OH.playerName or not OH.Roster:Get(sender) or type(d)~='table' then return end
- if kind=='DQ' and channel=='GUILD' then
-  if self.own and not self.own.closed and U.Now()-(self.lastReply or 0)>=5 then self.lastReply=U.Now(); if self:ReconcileParty() then self:Changed() end; self:Publish(sender) end
- elseif kind=='DL' and (channel=='GUILD' or channel=='WHISPER') then
-  local r=d.r; if not self:Validate(r,sender) then return end
-  local old=self.listings[sender]; if old and ((old.id==r.id and (old.rev>=r.rev or (old.closed and not r.closed))) or (old.id~=r.id and old.at>r.at)) then return end
-  local retired=self.retired[sender] or {}; self.retired[sender]=retired
-  if retired[r.id] then return end
-  if old and old.id~=r.id then retired[old.id]=U.Now() end
-  self.listings[sender]=r
-  local a=self.applications[sender]; if a then if r.closed or a.id~=r.id then self.applications[sender]=nil elseif r.members[OH.playerName] then a.status='Angenommen' elseif a.status=='Angenommen' then a.status='Nicht mehr in Gruppe' end end
-  self:CheckRoleRequests(); self:Changed()
- elseif channel=='WHISPER' and kind=='DPR' then
-  local r=self.own; if r and not r.closed and d.id==r.id then self:SetPartyRole(sender,d.role) end
- elseif channel=='WHISPER' and kind=='DA' then
-  local r=self.own; local m=OH.Roster:Get(sender)
-  if r and not r.closed and d.id==r.id and roles[d.role] and not r.members[sender] and not (r.party and r.party[sender]) and m and m.online and m.level>=r.lo and m.level<=r.hi and self:CanApplyRole(r,d.role) and (self.pending[sender] or U.Count(self.pending)<50) then self.pending[sender]={role=d.role,at=U.Now()}; self:Changed() end
- elseif channel=='WHISPER' and kind=='DW' then
-  local r=self.own; if r and not r.closed and d.id==r.id then self.pending[sender]=nil; self:Remove(sender); self:Changed() end
- elseif channel=='WHISPER' and kind=='DR' and type(d.ok)=='boolean' then
-  local a=self.applications[sender]; if a and a.id==d.id then a.status=d.ok and 'Angenommen' or 'Abgelehnt'; self:Changed() end
- end
-end
-function B:Query()
- if self:ReconcileParty() then self:Publish(); self:Changed() end
- if not OH.guild or U.Now()-(self.lastQuery or 0)<5 then return end
- self.lastQuery=U.Now(); OH.Sync:Send({t='DQ'},'GUILD',nil,true)
-end
-function B:Tick()
+refresh=function()
+ if not frame or not frame:IsVisible() then return end
  if not OH.guild then return end
- local now=U.Now(); local changed=false
- for owner,r in pairs(self.listings) do if owner~=OH.playerName and (now-r.at>self.TTL or not OH.Roster:Get(owner)) then self.listings[owner]=nil; self.applications[owner]=nil; changed=true end end
- for owner,ids in pairs(self.retired) do for id,at in pairs(ids) do if now-at>self.TTL then ids[id]=nil end end; if not next(ids) then self.retired[owner]=nil end end
- for name,p in pairs(self.pending) do if now-p.at>self.TTL then self.pending[name]=nil; changed=true end end
- for owner,a in pairs(self.applications) do if a.status=='Angefragt' and now-a.at>self.TTL then a.status='Keine Antwort'; changed=true end end
- if self.own and not self.own.closed then if self:ReconcileParty() then changed=true end; self:Publish() end
- self:CheckRoleRequests()
- if changed then self:Changed() end
-end
-function B:OnInit()
- self.listings={}; self.pending={}; self.applications={}; self.retired={}; self.roleNotified={}; self.trackedParty={}
- OH:Listen('SYNC_MESSAGE',function(...) self:Receive(...) end)
- OH:Listen('GUILD_LEFT',function() self.listings={}; self.pending={}; self.applications={}; self.retired={}; self.roleNotified={}; self.trackedParty={}; self.own=nil; self.lastQuery=nil; self.lastReply=nil; self:Changed() end)
- local function updateParty()
-  if not OH.guild then return end
-  if self:ReconcileParty() then self:Publish(); self:Changed() end
-  self:CheckRoleRequests()
+ for name,b in pairs(navigation) do b:SetEnabled(name~=page) end
+ for _,v in ipairs(roleButtons) do v.b:SetText((role==v.r and '* ' or '')..T(v.label)) end
+ catalogRefresh()
+ local own=B.own; local active=OH.guild and own and not own.closed
+ ownStatus:SetText(active and (T('Aktive Suche: ')..dungeonNames(own.dungeons)) or T('Keine eigene aktive Suche.'))
+ create.publish:SetEnabled(OH.guild~=nil and not active and role~=nil)
+ create.close:SetEnabled(active and true or false)
+ local rows={}; local lvl=UnitLevel('player') or 1; local total,hidden=0,0
+ for owner,r in pairs(B.listings or {}) do
+  if live(r) then
+   total=total+1
+   local involved=mineOrApplied(owner,r)
+   if (page=='mine' and involved) or (page~='mine' and (find.all or (lvl>=r.lo and lvl<=r.hi) or involved)) then
+    rows[#rows+1]={owner=owner,r=r}
+   elseif page~='mine' then hidden=hidden+1 end
+  end
  end
- OH:RegisterEvent('GROUP_ROSTER_UPDATE',updateParty)
- OH:RegisterEvent('PLAYER_ENTERING_WORLD',updateParty)
- OH:RegisterEvent('UNIT_NAME_UPDATE',function(_,unit) if U.Accessible(unit) and type(unit)=='string' and unit:match('^party[1-4]$') then updateParty() end end)
- OH:Listen('ROSTER_UPDATED',updateParty)
- OH:RegisterEvent('PLAYER_LOGOUT',function() self:Close() end)
- self.ticker=OH.Every(45,function() self:Tick() end)
+ table.sort(rows,function(a,b) return a.owner<b.owner end)
+ local visible={}; for _,entry in ipairs(rows) do visible[entry.owner]=entry.r end
+ if not visible[selectedOwner] then selectedOwner=rows[1] and rows[1].owner or nil; selectedPerson=nil end
+ groups:SetItems(rows); groups:Select(selectedOwner)
+ local r=selectedOwner and visible[selectedOwner]
+ local p={}; local mine=r and selectedOwner==OH.playerName
+ if r then
+  local c=B.Counts(r); local a=B.applications[selectedOwner]
+  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · Voice: '..T(B.voices[r.voice])..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..' · '..string.format(T('DB_OCCUPIED'),B.Slots(r))..((r.outside or 0)>0 and (' · '..string.format(T('DB_EXTERNAL'),r.outside)) or '')..(a and (' · '..T(a.status)) or ''))
+  for n,rr in pairs(r.members) do p[#p+1]={name=n,role=rr,state=n==selectedOwner and 'Leitung' or 'Angenommen'} end
+  for n in pairs(r.party or {}) do p[#p+1]={name=n,state='DB_ROLE_PENDING'} end
+  if mine then for n,v in pairs(B.pending) do p[#p+1]={name=n,role=v.role,state='Bewerbung'} end end
+ else details:SetText(T('Wähle eine Gruppe aus der Liste aus.')) end
+ table.sort(p,function(a,b) if a.state~=b.state then return a.state<b.state end return a.name<b.name end)
+ local personVisible=false; for _,entry in ipairs(p) do if entry.name==selectedPerson then personVisible=true end end
+ if not personVisible then selectedPerson=nil end
+ people:SetItems(p); people:Select(selectedPerson)
+ local a=r and B.applications[selectedOwner]
+ local canApply=OH.guild and r and not mine and role and B:CanApplyRole(r,role) and not r.members[OH.playerName] and not (r.party and r.party[OH.playerName]) and lvl>=r.lo and lvl<=r.hi and (not a or a.id~=r.id or a.status~='Angefragt' or U.Now()-a.at>=B.TTL)
+ applyButton:SetEnabled(canApply and true or false)
+ withdrawButton:SetEnabled(r and not mine and (a~=nil or r.members[OH.playerName]~=nil) and true or false)
+ local pending=mine and selectedPerson and B.pending[selectedPerson]
+ acceptButton:SetEnabled(pending and true or false)
+ declineButton:SetEnabled(mine and selectedPerson~=nil and (pending~=nil and pending~=false or (r.members[selectedPerson]~=nil and selectedPerson~=OH.playerName)) and true or false)
+ local status=#rows..T(page=='mine' and ' eigene / beworbene Gruppen' or ' sichtbare Gruppenausschreibungen')..' / '..total..T(' insgesamt')..' · '..U.Count(B.pending or {})..T(' offene Bewerbungen · nur Gilde')
+ if hidden>0 then status=status..' · '..string.format(T('%d durch Stufenfilter ausgeblendet'),hidden) end
+ summary:SetText(status)
+ find.allCheck:SetShown(page~='mine')
+ find.endButton:SetEnabled(active and true or false)
+ find.profileButton:SetEnabled(selectedPerson~=nil or selectedOwner~=nil)
+ local canChoose=r and r.party and ((mine and selectedPerson and r.party[selectedPerson] and B:IsPartyPeer(selectedPerson)) or (not mine and r.party[OH.playerName] and B:IsPartyPeer(selectedOwner)))
+ find.partyRoleButton:SetEnabled(not not canChoose)
 end
+local function build(panel)
+ host=panel
+ placeholder=CreateFrame('Frame',nil,panel); placeholder:SetAllPoints(panel)
+ local placeholderText=UI.Label(placeholder,T('Der Dungeonbrowser ist in einem separaten Fenster geöffnet.'),'GameFontNormal'); placeholderText:SetPoint('CENTER',0,24)
+ local attach=UI.Button(placeholder,T('Wieder integrieren'),180,function() dock(true) end); attach:SetPoint('CENTER',0,-8)
+ placeholder:Hide()
+ frame=CreateFrame('Frame',nil,panel); frame:SetAllPoints(panel)
+ local parent=frame
+ navigation.find=button(parent,T('Gruppen finden'),130,12,-10,function() showPage('find') end)
+ navigation.create=button(parent,T('Gruppe erstellen'),130,150,-10,function() showPage('create') end)
+ navigation.mine=button(parent,T('Meine Gruppe'),130,288,-10,function() showPage('mine') end)
+ button(parent,T('Aktualisieren'),105,426,-10,function() B:Query(); refresh() end)
+ detachButton=UI.Button(parent,T('Herauslösen'),130,function() if floating and frame:GetParent()~=host then dock(true) else undock() end end)
+ detachButton:SetPoint('TOPRIGHT',-12,-10)
+ create=CreateFrame('Frame',nil,parent); create:SetPoint('TOPLEFT',0,-42); create:SetPoint('BOTTOMRIGHT',0,0)
+ find=CreateFrame('Frame',nil,parent); find:SetPoint('TOPLEFT',0,-42); find:SetPoint('BOTTOMRIGHT',0,0); find.all=true
+ label(create,T('Deine Rolle'),12,-5,'GameFontNormal'); roleControls(create,12,-24)
+ choices(create,B.styles,380,-24,160,'Spielstil',function() return style end,function(v) style=v end)
+ local all=UI.Check(create,T('Alle Stufen anzeigen'),function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
+ label(create,T('Dungeons auswählen (Mehrfachauswahl)'),12,-58,'GameFontNormal')
+ catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[1] end,columns={{key='check',title=T('Auswahl'),width=76,sort=false},{key='name',title=T('Dungeon'),width=475,sort=false},{key='level',title=T('Stufen (ca.)'),width=114,sort=false}},render=function(row,d)
+  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])..(d[4] and (' · '..T(d[4])) or '')); row.cells.level:SetText(d[2]..' – '..d[3])
+ end,onClick=function(d) if selected[d[1]] then selected[d[1]]=nil elseif U.Count(selected)<12 then selected[d[1]]=true end; refresh() end})
+ catalog:SetPoint('TOPLEFT',12,-80); catalog:SetPoint('BOTTOMRIGHT',-12,190)
+ local l=UI.Label(create,T('Anderes Ziel:')); l:SetPoint('BOTTOMLEFT',12,161)
+ create.custom=UI.Edit(create,285,100); create.custom:SetPoint('LEFT',l,'RIGHT',8,0)
+ local ll=UI.Label(create,T('Level von / bis:')); ll:SetPoint('BOTTOMLEFT',12,130)
+ create.lo=UI.Edit(create,48,3); create.lo:SetNumeric(true); create.lo:SetPoint('LEFT',ll,'RIGHT',12,0)
+ create.hi=UI.Edit(create,48,3); create.hi:SetNumeric(true); create.hi:SetPoint('LEFT',create.lo,'RIGHT',8,0)
+ local voiceButton=choices(create,B.voices,0,0,200,'Voicechat',function() return voice end,function(v) voice=v end); voiceButton:ClearAllPoints(); voiceButton:SetPoint('BOTTOMRIGHT',-18,125)
+ local noteLabel=UI.Label(create,T('Mehr Details über Eure Gruppe (optional):')); noteLabel:SetPoint('BOTTOMLEFT',12,105)
+ local note=UI.Edit(create,690,240); note:SetPoint('BOTTOMLEFT',16,78); note:SetPoint('BOTTOMRIGHT',create,'BOTTOMRIGHT',-16,78); create.note=note
+ ownStatus=UI.Label(create,''); ownStatus:SetPoint('BOTTOMLEFT',12,51); ownStatus:SetPoint('BOTTOMRIGHT',-12,51); ownStatus:SetWordWrap(false)
+ create.publish=UI.Button(create,T('Gruppe ausschreiben'),170,function()
+  local list=getSelected(); if #list>12 then U.Print(T('Maximal 12 Ziele auswählen.')); return end; local ok,err=B:Create(list,role,tonumber(create.lo:GetText()),tonumber(create.hi:GetText()),style,voice,create.note:GetText()); if ok then showPage('mine'); selectedOwner=OH.playerName; refresh() else U.Print(T(err)) end
+ end); create.publish:SetPoint('BOTTOMRIGHT',-12,12)
+ create.close=UI.Button(create,T('Suche beenden'),150,function() B:Close() end); create.close:SetPoint('BOTTOMLEFT',12,12)
+ label(find,T('Deine Bewerbungsrolle'),12,-5,'GameFontNormal'); roleControls(find,12,-24)
+ find.partyRoleButton=button(find,T('DB_ROLE_PICK'),165,366,-24,function()
+  local r=B.listings[selectedOwner]; if not r then return end
+  if selectedOwner==OH.playerName then
+   if selectedPerson then showRolePicker(selectedOwner,r.id,selectedPerson) end
+  else showRolePicker(selectedOwner,r.id) end
+ end)
+ local all2=UI.Check(find,T('Alle Stufen anzeigen'),function() return find.all end,function(v) find.all=v; refresh() end); all2:SetPoint('TOPLEFT',552,-24); find.allCheck=all2
+ summary=label(find,'',12,-56)
+ groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title=T('Dungeon'),width=280,sort=false},{key='leader',title=T('Gruppenleiter'),width=175,sort=false},{key='levels',title=T('Level'),width=80,sort=false},{key='slots',title=T('T / H / DD'),width=150,sort=false}},render=function(row,x)
+  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.levels:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3 · '..B.Slots(x.r)..'/5')
+ end,onClick=function(x,mouse) selectedOwner=x.owner; selectedPerson=nil; refresh(); if mouse=='RightButton' then UI:ShowMember(x.owner) end end})
+ groups:SetPoint('TOPLEFT',12,-76); groups:SetPoint('BOTTOMRIGHT',-12,285)
+ details=UI.Label(find,'','GameFontHighlightSmall'); details:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,280); details:SetPoint('TOPRIGHT',find,'BOTTOMRIGHT',-14,280); details:SetHeight(84); details:SetJustifyV('TOP'); details:SetWordWrap(true)
+ people=UI.List(find,{identity=function(x) return x.name end,columns={{key='name',title=T('Teilnehmer / Bewerber'),width=320,sort=false},{key='role',title=T('Rolle'),width=130,sort=false},{key='state',title=T('Status'),width=210,sort=false}},render=function(row,x)
+  row.cells.name:SetText(UI:NameText(x.name,true)); row.cells.role:SetText(roleLabel(x.role)); row.cells.state:SetText(T(x.state))
+ end,onClick=function(x,mouse) selectedPerson=x.name; refresh(); if mouse=='RightButton' then UI:ShowMember(x.name) end end})
+  people:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,192); people:SetPoint('BOTTOMRIGHT',find,'BOTTOMRIGHT',-12,58)
+ applyButton=UI.Button(find,T('Bewerben'),125,function() if not B:Apply(selectedOwner,role) then U.Print(T('Bewerbung derzeit nicht möglich.')) end end); applyButton:SetPoint('BOTTOMLEFT',12,30)
+ withdrawButton=UI.Button(find,T('Zurückziehen'),125,function() B:Withdraw(selectedOwner) end); withdrawButton:SetPoint('LEFT',applyButton,'RIGHT',4,0)
+ acceptButton=UI.Button(find,T('Annehmen'),110,function() if not B:Decide(selectedPerson,true) then U.Print(T('Bewerbung nicht mehr verfügbar oder Rolle voll.')) end end); acceptButton:SetPoint('LEFT',withdrawButton,'RIGHT',4,0)
+ declineButton=UI.Button(find,T('Ablehnen / entfernen'),145,function() if B.pending[selectedPerson] then B:Decide(selectedPerson,false) else B:Remove(selectedPerson) end end); declineButton:SetPoint('LEFT',acceptButton,'RIGHT',4,0)
+ local whisper=UI.Button(find,T('Flüstern'),100,function() if selectedOwner and ChatFrameUtil and ChatFrameUtil.SendTell then ChatFrameUtil.SendTell(U.ShortName(selectedPerson or selectedOwner)) end end); whisper:SetPoint('LEFT',declineButton,'RIGHT',4,0)
+ local hint=UI.Label(find,T('Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.')); hint:SetPoint('BOTTOMLEFT',12,7)
+ find.profileButton=UI.Button(find,T('Profil'),90,function() local n=selectedPerson or selectedOwner; if n then UI:ShowMember(n) end end); find.profileButton:SetPoint('LEFT',whisper,'RIGHT',4,0)
+ find.endButton=UI.Button(find,T('Eigene Suche beenden'),155,function() B:Close() end); find.endButton:SetPoint('TOPRIGHT',-12,-53)
+ local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
+ create:Hide(); find:Show(); navigation.find:SetEnabled(false)
+ frame:HookScript('OnShow',function()
+  -- Some clients do not dispatch a useful size event until the view is shown.
+  for _,list in ipairs({catalog,groups,people}) do if list.Layout and not list.visibleRows then list:Layout() end end
+  resizeLists(); if page=='find' then B:Query() end; refresh()
+ end)
+ for _,list in ipairs({catalog,groups,people}) do list.frame:HookScript('OnSizeChanged',function() resizeLists() end) end
+ frame:HookScript('OnSizeChanged',function() resizeLists() end)
+end
+-- Stretch the main text column to the actual content width. The same list and
+-- widgets are reused when moving between the host and the detached window.
+local function fit(list,flex,base)
+ local available=math.floor(list.frame:GetWidth() or 0)-26
+ if available<600 then return end
+ local columns=list.opts.columns; local other=0
+ for i,c in ipairs(columns) do if i~=flex then other=other+c.width-2 end end
+ local width=math.max(base,available-other)
+ if columns[flex].width==width then return end
+ columns[flex].width=width
+ local x=0
+ for i,c in ipairs(columns) do
+  local header=list.headers[i]; header:ClearAllPoints(); header:SetPoint('TOPLEFT',list.frame,'TOPLEFT',x,0); header:SetWidth(c.width)
+  for _,row in ipairs(list.rows) do local cell=row.cells[c.key]; cell:ClearAllPoints(); cell:SetPoint('LEFT',row,'LEFT',x+6,0); cell:SetWidth(c.width-8) end
+  x=x+c.width-2
+ end
+ list.width=x+2
+end
+resizeLists=function()
+ if not catalog or not groups or not people then return end
+ fit(catalog,2,350); fit(groups,1,245); fit(people,1,265)
+end
+local moving=false
+local function moveTo(parent)
+ UI.CancelInputRefresh(frame); frame:Hide(); frame:SetParent(parent); frame:ClearAllPoints(); frame:SetAllPoints(parent)
+ frame:SetFrameStrata(parent:GetFrameStrata()); frame:SetFrameLevel(parent:GetFrameLevel()+1); frame:Show(); resizeLists(); refresh()
+end
+dock=function(openMain)
+ if not frame then return end
+ moving=true
+ if frame:GetParent()~=host then moveTo(host) end
+ if floating then floating:Hide() end
+ placeholder:Hide(); detachButton:SetText(T('Herauslösen'))
+ moving=false
+ if openMain and OH.guild then UI:Toggle('dungeons') end
+end
+undock=function()
+ if not OH.guild or not frame or frame:GetParent()~=host then return end
+ moving=true
+ if not floating then
+  floating=CreateFrame('Frame','OrdenshalleDungeonBrowser',UIParent,'ButtonFrameTemplate')
+  floating:SetSize(850,625); floating:SetPoint('CENTER'); floating:SetFrameStrata('DIALOG'); floating:SetToplevel(true); floating:SetMovable(true); floating:EnableMouse(true); floating:SetClampedToScreen(true)
+  floating:RegisterForDrag('LeftButton'); floating:SetScript('OnDragStart',floating.StartMoving); floating:SetScript('OnDragStop',floating.StopMovingOrSizing)
+  if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(floating) end
+  if floating.SetTitle then floating:SetTitle(T('Ordenshalle – Dungeonbrowser')) end
+  if floating.SetResizable and (floating.SetResizeBounds or floating.SetMinResize) then
+   floating:SetResizable(true)
+   if floating.SetResizeBounds then floating:SetResizeBounds(800,560,1200,850)
+   else floating:SetMinResize(800,560); if floating.SetMaxResize then floating:SetMaxResize(1200,850) end end
+   local grip=CreateFrame('Button',nil,floating); grip:SetSize(18,18); grip:SetPoint('BOTTOMRIGHT',-2,2)
+   grip:SetNormalTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up')
+   grip:SetHighlightTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight')
+   grip:SetPushedTexture('Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down')
+   grip:SetScript('OnMouseDown',function(_,mouse) if mouse=='LeftButton' then floating:StartSizing('BOTTOMRIGHT') end end)
+   grip:SetScript('OnMouseUp',function() floating:StopMovingOrSizing() end)
+  end
+  tinsert(UISpecialFrames,'OrdenshalleDungeonBrowser')
+  floating:HookScript('OnHide',function() if not moving then dock(false) end end)
+  floating:Hide()
+ end
+ moving=true
+ floating:Show(); moveTo(floating.Inset or floating); placeholder:Show(); detachButton:SetText(T('Integrieren')); moving=false
+end
+local function backgroundRefresh()
+ if frame and frame:IsVisible() then UI.RefreshInputScope(frame,refresh,UI.InputContext,false) end
+end
+UI:RegisterTab({name='dungeons',label='Dungeonbrowser (0)',tabLabel=function() return UI:DungeonTabLabel() end,visible=function() return OH.guild~=nil end,build=build,refresh=backgroundRefresh})
+function UI.OpenDungeonBrowser(which,owner,person)
+ if not OH.guild then U.Print('Der Dungeonbrowser ist nur für Gildenmitglieder verfügbar.'); return end
+ UI:Toggle('dungeons')
+ if frame and frame:GetParent()~=host then dock(false) end
+ if frame then
+  showPage(which=='mine' and 'mine' or 'find')
+  if owner and live(B.listings[owner]) then
+   if page=='find' then
+    find.all=true
+    if find.allCheck.Refresh then find.allCheck:Refresh() end
+   end
+   selectedOwner=owner; selectedPerson=person
+   refresh()
+   -- Bring specifically requested entries into view even in a long list.
+   local function reveal(list,key,field)
+    if not key or not list.scroll or not list.visibleRows or not FauxScrollFrame_GetOffset or not FauxScrollFrame_SetOffset then return end
+    for index,entry in ipairs(list.items) do if entry[field]==key then
+     local offset=FauxScrollFrame_GetOffset(list.scroll)
+     if index<=offset or index>offset+list.visibleRows then
+      offset=math.max(0,math.min(index-1,#list.items-list.visibleRows))
+      FauxScrollFrame_SetOffset(list.scroll,offset); list.scroll:SetVerticalScroll(offset*list.rowHeight); list:Update()
+     end
+     break
+    end end
+   end
+   reveal(groups,selectedOwner,'owner'); reveal(people,selectedPerson,'name')
+  end
+ end
+end
+OH:Listen('DUNGEON_UPDATED',function()
+ local current={}
+ for name,entry in pairs(B.pending or {}) do
+  local key=(B.own and B.own.id or '')..':'..name
+  current[key]=true
+  if not notified[key] then U.Print('Neue Dungeonbewerbung: '..U.ShortName(name)..' ('..roleLabel(entry.role)..'). /oh dungeon → Meine Gruppe') end
+ end
+ notified=current
+ backgroundRefresh(); refreshRolePicker()
+end)
+function UI.OpenDungeonRoleCheck()
+ local owner,id=B:FindRoleRequest()
+ if owner then showRolePicker(owner,id) else B:Query(); U.Print(T('DB_ROLE_QUERY')) end
+end
+OH:Listen('DUNGEON_ROLE_REQUEST',function(owner,id) showRolePicker(owner,id) end)
+OH:RegisterEvent('GROUP_ROSTER_UPDATE',function() backgroundRefresh(); refreshRolePicker() end)
+OH:Listen('ROSTER_UPDATED',function() backgroundRefresh(); refreshRolePicker() end)
+OH:RegisterEvent('PLAYER_LEVEL_UP',backgroundRefresh)
+OH:Listen('GUILD_LEFT',function()
+ if picker then picker:Hide() end
+ if frame then
+  UI.CancelInputRefresh(frame); dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=true; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
+  create.custom:SetText(''); create.note:SetText('')
+  local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
+  page='find'; showPage('find')
+ end
+ notified={}
+end)

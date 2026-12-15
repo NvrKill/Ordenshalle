@@ -98,6 +98,11 @@ function UI:PanelCounts()
  for _,def in ipairs(self.tabs) do if def.panel then count=count+1 end end
  return count,#self.tabs
 end
+local function refreshPanel(def, force)
+ if def and def.panel and def.refresh and not def.failed and not def.building then
+  UI.RefreshInputScope(def.panel,function() def.refresh(def.panel) end,function() return UI.InputContext(def.panel) end,force)
+ end
+end
 local function selectTab(index)
  if not frame then return end
  local def=UI.tabs[index]
@@ -107,11 +112,14 @@ local function selectTab(index)
  UI:Appearance().lastPage=def.name
  ensurePanel(def)
  for i,d in ipairs(UI.tabs) do
-  if d.panel then d.panel:SetShown(i==index) end
+  if d.panel then
+   if i~=index then UI.CancelInputRefresh(d.panel) end
+   UI.SetInputShown(d.panel,i==index)
+  end
   if d.tab then d.tab:SetSelected(i==index) end
  end
  frame.pageTitle:SetText(def.tabLabel and def.tabLabel() or T(def.label))
- if def.panel and def.refresh and not def.failed and not def.building then OH.SafeCall(def.refresh,def.panel) end
+ refreshPanel(def,true)
 end
 function UI:SelectTabByName(name)
  local i=findTab(name); if i then
@@ -182,6 +190,7 @@ local function setMinimized(value)
  frame.sidebar:SetShown(not value); frame.footer:SetShown(not value); frame.titlebar:SetShown(not value); frame.content:SetShown(not value)
  if frame.grip then frame.grip:SetShown(not value) end
  applyGeometry()
+ if not value and frame:IsShown() then refreshPanel(UI.tabs[frame.selectedTabIndex or 0],true) end
 end
 function UI:RestoreWindow() setMinimized(false) end
 local function maximize()
@@ -283,7 +292,7 @@ local function createFrame()
   applyGeometry(); updateHeader()
   local index=frame.selectedTabIndex or findTab(p.remember and p.lastPage or 'dashboard') or findTab('dashboard'); selectTab(index)
  end)
- frame:HookScript('OnHide',function() dismiss(); search:ClearFocus(); frame:StopMovingOrSizing() end)
+ frame:HookScript('OnHide',function() dismiss(); search:ClearFocus(); frame:StopMovingOrSizing(); for _,d in ipairs(UI.tabs) do UI.CancelInputRefresh(d.panel) end end)
  applyGeometry()
 end
 function UI:Toggle(tabName)
@@ -305,7 +314,7 @@ function UI:Refresh()
   if not UI:IsShown() then return end
   updateHeader(); updateTabVisibility()
   local def=UI.tabs[frame.selectedTabIndex or 0]
-  if def and def.panel and def.refresh and not def.failed and not def.building then OH.SafeCall(def.refresh,def.panel) end
+  refreshPanel(def,false)
  end)
 end
 function Main:OnInit()
