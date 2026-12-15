@@ -1,0 +1,17 @@
+Ordenshalle v2.0.13 - Localization Completion (reference catalogue)
+
+- Added all 4,862 missing direct translation entries across the 13 incomplete locale variants (374 each).
+- All 16 locale tables now define exactly the same 814 non-empty reference keys, 13,024 entries in total (100% direct key coverage, previously 62.67%).
+- Preserved every pre-existing translation; used equivalent existing labels where appropriate. Latin American Spanish retains its regional terms, including calabozo. British English remains unchanged.
+- Completed translation of management, administration, community, economy, maps, diagnostics, wizard, raid/event, synchronization and general interface reference keys.
+- Preserved format specifications, literal percent escapes, colour markup and newline counts; no new English fallback placeholders added to fill missing keys.
+- Replaced two unresolved literal localization keys with existing equivalent labels. Localized additional existing captions in the main picker, immersion UI and statistics; no changes to business logic.
+- Tests now require complete direct coverage and reject orphan keys, validate actual resolution, formatting, markup, line breaks and regional terminology. Fallback tests simulate missing keys instead of relying on an incomplete catalogue.
+- 28 automated test files passed (84,454 assertions, including 81,325 localization coverage and format assertions). 107 Lua files compiled. All runtime locale tables verified against expected values.
+- No changes to the dungeon catalogue, synchronization protocol, data model, permissions, input-focus protection or SavedVariables.
+
+Limitations / next steps:
+- 100% refers to the 814-key reference catalogue, not every rendered UI string or linguistic quality. A static scan of simple literal T()/OH.T() calls found no missing keys after the targeted fixes. Dynamic keys and concatenated strings are not exhaustively audited.
+- Hard-coded UI text remains, e.g. UI/StatisticsTab.lua (activity and item-level summaries, explanatory footnote), UI/MainPicker.lua (current selection status), UI/SyncTab.lua (audit labels), UI/Main.lua (unknown-language diagnostic). Further extraction and translation are needed before claiming fully localized UI.
+- Translations are not independently reviewed by native speakers; official WoW Forever terminology, Unicode search/normalization, locale-specific date/number formatting, IME/font/layout behavior and in-game multi-client compatibility remain pending.
+- All language tables still load at startup. Runtime memory impact has not been measured. No locale-loading optimization is included.

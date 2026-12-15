@@ -6,7 +6,7 @@ local function manual(full)
     local ok,reason=OH.Sync:Manual(full); U.Print(T(reason or "SYNC_SEND_FAILED")); OH:Fire("SYNC_STATUS")
 end
 local function fullPopup()
-    StaticPopupDialogs["OH3_FULL_SYNC"]={text=T("SYNC_FULL_PROMPT"),button1=T("SYNC_START"),button2=CANCEL or T("Abbrechen"),OnAccept=function() manual(true) end,timeout=0,whileDead=true,hideOnEscape=true}
+    StaticPopupDialogs["OH3_FULL_SYNC"]={text=T("SYNC_FULL_PROMPT"),button1=T("SYNC_START"),button2=T("AS_CANCEL"),OnAccept=function() manual(true) end,timeout=0,whileDead=true,hideOnEscape=true}
     StaticPopup_Show("OH3_FULL_SYNC")
 end
 local function ver(s)
