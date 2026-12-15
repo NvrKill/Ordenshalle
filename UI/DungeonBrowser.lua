@@ -4,17 +4,19 @@ local T = OH.T or function(key) return key end
 local UI,U,B=OH.UI,OH.Util,OH.DungeonBrowser
 local frame,create,find,catalog,groups,people,details,summary,ownStatus,applyButton,withdrawButton,acceptButton,declineButton
 local selected,selectedOwner,selectedPerson,role,style,voice = {},nil,nil,nil,2,1
-local showAll=false -- creation catalog only
+local showAll=true -- creation catalog only
 local roleButtons={}
 local refresh, dock, undock, resizeLists
 local host, floating, placeholder, detachButton
 local page, browseOwner = "find", nil
 local navigation = {}
 local notified = {}
+local picker, pickerOwner, pickerID, pickerMember
+local showRolePicker, refreshRolePicker
 local function live(r) return r and not r.closed and U.Now()-r.at<=B.TTL end
 local function mineOrApplied(owner,r)
  local a=B.applications[owner]
- return owner==OH.playerName or r.members[OH.playerName]~=nil or (a and a.id==r.id and (a.status=="Angefragt" or a.status=="Angenommen"))
+ return owner==OH.playerName or r.members[OH.playerName]~=nil or (r.party and r.party[OH.playerName]) or (a and a.id==r.id and (a.status=="Angefragt" or a.status=="Angenommen"))
 end
 function UI:DungeonTabLabel()
  local n=0
@@ -46,11 +48,53 @@ local function roleControls(parent,x,y)
   roleButtons[#roleButtons+1]={b=b,r=r,label=v.label}
  end
 end
+-- Independent prompt: the main window need not be open. No native group
+-- invitation, combat action or Blizzard role setting is changed.
+refreshRolePicker=function()
+ if not picker or not picker:IsShown() then return end
+ local r=B.listings[pickerOwner]
+ local name=pickerMember or OH.playerName
+ if not live(r) or r.id~=pickerID or not r.party or not r.party[name] or not B:IsPartyPeer(pickerMember or pickerOwner) then picker:Hide(); return end
+ local c=B.Counts(r)
+ for _,b in ipairs(picker.roles) do b.button:SetEnabled(c[b.role]<({T=1,H=1,D=3})[b.role]) end
+end
+showRolePicker=function(owner,id,member)
+ local r=B.listings[owner]; local name=member or OH.playerName
+ if not live(r) or r.id~=id or not r.party or not r.party[name] or not B:IsPartyPeer(member or owner) then return end
+ if not picker then
+  picker=CreateFrame('Frame','OrdenshalleDungeonRolePicker',UIParent,'ButtonFrameTemplate')
+  picker:SetSize(430,170); picker:SetPoint('CENTER',0,120); picker:SetFrameStrata('DIALOG'); picker:SetToplevel(true); picker:EnableMouse(true); picker:SetClampedToScreen(true)
+  if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(picker) end
+  if picker.SetTitle then picker:SetTitle(T('DB_ROLE_CHECK')) end
+  picker.message=UI.Label(picker,'','GameFontNormal'); picker.message:SetPoint('TOPLEFT',20,-38); picker.message:SetPoint('TOPRIGHT',-20,-38); picker.message:SetHeight(42); picker.message:SetWordWrap(true)
+  picker.roles={}
+  for i,v in ipairs(B.roles) do
+   local chosen=v.key
+   local b=button(picker,T(v.label),118,28+(i-1)*126,-86,function()
+    local ok
+    if pickerMember then ok=B:SetPartyRole(pickerMember,chosen) else ok=B:ReplyPartyRole(pickerOwner,chosen) end
+    if ok then
+     if not pickerMember then U.Print(T('DB_ROLE_SENT')) end
+     picker:Hide()
+    else U.Print(T('DB_ROLE_UNAVAILABLE')); refreshRolePicker() end
+   end)
+   picker.roles[#picker.roles+1]={role=chosen,button=b}
+  end
+  local later=UI.Button(picker,T('DB_ROLE_LATER'),120,function() picker:Hide() end); later:SetPoint('BOTTOM',0,12)
+  if UISpecialFrames then table.insert(UISpecialFrames,'OrdenshalleDungeonRolePicker') end
+  picker:Hide()
+ end
+ pickerOwner,pickerID,pickerMember=owner,id,member
+ picker.message:SetText(string.format(T(member and 'DB_ROLE_ASSIGN_PROMPT' or 'DB_ROLE_PROMPT'),U.ShortName(member or owner)))
+ picker:Show(); refreshRolePicker()
+end
 -- The legacy wire format stores the original catalog name. Render only exact known catalog entries.
 local function dungeonNames(list)
  local out={}
  for i,name in ipairs(list or {}) do
   out[i]=name
+  -- The old generic Dire Maul wire key remains readable after splitting its wings.
+  if name=='Düsterbruch' or name=='Stratholme' then out[i]=T(name) end
   for _,d in ipairs(B.catalog) do if d[1]==name then out[i]=T(name); break end end
  end
  return table.concat(out,', ')
@@ -104,16 +148,17 @@ refresh=function()
  local p={}; local mine=r and selectedOwner==OH.playerName
  if r then
   local c=B.Counts(r); local a=B.applications[selectedOwner]
-  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · Voice: '..T(B.voices[r.voice])..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..(a and (' · '..T(a.status)) or ''))
+  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · Voice: '..T(B.voices[r.voice])..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..' · '..string.format(T('DB_OCCUPIED'),B.Slots(r))..((r.outside or 0)>0 and (' · '..string.format(T('DB_EXTERNAL'),r.outside)) or '')..(a and (' · '..T(a.status)) or ''))
   for n,rr in pairs(r.members) do p[#p+1]={name=n,role=rr,state=n==selectedOwner and 'Leitung' or 'Angenommen'} end
+  for n in pairs(r.party or {}) do p[#p+1]={name=n,state='DB_ROLE_PENDING'} end
   if mine then for n,v in pairs(B.pending) do p[#p+1]={name=n,role=v.role,state='Bewerbung'} end end
  else details:SetText(T('Wähle eine Gruppe aus der Liste aus.')) end
  table.sort(p,function(a,b) if a.state~=b.state then return a.state<b.state end return a.name<b.name end)
  local personVisible=false; for _,entry in ipairs(p) do if entry.name==selectedPerson then personVisible=true end end
  if not personVisible then selectedPerson=nil end
  people:SetItems(p); people:Select(selectedPerson)
- local a=r and B.applications[selectedOwner]; local c=r and B.Counts(r)
- local canApply=OH.guild and r and not mine and role and c[role]<({T=1,H=1,D=3})[role] and not r.members[OH.playerName] and lvl>=r.lo and lvl<=r.hi and (not a or a.id~=r.id or a.status~='Angefragt' or U.Now()-a.at>=B.TTL)
+ local a=r and B.applications[selectedOwner]
+ local canApply=OH.guild and r and not mine and role and B:CanApplyRole(r,role) and not r.members[OH.playerName] and not (r.party and r.party[OH.playerName]) and lvl>=r.lo and lvl<=r.hi and (not a or a.id~=r.id or a.status~='Angefragt' or U.Now()-a.at>=B.TTL)
  applyButton:SetEnabled(canApply and true or false)
  withdrawButton:SetEnabled(r and not mine and (a~=nil or r.members[OH.playerName]~=nil) and true or false)
  local pending=mine and selectedPerson and B.pending[selectedPerson]
@@ -125,6 +170,8 @@ refresh=function()
  find.allCheck:SetShown(page~='mine')
  find.endButton:SetEnabled(active and true or false)
  find.profileButton:SetEnabled(selectedPerson~=nil or selectedOwner~=nil)
+ local canChoose=r and r.party and ((mine and selectedPerson and r.party[selectedPerson] and B:IsPartyPeer(selectedPerson)) or (not mine and r.party[OH.playerName] and B:IsPartyPeer(selectedOwner)))
+ find.partyRoleButton:SetEnabled(not not canChoose)
 end
 local function build(panel)
  host=panel
@@ -147,7 +194,7 @@ local function build(panel)
  local all=UI.Check(create,T('Alle Stufen anzeigen'),function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
  label(create,T('Dungeons auswählen (Mehrfachauswahl)'),12,-58,'GameFontNormal')
  catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[1] end,columns={{key='check',title=T('Auswahl'),width=76,sort=false},{key='name',title=T('Dungeon'),width=475,sort=false},{key='level',title=T('Stufen (ca.)'),width=114,sort=false}},render=function(row,d)
-  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])); row.cells.level:SetText(d[2]..' – '..d[3])
+  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])..(d[4] and (' · '..T(d[4])) or '')); row.cells.level:SetText(d[2]..' – '..d[3])
  end,onClick=function(d) if selected[d[1]] then selected[d[1]]=nil elseif U.Count(selected)<12 then selected[d[1]]=true end; refresh() end})
  catalog:SetPoint('TOPLEFT',12,-80); catalog:SetPoint('BOTTOMRIGHT',-12,190)
  local l=UI.Label(create,T('Anderes Ziel:')); l:SetPoint('BOTTOMLEFT',12,161)
@@ -164,10 +211,16 @@ local function build(panel)
  end); create.publish:SetPoint('BOTTOMRIGHT',-12,12)
  create.close=UI.Button(create,T('Suche beenden'),150,function() B:Close() end); create.close:SetPoint('BOTTOMLEFT',12,12)
  label(find,T('Deine Bewerbungsrolle'),12,-5,'GameFontNormal'); roleControls(find,12,-24)
+ find.partyRoleButton=button(find,T('DB_ROLE_PICK'),165,366,-24,function()
+  local r=B.listings[selectedOwner]; if not r then return end
+  if selectedOwner==OH.playerName then
+   if selectedPerson then showRolePicker(selectedOwner,r.id,selectedPerson) end
+  else showRolePicker(selectedOwner,r.id) end
+ end)
  local all2=UI.Check(find,T('Alle Stufen anzeigen'),function() return find.all end,function(v) find.all=v; refresh() end); all2:SetPoint('TOPLEFT',552,-24); find.allCheck=all2
  summary=label(find,'',12,-56)
- groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title=T('Dungeon'),width=280,sort=false},{key='leader',title=T('Gruppenleiter'),width=175,sort=false},{key='levels',title=T('Level'),width=80,sort=false},{key='slots',title=T('T / H / DD'),width=116,sort=false}},render=function(row,x)
-  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.levels:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3')
+ groups=UI.List(find,{rowHeight=23,identity=function(x) return x.owner end,columns={{key='dungeon',title=T('Dungeon'),width=280,sort=false},{key='leader',title=T('Gruppenleiter'),width=175,sort=false},{key='levels',title=T('Level'),width=80,sort=false},{key='slots',title=T('T / H / DD'),width=150,sort=false}},render=function(row,x)
+  local c=B.Counts(x.r); row.cells.dungeon:SetText(dungeonNames(x.r.dungeons)); row.cells.leader:SetText(UI:NameText(x.owner,true)); row.cells.levels:SetText(x.r.lo..'–'..x.r.hi); row.cells.slots:SetText(c.T..'/1 '..c.H..'/1 '..c.D..'/3 · '..B.Slots(x.r)..'/5')
  end,onClick=function(x,mouse) selectedOwner=x.owner; selectedPerson=nil; refresh(); if mouse=='RightButton' then UI:ShowMember(x.owner) end end})
  groups:SetPoint('TOPLEFT',12,-76); groups:SetPoint('BOTTOMRIGHT',-12,285)
  details=UI.Label(find,'','GameFontHighlightSmall'); details:SetPoint('TOPLEFT',find,'BOTTOMLEFT',12,280); details:SetPoint('TOPRIGHT',find,'BOTTOMRIGHT',-14,280); details:SetHeight(84); details:SetJustifyV('TOP'); details:SetWordWrap(true)
@@ -294,13 +347,20 @@ OH:Listen('DUNGEON_UPDATED',function()
   if not notified[key] then U.Print('Neue Dungeonbewerbung: '..U.ShortName(name)..' ('..roleLabel(entry.role)..'). /oh dungeon → Meine Gruppe') end
  end
  notified=current
- refresh()
+ refresh(); refreshRolePicker()
 end)
-OH:Listen('ROSTER_UPDATED',function() refresh() end)
+function UI.OpenDungeonRoleCheck()
+ local owner,id=B:FindRoleRequest()
+ if owner then showRolePicker(owner,id) else B:Query(); U.Print(T('DB_ROLE_QUERY')) end
+end
+OH:Listen('DUNGEON_ROLE_REQUEST',function(owner,id) showRolePicker(owner,id) end)
+OH:RegisterEvent('GROUP_ROSTER_UPDATE',function() refresh(); refreshRolePicker() end)
+OH:Listen('ROSTER_UPDATED',function() refresh(); refreshRolePicker() end)
 OH:RegisterEvent('PLAYER_LEVEL_UP',function() refresh() end)
 OH:Listen('GUILD_LEFT',function()
+ if picker then picker:Hide() end
  if frame then
-  dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=false; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
+  dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=true; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
   create.custom:SetText(''); create.note:SetText('')
   local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
   page='find'; showPage('find')
