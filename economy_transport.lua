@@ -1,7 +1,7 @@
 -- Exercise author publication and historical retrieval via the real protocol-3 transport.
 local count=0; local function eq(a,b,label) count=count+1; assert(a==b,label..': '..tostring(a)..' ~= '..tostring(b)) end
 local now=1700000000; function GetServerTime() return now end; function GetTime() return now end; function GetRealmName() return 'Realm' end; function IsInGuild() return true end
-local names={['Agent Pencils-Realm']={name='Agent Pencils-Realm',rankOrder=3},['Other Member-Realm']={name='Other Member-Realm',rankOrder=3},['Hildeguard Maidenschild-Realm']={name='Hildeguard Maidenschild-Realm',rankOrder=3}}
+local names={['Agent Pencils-Realm']={name='Agent Pencils-Realm',rankOrder=3,online=true},['Other Member-Realm']={name='Other Member-Realm',rankOrder=3,online=true},['Hildeguard Maidenschild-Realm']={name='Hildeguard Maidenschild-Realm',rankOrder=3,online=true}}
 local frames,active,status={},nil,0; local dual=false
 C_ChatInfo={RegisterAddonMessagePrefix=function() return true end,SendAddonMessage=function(p,text,c,t) if status==0 then frames[#frames+1]={p,text,c,t,active} end; if dual then return status==0,status end; return status end}
 C_Timer={NewTicker=function() return {Cancel=function() end} end}
@@ -10,6 +10,7 @@ local function client(name)
  local OH={guildKey='Guild-Realm',guild={},playerName=name,events={}}
  function OH:NewModule(n) self[n]={}; return self[n] end; function OH:RegisterEvent() end; function OH:Listen() end; function OH:Fire() end; function OH.Every() end; function OH.SafeCall(f,...) return f(...) end
  OH.Roster={IsLoaded=function() return true end,Get=function(_,n) return names[n] end,All=function() return {names['Agent Pencils-Realm'],names['Other Member-Realm'],names['Hildeguard Maidenschild-Realm']} end}
+ function OH.Roster:CanWhisper(n) local m=self:Get(n); return m~=nil and m.online==true end
  OH.Permissions={Scoped=function() return false end,MeScoped=function() return false end}
  for _,p in ipairs({'Core/Util.lua','Core/Serialize.lua','Core/Comm.lua','Modules/Economy.lua'}) do assert(loadfile(p))('Ordenshalle',OH) end
  OH.Economy:OnInit(); return OH

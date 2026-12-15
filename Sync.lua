@@ -33,6 +33,10 @@ local rawSend=Comm.Send
 local reliableKinds={B=true,R=true,J=true,E=true,G=true,K=true,Q=true,Q2=true,DL=true,DA=true,DW=true,DR=true,DPR=true}
 local function transmit(msg,channel,target,urgent,onDone)
     msg.pv=PROTOCOL
+    if channel=="WHISPER" and Comm.CanWhisper then
+        target=Util.FullName(target)
+        if not Comm:CanWhisper(target) then return false end
+    end
     if channel~="WHISPER" or not reliableKinds[msg.t] then
         local guard
         if channel=="OFFICER" then
@@ -59,12 +63,19 @@ local function transmit(msg,channel,target,urgent,onDone)
 end
 function Sync:TrySend(id,entry)
     entry.attempt=entry.attempt+1 entry.queued=true entry.at=nil
-    local ok=rawSend(Comm,PREFIX,entry.msg,"WHISPER",entry.target,entry.urgent,function(success)
+    local ok,reason=rawSend(Comm,PREFIX,entry.msg,"WHISPER",entry.target,entry.urgent,function(success,why)
         if Sync.pending[id]~=entry then return end
+        if not success and why=="TARGET_UNAVAILABLE" then
+            Sync.pending[id]=nil; Sync.health.failed=Sync.health.failed+1; return
+        end
         entry.queued=false entry.at=GetTime()
         if not success then entry.at=entry.at-90 end
     end)
-    if not ok then entry.queued=false entry.at=GetTime()-90 end
+    if not ok then
+        if reason=="TARGET_UNAVAILABLE" then
+            if Sync.pending[id]==entry then Sync.pending[id]=nil; Sync.health.failed=Sync.health.failed+1 end
+        else entry.queued=false entry.at=GetTime()-90 end
+    end
     return ok
 end
 function Sync:CancelKinds(...)
@@ -72,11 +83,24 @@ function Sync:CancelKinds(...)
     for id,p in pairs(self.pending) do if kinds[p.msg.t] then self.pending[id]=nil end end
     Comm:DiscardKind(...)
 end
+function Sync:CancelTarget(name)
+    for id,entry in pairs(self.pending) do
+        if entry.target==name then
+            self.pending[id]=nil; self.health.failed=self.health.failed+1
+            if Comm.DiscardID then Comm:DiscardID(id) end
+        end
+    end
+end
 function Sync:Tick()
     local now=GetTime()
     if Comm.Prune then Comm:Prune() end
+    local checked={}
     for id,entry in pairs(self.pending) do
-        if entry.queued and now-entry.created>1800 then
+        if Comm.CanWhisper and checked[entry.target]==nil then checked[entry.target]=Comm:CanWhisper(entry.target) end
+        if checked[entry.target]==false then
+            self.pending[id]=nil; self.health.failed=self.health.failed+1
+            if Comm.DiscardID then Comm:DiscardID(id) end
+        elseif entry.queued and now-entry.created>1800 then
             self.pending[id]=nil self.health.failed=self.health.failed+1
             if Comm.DiscardID then Comm:DiscardID(id) end
         elseif not entry.queued and entry.at and now-entry.at>=90 then
@@ -697,7 +721,16 @@ function Sync:Send(data, channel, target, urgent)
 end
 
 function Sync:OnInit()
+    OH:Listen("MEMBER_OFFLINE",function(name) Sync:CancelTarget(name) end)
+    OH:Listen("WHISPER_UNREACHABLE",function(name) Sync:CancelTarget(name) end)
     OH:Listen("ROSTER_UPDATED",function()
+        if Comm.CanWhisper then
+            local checked={}
+            for _,entry in pairs(Sync.pending) do
+                if checked[entry.target]==nil then checked[entry.target]=Comm:CanWhisper(entry.target) end
+            end
+            for name,allowed in pairs(checked) do if not allowed then Sync:CancelTarget(name) end end
+        end
         if Sync.waitForRoster and OH.Roster:IsLoaded() and OH.Roster:Get(OH.playerName) then
             local full=Sync.waitForRoster.full; Sync.waitForRoster=nil; Sync:Manual(full)
         end

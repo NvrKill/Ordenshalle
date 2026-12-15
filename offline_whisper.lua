@@ -1,65 +1,64 @@
--- Offline regression harness; run from the addon directory with lua Tests/offline_whisper.lua.
-local count=0
-local function eq(a,b,label) count=count+1; assert(a==b,label..': '..tostring(a)..' ~= '..tostring(b)) end
-local now=1000
-function GetTime() return now end
-function GetServerTime() return now end
-function GetRealmName() return 'Realm' end
-function IsInGuild() return true end
-local sent,status={},0
-C_ChatInfo={RegisterAddonMessagePrefix=function() return true end,SendAddonMessage=function(p,text,c,t)
-    if status==0 then sent[#sent+1]={prefix=p,text=text,channel=c,target=t} end
-    return status
+-- Regression: actual roster, transport and reliable sync, no WHO probes.
+local OH={playerName='Self-Realm',guildKey='Guild-Realm',guild={members={},snapshot={}},settings={}}
+local now=1000000; function GetTime() return now end; function GetServerTime() return now end
+function GetRealmName() return 'Realm' end; function IsInGuild() return true end
+local events,listeners={},{}; local function add(t,k,f) t[k]=t[k] or {}; table.insert(t[k],f) end
+function OH:RegisterEvent(k,f) add(events,k,f) end
+function OH:Listen(k,f) add(listeners,k,f) end
+function OH:Fire(k,...) for _,f in ipairs(listeners[k] or {}) do f(...) end end
+local function event(k,...) for _,f in ipairs(events[k] or {}) do f(k,...) end end
+function OH:NewModule(k) self[k]={}; return self[k] end
+function OH.After() end; function OH.Every() return {Cancel=function() end} end
+function OH.SafeCall(f,...) return f(...) end
+local rows={{name='Self',presence=1},{name='Peer Surname',presence=1},{name='Other',presence=1},{name='Mobile',presence=2},{name='Unknown',presence=0}}
+local badRead=false
+C_Club={GetGuildClubId=function() return 1 end,GetClubMembers=function() return {1,2,3,4,5} end,GetMemberInfo=function(_,id) if badRead then error('unavailable') end; return rows[id] end}
+local calls,status,midLogout={},0,false
+C_ChatInfo={RegisterAddonMessagePrefix=function() end,SendAddonMessage=function(p,text,c,t)
+    calls[#calls+1]={p=p,c=c,t=t}
+    if midLogout and t=='Peer Surname' then
+        midLogout=false; rows[2].presence=3; event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,3)
+    end
+    return t=='Peer Surname' and status or 0
 end}
-C_Timer={NewTicker=function(_,fn) return {Cancel=function() end} end}
-local timers,events,listeners={},{},{}
-local OH={version='2.0.7',playerName='Self-Realm',guildKey='Guild-Realm',guild={members={},snapshot={},records={},recipes={},events={},eventKeys={},onotes={},linkEntries={}}}
-function OH:NewModule(name) local m={}; self[name]=m; return m end
-function OH:RegisterEvent(name,fn) events[name]=events[name] or {}; table.insert(events[name],fn) end
-function OH:Listen(name,fn) listeners[name]=listeners[name] or {}; table.insert(listeners[name],fn) end
-function OH:Fire(name,...) for _,f in ipairs(listeners[name] or {}) do f(...) end end
-local function event(name,...) for _,f in ipairs(events[name] or {}) do f(name,...) end end
-function OH.SafeCall(fn,...) return fn(...) end
-function OH.After(delay,fn) timers[#timers+1]={at=now+delay,fn=fn} end
-function OH.Debounce(_,delay,fn) OH.After(delay,fn) end
-function OH.Every(_,fn) return {Cancel=function() end} end
-local function advance(sec) now=now+sec; local before=timers; timers={}; for _,t in ipairs(before) do if t.at<=now then t.fn() else timers[#timers+1]=t end end end
-local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
-local rosterData={{name='Self',presence=1,guildRankOrder=3},{name='Kintarina Oe',presence=1,guildRankOrder=3},{name='Other Member',presence=1,guildRankOrder=3},{name='Mobile Member',presence=2,guildRankOrder=3}}
-local ids={1,2,3,4}
-C_Club={GetGuildClubId=function() return 1 end,GetClubMembers=function() return ids end,GetMemberInfo=function(_,id) return rosterData[id] end}
-load('Core/Util.lua'); load('Core/Serialize.lua'); load('Core/Comm.lua'); load('Core/Roster.lua')
-OH.Validation={}; OH.Permissions={}; OH.Guild={IsGuildMaster=function() return false end,AmIGuildMaster=function() return false end}
-load('Core/Sync.lua'); OH.Sync:OnInit()
-local C,S,R=OH.Comm,OH.Sync,OH.Roster
-local peer,other='Kintarina Oe-Realm','Other Member-Realm'
-local function pending() local n=0; for _ in pairs(S.pending) do n=n+1 end; return n end
-local function presence(i,value) rosterData[i].presence=value; event('CLUB_MEMBER_PRESENCE_UPDATED',1,i,value) end
-local ok,why=C:Send('T1',{t='a'},'WHISPER',peer); eq(ok,false,'unloaded roster blocked'); eq(why,'ROSTER_NOT_READY','unloaded reason'); eq(#sent,0,'no API while unloaded')
-R:Rebuild(); eq(C:CanWhisper('Kintarina Oe'),peer,'full first and last name preserved')
-eq(C:Send('T1',{t='a'},'WHISPER','Self'),false,'self blocked'); eq(C:Send('T1',{t='a'},'WHISPER','Unknown'),false,'unknown blocked'); eq(C:Send('T1',{t='a'},'WHISPER','Mobile Member'),false,'mobile only blocked')
-eq(C:Send('T1',{t='a'},'WHISPER','Kintarina Oe'),true,'online accepted'); eq(sent[#sent].target,'Kintarina Oe','native target name preserved')
--- Block a partially transmitted message after its first burst; cancel all prefixes on logout.
-local cancelled=0
-local function done(success,reason) eq(success,false,'cancelled callback'); eq(reason,'PEER_OFFLINE','cancelled reason'); cancelled=cancelled+1 end
-C:Send('T2',{t='a',data=string.rep('x',3500)},'WHISPER',peer,false,done); eq(C:Pending('T2'),1,'multipart remains queued')
-status=3
-C:Send('T3',{t='a'},'WHISPER',peer,false,done)
-C:Send('T3',{t='a'},'WHISPER',other)
-C:Send('T3',{t='a'},'GUILD')
-C:Send('T3',{t='a'},'OFFICER')
-eq(C:Pending('T3'),4,'throttled mixed queue')
-eq(S:Send({t='Q',d={}},'WHISPER',peer),true,'reliable queued'); eq(pending(),1,'ACK entry while queued')
-S.peers[peer]={seen=now}; S.peers[other]={seen=now}; S.partners={peer,other}; S.partner=peer
-local before=#sent; presence(2,3)
-eq(C:Pending('T2'),0,'partial message discarded on logout'); eq(C:Pending('T3'),3,'other peer and public channels retained'); eq(cancelled,2,'each callback once'); eq(pending(),0,'pending ACK cleared immediately'); eq(S.peers[peer],nil,'stale peer removed'); eq(S.partner,other,'remaining partner retained'); eq(C:Send('T1',{t='a'},'WHISPER',peer),false,'offline queue insertion rejected'); eq(S:Send({t='Q',d={}},'WHISPER',peer),false,'offline reliable rejected'); eq(#sent,before,'no API while offline')
-status=0; advance(100); C._pump(); S:Tick(); eq(C:Pending('T3'),0,'unrelated traffic drained'); eq(#sent,before+3,'three unrelated messages sent'); eq(sent[before+1].target,'Other Member','other peer intact'); eq(sent[before+2].channel,'GUILD','guild intact'); eq(sent[before+3].channel,'OFFICER','officer intact'); eq(pending(),0,'no retry after logout')
--- Recheck just before native send even if no notification reached the transport.
-presence(2,1); status=3; C:Send('T4',{t='a'},'WHISPER',peer,false,done); R:Get(peer).online=false; before=#sent; status=0; now=now+100; C._pump(); eq(#sent,before,'offline at dequeue blocked'); eq(C:Pending('T4'),0,'offline at dequeue dropped'); eq(cancelled,3,'dequeue cancellation callback')
--- Already sent but unacknowledged must be forgotten, even if the player immediately returns.
-presence(2,1); eq(S:Send({t='Q',d={}},'WHISPER',peer),true,'reliable sent'); eq(pending(),1,'awaiting ACK'); presence(2,3); eq(pending(),0,'awaiting ACK removed'); presence(2,1); before=#sent; advance(100); S:Tick(); eq(#sent,before,'old ACK retry not revived on relogin')
--- A delayed hello reply cannot survive an offline/online transition.
-S._onMessage({t='H',pv=3,ver='2.0.7'},peer,'GUILD'); before=#sent; presence(2,3); presence(2,1); advance(10); eq(#sent,before,'old delayed hello not sent'); S._onMessage({t='H',pv=3,ver='2.0.7'},peer,'GUILD'); advance(10); eq(#sent,before+1,'fresh hello reply allowed')
--- Roster update fallback cleans recipients who disappear without a presence event.
-status=3; C:Send('T5',{t='a'},'WHISPER',peer,false,done); S:Send({t='Q',d={}},'WHISPER',peer); ids={1,3,4}; R:Rebuild(); eq(C:Pending('T5'),0,'missing member purged on rebuild'); eq(pending(),0,'missing member ACK purged'); eq(cancelled,4,'missing member callback')
-print('PASS: '..count..' offline whisper assertions')
+C_Timer={NewTicker=function() return {Cancel=function() end} end}
+local who=0; function SendWho() who=who+1; error('unexpected WHO') end
+C_FriendList={SendWho=SendWho}; function SendChatMessage() error('unexpected chat') end
+for _,path in ipairs({'Core/Util.lua','Core/Serialize.lua','Core/Validation.lua','Core/Roster.lua','Core/Comm.lua','Core/Sync.lua'}) do assert(loadfile(path))('Ordenshalle',OH) end
+local R,C,S=OH.Roster,OH.Comm,OH.Sync; R:Rebuild(); S:OnInit()
+local n=0; local function eq(a,b,label) n=n+1; assert(a==b,label..': '..tostring(a)..' ~= '..tostring(b)) end
+local function pump(seconds) now=now+(seconds or 100); C._pump() end
+local function peerCalls() local count=0; for _,c in ipairs(calls) do if c.t=='Peer Surname' then count=count+1 end end; return count end
+local peer,other='Peer Surname-Realm','Other-Realm'; local payload=string.rep('abc',1500)
+local function pending() return OH.Util.Count(S.pending) end
+local function login() rows[2].presence=1; event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,1) end
+local function logout() rows[2].presence=3; event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,3) end
+-- Multiple prefixes, partially transmitted packets, ACKs and reliable retries.
+eq(C:Send('OHMgmt3',{t='MG_S',x=payload},'WHISPER',peer),true,'online accepted'); eq(C:Pending('OHMgmt3'),1,'partial queue')
+eq(C:Send('OHEcon3',{t='EC_S',x=payload},'WHISPER',peer),true,'other prefix accepted')
+eq(S:Send({t='Q',d={}},'WHISPER',peer),true,'reliable message accepted'); eq(pending(),1,'ACK waiting')
+eq(S:Send({t='B',x=payload},'WHISPER',peer),true,'reliable multipart accepted'); eq(pending(),2,'second ACK waiting')
+local before=peerCalls(); local done,why
+C:Send('OHMgmt3',{t='MG_S'},'WHISPER',peer,false,function(ok,r) done=ok; why=r end)
+logout(); eq(C:Pending('OHMgmt3'),0,'logout immediately purges management queue'); eq(C:Pending('OHEcon3'),0,'logout immediately purges economy queue'); eq(C:Pending(S.PREFIX),0,'logout purges sync queue'); eq(pending(),0,'logout clears ACK state'); eq(done,false,'callback receives failure'); eq(why,'TARGET_UNAVAILABLE','callback reason')
+for i=1,5 do pump(); S:Tick() end; eq(peerCalls(),before,'no further native calls after logout')
+local ok,reason=C:Send('X3',{t='q'},'WHISPER',peer); eq(ok,false,'new offline send refused'); eq(reason,'TARGET_UNAVAILABLE','explicit offline reason')
+eq(S:Send({t='Q',d={}},'WHISPER',peer),false,'new sync send refused'); eq(pending(),0,'no new retry state')
+eq(C:Send('X3',{t='q'},'WHISPER','Nobody-Realm'),false,'unknown member refused'); eq(C:Send('X3',{t='q'},'WHISPER','Mobile-Realm'),false,'mobile refused'); eq(C:Send('X3',{t='q'},'WHISPER','Unknown-Realm'),false,'unknown presence refused')
+eq(C:Send('X3',{t='q'},'WHISPER',other),true,'unrelated online peer unaffected'); eq(C:Send('X3',{t='q'},'GUILD'),true,'guild broadcast unaffected'); eq(C:Send('X3',{t='q'},'OFFICER'),true,'officer broadcast unaffected')
+-- Offline event before club-cache update; stale online row after >5 seconds.
+login(); eq(C:CanWhisper(peer),true,'new login unblocks'); event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,3); now=now+10; R:Rebuild(); eq(C:CanWhisper(peer),false,'stale roster cannot lift logout block'); eq(C:Send('X3',{t='q'},'WHISPER',peer),false,'stale online prevented')
+rows[2].presence=3; R:Rebuild(); rows[2].presence=1; R:Rebuild(); eq(C:CanWhisper(peer),true,'observed offline to online transition unblocks')
+-- Missing logout event: read the live roster before the next chunk.
+C:Send('Y3',{t='B',x=payload},'WHISPER',peer); before=peerCalls(); rows[2].presence=3; pump(); eq(peerCalls(),before,'live read catches missed logout'); eq(C:Pending('Y3'),0,'missed logout discards rest')
+login(); badRead=true; eq(C:Send('X3',{t='q'},'WHISPER',peer),false,'restricted read fails closed'); badRead=false
+-- Native result 12 despite stale positive roster: cancel every queued chunk.
+status=3; C:Send('X3',{t='q',x=payload},'WHISPER',peer); C:Send('Y3',{t='q',x=payload},'WHISPER',peer); S:Send({t='Q',d={}},'WHISPER',peer); before=peerCalls(); status=12; pump(); eq(peerCalls(),before+1,'one native offline rejection'); eq(C:Pending('X3')+C:Pending('Y3')+C:Pending(S.PREFIX),0,'native offline purges all prefixes'); eq(pending(),0,'native offline clears retries'); status=0; before=peerCalls(); pump(); S:Tick(); eq(peerCalls(),before,'native failure not retried'); eq(C:Send('X3',{t='q'},'WHISPER',peer),false,'native result blocks later sends')
+login(); eq(C:CanWhisper(peer),true,'login after rejection unblocks')
+-- Localized native player-not-found event, only exact known target.
+ERR_CHAT_PLAYER_NOT_FOUND_S='Spieler %s ist nicht online.'; C:Send('Z3',{t='B',x=payload},'WHISPER',peer); event('CHAT_MSG_SYSTEM','Spieler Stranger ist nicht online.'); eq(C:Pending('Z3'),1,'unrelated name ignored'); event('CHAT_MSG_SYSTEM','Spieler Peer Surname ist nicht online.'); eq(C:Pending('Z3'),0,'native system event purges queue'); eq(C:CanWhisper(peer),false,'native system event blocks sends')
+-- Synchronous logout from inside native send: do not remove unrelated next item.
+login(); status=3; C:Send('W3',{t='q'},'WHISPER',peer); C:Send('W3',{t='q'},'WHISPER',other); status=0; midLogout=true; pump(); eq(C:Pending('W3'),0,'reentrant cancellation drains queue'); eq(calls[#calls].t,'Other','other recipient not lost')
+-- Unknown/mobile state event blocks even if UI still shows online.
+login(); C:Send('M3',{t='B',x=payload},'WHISPER',peer); event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,0); eq(C:Pending('M3'),0,'unknown event clears queue'); eq(C:CanWhisper(peer),false,'unknown event blocks sends'); login(); C:Send('N3',{t='B',x=payload},'WHISPER',peer); event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,2); eq(C:Pending('N3'),0,'mobile event clears queue'); eq(C:CanWhisper(peer),false,'mobile event blocks sends')
+eq(who,0,'zero WHO calls'); print('PASS: '..n..' offline whisper assertions')
