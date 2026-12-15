@@ -1,0 +1,17 @@
+Ordenshalle 2.0.9 - Forever Party Identity Hotfix (Release Candidate)
+
+- Resolve party identities using native GUIDs when available, or full names
+  including Forever's separate surname returned by UnitName.
+- Match exact guild roster identities; avoid first-name-only matching when a
+  surname is provided. Keep external names out of published listings.
+- Guard party identity reads against inaccessible API values; retain the
+  previous party state if a snapshot cannot be read.
+- Reconcile on world entry, party name changes and manual refresh/query.
+- Add /oh partystatus for local party recognition diagnostics and
+  /oh rolecheck to reopen a pending role selection or request listings.
+- German and English messages. No protocol or SavedVariables change.
+- Regression: mock Forever's split UnitName response and shortened NameUtil
+  response; verify participant inclusion, automatic role check, role reply,
+  fallback resolution and manual reopening. Live client test still required.
+
+Release numbering corrected: this is the intended 2.0.9 release, with the same party identity fix as the archive previously labelled 2.0.8.

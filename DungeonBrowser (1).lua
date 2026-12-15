@@ -347,6 +347,10 @@ OH:Listen('DUNGEON_UPDATED',function()
  notified=current
  refresh(); refreshRolePicker()
 end)
+function UI.OpenDungeonRoleCheck()
+ local owner,id=B:FindRoleRequest()
+ if owner then showRolePicker(owner,id) else B:Query(); U.Print(T('DB_ROLE_QUERY')) end
+end
 OH:Listen('DUNGEON_ROLE_REQUEST',function(owner,id) showRolePicker(owner,id) end)
 OH:RegisterEvent('GROUP_ROSTER_UPDATE',function() refresh(); refreshRolePicker() end)
 OH:Listen('ROSTER_UPDATED',function() refresh(); refreshRolePicker() end)

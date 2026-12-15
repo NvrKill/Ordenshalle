@@ -425,6 +425,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
         OH.settings.map.share = not OH.settings.map.share
         OH.Map:SettingsChanged()
         Util.Print(T("Position teilen: ") .. T(OH.settings.map.share and "an" or "aus"))
+    elseif message == "partystatus" then OH.DungeonBrowser:PrintPartyStatus()
+    elseif message == "rolecheck" then UI.OpenDungeonRoleCheck()
     elseif message == "dungeon" or message == "dungeons" or message == "browser" then
         UI.OpenDungeonBrowser()
     elseif message:match("^gruppe") then

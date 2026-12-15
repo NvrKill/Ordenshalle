@@ -8,9 +8,19 @@ function GetTime() return now end
 function GetRealmName() return 'Realm' end
 function GetNumSubgroupMembers() return #active.party end
 function IsInRaid() return active.raid==true end
-function UnitName(unit) if unit=='player' then return active.playerName end; return active.party[tonumber(unit:match('party(%d+)'))] end
+-- Forever exposes first and last names separately for party unit tokens.
+function UnitName(unit)
+ local full=unit=='player' and active.playerName or active.party[tonumber(unit:match('party(%d+)'))]
+ if not full then return nil end
+ local base=full:match('^(.-)%-') or full
+ local first,last=base:match('^(%S+)%s+(.+)$')
+ return first or base,last
+end
+-- NameUtil can return a shortened name; do not rely on its first return.
+NameUtil={GetUnmodifiedUnitFullName=function(unit) return (UnitName(unit)) end}
+function GetUnitName(unit) local first,last=UnitName(unit); if first and last then return first..' '..last end; return first end
 function UnitLevel() return 40 end
-local roster={}
+local roster={['Holy-Realm']={online=true,level=40}} -- unrelated character with same first name
 for _,n in ipairs({'Tank Leader-Realm','Holy Healer-Realm','Damage One-Realm','Damage Two-Realm','Damage Three-Realm','Applicant-Realm','Intruder-Realm'}) do roster[n]={online=true,level=40} end
 local function client(name)
  local OH={version='2.0.7',playerName=name,guild={},party={},listeners={},events={},prompts={}}
@@ -48,6 +58,7 @@ local LB=L.DungeonBrowser; local HB=H.DungeonBrowser
 local id=LB.own.id
 -- An existing party member can choose a role despite not meeting the advertised application level range.
 eq(LB.own.party[hn],true,'existing healer added without assigning a role')
+eq(LB.own.party['Holy-Realm'],nil,'unrelated first-name match not included')
 eq(LB.Slots(LB.own),2,'unassigned party member reserves a seat')
 eq(LB.Counts(LB.own).H,0,'no guessed healer role')
 eq(LB:Validate(LB.own,ln),true,'extended listing validates')
@@ -111,6 +122,33 @@ eq(LB.own.members[an],'H','browser-only reservation present')
 update(L,{hn,dn,'Damage Two-Realm','Damage Three-Realm'}); deliver()
 eq(LB.own.members[an],nil,'actual party displaces browser-only reservation if needed')
 eq(LB.Slots(LB.own),5,'real party seats take priority'); eq(A.DungeonBrowser.applications[ln].status,'Abgelehnt','displaced applicant informed')
+-- Forever API variants: split surname, full display name, missing/secret
+-- identity, and GUID matching against the native guild roster.
+active=L
+local originalGetUnitName,originalUnitName=GetUnitName,UnitName
+GetUnitName=nil
+L.party={hn}; eq(LB:PartyMembers()[hn],true,'split UnitName fallback without GetUnitName')
+UnitName=function() return 'Holy Healer' end
+GetUnitName=originalGetUnitName
+eq(LB:PartyMembers()[hn],true,'already combined name not duplicated')
+UnitName=originalUnitName
+L.Roster.All=function() return {{name=hn,guid='Player-1'}} end
+UnitGUID=function() return 'Player-1' end
+UnitName=function() return 'Holy' end
+GetUnitName=function() return 'Holy' end
+eq(LB:PartyMembers()[hn],true,'GUID resolves shortened display name')
+UnitGUID=nil; L.Roster.All=nil
+UnitName=function() return nil end; GetUnitName=function() return nil end
+eq(LB:PartyMembers(),nil,'unavailable identity is not treated as empty party')
+eq(LB.partyStatus.state,'UNAVAILABLE','unavailable identity diagnosed')
+UnitName=originalUnitName; GetUnitName=originalGetUnitName
+GetNumSubgroupMembers=nil; GetNumGroupMembers=function() return #active.party+1 end
+eq(LB:PartyMembers()[hn],true,'group count fallback')
+GetNumGroupMembers=nil; GetNumSubgroupMembers=function() return #active.party end
+-- Reopening a pending role check works without a new listing revision.
+run(L,'Close'); deliver(); update(L,{hn}); update(H,{ln}); eq(run(L,'Create',{'A'},'T',30,50,2,1,''),true,'fresh role listing'); deliver()
+local owner,request=run(H,'FindRoleRequest'); eq(owner,ln,'manual role lookup owner'); eq(request,LB.own.id,'manual role lookup listing')
+eq(run(H,'ReplyPartyRole',ln,'H'),true,'manual role selection succeeds'); deliver(); eq(run(H,'FindRoleRequest'),nil,'confirmed role no longer pending')
 -- Clean up the listing on logout/leave without touching native group membership.
 active=L; L:Fire('GUILD_LEFT'); eq(LB.own,nil,'guild leave clears listing'); eq(next(LB.trackedParty),nil,'party tracking cleared')
 print('PASS: '..count..' dungeon party assertions')

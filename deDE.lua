@@ -824,3 +824,7 @@ OH.Locales["deDE"]["DB_ROLE_UNAVAILABLE"] = "Rolle nicht verfügbar oder Gruppe 
 OH.Locales["deDE"]["DB_ROLE_PENDING"] = "Rollenwahl offen"
 OH.Locales["deDE"]["DB_OCCUPIED"] = "Plätze: %d/5"
 OH.Locales["deDE"]["DB_EXTERNAL"] = "%d gildenfremde Mitspieler"
+
+OH.Locales["deDE"]["DB_PARTY_STATUS"] = "Gruppenerkennung: %s · weitere Gruppenmitglieder: %d"
+OH.Locales["deDE"]["DB_PARTY_LISTING"] = "Ausschreibung: %d/5 Plätze · %d offene Rollen"
+OH.Locales["deDE"]["DB_ROLE_QUERY"] = "Keine offene Rollenabfrage gefunden. Gruppendaten angefordert."

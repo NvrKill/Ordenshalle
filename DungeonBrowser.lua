@@ -34,18 +34,81 @@ function B:CanApplyRole(r,role)
 end
 -- Only guild character names are published. Other party members count as seats.
 -- nil denotes an unavailable/incomplete snapshot, never an empty party.
+-- Forever's second UnitName return is a surname, not a realm. Resolve
+-- against canonical roster identities, never guess from a first name alone.
+local function readAPI(fn,...)
+ if type(fn)~='function' then return nil end
+ local ok,a,b=pcall(fn,...)
+ if ok and U.Accessible(a,b) then return a,b end
+end
+local function validName(s)
+ return type(s)=='string' and s~='' and s~=UNKNOWNOBJECT and s~=UNKNOWN and not s:find('[%c|]')
+end
+function B:ResolvePartyUnit(unit)
+ local guid=readAPI(UnitGUID,unit)
+ if type(guid)=='string' and guid~='' and OH.Roster.All then
+  for _,m in ipairs(OH.Roster:All()) do
+   if U.Accessible(m.guid) and type(m.guid)=='string' and m.guid==guid and V.Name(m.name) then return m.name,true,'GUID' end
+  end
+ end
+ local display=readAPI(GetUnitName,unit,true)
+ local first,last=readAPI(UnitName,unit)
+ local split
+ if validName(first) and validName(last) and not first:find(' ',1,true) and not first:find('-',1,true) then split=first..' '..last end
+ -- Prefer an explicit surname over any API returning only a first name.
+ local full=split or (validName(display) and display) or (validName(first) and first)
+ if not full then
+  local name=readAPI(NameUtil and NameUtil.GetUnmodifiedUnitFullName,unit)
+  if validName(name) then full=name end
+ end
+ if not full then return nil,false,'UNAVAILABLE' end
+ local name=U.FullName(full)
+ if not V.Name(name) then return nil,false,'UNAVAILABLE' end
+ if OH.Roster:Get(name) then return name,true,split and 'SPLIT' or 'NAME' end
+ -- Realm suffixes can differ between APIs; match an exact full character
+ -- name only when it uniquely identifies a guild member.
+ if OH.Roster.All and U.BaseName(name):find(' ',1,true) then
+  local match
+  for _,m in ipairs(OH.Roster:All()) do
+   if V.Name(m.name) and U.BaseName(m.name)==U.BaseName(name) then
+    if match and match~=m.name then return name,false,'AMBIGUOUS' end
+    match=m.name
+   end
+  end
+  if match then return match,true,'FULL_NAME' end
+ end
+ return name,false,'NOT_IN_ROSTER'
+end
 function B:PartyMembers()
- if not GetNumSubgroupMembers or not UnitName or (IsInRaid and IsInRaid()) then return nil end
- if OH.Roster.IsLoaded and not OH.Roster:IsLoaded() then return nil end
- local n=GetNumSubgroupMembers(); if not integer(n,0,4) then return nil end
+ self.partyStatus={state='UNAVAILABLE',rows={}}
+ if readAPI(IsInRaid)==true then self.partyStatus.state='RAID'; return nil end
+ if OH.Roster.IsLoaded and not OH.Roster:IsLoaded() then self.partyStatus.state='ROSTER'; return nil end
+ local n=readAPI(GetNumSubgroupMembers)
+ if not integer(n,0,4) then
+  local total=readAPI(GetNumGroupMembers)
+  if integer(total,0,5) then n=math.max(0,total-1) end
+ end
+ if not integer(n,0,4) then return nil end
+ self.partyStatus.count=n
  local members,outside,seen={},0,{}
  for i=1,n do
-  local name=U.UnitFullName('party'..i)
-  if not V.Name(name) or name==OH.playerName or seen[name] then return nil end
+  local name,inGuild,source=self:ResolvePartyUnit('party'..i)
+  self.partyStatus.rows[i]={name=name,source=source}
+  if not name or name==OH.playerName or seen[name] then return nil end
   seen[name]=true
-  if OH.Roster:Get(name) then members[name]=true else outside=outside+1 end
+  if inGuild then members[name]=true else outside=outside+1 end
  end
+ self.partyStatus.state='READY'
  return members,outside
+end
+function B:PrintPartyStatus()
+ self:PartyMembers()
+ local T=OH.T or function(k) return k end
+ local s=self.partyStatus
+ U.Print(string.format(T('DB_PARTY_STATUS'),s.state,s.count or 0))
+ for i,row in ipairs(s.rows) do U.Print('party'..i..': '..(row.name or '?')..' ['..row.source..']') end
+ local r=self.own
+ if r and not r.closed then U.Print(string.format(T('DB_PARTY_LISTING'),self.Slots(r),U.Count(r.party or {}))) end
 end
 function B:IsPartyPeer(name)
  local members=self:PartyMembers(); return members and members[name]==true
@@ -95,6 +158,11 @@ function B:SetPartyRole(name,role)
  if not r or r.closed or not roles[role] or not r.party or not r.party[name] or not self:IsPartyPeer(name) or counts(r)[role]>=limits[role] then return false end
  r.party[name]=nil; r.members[name]=role; self.pending[name]=nil
  self:Publish(); self:Changed(); return true
+end
+function B:FindRoleRequest()
+ for owner,r in pairs(self.listings) do
+  if owner~=OH.playerName and not r.closed and U.Now()-r.at<=self.TTL and r.party and r.party[OH.playerName] and self:IsPartyPeer(owner) then return owner,r.id end
+ end
 end
 function B:CheckRoleRequests()
  local current={}
@@ -166,7 +234,7 @@ end
 function B:Receive(kind,d,sender,channel)
  if not OH.guild or sender==OH.playerName or not OH.Roster:Get(sender) or type(d)~='table' then return end
  if kind=='DQ' and channel=='GUILD' then
-  if self.own and not self.own.closed and U.Now()-(self.lastReply or 0)>=5 then self.lastReply=U.Now(); self:Publish(sender) end
+  if self.own and not self.own.closed and U.Now()-(self.lastReply or 0)>=5 then self.lastReply=U.Now(); if self:ReconcileParty() then self:Changed() end; self:Publish(sender) end
  elseif kind=='DL' and (channel=='GUILD' or channel=='WHISPER') then
   local r=d.r; if not self:Validate(r,sender) then return end
   local old=self.listings[sender]; if old and ((old.id==r.id and (old.rev>=r.rev or (old.closed and not r.closed))) or (old.id~=r.id and old.at>r.at)) then return end
@@ -188,6 +256,7 @@ function B:Receive(kind,d,sender,channel)
  end
 end
 function B:Query()
+ if self:ReconcileParty() then self:Publish(); self:Changed() end
  if not OH.guild or U.Now()-(self.lastQuery or 0)<5 then return end
  self.lastQuery=U.Now(); OH.Sync:Send({t='DQ'},'GUILD',nil,true)
 end
@@ -212,6 +281,8 @@ function B:OnInit()
   self:CheckRoleRequests()
  end
  OH:RegisterEvent('GROUP_ROSTER_UPDATE',updateParty)
+ OH:RegisterEvent('PLAYER_ENTERING_WORLD',updateParty)
+ OH:RegisterEvent('UNIT_NAME_UPDATE',function(_,unit) if U.Accessible(unit) and type(unit)=='string' and unit:match('^party[1-4]$') then updateParty() end end)
  OH:Listen('ROSTER_UPDATED',updateParty)
  OH:RegisterEvent('PLAYER_LOGOUT',function() self:Close() end)
  self.ticker=OH.Every(45,function() self:Tick() end)

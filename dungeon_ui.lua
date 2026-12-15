@@ -73,6 +73,7 @@ function B.Slots(r) return OH.Util.Count(r.members or {})+OH.Util.Count(r.party 
 function B:CanApplyRole(r,role) return self.Slots(r)<5 and self.Counts(r)[role]<({T=1,H=1,D=3})[role] end
 local actualParty={}
 function B:IsPartyPeer(n) return actualParty[n] end
+function B:FindRoleRequest() return self.manualOwner,self.manualID end
 function B:ReplyPartyRole(owner,role) self.reply={owner,role}; return true end
 function B:SetPartyRole(name,role) self.own.party[name]=nil; self.own.members[name]=role; OH:Fire('DUNGEON_UPDATED'); return true end
 local function listing(owner,id) return {id=id,at=now,dungeons={'Gnomeregan'},lo=30,hi=45,style=2,voice=1,note='',members={[owner]='T'}} end
@@ -132,6 +133,7 @@ assert(picker,'role check created'); eq(picker:IsVisible(),true,'standalone role
 eq(picker.roles[1].button.enabled,false,'already filled tank role disabled')
 eq(picker.roles[2].button.enabled,true,'healer role available')
 picker.roles[2].button.cb(); eq(B.reply[1],'Leader-Realm','reply sent to listing owner'); eq(B.reply[2],'H','healer selected'); eq(picker:IsShown(),false,'role check closes after send')
+B.manualOwner='Leader-Realm'; B.manualID=existing.id; UI.OpenDungeonRoleCheck(); eq(picker:IsShown(),true,'manual role command reopens pending prompt'); picker:Hide()
 UI.OpenDungeonBrowser('mine','Leader-Realm',OH.playerName)
 eq(lists[2].selected,'Leader-Realm','unassigned party member sees own listing'); eq(#lists[3].items,2,'unassigned party member visible'); eq(get('DB_ROLE_PICK').enabled,true,'role picker can be reopened')
 click('DB_ROLE_PICK'); eq(picker:IsShown(),true,'role check reopened'); existing.party=nil; existing.members[OH.playerName]='H'; OH:Fire('DUNGEON_UPDATED'); eq(picker:IsShown(),false,'confirmed role closes pending picker')

@@ -824,3 +824,7 @@ OH.Locales["enUS"]["DB_ROLE_UNAVAILABLE"] = "Role unavailable or party has chang
 OH.Locales["enUS"]["DB_ROLE_PENDING"] = "Awaiting role"
 OH.Locales["enUS"]["DB_OCCUPIED"] = "Seats: %d/5"
 OH.Locales["enUS"]["DB_EXTERNAL"] = "%d non-guild party members"
+
+OH.Locales["enUS"]["DB_PARTY_STATUS"] = "Party detection: %s · other party members: %d"
+OH.Locales["enUS"]["DB_PARTY_LISTING"] = "Listing: %d/5 seats · %d pending roles"
+OH.Locales["enUS"]["DB_ROLE_QUERY"] = "No pending role check found. Requested group data."
