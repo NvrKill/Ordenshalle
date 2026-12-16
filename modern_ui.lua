@@ -72,6 +72,17 @@ local officer=true
 for _,d in ipairs({{'members','Mitglieder'},{'players','Spieler & Twinks'},{'statistics','Übersicht'},{'dungeons','Dungeonbrowser'},{'chronicle','Chronik'},{'bank','Gildenbank'},{'professions','Berufe'},{'officers','Offiziere'},{'sync','Sync'},{'options','Optionen'}}) do
  local id=d[1]; UI:RegisterTab({name=id,label=d[2],visible=id=='officers' and function() return OH.guild~=nil and officer end or id=='dungeons' and function() return OH.guild~=nil end or nil,build=function(p) p.built=true end,refresh=function(p) p.refreshed=true end})
 end
+-- Load the production bank history definition for integration with the real main shell.
+function UI.Button(parent,text,width,fn) return UI.FlatButton(parent,text,width,22,fn) end
+function UI.List(parent,opts)
+ local l={frame=widget(parent),opts=opts,items={}}
+ function l:SetPoint(...) self.frame:SetPoint(...) end
+ function l:SetItems(items) self.items=items end
+ return l
+end
+local logRequests=0
+OH.BankLog={Rows=function() return {} end,Request=function() logRequests=logRequests+1 end,AccessStamp=function() return 'access' end}
+load('UI/BankLogTab.lua')
 local function def(n) for _,d in ipairs(UI.tabs) do if d.name==n then return d end end end
 local function active(n) return def(n).panel~=nil and def(n).panel:IsShown() end
 local function clickTip(t) for _,f in ipairs(frames) do if f.tip==t then f:Run('OnClick'); return end end error('missing '..t) end
@@ -98,11 +109,12 @@ UI:SelectTabByName('officers'); eq(active('dashboard'),true,'direct unauthorized
 clickTip(OH.T('Navigation ein-/ausklappen')); eq(p.sidebar,true,'sidebar collapsed'); eq(OrdenshalleFrame.sidebar.width,50,'compact width'); clickTip(OH.T('Navigation ein-/ausklappen')); eq(OrdenshalleFrame.sidebar.width,190,'expanded width')
 clickTip(OH.T('Minimieren')); eq(OrdenshalleFrame.height,82,'minimized'); eq(OrdenshalleFrame.content:IsShown(),false,'content hidden'); UI:Toggle(); eq(OrdenshalleFrame.content:IsShown(),true,'restore content'); eq(OrdenshalleFrame.height,690,'restore height')
 clickTip(OH.T('Maximieren / Wiederherstellen')); eq(p.restore~=nil,true,'maximize stores dimensions'); clickTip(OH.T('Maximieren / Wiederherstellen')); eq(p.width,1280,'restore width'); eq(p.height,690,'restore height')
+eq(def('banklog').tab:IsShown(),true,'bank log sidebar visible'); eq(def('banklog').tab:GetText(),'Bank log','localized bank log navigation'); eq(def('banklog').panel,nil,'bank log unvisited'); SlashCmdList.ORDENSHALLE('banklog'); eq(active('banklog'),true,'bank log slash opens dedicated page'); eq(OrdenshalleFrame.pageTitle:GetText(),'Bank log','bank log page title'); eq(logRequests,1,'real bank log request on first open'); eq(def('banklog').panel.status:GetText(),OH.T('BL_EMPTY'),'real empty state'); UI:Toggle('bank'); SlashCmdList.ORDENSHALLE('bankprotokoll'); eq(active('banklog'),true,'German command alias'); eq(UI:SearchResults('bank log')[1].page,'banklog','bank log global search'); eq(logRequests,2,'real bank log request on reopen'); OH.settings.language='deDE'; OH.InitLanguage(); UI:Refresh(); eq(def('banklog').tab:GetText(),'Bankprotokoll','German sidebar label'); eq(OrdenshalleFrame.pageTitle:GetText(),'Bankprotokoll','German page title'); OH.settings.language='enUS'; OH.InitLanguage(); UI:Refresh();
 UI:Toggle('appearance'); eq(active('appearance'),true,'appearance page'); p.theme='horde'; UI:ApplyAppearance(); eq(OrdenshalleFrame.background.color[1],UI.Themes.horde.bg[1],'live theme')
 UIParent:SetSize(900,600); UI:ApplyAppearance(); eq(OrdenshalleFrame.scale<1,true,'scale for small screen'); UIParent:SetSize(1920,1080)
 local search=UI:SearchResults('members'); eq(search[1].page,'members','navigation search'); search=UI:SearchResults('Alt'); local found; for _,entry in ipairs(search) do if entry.member=='Alt' then found=entry.member end end; eq(found,'Alt','roster search'); eq(#UI:SearchResults('officers'),0,'search hides officer page'); eq(#UI:SearchResults(' '),0,'blank search')
 local snap=UI:DashboardSnapshot(); eq(#snap.groups,1,'only live groups'); eq(snap.roles[1],1,'tank role'); eq(snap.roles[4],1,'unknown role')
-OH.guild=nil; OH.Guild.name=nil; UI:Refresh(); local foundMember=false; for _,entry in ipairs(UI:SearchResults('Alt')) do if entry.member then foundMember=true end end; eq(foundMember,false,'no guild search'); eq(#UI:DashboardSnapshot().groups,0,'no stale groups'); eq(def('dungeons').tab:IsShown(),false,'no guild dungeon hidden'); UI:Toggle('dungeons'); eq(active('dashboard'),true,'no guild fallback')
+OH.guild=nil; OH.Guild.name=nil; UI:Refresh(); local foundMember=false; for _,entry in ipairs(UI:SearchResults('Alt')) do if entry.member then foundMember=true end end; eq(foundMember,false,'no guild search'); eq(#UI:DashboardSnapshot().groups,0,'no stale groups'); eq(def('dungeons').tab:IsShown(),false,'no guild dungeon hidden'); eq(def('banklog').tab:IsShown(),false,'no guild log hidden'); UI:Toggle('dungeons'); eq(active('dashboard'),true,'no guild fallback')
 OH.MainWindow:OnInit(); p.hideCombat=true; OH.events.PLAYER_REGEN_DISABLED(); eq(UI:IsShown(),false,'combat hide')
 SlashCmdList.ORDENSHALLE('appearance'); eq(active('appearance'),true,'appearance command'); SlashCmdList.ORDENSHALLE('resetui'); eq(p.theme,'horde','layout reset retains theme'); eq(p.width,1280,'reset via command')
 for _,entry in ipairs(OH.LanguageChoices) do if entry[1]~='auto' then OH.settings.language=entry[1]; OH.InitLanguage(); for _,k in ipairs({'Dashboard','Darstellung','Aktive Gruppen','Fensterverwaltung'}) do eq(type(OH.T(k)),'string','locale '..entry[1]..' '..k) end end end

@@ -54,7 +54,7 @@ local frame
 local groups={
  {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
  {title='Aktivitäten',items={{'raidevents','Interface\\Icons\\INV_Misc_Book_11'},{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'},{'community','Interface\\Icons\\INV_Letter_15'}}},
- {title='Wirtschaft',items={{'economy','Interface\\Icons\\INV_Misc_Coin_01'},{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
+ {title='Wirtschaft',items={{'economy','Interface\\Icons\\INV_Misc_Coin_01'},{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'banklog','Interface\\Icons\\INV_Scroll_03'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
  {title='Verwaltung',items={{'management','Interface\\Icons\\INV_Misc_Book_11'},{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'adminsync','Interface\\Icons\\INV_Misc_Book_11'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
 }
 local function visible(def) return not def.visible or def.visible() end
@@ -146,7 +146,7 @@ local function updateTabVisibility()
      d.tab:SetShown(visible(d))
      if visible(d) then
       d.tab:ClearAllPoints(); d.tab:SetPoint('TOPLEFT',frame.sidebar,'TOPLEFT',6,y); d.tab:SetPoint('RIGHT',frame.sidebar,'RIGHT',-6,0)
-      d.tab:SetText(compact and '' or navLabel(d)); y=y-23
+      d.tab:SetText(compact and '' or navLabel(d)); y=y-22
      end
     end
    end
@@ -252,7 +252,7 @@ local function createFrame()
   g.heading=UI.Text(sidebar,T(g.title),'muted','GameFontNormalSmall')
   for _,item in ipairs(g.items) do
    local index,def=findTab(item[1]); if def then
-    local tab=UI.FlatButton(sidebar,T(def.label),176,22,function() selectTab(index) end)
+    local tab=UI.FlatButton(sidebar,T(def.label),176,21,function() selectTab(index) end)
     tab.label:ClearAllPoints(); tab.label:SetPoint('LEFT',31,0); tab.label:SetPoint('RIGHT',-4,0); tab.label:SetJustifyH('LEFT')
     local icon=tab:CreateTexture(nil,'ARTWORK'); icon:SetSize(17,17); icon:SetPoint('LEFT',8,0); icon:SetTexture(item[2]); tab.icon=icon
     UI.Tooltip(tab,T(def.label)); def.tab=tab
@@ -402,6 +402,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "calendar" or message == "kalender" then UI:Toggle("calendar")
     elseif message == "events" or message == "raid" or message == "dkp" then UI:Toggle("raidevents")
     elseif message == "economy" or message == "wirtschaft" or message == "treasury" or message == "crafting" then UI:Toggle("economy")
+    elseif message == "banklog" or message == "bankprotokoll" then
+        if findTab("banklog") then UI:Toggle("banklog") else Util.Print(T("Ansicht konnte nicht geladen werden.").." (UI/BankLogTab.lua)") end
     elseif message == "management" or message == "verwaltung" or message == "recruitment" then UI:Toggle("management")
     elseif message == "overlay" or message == "interface" then UI:Toggle("immersion")
     elseif message == "hud" or message == "micro" or message == "roster" or message == "radar" then
@@ -455,6 +457,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))
         Util.Print("/oh economystatus – " .. T("EC_ECONOMY"))
+        Util.Print("/oh banklog – " .. T("BL_LOG"))
         Util.Print("/oh management – " .. T("Gildenverwaltung"))
     else
         UI:Toggle()

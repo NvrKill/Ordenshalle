@@ -42,31 +42,21 @@ UI:RegisterTab({
     name = "bank",
     label = "Gildenbank",
     build = function(panel)
-        local filter, tabFilter, logMode = "", nil, false
-        local history, toggle, syncButton
+        local filter, tabFilter = "", nil
         local context=OH.guildKey
         local function tabName(index, snapshot)
-            if index==-1 then return T("BL_GOLD") end
             local t=snapshot and snapshot.tabs and snapshot.tabs[index]
             return t and t.n or (T("Fach") .. " " .. index)
         end
-
         local search = UI.Search(panel, 180, function(text)
             filter = Util.Trim(text)
             panel.refresh()
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
-
         local tabButton = UI.Button(panel, T("Alle Fächer"), 130, function(self)
             local snapshot = OH.Bank:Snapshot()
             local choices = { { label = T("Alle Fächer"), value = 0 } }
-            local seen={}
-            if logMode then
-                for _,r in ipairs(OH.BankLog:Rows()) do seen[r.tab==0 and -1 or r.tab]=true; if r.to>0 then seen[r.to]=true end end
-            else
-                for index in pairs(snapshot and snapshot.tabs or {}) do seen[index]=true end
-            end
-            for index in pairs(seen) do choices[#choices+1]={label=tabName(index,snapshot),value=index} end
+            for index in pairs(snapshot and snapshot.tabs or {}) do choices[#choices+1]={label=tabName(index,snapshot),value=index} end
             table.sort(choices, function(a, b) return a.value < b.value end)
             UI.ChoiceMenu(self, T("Fach"), choices, function() return tabFilter or 0 end, function(value)
                 tabFilter = value ~= 0 and value or nil
@@ -75,16 +65,9 @@ UI:RegisterTab({
             end)
         end)
         tabButton:SetPoint("LEFT", search, "RIGHT", 8, 0)
-
-        toggle = UI.Button(panel, T("BL_LOG"), 170, function(self)
-            logMode=not logMode; tabFilter=nil; tabButton:SetText(T("Alle Fächer"))
-            self:SetText(T(logMode and "BL_STOCK" or "BL_LOG"))
-            if logMode then OH.BankLog:Request() end
-            panel.refresh()
-        end)
-        toggle:SetPoint("LEFT",tabButton,"RIGHT",8,0)
-        syncButton=UI.Button(panel,T("BL_SYNC"),145,function() OH.BankLog:Request(); panel.refresh() end)
-        syncButton:SetPoint("LEFT",toggle,"RIGHT",8,0); syncButton:Hide()
+        -- Explicit panel-relative anchor, independent of the legacy list layout.
+        local logButton=UI.FlatButton(panel,T("BL_LOG"),200,24,function() UI:Toggle("banklog") end)
+        logButton:SetPoint("TOPLEFT",panel,"TOPLEFT",350,0)
 
         panel.status = UI.Label(panel, "", "GameFontHighlightSmall")
         panel.status:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 6, 6)
@@ -144,46 +127,9 @@ UI:RegisterTab({
         wishes:SetPoint("TOPLEFT", panel, "TOPRIGHT", -252, -28)
         wishes:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", 0, 24)
 
-        local function action(r) return T("BL_"..string.upper(r.kind)) end
-        history=UI.List(panel,{
-            sortKey="at",sortAsc=false,
-            columns={
-                {key="at",title=T("BL_TIME"),width=155,sort=function(a,b) return a.at<b.at end},
-                {key="name",title=T("Wer"),width=165,sort=function(a,b) return a.name<b.name end},
-                {key="kind",title=T("RE_TYPE"),width=110,sort=false},
-                {key="item",title=T("Gegenstand"),width=240,sort=false},
-                {key="count",title=T("Anzahl"),width=120,sort=false},
-                {key="tab",title=T("Fach"),width=110,sort=false},
-            },
-            render=function(row,r)
-                row.cells.at:SetText("~ "..date("%Y-%m-%d %H:%M",r.at))
-                row.cells.name:SetText(Util.ShortName(r.name))
-                row.cells.kind:SetText(action(r))
-                row.cells.item:SetText(r.tab==0 and T("BL_GOLD") or itemLabel(r.item))
-                row.cells.count:SetText(r.tab==0 and money(r.count) or r.count)
-                row.cells.tab:SetText((r.kind=="move" and (r.from.." → "..r.to) or (r.tab==0 and T("BL_GOLD") or tostring(r.tab)))..(r.private and (" · "..T("BL_LOCAL")) or ""))
-            end,
-            onEnter=function(r,row) if r.tab==0 then return end; GameTooltip:SetOwner(row,"ANCHOR_RIGHT"); GameTooltip:SetItemByID(r.item); GameTooltip:Show() end,
-        })
-        history:SetPoint("TOPLEFT",panel,"TOPLEFT",0,-28)
-        history:SetPoint("BOTTOMRIGHT",panel,"BOTTOMRIGHT",0,24)
-        history.frame:Hide()
-        panel.inputContext=function() return OH.BankLog:AccessStamp() end
         panel.refresh = function()
             if context~=OH.guildKey then context=OH.guildKey; tabFilter=nil; tabButton:SetText(T("Alle Fächer")) end
-            if not OH.guild then history:SetItems({}); items:SetItems({}); wishes:SetItems({}); panel.status:SetText(""); return end
-            items.frame:SetShown(not logMode); wishes.frame:SetShown(not logMode); wishTitle:SetShown(not logMode)
-            history.frame:SetShown(logMode); syncButton:SetShown(logMode)
-            if logMode then
-                local rows={}; local q=Util.Lower(filter)
-                for _,r in ipairs(OH.BankLog:Rows()) do
-                    local name=r.tab==0 and T("BL_GOLD") or C_Item.GetItemNameByID(r.item)
-                    if (not tabFilter or r.tab==tabFilter or r.to==tabFilter or (r.tab==0 and tabFilter==-1)) and Util.Contains(table.concat({r.name,name or tostring(r.item),action(r)}," "),q) then rows[#rows+1]=r end
-                end
-                history:SetItems(rows)
-                panel.status:SetText(#rows==0 and filter=="" and not tabFilter and T("BL_EMPTY") or (T("BL_INFO").." · "..#rows))
-                return
-            end
+            if not OH.guild then items:SetItems({}); wishes:SetItems({}); panel.status:SetText(""); return end
             local snapshot = OH.Bank:Snapshot()
             items:SetItems(OH.Bank:Items(filter, tabFilter))
             local wishList = OH.Bank:AllWishes()

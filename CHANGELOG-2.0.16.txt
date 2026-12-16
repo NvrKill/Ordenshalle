@@ -1,0 +1,13 @@
+Ordenshalle 2.0.16 – Dedicated bank history navigation hotfix
+
+- Add Bank log as an independent page under Economy, directly after Guild bank.
+- Add a prominent panel-anchored Bank log button in the inventory view and a return button on the history page.
+- Register the new UI/BankLogTab.lua explicitly in the TOC; retain independent lazy loading and avoid building history widgets while browsing stock.
+- Add /oh banklog and /oh bankprotokoll, plus a help entry and existing global-search navigation.
+- Provide an explicit diagnostic for a missing bank history UI/module instead of silently showing stock or stale rows.
+- Keep bank tab and gold filters, search, manual sync, local markers, approximate timestamps, and existing access-aware focus protection.
+- Adjust sidebar row spacing to fit the extra navigation item; adapt history column widths to the available space.
+- Reuse the existing 16-locale bank log labels; no localization key changes.
+- Preserve the 28-day archive, native capture, existing permission policy, gold-local-only behavior, SavedVariables, and Protocol 3.
+- All 31 test files / 85,864 assertions passed; 112 Lua files syntax-checked. Includes direct navigation using the production page definition, German and English labels, history render/filter tests, missing module handling and guild leave.
+- The cause of the missing button in the reported live installation is unconfirmed; actual client rendering and native log capture still require in-game validation. Purchases of bank tabs are not separately classified by the current capture implementation.
