@@ -32,7 +32,7 @@ local function client(name)
 end
 local a,b=client('A-Realm'),client('B-Realm'); local A,B=a.BankLog,b.BankLog
 local function row(kind,id,c,from,to,h) return {kind,'A','item:'..id,c,from,to,0,0,0,h or 0} end
-raw[1]={row('deposit',100,5,0,0),row('deposit',100,5,0,0),row('withdraw',101,1,0,0),row('move',102,2,1,2),row('move',103,2,1,3)}
+raw[1]={row('deposit',100,5,0,0),row('deposit',100,5,0,0),row('withdrawal',101,1,0,0),row('move',102,2,1,2),row('move',103,2,1,3)}
 raw[2]={row('move',102,2,1,2)}; raw[3]={row('deposit',104,1,0,0)}
 a:Event('GUILDBANKLOG_UPDATE'); eq(#A:Rows(),0,'unsolicited event ignored')
 a:Event('GUILDBANKFRAME_OPENED'); a:Run(); eq(query,1,'native visible tab requested'); a:Event('GUILDBANKLOG_UPDATE'); eq(#A:Rows(),5,'all visible transactions, including identical two and private move')
@@ -64,4 +64,4 @@ QueryGuildBankLog(9); gold:Event('GUILDBANKLOG_UPDATE'); eq(#gold.BankLog:Rows()
 local goldRow={tab=0,kind='deposit',name='A-Realm',item=0,count=12345,from=0,to=0,times={{lo=now-20,hi=now}}}; invalid.rows={goldRow}; eq(B:Receive(invalid,'A-Realm','GUILD'),false,'gold wire rejected')
 -- Expired history cannot be revived by peers.
 now=now+29*86400; B:Prune(); eq(#B:Rows(),0,'four week purge'); eq(B:Receive(packet.d,'A-Realm','GUILD'),false,'expired packet rejected')
-print('PASS: '..n..' bank log assertions')
+local diag=A:Diagnostics(); eq(diag.queryAPI,true,'query API detected'); eq(diag.itemAPI,true,'item API detected'); eq(diag.merges>0,true,'public merge counted'); eq(diag.orphanEvents>0,true,'orphan log counted'); eq(diag.itemCaptures>0,true,'capture attempts counted'); print('PASS: '..n..' bank log assertions')

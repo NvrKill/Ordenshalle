@@ -72,8 +72,9 @@ function UI:ShowMember(n) self.profile=n end
 function UI:RegisterTab(def) self.def=def end
 function UI:Toggle(name) self.opened=name; self.panel:Show() end
 OH.Util={Now=function() return now end,Count=function(t) local n=0 for _ in pairs(t) do n=n+1 end return n end,Trim=function(t) return t end,Print=function(t) prints[#prints+1]=t end,ShortName=function(t) return t end}
-local B={TTL=180,roles={{key='T',label='Tank'},{key='H',label='Heiler'},{key='D',label='Schaden'}},styles={'Entspannt','Normal'},voices={'Keiner','Discord'},catalog={{'Gnomeregan',30,45}},listings={},applications={},pending={},queries=0}
+local B={TTL=180,roles={{key='T',label='Tank'},{key='H',label='Heiler'},{key='D',label='Schaden'}},styles={'Entspannt','Normal'},voices={'Keiner','Discord'},catalog={{'Gnomeregan',30,45,nil,'DUNGEON_GNOMEREGAN'}},listings={},applications={},pending={},queries=0}
 OH.DungeonBrowser=B
+function B:DungeonLabel(value) return (OH.T or function(k) return k end)(value=="DUNGEON_GNOMEREGAN" and "Gnomeregan" or value) end
 function B:Query() self.queries=self.queries+1 end
 function B.Counts(r) local c={T=0,H=0,D=0}; for _,v in pairs(r.members) do c[v]=c[v]+1 end return c end
 function B.Slots(r) return OH.Util.Count(r.members or {})+OH.Util.Count(r.party or {})+(r.outside or 0) end

@@ -61,4 +61,4 @@ ERR_CHAT_PLAYER_NOT_FOUND_S='Spieler %s ist nicht online.'; C:Send('Z3',{t='B',x
 login(); status=3; C:Send('W3',{t='q'},'WHISPER',peer); C:Send('W3',{t='q'},'WHISPER',other); status=0; midLogout=true; pump(); eq(C:Pending('W3'),0,'reentrant cancellation drains queue'); eq(calls[#calls].t,'Other','other recipient not lost')
 -- Unknown/mobile state event blocks even if UI still shows online.
 login(); C:Send('M3',{t='B',x=payload},'WHISPER',peer); event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,0); eq(C:Pending('M3'),0,'unknown event clears queue'); eq(C:CanWhisper(peer),false,'unknown event blocks sends'); login(); C:Send('N3',{t='B',x=payload},'WHISPER',peer); event('CLUB_MEMBER_PRESENCE_UPDATED',1,2,2); eq(C:Pending('N3'),0,'mobile event clears queue'); eq(C:CanWhisper(peer),false,'mobile event blocks sends')
-eq(who,0,'zero WHO calls'); print('PASS: '..n..' offline whisper assertions')
+eq(C.stats.nativeOffline,1,'native offline diagnostic'); eq(C.stats.offlineRejected>0,true,'blocked attempts counted'); eq(C.stats.offlineCancelled>0,true,'queue cancellation counted'); eq(who,0,'zero WHO calls'); print('PASS: '..n..' offline whisper assertions')
