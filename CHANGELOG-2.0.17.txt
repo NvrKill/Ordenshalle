@@ -1,0 +1,9 @@
+Ordenshalle 2.0.17 - Repository Layout Recovery
+
+- Restore the intended v2.0.16 code at the actual TOC-relative paths.
+- Recover BankLog, BankLogTab and Focus modules missing from the published paths.
+- Restore previously released UI, transport, localization and regression test updates.
+- Incremental recovery package compared against GitHub main tree 2b9ce092d2f4e5a196305e00e31b97f83f14ff32, not a fully installed v2.0.16.
+- No new application logic, data migration, permission changes or wire protocol changes.
+- Keep existing SavedVariables. Root-level duplicate files are not automatically deleted.
+- Live-client bank log capture and multiplayer synchronization still require verification.

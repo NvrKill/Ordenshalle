@@ -130,12 +130,12 @@ function I:Refresh()
   if hv and not p.collapsed then
    h.summary:SetText(string.format(T('%d online / %d Charaktere'),online,OH.Roster:Count()))
    local roles={T=0,H=0,D=0,['?']=0}; for _,member in ipairs(onlineMembers) do local role=OH.Specialization:Of(member.name).role; if role=='M' or role=='R' then role='D' end; roles[role]=(roles[role] or 0)+1 end
-   h.roles:SetText(T('Tank')..': '..roles.T..'  '..T('Heiler')..': '..roles.H..'  DD: '..roles.D..'  ?: '..roles['?'])
+   h.roles:SetText(T('Tank')..': '..roles.T..'  '..T('Heiler')..': '..roles.H..'  '..T('Schaden')..': '..roles.D..'  ?: '..roles['?'])
    h.groups:SetText(T('Aktive Gruppen')..': '..#groups..'  ·  '..T('Bewerbungen')..': '..apps)
    for n,l in ipairs(h.lines) do local g=groups[n]; if g then l:SetText(self:GroupText(g.r)..'  '..OH.DungeonBrowser.Slots(g.r)..'/5') else l:SetText('') end end
    h.sync:SetText(T('Sync')..': '..sync..'  ·  '..T('Positionsfreigabe')..': '..T(OH.settings.map.share and 'an' or 'aus'))
   end
-  if mv then for n,v in ipairs({T('Online')..': '..online,T('Aktive Gruppen')..': '..#groups,T('Bewerbungen')..': '..apps,'Sync: '..sync,T('Karte')..': '..T(OH.settings.map.share and 'an' or 'aus')}) do m.buttons[n]:SetText(v) end end
+  if mv then for n,v in ipairs({T('Online')..': '..online,T('Aktive Gruppen')..': '..#groups,T('Bewerbungen')..': '..apps,'Sync: '..sync,T('Gildenkarte')..': '..T(OH.settings.map.share and 'an' or 'aus')}) do m.buttons[n]:SetText(v) end end
   if rv then local list=onlineMembers; r.offset=math.min(r.offset,math.max(0,math.floor((#list-1)/9)*9)); for n,b in ipairs(r.rows) do local member=list[r.offset+n]; b.member=member and member.name; b:SetShown(member~=nil); if member then b:SetText(UI:NameText(member.name,true)..'  '..member.level..'  '..(member.zone or '')) end end; r.page:SetText(#list==0 and '0' or (r.offset+1)..'–'..math.min(#list,r.offset+9)..' / '..#list) end
  end
  if rad and rad:IsShown() then
