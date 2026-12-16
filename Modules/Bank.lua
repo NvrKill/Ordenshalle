@@ -143,7 +143,7 @@ function Bank:Items(filterText, tabIndex)
     for _, entry in ipairs(order) do
         entry.name = C_Item.GetItemNameByID(entry.itemID)
         if not entry.name and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(entry.itemID) end
-        if Util.Contains(entry.name or "", Util.Lower(filterText or "")) then result[#result + 1] = entry end
+        if Util.Contains(entry.name or "", filterText or "") then result[#result + 1] = entry end
     end
     table.sort(result, function(a, b) return (a.name or "") < (b.name or "") end)
     return result

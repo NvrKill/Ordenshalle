@@ -168,7 +168,7 @@ end
 
 -- Searches recipe names known in the guild. Returns { {recipeID, itemID, name, skillLine, crafters = {...}} }
 function Professions:Search(text)
-    text = Util.Lower(Util.Trim(text))
+    text = Util.SearchKey(Util.Trim(text))
     if #text < 2 then return {} end
     local results, seen = {}, {}
     for owner, record in pairs(OH.guild and OH.guild.recipes or {}) do

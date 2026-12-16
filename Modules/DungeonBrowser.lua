@@ -8,42 +8,55 @@ B.styles={'Entspannt','Normal','Schnell','Questlauf','Farmrun'}
 B.voices={'Keiner','Discord','WoW-Sprachchat'}
 -- Suggested ranges, not server-enforced requirements. Custom destinations supported.
 B.catalog={
- {"Der Flammenschlund",13,18,"DB_LOC_Der Flammenschlund"},
- {"Hall of Thanes",13,20,"DB_LOC_Hall of Thanes"},
- {"Ruins of Lordaeron",15,22,"DB_LOC_Ruins of Lordaeron"},
- {"Die Höhlen des Wehklagens",15,24,"DB_LOC_Die Höhlen des Wehklagens"},
- {"Die Todesminen",17,26,"DB_LOC_Die Todesminen"},
- {"Burg Schattenfang",20,30,"DB_LOC_Burg Schattenfang"},
- {"Die Tiefschwarze Grotte",24,32,"DB_LOC_Die Tiefschwarze Grotte"},
- {"Das Verlies",24,32,"DB_LOC_Das Verlies"},
- {"Excavation Site: Wetlands",26,33,"DB_LOC_Excavation Site: Wetlands"},
- {"City of Dalaran",28,35,"DB_LOC_City of Dalaran"},
- {"Gnomeregan",29,38,"DB_LOC_Gnomeregan"},
- {"Kral von Razorfen",29,38,"DB_LOC_Kral von Razorfen"},
- {"Scharlachroter Friedhof",30,38,"DB_LOC_Scharlachroter Friedhof"},
- {"Scharlachrote Bibliothek",33,41,"DB_LOC_Scharlachrote Bibliothek"},
- {"Die Versunkene Stadt",35,40,"DB_LOC_Die Versunkene Stadt"},
- {"Scharlachrote Waffenkammer",36,44,"DB_LOC_Scharlachrote Waffenkammer"},
- {"Hügel von Razorfen",37,46,"DB_LOC_Hügel von Razorfen"},
- {"Scharlachrotes Kloster – Kathedrale",38,46,"DB_LOC_Scharlachrotes Kloster – Kathedrale"},
- {"Krol'dok Stronghold",40,45,"DB_LOC_Krol'dok Stronghold"},
- {"Uldaman",41,51,"DB_LOC_Uldaman"},
- {"Zul’Farrak",44,54,"DB_LOC_Zul’Farrak"},
- {"Maraudon",46,55,"DB_LOC_Maraudon"},
- {"Alcaz Prison",48,53,"DB_LOC_Alcaz Prison"},
- {"Versunkener Tempel",50,60,"DB_LOC_Versunkener Tempel"},
- {"Schwarzfelstiefen",52,60,"DB_LOC_Schwarzfelstiefen"},
- {"Düsterbruch Ost",54,60,"DB_LOC_Düsterbruch Ost"},
- {"Blackmaw Hold",55,60,"DB_LOC_Blackmaw Hold"},
- {"Untere Schwarzfelsspitze",55,60,"DB_LOC_Untere Schwarzfelsspitze"},
- {"Düsterbruch Nord",56,60,"DB_LOC_Düsterbruch Nord"},
- {"Düsterbruch West",56,60,"DB_LOC_Düsterbruch West"},
- {"Scholomance",58,60,"DB_LOC_Scholomance"},
- {"Shaper's Terrace",58,60,"DB_LOC_Shaper's Terrace"},
- {"Stratholme Haupttor",58,60,"DB_LOC_Stratholme Haupttor"},
- {"Stratholme Dienstbotentor",58,60,"DB_LOC_Stratholme Dienstbotentor"},
- {"Obere Schwarzfelsspitze",59,60,"DB_LOC_Obere Schwarzfelsspitze"},
+ {"Der Flammenschlund",13,18,"DB_LOC_Der Flammenschlund","DUNGEON_RAGEFIRE"},
+ {"Hall of Thanes",13,20,"DB_LOC_Hall of Thanes","DUNGEON_THANES"},
+ {"Ruins of Lordaeron",15,22,"DB_LOC_Ruins of Lordaeron","DUNGEON_LORDAERON"},
+ {"Die Höhlen des Wehklagens",15,24,"DB_LOC_Die Höhlen des Wehklagens","DUNGEON_WAILING_CAVERNS"},
+ {"Die Todesminen",17,26,"DB_LOC_Die Todesminen","DUNGEON_DEADMINES"},
+ {"Burg Schattenfang",20,30,"DB_LOC_Burg Schattenfang","DUNGEON_SHADOWFANG"},
+ {"Die Tiefschwarze Grotte",24,32,"DB_LOC_Die Tiefschwarze Grotte","DUNGEON_BLACKFATHOM"},
+ {"Das Verlies",24,32,"DB_LOC_Das Verlies","DUNGEON_STOCKADES"},
+ {"Excavation Site: Wetlands",26,33,"DB_LOC_Excavation Site: Wetlands","DUNGEON_WETLANDS_EXCAVATION"},
+ {"City of Dalaran",28,35,"DB_LOC_City of Dalaran","DUNGEON_DALARAN"},
+ {"Gnomeregan",29,38,"DB_LOC_Gnomeregan","DUNGEON_GNOMEREGAN"},
+ {"Kral von Razorfen",29,38,"DB_LOC_Kral von Razorfen","DUNGEON_RAZORFEN_KRAUL"},
+ {"Scharlachroter Friedhof",30,38,"DB_LOC_Scharlachroter Friedhof","DUNGEON_SCARLET_GRAVEYARD"},
+ {"Scharlachrote Bibliothek",33,41,"DB_LOC_Scharlachrote Bibliothek","DUNGEON_SCARLET_LIBRARY"},
+ {"Die Versunkene Stadt",35,40,"DB_LOC_Die Versunkene Stadt","DUNGEON_SUNKEN_CITY"},
+ {"Scharlachrote Waffenkammer",36,44,"DB_LOC_Scharlachrote Waffenkammer","DUNGEON_SCARLET_ARMORY"},
+ {"Hügel von Razorfen",37,46,"DB_LOC_Hügel von Razorfen","DUNGEON_RAZORFEN_DOWNS"},
+ {"Scharlachrotes Kloster – Kathedrale",38,46,"DB_LOC_Scharlachrotes Kloster – Kathedrale","DUNGEON_SCARLET_CATHEDRAL"},
+ {"Krol'dok Stronghold",40,45,"DB_LOC_Krol'dok Stronghold","DUNGEON_KROLDOK"},
+ {"Uldaman",41,51,"DB_LOC_Uldaman","DUNGEON_ULDAMAN"},
+ {"Zul’Farrak",44,54,"DB_LOC_Zul’Farrak","DUNGEON_ZULFARRAK"},
+ {"Maraudon",46,55,"DB_LOC_Maraudon","DUNGEON_MARAUDON"},
+ {"Alcaz Prison",48,53,"DB_LOC_Alcaz Prison","DUNGEON_ALCAZ"},
+ {"Versunkener Tempel",50,60,"DB_LOC_Versunkener Tempel","DUNGEON_SUNKEN_TEMPLE"},
+ {"Schwarzfelstiefen",52,60,"DB_LOC_Schwarzfelstiefen","DUNGEON_BLACKROCK_DEPTHS"},
+ {"Düsterbruch Ost",54,60,"DB_LOC_Düsterbruch Ost","DUNGEON_DIRE_MAUL_EAST"},
+ {"Blackmaw Hold",55,60,"DB_LOC_Blackmaw Hold","DUNGEON_BLACKMAW"},
+ {"Untere Schwarzfelsspitze",55,60,"DB_LOC_Untere Schwarzfelsspitze","DUNGEON_LOWER_BLACKROCK_SPIRE"},
+ {"Düsterbruch Nord",56,60,"DB_LOC_Düsterbruch Nord","DUNGEON_DIRE_MAUL_NORTH"},
+ {"Düsterbruch West",56,60,"DB_LOC_Düsterbruch West","DUNGEON_DIRE_MAUL_WEST"},
+ {"Scholomance",58,60,"DB_LOC_Scholomance","DUNGEON_SCHOLOMANCE"},
+ {"Shaper's Terrace",58,60,"DB_LOC_Shaper's Terrace","DUNGEON_SHAPERS_TERRACE"},
+ {"Stratholme Haupttor",58,60,"DB_LOC_Stratholme Haupttor","DUNGEON_STRATHOLME_MAIN"},
+ {"Stratholme Dienstbotentor",58,60,"DB_LOC_Stratholme Dienstbotentor","DUNGEON_STRATHOLME_SERVICE"},
+ {"Obere Schwarzfelsspitze",59,60,"DB_LOC_Obere Schwarzfelsspitze","DUNGEON_UPPER_BLACKROCK_SPIRE"},
 }
+-- Stable internal IDs, independent of display text; protocol 3 still uses its
+-- canonical legacy catalog keys so existing clients render the same listings.
+local byID,byLegacy={},{}
+for _,row in ipairs(B.catalog) do byID[row[5]]=row; byLegacy[row[1]]=row end
+function B:CatalogEntry(value) return byID[value] or byLegacy[value] end
+function B:DungeonID(value) local row=self:CatalogEntry(value); return row and row[5] end
+function B:DungeonWireKey(value) local row=self:CatalogEntry(value); return row and row[1] or value end
+function B:DungeonLabel(value)
+ local row=self:CatalogEntry(value); local T=OH.T or function(k) return k end
+ if row then return T(row[1]) end
+ if value=='Düsterbruch' or value=='Stratholme' then return T(value) end
+ return value
+end
 local roles={T=true,H=true,D=true}
 local limits={T=1,H=1,D=3}
 local function txt(s,n) return type(s)=='string' and #s<=n and not s:find('[%c|]') end
@@ -226,7 +239,7 @@ end
 function B:Create(dungeons,role,lo,hi,style,voice,note)
  if not OH.guild or not roles[role] then return false,'Wähle eine Rolle und trete einer Gilde bei.' end
  if self.own and not self.own.closed then return false,'Schließe zuerst deine aktive Suche.' end
- local list={}; for _,s in ipairs(dungeons or {}) do if #list<12 then s=clean(s,100); if s~='' then list[#list+1]=s end end end
+ local list={}; for _,s in ipairs(type(dungeons)=='table' and dungeons or {}) do if #list<12 and type(s)=='string' then s=clean(self:DungeonWireKey(s),100); if s~='' then list[#list+1]=s end end end
  self.serial=(self.serial or 0)+1
  local r={id=U.Now()..':'..math.floor(GetTime()*1000)..':'..self.serial,rev=1,at=U.Now(),lo=lo,hi=hi,style=style,voice=voice,note=clean(note,240),dungeons=list,members={[OH.playerName]=role}}
  if not self:Validate(r,OH.playerName) then return false,'Bitte Dungeons, Levelbereich und Spielstil prüfen.' end

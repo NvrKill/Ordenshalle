@@ -92,7 +92,7 @@ local function merge(s,raw,allowed)
  while #merged>L.MAX_PER_GROUP do table.remove(merged,1) end
  r.times=merged; s[k]=r; return changed,k
 end
-function L:Merge(raw) return merge(self:Store(),raw,public) end
+function L:Merge(raw) local changed,key=merge(self:Store(),raw,public); if changed then self.diag.merges=self.diag.merges+1 end; return changed,key end
 function L:Rows()
  self:Prune(); local out={}
  local function append(store,allowed,private)
@@ -129,6 +129,7 @@ local function digest(r)
  return string.format('%08x',b*65536+a)
 end
 function L:Request()
+ self.diag.requests=self.diag.requests+1
  local p=policy(); local any=false; for i=1,8 do if public(i) then any=true; break end end
  if not any or not p or (self.requestAt and U.Now()-self.requestAt<300) then return false end
  self:Prune(); local known={}; for _,r in pairs(self:Store() or {}) do local clean=valid(r,U.Now()); if clean then known[digest(clean)]=true end end
@@ -166,12 +167,14 @@ local function view(tab)
  local _,_,canView=GetGuildBankTabInfo(tab); return canView==true or canView==1
 end
 function L:Capture(tab)
+ self.diag.itemCaptures=self.diag.itemCaptures+1
  if not view(tab) or not GetNumGuildBankTransactions or not GetGuildBankTransaction then return false end
  verifyAccess(); if not localAllowed(tab) then return false end
  local count=GetNumGuildBankTransactions(tab); if not int(count,0,500) then return false end
  local now=U.Now(); local observed={}
  for i=1,count do
   local kind,name,link,amount,from,to,y,m,d,h=GetGuildBankTransaction(tab,i)
+  if kind=='withdrawal' then kind='withdraw' end
   local item=type(link)=='string' and tonumber(link:match('item:(%d+)'))
   if type(name)=='string' and int(y,0,0) and int(m,0,0) and int(d,0,27) and int(h,0,23) then
    -- Canonicalize moves to the source tab so the same move isn't stored twice.
@@ -192,6 +195,7 @@ local function moneyView(tab)
  return opened and visit==OH.guildKey and GuildBankFrame and GuildBankFrame.mode=='moneylog' and tab==(MAX_GUILDBANK_TABS or 8)+1
 end
 function L:CaptureMoney(tab)
+ self.diag.moneyCaptures=self.diag.moneyCaptures+1
  if not moneyView(tab) or not GetNumGuildBankMoneyTransactions or not GetGuildBankMoneyTransaction then return false end
  verifyAccess(); if not accessRank then return false end; access[0]=true
  local n=GetNumGuildBankMoneyTransactions(); if not int(n,0,500) then return false end
@@ -228,7 +232,13 @@ OH:RegisterEvent('GUILDBANKFRAME_OPENED',start); OH:RegisterEvent('GUILDBANKFRAM
 OH:RegisterEvent('GUILDBANK_UPDATE_TABS',function() if opened then verifyAccess(); OH:Fire('BANK_UPDATED') end end)
 OH:RegisterEvent('GUILD_RANKS_UPDATE',function() access={}; accessGuild=nil; accessRank=nil; if opened then verifyAccess() end; OH:Fire('BANK_UPDATED') end)
 OH:RegisterEvent('GUILDBANKBAGSLOTS_CHANGED',function() if opened then queryVisible() end end)
-OH:RegisterEvent('GUILDBANKLOG_UPDATE',function() local tab=pending; pending=nil; if tab then if moneyView(tab) then L:CaptureMoney(tab) else L:Capture(tab) end end end)
+OH:RegisterEvent('GUILDBANKLOG_UPDATE',function() L.diag.logEvents=L.diag.logEvents+1; local tab=pending; pending=nil; if not tab then L.diag.orphanEvents=L.diag.orphanEvents+1 end; if tab then if moneyView(tab) then L:CaptureMoney(tab) else L:Capture(tab) end end end)
+L.diag={requests=0,itemCaptures=0,moneyCaptures=0,merges=0,logEvents=0,orphanEvents=0}
+function L:Diagnostics()
+ local d={itemAPI=type(GetGuildBankTransaction)=="function" and type(GetNumGuildBankTransactions)=="function",moneyAPI=type(GetGuildBankMoneyTransaction)=="function" and type(GetNumGuildBankMoneyTransactions)=="function",queryAPI=type(QueryGuildBankLog)=="function",bankOpen=opened==true}
+ for k,v in pairs(self.diag) do d[k]=v end
+ return d
+end
 function L:OnInit()
  OH.Comm:Register(self.PREFIX,function(...) self:Receive(...) end)
  if hooksecurefunc and QueryGuildBankLog then hooksecurefunc('QueryGuildBankLog',function(tab) pending=(view(tab) or moneyView(tab)) and tab or nil end) end
