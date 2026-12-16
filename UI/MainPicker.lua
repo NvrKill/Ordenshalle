@@ -7,7 +7,7 @@ local state
 local function refresh()
     if not state or not frame:IsShown() then return end
     if OH.guildKey~=state.guild then frame:Hide() return end
-    local query=Util.Lower(Util.Trim(search:GetText() or ""))
+    local query=Util.SearchKey(Util.Trim(search:GetText() or ""))
     local rows={}
     for _,name in ipairs(state.names()) do
         local m=OH.Roster:Get(name) or OH.db.chars[name] or {}
@@ -74,7 +74,7 @@ function UI.OpenMainPicker(subject,names,current,callback,officer,allowSelf)
     if not OH.guild then return end
     if not frame then create() end
     state={subject=subject,names=names,selected=current,callback=callback,guild=OH.guildKey,class="*"}
-    status:SetText(Util.ShortName(subject).."\nAktuell: "..(current and Util.ShortName(current) or "nicht festgelegt"))
+    status:SetText(Util.ShortName(subject).."\n"..T("I18N_CURRENT")..": "..(current and Util.ShortName(current) or "–"))
     selfButton:SetShown(allowSelf~=false) resetButton:SetShown(officer==true)
     classButton:SetText(T("Alle Klassen")) search:SetText("")
     frame:Show() list:Layout() refresh()

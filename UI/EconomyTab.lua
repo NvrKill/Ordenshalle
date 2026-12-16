@@ -108,7 +108,7 @@ UI:RegisterTab({name='economy',label='EC_ECONOMY',visible=function() return OH.g
   else for _,e in ipairs(E:List(mode)) do local r=e.r
    e.label=(mode=='project' and r.title or fmt(r.item)..' × '..r.qty)..' · '..short(e.owner)..(mode=='order' and ' · '..state(r.status) or ''); all[#all+1]=e
   end end
-  local old=key(selected); selected=nil; entries={}; local q=U.Lower(U.Trim(filter:GetText() or ''))
+  local old=key(selected); selected=nil; entries={}; local q=U.SearchKey(U.Trim(filter:GetText() or ''))
   for _,e in ipairs(all) do if key(e)==old then selected=e end; if U.Contains(e.label,q) then entries[#entries+1]=e end end
   if old and not selected then reset() end
   page=math.max(1,math.min(page,math.max(1,math.ceil(#entries/9))))

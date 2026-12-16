@@ -92,7 +92,7 @@ UI:RegisterTab({name='management',label='Gildenverwaltung',visible=function() re
  local function reset() clear(); panel.clearEditor(); defaultEditor(); panel.refresh(); return true end
  local function keyOf(row) if not row then return nil end; return row.key or (row.slot and row.owner..':'..row.slot or row.owner) end
  local function config()
-  local admin=M:CanManage(); local ready=M:Ready(); local q=U.Lower(U.Trim(filter:GetText() or '')); local oldKey=keyOf(selected)
+  local admin=M:CanManage(); local ready=M:Ready(); local q=U.SearchKey(U.Trim(filter:GetText() or '')); local oldKey=keyOf(selected)
   entries={}; selected=nil; local all={}
   local s=M:Summary(); summary:SetText(string.format(T('Ankündigungen: %d (%d ungelesen) · Abwesend: %d'),s.announcements,s.unread,s.absences)..(admin and string.format(T(' · Bewerber: %d · Probezeit: %d (%d fällig)'),s.applicants,s.trials,s.due) or ''))
   if mode=='ann' then

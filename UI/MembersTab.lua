@@ -25,7 +25,7 @@ local function searchable(member)
     parts[#parts + 1] = profile.c or ""
     parts[#parts + 1] = profile.o or ""
     for _, prof in ipairs((OH.Professions:Of(member.name))) do parts[#parts + 1] = prof.name or "" end
-    return Util.Lower(table.concat(parts, " "))
+    return Util.SearchKey(table.concat(parts, " "))
 end
 
 UI:RegisterTab({
@@ -36,7 +36,7 @@ UI:RegisterTab({
         local classFilter, roleFilter, specFilter = "*", "*", "*"
 
         local search = UI.Search(panel, 170, function(text)
-            filter = Util.Lower(Util.Trim(text))
+            filter = Util.SearchKey(Util.Trim(text))
             panel.refresh()
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)

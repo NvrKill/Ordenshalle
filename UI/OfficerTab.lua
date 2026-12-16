@@ -133,7 +133,7 @@ UI:RegisterTab({
         logButton:SetPoint("LEFT", addonButton, "RIGHT", 4, 0)
         local logFilter = ""
         local logSearch = UI.Search(panel, 150, function(text)
-            logFilter = Util.Lower(Util.Trim(text))
+            logFilter = Util.SearchKey(Util.Trim(text))
             panel.refresh()
         end)
         logSearch:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -8, y)

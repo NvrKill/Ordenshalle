@@ -80,7 +80,7 @@ UI:RegisterTab({name="banklog",label="BL_LOG",visible=function() return OH.guild
             if context~=OH.guildKey then context=OH.guildKey; tabFilter=nil; tabButton:SetText(T("Alle Fächer")) end
             if not OH.guild then history:SetItems({}); status:SetText(""); return end
             if not log() then history:SetItems({}); status:SetText(T("Ansicht konnte nicht geladen werden.").." (Modules/BankLog.lua)"); return end
-            local filtered={}; local q=U.Lower(filter)
+            local filtered={}; local q=U.SearchKey(filter)
             for _,r in ipairs(rows()) do
                 local name=r.tab==0 and T("BL_GOLD") or itemName(r.item)
                 if (not tabFilter or r.tab==tabFilter or r.to==tabFilter or (r.tab==0 and tabFilter==-1)) and U.Contains(table.concat({r.name,name,action(r)}," "),q) then filtered[#filtered+1]=r end

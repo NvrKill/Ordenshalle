@@ -205,7 +205,7 @@ local function maximize()
 end
 -- Search local navigation and cached roster; never send a query on the wire.
 function UI:SearchResults(query)
- local q=Util.Lower(Util.Trim(query or '')); local out={}
+ local q=Util.SearchKey(Util.Trim(query or '')); local out={}
  if q=='' then return out end
  for _,g in ipairs(groups) do for _,item in ipairs(g.items) do
   local _,d=findTab(item[1]); if d and visible(d) and (Util.Contains(T(d.label),q) or Util.Contains(d.name,q)) then out[#out+1]={label=T(d.label),page=d.name} end
@@ -317,6 +317,14 @@ function UI:Refresh()
   refreshPanel(def,false)
  end)
 end
+-- Item-cache callbacks can be very frequent. Only pages that render item data
+-- need a repaint; selecting a different page already performs a fresh render.
+local itemPages={bank=true,banklog=true,economy=true,professions=true}
+function UI:RefreshItemInfo()
+ if not self:IsShown() then return end
+ local def=self.tabs[frame.selectedTabIndex or 0]
+ if def and itemPages[def.name] then self:Refresh() end
+end
 function Main:OnInit()
     for _, message in ipairs({ "ROSTER_UPDATED", "PLAYERS_UPDATED", "RECORD_UPDATED", "RECIPES_UPDATED",
         "EVENTS_ADDED", "BANK_UPDATED", "CONFIG_UPDATED", "LINKS_UPDATED", "ONOTES_UPDATED", "RANKS_UPDATED", "CHATLOG_UPDATED", "SYNC_STATUS", "AUDIT_UPDATED", "DUNGEON_UPDATED", "MANAGEMENT_UPDATED", "ECONOMY_UPDATED", "RAID_EVENTS_UPDATED", "COMMUNITY_UPDATED", "BANK_WISHES_UPDATED", "ADMIN_SYNC_UPDATED" }) do
@@ -324,7 +332,7 @@ function Main:OnInit()
     end
     OH:Listen("GUILD_READY", function() UI:Refresh() end)
     OH:Listen("GUILD_LEFT", function() if frame and frame.clearSearch then frame.clearSearch() end; UI:Refresh() end)
-    OH:RegisterEvent("GET_ITEM_INFO_RECEIVED", function() UI:Refresh() end)
+    OH:RegisterEvent("GET_ITEM_INFO_RECEIVED", function() UI:RefreshItemInfo() end)
     OH:RegisterEvent("DISPLAY_SIZE_CHANGED", function() if frame then applyGeometry() end end)
     OH:RegisterEvent("PLAYER_REGEN_DISABLED", function() if frame and frame:IsShown() and UI:Appearance().hideCombat then frame:Hide() end end)
 end
@@ -418,7 +426,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
             if requested and entry[1]:lower() == requested:lower() then chosen = entry[1] break end
         end
         if chosen and OH.SetLanguage(chosen) then Util.Print(T("Sprache gespeichert. /reload zum Anwenden."))
-        else Util.Print("Unknown language. Use /oh language to select one.") end
+        else Util.Print(T("I18N_UNKNOWN_LANGUAGE")) end
     elseif message == "sync" then local _,reason=OH.Sync:Manual(); Util.Print(T(reason or "SYNC_SEND_FAILED"))
     elseif message == "syncui" then UI:Toggle("sync")
     elseif message == "adminsync" or message == "officersync" then UI:Toggle("adminsync")
@@ -446,10 +454,16 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "perfui" or message == "quality" then UI:Toggle("quality")
     elseif message == "performance" or message == "perf" then
         if OH.Quality then OH.Quality:Print() end
+    elseif message == "diagnosticcopy" then
+        if UI.OpenDiagnostics then UI.OpenDiagnostics() end
+    elseif message == "diagnostics" or message == "systemdiagnose" then
+        if OH.Quality then OH.Quality:PrintDiagnostics() end
     elseif message == "diagnose" then
         diagnose()
     elseif message == "hilfe" or message == "help" then
         Util.Print(T("/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"))
+        Util.Print("/oh diagnostics – " .. T("QA_TITLE"))
+        Util.Print("/oh diagnosticcopy – " .. T("I18N_DIAG_COPY"))
         Util.Print("/oh performance – " .. T("QA_TITLE"))
         Util.Print("/oh perfui – " .. T("QA_TITLE"))
         Util.Print("/oh calendar – " .. T("HQ_CALENDAR"))

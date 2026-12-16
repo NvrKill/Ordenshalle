@@ -28,7 +28,7 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
     local peers=UI.Button(panel,T("Gildenmitglieder"),130,function() mode="peers" panel.refresh() end) peers:SetPoint("LEFT",security,"RIGHT",8,0)
     local audit=UI.Button(panel,"Audit-Log",110,function() mode="audit" panel.refresh() end) audit:SetPoint("LEFT",peers,"RIGHT",8,0)
     local query=""
-    local search=UI.Search(panel,170,function(text) query=U.Lower(text) panel.refresh() end) search:SetPoint("TOPRIGHT",-10,-139)
+    local search=UI.Search(panel,170,function(text) query=U.SearchKey(text) panel.refresh() end) search:SetPoint("TOPRIGHT",-10,-139)
     local list=UI.List(panel,{sortKey="name",columns={
         {key="name",title=T("Charakter"),width=220,sort=function(a,b) return a.name<b.name end},
         {key="version",title="Version",width=130,sort=function(a,b) return (a.version or "")<(b.version or "") end},
@@ -74,7 +74,7 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
                 else other=other+1 state=T("Andere Version") end
                 if ver(version) and ver(OH.version) and ver(version)>ver(OH.version) then newer=version end
             else unknown=unknown+1 state=T("Unbekannt") end
-            if m.online and p.seen and U.Now()-p.seen<600 then state=state.." · "..T("Kontakt") elseif m.online then state=state.." · online" else state=state.." · offline" end
+            if m.online and p.seen and U.Now()-p.seen<600 then state=state.." · "..T("Kontakt") elseif m.online then state=state.." · "..T("Online") else state=state.." · "..T("I18N_OFFLINE") end
             if query=="" or U.Contains(m.name,query) then rows[#rows+1]={name=m.name,version=version,state=state,seen=p.seen,pending=pendingBy[m.name] or 0,ack=p.acked or 0,failed=p.failed or 0} end
         end
         status:SetText(string.format(T("SYNC_STATUS_COUNTS"),known,OH.Roster:Count(),current,other,unknown,#(s.partners or {}),U.Ago(s.lastReceived),U.Ago(s.lastAck)))

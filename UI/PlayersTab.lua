@@ -12,7 +12,7 @@ UI:RegisterTab({
         local expanded = {}
 
         local search = UI.Search(panel, 170, function(text)
-            filter = Util.Lower(Util.Trim(text))
+            filter = Util.SearchKey(Util.Trim(text))
             panel.refresh()
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
@@ -101,7 +101,7 @@ UI:RegisterTab({
                 local match = filter == ""
                 if not match then
                     for _, char in ipairs(group.chars) do
-                        if Util.Lower(char):find(filter, 1, true) then match = true break end
+                        if Util.SearchKey(char):find(filter, 1, true) then match = true break end
                     end
                 end
                 if match then groups[#groups + 1] = group end

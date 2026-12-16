@@ -91,21 +91,16 @@ end
 -- The legacy wire format stores the original catalog name. Render only exact known catalog entries.
 local function dungeonNames(list)
  local out={}
- for i,name in ipairs(list or {}) do
-  out[i]=name
-  -- The old generic Dire Maul wire key remains readable after splitting its wings.
-  if name=='Düsterbruch' or name=='Stratholme' then out[i]=T(name) end
-  for _,d in ipairs(B.catalog) do if d[1]==name then out[i]=T(name); break end end
- end
+ for i,name in ipairs(list or {}) do out[i]=B:DungeonLabel(name) end
  return table.concat(out,', ')
 end
 local function catalogRefresh()
  local rows={}; local lvl=UnitLevel('player') or 1
- for _,d in ipairs(B.catalog) do if showAll or selected[d[1]] or (lvl>=d[2] and lvl<=d[3]) then rows[#rows+1]=d end end
+ for _,d in ipairs(B.catalog) do if showAll or selected[d[5]] or (lvl>=d[2] and lvl<=d[3]) then rows[#rows+1]=d end end
  catalog:SetItems(rows)
 end
 local function getSelected()
- local out={}; for _,d in ipairs(B.catalog) do if selected[d[1]] then out[#out+1]=d[1] end end
+ local out={}; for _,d in ipairs(B.catalog) do if selected[d[5]] then out[#out+1]=d[5] end end
  local custom=U.Trim(create.custom:GetText() or ''); if custom~='' then out[#out+1]=custom end
  return out
 end
@@ -148,7 +143,7 @@ refresh=function()
  local p={}; local mine=r and selectedOwner==OH.playerName
  if r then
   local c=B.Counts(r); local a=B.applications[selectedOwner]
-  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · Voice: '..T(B.voices[r.voice])..' · Level '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..' · '..string.format(T('DB_OCCUPIED'),B.Slots(r))..((r.outside or 0)>0 and (' · '..string.format(T('DB_EXTERNAL'),r.outside)) or '')..(a and (' · '..T(a.status)) or ''))
+  details:SetText(dungeonNames(r.dungeons)..('\n'..T('Spielstil')..': ')..T(B.styles[r.style])..' · '..T('Voicechat')..': '..T(B.voices[r.voice])..' · '..T('Level')..' '..r.lo..'–'..r.hi..'\n'..(r.note~='' and r.note or T('Keine weiteren Details.'))..('\n'..T('Tank')..' ')..c.T..('/1 · '..T('Heiler')..' ')..c.H..('/1 · '..T('Schaden')..' ')..c.D..'/3'..' · '..string.format(T('DB_OCCUPIED'),B.Slots(r))..((r.outside or 0)>0 and (' · '..string.format(T('DB_EXTERNAL'),r.outside)) or '')..(a and (' · '..T(a.status)) or ''))
   for n,rr in pairs(r.members) do p[#p+1]={name=n,role=rr,state=n==selectedOwner and 'Leitung' or 'Angenommen'} end
   for n in pairs(r.party or {}) do p[#p+1]={name=n,state='DB_ROLE_PENDING'} end
   if mine then for n,v in pairs(B.pending) do p[#p+1]={name=n,role=v.role,state='Bewerbung'} end end
@@ -193,9 +188,9 @@ local function build(panel)
  choices(create,B.styles,380,-24,160,'Spielstil',function() return style end,function(v) style=v end)
  local all=UI.Check(create,T('Alle Stufen anzeigen'),function() return showAll end,function(v) showAll=v; refresh() end); all:SetPoint('TOPLEFT',552,-24)
  label(create,T('Dungeons auswählen (Mehrfachauswahl)'),12,-58,'GameFontNormal')
- catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[1] end,columns={{key='check',title=T('Auswahl'),width=76,sort=false},{key='name',title=T('Dungeon'),width=475,sort=false},{key='level',title=T('Stufen (ca.)'),width=114,sort=false}},render=function(row,d)
-  row.cells.check:SetText(selected[d[1]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])..(d[4] and (' · '..T(d[4])) or '')); row.cells.level:SetText(d[2]..' – '..d[3])
- end,onClick=function(d) if selected[d[1]] then selected[d[1]]=nil elseif U.Count(selected)<12 then selected[d[1]]=true end; refresh() end})
+ catalog=UI.List(create,{rowHeight=23,identity=function(d) return d[5] end,columns={{key='check',title=T('Auswahl'),width=76,sort=false},{key='name',title=T('Dungeon'),width=475,sort=false},{key='level',title=T('Stufen (ca.)'),width=114,sort=false}},render=function(row,d)
+  row.cells.check:SetText(selected[d[5]] and '|cff55ff55[X]|r' or '[ ]'); row.cells.name:SetText(T(d[1])..(d[4] and (' · '..T(d[4])) or '')); row.cells.level:SetText(d[2]..' – '..d[3])
+ end,onClick=function(d) if selected[d[5]] then selected[d[5]]=nil elseif U.Count(selected)<12 then selected[d[5]]=true end; refresh() end})
  catalog:SetPoint('TOPLEFT',12,-80); catalog:SetPoint('BOTTOMRIGHT',-12,190)
  local l=UI.Label(create,T('Anderes Ziel:')); l:SetPoint('BOTTOMLEFT',12,161)
  create.custom=UI.Edit(create,285,100); create.custom:SetPoint('LEFT',l,'RIGHT',8,0)

@@ -85,7 +85,7 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
   if mode=='agenda' then for _,e in ipairs(R:List()) do if panel.historyRange or e.r.start+e.r.duration*60>U.Now() then e.label=fmt(e.r.start)..' · '..e.r.title; all[#all+1]=e end end
   elseif mode=='roster' and selected then for _,r in ipairs(R:Roster(selected.owner,selected.r.id)) do local profile=OH.Profile and OH.Profile:Get(r.name); r.label=short(r.name)..' · '..tr(r.role)..' · '..tr(r.position)..(profile and profile.rr and ' · '..tr('READY') or ''); all[#all+1]=r end
   elseif mode=='journal' then for _,r in ipairs(R:History()) do all[#all+1]={id=r.id,r=r,label='#'..r.id..' · '..tr(r.kind)..' · '..short(r.person)..(r.void and ' · '..tr('VOIDED') or '')} end end
-  entries={}; local q=U.Lower(U.Trim(filter:GetText())); for _,e in ipairs(all) do if U.Contains(e.label,q) then entries[#entries+1]=e end end
+  entries={}; local q=U.SearchKey(U.Trim(filter:GetText())); for _,e in ipairs(all) do if U.Contains(e.label,q) then entries[#entries+1]=e end end
   page=math.max(1,math.min(page,math.max(1,math.ceil(#entries/10))))
   for i,b in ipairs(rows) do local e=entries[(page-1)*10+i]; b:SetShown(e~=nil); b:SetText(e and e.label or ''); b:SetSelected(e~=nil and ((mode=='agenda' and selected and selected.key==e.key) or (mode=='roster' and panel.person==e.name) or (mode=='journal' and panel.entry and panel.entry.id==e.id)) or false) end
   pagination:SetText(page..' / '..math.max(1,math.ceil(#entries/10))..' · '..#entries)
