@@ -11,7 +11,11 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
  local function zoneLabel() return zone()=='LOCAL' and T('HQ_LOCAL') or 'UTC' end
   local entries,rows,fields,actions={}, {}, {}, {}
  local refresh,loadEditor,reset
- local header=UI.Text(panel,'','muted'); header:SetPoint('TOPLEFT',8,-6); header:SetPoint('RIGHT',-8,0)
+ local header=UI.Text(panel,'','muted'); header:SetPoint('TOPLEFT',8,-6); header:SetPoint('RIGHT',-205,0)
+ local newEvent=UI.FlatButton(panel,tr('NEW_EVENT'),190,24,function()
+  if context~=OH.guildKey or not R:CanManage() then refresh(); return end
+  mode='agenda'; reset(); refresh()
+ end); newEvent:SetPoint('TOPRIGHT',-8,-2)
  local agenda=UI.FlatButton(panel,tr('AGENDA'),150,26,function() mode='agenda'; reset(); refresh() end); agenda:SetPoint('TOPLEFT',8,-30)
  local roster=UI.FlatButton(panel,tr('ROSTER'),150,26,function() mode='roster'; page=1; loadEditor(); refresh() end); roster:SetPoint('LEFT',agenda,'RIGHT',5,0)
  local journal=UI.FlatButton(panel,tr('JOURNAL'),150,26,function() mode='journal'; page=1; loadEditor(); refresh() end); journal:SetPoint('LEFT',roster,'RIGHT',5,0)
@@ -91,20 +95,20 @@ UI:RegisterTab({name='raidevents',label='RE_TITLE',visible=function() return OH.
   if formZone~=zone() then loadEditor() end
   if mode=='journal' and not R:CanManage() then mode='agenda'; reset() end
   agenda:SetSelected(mode=='agenda'); roster:SetSelected(mode=='roster'); journal:SetSelected(mode=='journal'); journal:SetShown(R:CanManage()); reminder:SetText(tr('REMINDERS')..': '..T(R:ReminderEnabled() and 'an' or 'aus')); range:SetShown(mode=='agenda'); range:SetText(tr(panel.historyRange and 'ALL' or 'UPCOMING'))
-  header:SetText(string.format(tr('SUMMARY'),R:Summary())); for i=1,8 do field(i) end; for i=1,4 do action(i) end; head:SetText(''); detail:SetText(''); list()
+  newEvent:SetShown(R:Ready()); if newEvent.SetEnabled then newEvent:SetEnabled(R:CanManage()) end; header:SetText(string.format(tr('SUMMARY'),R:Summary())..(R:Ready() and not R:CanManage() and (' · '..T('RE_NO_CREATE')) or '')); for i=1,8 do field(i) end; for i=1,4 do action(i) end; head:SetText(''); detail:SetText(''); list()
   series:Hide()
   if not R:Ready() then detail:SetText(T('Gildenliste wird geladen.')); return end
   local e=selected; local r=e and e.r
   series:SetShown(C~=nil and mode=='agenda' and e~=nil and e.owner==OH.playerName and R:CanManage())
   if mode=='agenda' then
-   head:SetText(r and r.title or tr('NEW_EVENT')); detail:SetText(r and (fmt(r.start)..' '..zoneLabel()..' · '..short(e.owner)..' · '..tr(r.kind)..'\n'..tr('CAPACITY')..': '..r.t..'/'..r.h..'/'..r.d..'\n'..r.note) or (zone()=='LOCAL' and T('HQ_LOCAL_HELP') or tr('HELP')))
+   head:SetText(r and r.title or tr('NEW_EVENT')); detail:SetText(r and (fmt(r.start)..' '..zoneLabel()..' · '..short(e.owner)..' · '..tr(r.kind)..'\n'..tr('CAPACITY')..': '..r.t..'/'..r.h..'/'..r.d..'\n'..r.note) or (not R:CanManage() and T('RE_NO_CREATE') or (zone()=='LOCAL' and T('HQ_LOCAL_HELP') or tr('HELP'))))
    if R:CanManage() and (not e or e.owner==OH.playerName) then
     for i,k in ipairs({'EVENT_NAME','TYPE','DATE','DURATION','TANKS','HEALERS','DAMAGE','NOTE'}) do field(i,k,i==2 and R.KINDS or nil) end
     action(1,'SAVE',function() local ok=R:Save({title=val(1),kind=val(2),start=parse(val(3)),duration=tonumber(val(4)),t=tonumber(val(5)),h=tonumber(val(6)),d=tonumber(val(7)),note=val(8)},e and r.slot); if ok then reset() end; return ok end)
     if e then action(2,'CANCEL_EVENT',function() if R:Cancel(r.slot) then return reset() end end); action(3,'REPEAT',function() return R:Repeat(r) end) else action(3,'SYNC',function() return R:Request() end) end
    end
    if e and (e.owner~=OH.playerName or not R:CanManage()) then action(1,'ROSTER',function() mode='roster'; page=1; loadEditor(); return true end) end
-   action(4,'NEW',reset)
+   if R:CanManage() then action(4,'NEW',reset) end
    if not e and not R:CanManage() then action(1,'SYNC',function() return R:Request() end) end
   elseif mode=='roster' then
    head:SetText(r and r.title or tr('SELECT_EVENT')); if not r then detail:SetText(tr('SELECT_EVENT')); action(1,'AGENDA',function() mode='agenda'; reset(); return true end); return end

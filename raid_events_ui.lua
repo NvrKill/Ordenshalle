@@ -37,6 +37,7 @@ end
 function W:Hide() self:SetShown(false) end; function W:Show() self:SetShown(true) end; function W:SetSelected(v) self.selected=v end
 for _,k in ipairs({'SetPoint','SetWidth','SetHeight','SetWordWrap','SetJustifyH'}) do W[k]=function() end end
 function W:IsShown() return self.shown end
+function W:SetEnabled(v) self.enabled=v end
 local UI={}; OH.UI=UI
 load('UI/Focus.lua')
 function CreateFrame(_,_,p) return widget('frame',p) end
@@ -84,4 +85,12 @@ for _,locale in ipairs({'enUS','deDE'}) do
   end
  end
 end
+-- Persistent creation entry point from every event view and rights feedback.
+OH.settings.language='enUS'; OH.InitLanguage(); OH.guildKey='New-Event-Realm'; OH.guild={}; widgets={}
+local np=widget('panel'); UI.def.build(np); UI.def.refresh(np)
+eq(active('New guild event')~=nil,true,'dedicated new event button')
+eq(active('New guild event').enabled,true,'authorized button enabled')
+click('New guild event'); edit(1,'First event'); edit(3,R.UTC(now+3600)); edit(4,'90'); edit(5,'1'); edit(6,'1'); edit(7,'3'); click('Save'); eq(#R:List(),1,'new event saved')
+local first=R:List()[1]; click(R.UTC(first.r.start)..' · '..first.r.title); click('Registrations'); click('New guild event'); edit(1,'Second event'); edit(3,R.UTC(now+7200)); click('Save'); eq(#R:List(),2,'new event from roster view does not overwrite existing')
+OH.guild.config={permissions={['2']={ranks=false}}}; UI.def.refresh(np); eq(active('New guild event')~=nil,true,'button still visible without rights'); eq(active('New guild event').enabled,false,'no rights disables button'); eq(textHas(OH.T('RE_NO_CREATE')),true,'explicit permissions hint'); eq(active('Save')==nil,true,'save absent without rights')
 print('PASS: '..count..' raid event UI assertions')

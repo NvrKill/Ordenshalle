@@ -1,0 +1,14 @@
+Ordenshalle 2.0.15 – Bank history and raid creation
+
+- Add a dedicated guild bank transaction history with a 28-day rolling retention window.
+- Capture visible item tabs during native bank visits and explicitly opened native item logs; capture ordinary gold deposits, withdrawals and repairs when the native money log is opened.
+- Persist shared item transactions per guild and private observations per character. Share only explicitly public tabs; moves require both tabs to be public. Never transmit private or gold records.
+- Verify native private-tab access per session; revoke display on rank/access changes. Purge expired entries at startup, during operation and before synchronization.
+- Merge approximate native time intervals one-to-one and preserve repeated transactions within a single observation. Native APIs provide neither exact timestamps nor unique transaction IDs, so deduplication is best-effort.
+- Add guarded, bounded live publication and digest-based peer requests with rate limits, using existing offline-safe transport. Existing Protocol 3 and SavedVariables remain compatible.
+- Limit each archive to 2,000 entries, 400 distinct signatures and 100 occurrences per signature; busy banks can lose older entries before day 28.
+- Add bank history filters, timestamps, item/amount columns, local markers, sync control and empty-state guidance.
+- Add a dedicated New guild event button in every raid view; keep it visible but disabled without the existing event management permission; preserve authorization and focus protection.
+- Add 13 new keys to each of the 16 locales (827 direct keys each).
+- 31 test files / 85,835 assertions passed, 111 Lua files syntax-checked. Includes bank capture, retention, private and gold isolation, cross-client reconciliation, UI rendering and raid creation tests.
+- Live Forever bank API/event behavior, multiplayer delivery and actual UI layout still require in-game validation. No server-certified audit trail or retroactive recovery of already expired native entries.

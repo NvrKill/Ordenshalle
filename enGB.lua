@@ -816,3 +816,18 @@ OH.Locales["enGB"] = {
     ["Übersicht"] = "Dashboard",
     ["„Gilde kann herstellen“ und Gildenbank im Item-Tooltip"] = "Guild crafting and bank info in item tooltips",
 }
+
+-- v2.0.15
+OH.Locales["enGB"]["BL_LOG"] = "Bank log"
+OH.Locales["enGB"]["BL_STOCK"] = "Bank inventory"
+OH.Locales["enGB"]["BL_SYNC"] = "Sync log"
+OH.Locales["enGB"]["BL_TIME"] = "Time (approx.)"
+OH.Locales["enGB"]["BL_DEPOSIT"] = "Deposit"
+OH.Locales["enGB"]["BL_WITHDRAW"] = "Withdrawal"
+OH.Locales["enGB"]["BL_MOVE"] = "Move"
+OH.Locales["enGB"]["BL_INFO"] = "28 days · public tabs shared, private local · approximate times"
+OH.Locales["enGB"]["RE_NO_CREATE"] = "You do not have permission to manage events."
+OH.Locales["enGB"]["BL_LOCAL"] = "local"
+OH.Locales["enGB"]["BL_GOLD"] = "Gold"
+OH.Locales["enGB"]["BL_REPAIR"] = "Repair"
+OH.Locales["enGB"]["BL_EMPTY"] = "No entries yet. Open the guild bank and its native log, or sync the log."
