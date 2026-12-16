@@ -1,917 +1,846 @@
+-- UTF-8 packed translations: escaped key<TAB>escaped value per line.
+-- Escapes: \\, \t, \r, \n. Keep the final newline.
 local _, OH = ...
-OH.Locales["deDE"] = {
-    ["0 angezeigt"] = "0 angezeigt",
-    ["14 Tage ignorieren"] = "14 Tage ignorieren",
-    ["@Name hervorheben"] = "@Name hervorheben",
-    ["Abgelehnt"] = "Abgelehnt",
-    ["Abgleich mit der Gilde gestartet."] = "Abgleich mit der Gilde gestartet.",
-    ["Abklingzeit"] = "Abklingzeit",
-    ["Abklingzeiten"] = "Abklingzeiten",
-    ["Ablehnen / entfernen"] = "Ablehnen / entfernen",
-    ["Addon-Status"] = "Addon-Status",
-    ["Aktion"] = "Aktion",
-    ["Aktive Suche: "] = "Aktive Suche: ",
-    ["Aktualisieren"] = "Aktualisieren",
-    ["Alle Charaktere"] = "Alle Charaktere",
-    ["Alle Fächer"] = "Alle Fächer",
-    ["Alle Klassen"] = "Alle Klassen",
-    ["Alle Rollen"] = "Alle Rollen",
-    ["Alle Skillungen"] = "Alle Skillungen",
-    ["Alle Stufen anzeigen"] = "Alle Stufen anzeigen",
-    ["Alle aufklappen"] = "Alle aufklappen",
-    ["Alle zuklappen"] = "Alle zuklappen",
-    ["Als Main festlegen"] = "Als Main festlegen",
-    ["Anderes Ziel:"] = "Anderes Ziel:",
-    ["Angefragt"] = "Angefragt",
-    ["Angenommen"] = "Angenommen",
-    ["Annehmen"] = "Annehmen",
-    ["Anteil"] = "Anteil",
-    ["Anz."] = "Anz.",
-    ["Anzahl"] = "Anzahl",
-    ["Assistent"] = "Assistent",
-    ["Auf die Wunschliste"] = "Auf die Wunschliste",
-    ["Ausführen"] = "Ausführen",
-    ["Auswahl"] = "Auswahl",
-    ["Automatisch"] = "Automatisch",
-    ["Bei Twinks den Main zeigen"] = "Bei Twinks den Main zeigen",
-    ["Bereit"] = "Bereit",
-    ["Beruf"] = "Beruf",
-    ["Berufe"] = "Berufe",
-    ["Betroffen"] = "Betroffen",
-    ["Bewerben"] = "Bewerben",
-    ["Bewerbung"] = "Bewerbung",
-    ["Charakter"] = "Charakter",
-    ["Chronik"] = "Chronik",
-    ["DD (offen)"] = "DD (offen)",
-    ["Das geflickte Schild"] = "Das geflickte Schild",
-    ["Datenabgleich starten"] = "Datenabgleich starten",
-    ["Datenschutz / Rechte …"] = "Datenschutz / Rechte …",
-    ["Datum"] = "Datum",
-    ["Deine Rolle"] = "Deine Rolle",
-    ["Der Dungeonbrowser ist in einem separaten Fenster geöffnet."] = "Der Dungeonbrowser ist in einem separaten Fenster geöffnet.",
-    ["Der Metkrug"] = "Der Metkrug",
-    ["Die ewige Sanduhr"] = "Die ewige Sanduhr",
-    ["Du bist in keiner Gilde."] = "Du bist in keiner Gilde.",
-    ["Dungeon"] = "Dungeon",
-    ["Dungeonbrowser"] = "Dungeonbrowser",
-    ["Dungeonbrowser …"] = "Dungeonbrowser …",
-    ["Dungeons auswählen (Mehrfachauswahl)"] = "Dungeons auswählen (Mehrfachauswahl)",
-    ["Eigene Suche beenden"] = "Eigene Suche beenden",
-    ["Ein Satz über dich (sieht die Gilde in der Liste):"] = "Ein Satz über dich (sieht die Gilde in der Liste):",
-    ["Einladen"] = "Einladen",
-    ["Eintrag schreiben"] = "Eintrag schreiben",
-    ["Entspannt"] = "Entspannt",
-    ["Ereignis"] = "Ereignis",
-    ["Ewiges Wappen"] = "Ewiges Wappen",
-    ["Fach"] = "Fach",
-    ["Farmrun"] = "Farmrun",
-    ["Fehler"] = "Fehler",
-    ["Fernkampf-DD"] = "Fernkampf-DD",
-    ["Fertig"] = "Fertig",
-    ["Flüstern"] = "Flüstern",
-    ["Gegenstand"] = "Gegenstand",
-    ["Gekreuzte Klingen"] = "Gekreuzte Klingen",
-    ["Gerade auf / Zuletzt"] = "Gerade auf / Zuletzt",
-    ["Gezinkter W20"] = "Gezinkter W20",
-    ["Gildenbank"] = "Gildenbank",
-    ["Gildenchat"] = "Gildenchat",
-    ["Gildenchat-Log"] = "Gildenchat-Log",
-    ["Gildenchronik"] = "Gildenchronik",
-    ["Gildeninfos im Spieler-Tooltip"] = "Gildeninfos im Spieler-Tooltip",
-    ["Gildenkarte"] = "Gildenkarte",
-    ["Gildenmeister"] = "Gildenmeister",
-    ["Gildenmitglieder"] = "Gildenmitglieder",
-    ["Gildenwappen …"] = "Gildenwappen …",
-    ["Gildies auf der Karte"] = "Gildies auf der Karte",
-    ["Gildies auf der Minimap zeigen"] = "Gildies auf der Minimap zeigen",
-    ["Gildies auf der Weltkarte zeigen"] = "Gildies auf der Weltkarte zeigen",
-    ["Grund"] = "Grund",
-    ["Gruppe ausschreiben"] = "Gruppe ausschreiben",
-    ["Gruppe erstellen"] = "Gruppe erstellen",
-    ["Gruppen finden"] = "Gruppen finden",
-    ["Gruppenleiter"] = "Gruppenleiter",
-    ["Gruppensuchen der Gilde (mein Levelbereich)"] = "Gruppensuchen der Gilde (mein Levelbereich)",
-    ["Heiler"] = "Heiler",
-    ["Herauslösen"] = "Herauslösen",
-    ["Herold"] = "Herold",
-    ["Hersteller (mit Addon)"] = "Hersteller (mit Addon)",
-    ["Hybrid"] = "Hybrid",
-    ["Ich"] = "Ich",
-    ["Inaktiv:"] = "Inaktiv:",
-    ["Integrieren"] = "Integrieren",
-    ["Ja, das ist mein Main"] = "Ja, das ist mein Main",
-    ["Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt."] = "Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.",
-    ["Keine Gilde"] = "Keine Gilde",
-    ["Keine Gilde."] = "Keine Gilde.",
-    ["Keine eigene aktive Suche."] = "Keine eigene aktive Suche.",
-    ["Keine weiteren Details."] = "Keine weiteren Details.",
-    ["Keiner"] = "Keiner",
-    ["Klasse"] = "Klasse",
-    ["Kommentar"] = "Kommentar",
-    ["Kommentar / Biete"] = "Kommentar / Biete",
-    ["Kontakt"] = "Kontakt",
-    ["Krone/Schild für Gildenmeister und Offiziere"] = "Krone/Schild für Gildenmeister und Offiziere",
-    ["Leitung"] = "Leitung",
-    ["Level"] = "Level",
-    ["Level von / bis:"] = "Level von / bis:",
-    ["Level vor dem Namen"] = "Level vor dem Namen",
-    ["Level-Rennen"] = "Level-Rennen",
-    ["Levelbereich"] = "Levelbereich",
-    ["Linksklick: Ordenshalle · Rechtsklick: Menü"] = "Linksklick: Ordenshalle · Rechtsklick: Menü",
-    ["Main / Twink zuordnen …"] = "Main / Twink zuordnen …",
-    ["Mehr Details über Eure Gruppe (optional):"] = "Mehr Details über Eure Gruppe (optional):",
-    ["Mein Main …"] = "Mein Main …",
-    ["Mein Profil bearbeiten"] = "Mein Profil bearbeiten",
-    ["Mein Profil …"] = "Mein Profil …",
-    ["Meine Gruppe"] = "Meine Gruppe",
-    ["Meine Position auf der Gildenkarte teilen"] = "Meine Position auf der Gildenkarte teilen",
-    ["Meine Position mit der Gilde teilen"] = "Meine Position mit der Gilde teilen",
-    ["Meldung bei Levelaufstieg"] = "Meldung bei Levelaufstieg",
-    ["Meldung, wenn Gildies offline gehen"] = "Meldung, wenn Gildies offline gehen",
-    ["Meldung, wenn Gildies online kommen"] = "Meldung, wenn Gildies online kommen",
-    ["Mitglieder"] = "Mitglieder",
-    ["Nachricht"] = "Nachricht",
-    ["Nahkampf-DD"] = "Nahkampf-DD",
-    ["Name"] = "Name",
-    ["Namen in Klassenfarbe"] = "Namen in Klassenfarbe",
-    ["Normal"] = "Normal",
-    ["Nur Mains"] = "Nur Mains",
-    ["Nur Online"] = "Nur Online",
-    ["Nur der Gildenmeister kann das Wappen festlegen."] = "Nur der Gildenmeister kann das Wappen festlegen.",
-    ["Offen"] = "Offen",
-    ["Offizier …"] = "Offizier …",
-    ["Offiziere"] = "Offiziere",
-    ["Offiziersnotiz"] = "Offiziersnotiz",
-    ["Offline zeigen"] = "Offline zeigen",
-    ["Optionen"] = "Optionen",
-    ["Ordenshalle – Dungeonbrowser"] = "Ordenshalle – Dungeonbrowser",
-    ["Position teilen"] = "Position teilen",
-    ["Probezeit:"] = "Probezeit:",
-    ["Profil"] = "Profil",
-    ["Profil zeigen"] = "Profil zeigen",
-    ["Quelle"] = "Quelle",
-    ["Questlauf"] = "Questlauf",
-    ["Raidbereit (Selbstauskunft)"] = "Raidbereit (Selbstauskunft)",
-    ["Rang"] = "Rang",
-    ["Rang auswählen"] = "Rang auswählen",
-    ["Rang setzen"] = "Rang setzen",
-    ["Rang-Regeln"] = "Rang-Regeln",
-    ["Rassen-Icon vor dem Namen"] = "Rassen-Icon vor dem Namen",
-    ["Rechte …"] = "Rechte …",
-    ["Rechtsklick: auf die Wunschliste"] = "Rechtsklick: auf die Wunschliste",
-    ["Rezept"] = "Rezept",
-    ["Rezept oder Gegenstand suchen …"] = "Rezept oder Gegenstand suchen …",
-    ["Rolle"] = "Rolle",
-    ["Rolle (automatisch oder manuell)"] = "Rolle (automatisch oder manuell)",
-    ["Schaden"] = "Schaden",
-    ["Schnell"] = "Schnell",
-    ["Schnelle Gruppensuche …"] = "Schnelle Gruppensuche …",
-    ["Sicherung erstellen"] = "Sicherung erstellen",
-    ["Skillung"] = "Skillung",
-    ["Skillung: Automatisch"] = "Skillung: Automatisch",
-    ["Speichern"] = "Speichern",
-    ["Spieler"] = "Spieler",
-    ["Spieler & Twinks"] = "Spieler & Twinks",
-    ["Spielstil"] = "Spielstil",
-    ["Sprache"] = "Sprache",
-    ["Später"] = "Später",
-    ["Status"] = "Status",
-    ["Stufen (ca.)"] = "Stufen (ca.)",
-    ["Suche beenden"] = "Suche beenden",
-    ["Sync"] = "Sync",
-    ["Synchronisationscenter · Protokoll 3"] = "Synchronisationscenter · Protokoll 3",
-    ["T / H / DD"] = "T / H / DD",
-    ["Tank"] = "Tank",
-    ["Teilnehmer / Bewerber"] = "Teilnehmer / Bewerber",
-    ["Ton bei @Erwähnung"] = "Ton bei @Erwähnung",
-    ["Tooltips & Button"] = "Tooltips & Button",
-    ["Twink von …"] = "Twink von …",
-    ["Twinks:"] = "Twinks:",
-    ["Typ"] = "Typ",
-    ["Töne für Meldungen"] = "Töne für Meldungen",
-    ["Unbekannt"] = "Unbekannt",
-    ["Verpassten Gildenchat beim Einloggen zeigen"] = "Verpassten Gildenchat beim Einloggen zeigen",
-    ["Voicechat"] = "Voicechat",
-    ["Vollabgleich …"] = "Vollabgleich …",
-    ["Vorschlag"] = "Vorschlag",
-    ["Vorschläge"] = "Vorschläge",
-    ["Wappen an der Minimap"] = "Wappen an der Minimap",
-    ["Wappen für die ganze Gilde"] = "Wappen für die ganze Gilde",
-    ["Was spielst du am liebsten?"] = "Was spielst du am liebsten?",
-    ["Weitere Statistiken (aktuelle Auswahl)"] = "Weitere Statistiken (aktuelle Auswahl)",
-    ["Wer"] = "Wer",
-    ["Wieder integrieren"] = "Wieder integrieren",
-    ["Wiederherstellen …"] = "Wiederherstellen …",
-    ["WoW-Sprachchat"] = "WoW-Sprachchat",
-    ["Wunsch"] = "Wunsch",
-    ["Wunsch löschen"] = "Wunsch löschen",
-    ["Wunschliste der Gilde"] = "Wunschliste der Gilde",
-    ["Wähle eine Gruppe aus der Liste aus."] = "Wähle eine Gruppe aus der Liste aus.",
-    ["Wähle links jemanden aus."] = "Wähle links jemanden aus.",
-    ["Zeit"] = "Zeit",
-    ["Ziehen: verschieben"] = "Ziehen: verschieben",
-    ["Zone / Zuletzt"] = "Zone / Zuletzt",
-    ["Zuletzt online"] = "Zuletzt online",
-    ["Zurückziehen"] = "Zurückziehen",
-    ["Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil."] = "Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.",
-    ["|cffff5050Aus der Gilde entfernen|r"] = "|cffff5050Aus der Gilde entfernen|r",
-    ["Übersicht"] = "Übersicht",
-    ["„Gilde kann herstellen“ und Gildenbank im Item-Tooltip"] = "„Gilde kann herstellen“ und Gildenbank im Item-Tooltip",
-    ["Krieger"] = "Krieger",
-    ["Paladin"] = "Paladin",
-    ["Jäger"] = "Jäger",
-    ["Schurke"] = "Schurke",
-    ["Priester"] = "Priester",
-    ["Schamane"] = "Schamane",
-    ["Magier"] = "Magier",
-    ["Hexenmeister"] = "Hexenmeister",
-    ["Druide"] = "Druide",
-    ["Waffen"] = "Waffen",
-    ["Furor"] = "Furor",
-    ["Schutz"] = "Schutz",
-    ["Heilig"] = "Heilig",
-    ["Vergeltung"] = "Vergeltung",
-    ["Tierherrschaft"] = "Tierherrschaft",
-    ["Treffsicherheit"] = "Treffsicherheit",
-    ["Überleben"] = "Überleben",
-    ["Meucheln"] = "Meucheln",
-    ["Kampf"] = "Kampf",
-    ["Täuschung"] = "Täuschung",
-    ["Disziplin"] = "Disziplin",
-    ["Schatten"] = "Schatten",
-    ["Elementar"] = "Elementar",
-    ["Verstärkung"] = "Verstärkung",
-    ["Wiederherstellung"] = "Wiederherstellung",
-    ["Arkan"] = "Arkan",
-    ["Feuer"] = "Feuer",
-    ["Frost"] = "Frost",
-    ["Gebrechen"] = "Gebrechen",
-    ["Dämonologie"] = "Dämonologie",
-    ["Zerstörung"] = "Zerstörung",
-    ["Gleichgewicht"] = "Gleichgewicht",
-    ["Wilder Kampf"] = "Wilder Kampf",
-    ["Sprache gespeichert. /reload zum Anwenden."] = "Sprache gespeichert. /reload zum Anwenden.",
-    ["Client-Sprache"] = "Client-Sprache",
-    ["%s online von %d Charakteren · %d Spieler · %d mit Addon"] = "%s online von %d Charakteren · %d Spieler · %d mit Addon",
-    ["Mein Profil"] = "Mein Profil",
-    ["Deine Bewerbungsrolle"] = "Deine Bewerbungsrolle",
-    ["Maximal 12 Ziele auswählen."] = "Maximal 12 Ziele auswählen.",
-    ["Wähle eine Rolle und trete einer Gilde bei."] = "Wähle eine Rolle und trete einer Gilde bei.",
-    ["Schließe zuerst deine aktive Suche."] = "Schließe zuerst deine aktive Suche.",
-    ["Bitte Dungeons, Levelbereich und Spielstil prüfen."] = "Bitte Dungeons, Levelbereich und Spielstil prüfen.",
-    ["Bewerbung derzeit nicht möglich."] = "Bewerbung derzeit nicht möglich.",
-    ["Bewerbung nicht mehr verfügbar oder Rolle voll."] = "Bewerbung nicht mehr verfügbar oder Rolle voll.",
-    ["Nicht mehr in Gruppe"] = "Nicht mehr in Gruppe",
-    [" eigene / beworbene Gruppen"] = " eigene / beworbene Gruppen",
-    [" sichtbare Gruppenausschreibungen"] = " sichtbare Gruppenausschreibungen",
-    [" offene Bewerbungen · nur Gilde"] = " offene Bewerbungen · nur Gilde",
-    ["Der Flammenschlund"] = "Der Flammenschlund",
-    ["Die Todesminen"] = "Die Todesminen",
-    ["Die Höhlen des Wehklagens"] = "Die Höhlen des Wehklagens",
-    ["Burg Schattenfang"] = "Burg Schattenfang",
-    ["Das Verlies"] = "Das Verlies",
-    ["Die Tiefschwarze Grotte"] = "Die Tiefschwarze Grotte",
-    ["Kral von Razorfen"] = "Kral von Razorfen",
-    ["Scharlachroter Friedhof"] = "Scharlachroter Friedhof",
-    ["Scharlachrote Bibliothek"] = "Scharlachrote Bibliothek",
-    ["Scharlachrote Waffenkammer"] = "Scharlachrote Waffenkammer",
-    ["Scharlachrotes Kloster – Kathedrale"] = "Scharlachrotes Kloster – Kathedrale",
-    ["Hügel von Razorfen"] = "Hügel von Razorfen",
-    ["Versunkener Tempel"] = "Versunkener Tempel",
-    ["Schwarzfelstiefen"] = "Schwarzfelstiefen",
-    ["Untere Schwarzfelsspitze"] = "Untere Schwarzfelsspitze",
-    ["Düsterbruch"] = "Düsterbruch",
-    ["Ordenshalle öffnen/schließen"] = "Ordenshalle öffnen/schließen",
-    ["Ordenshalle · Datenschutz und Berechtigungen"] = "Ordenshalle · Datenschutz und Berechtigungen",
-    ["Persönlicher Datenschutz"] = "Persönlicher Datenschutz",
-    ["Gildenchat lokal speichern (30 Tage)"] = "Gildenchat lokal speichern (30 Tage)",
-    ["Gespeicherten Gildenchat weitergeben"] = "Gespeicherten Gildenchat weitergeben",
-    ["Verpassten Gildenchat abrufen / anzeigen"] = "Verpassten Gildenchat abrufen / anzeigen",
-    ["Mein persönliches Profil teilen"] = "Mein persönliches Profil teilen",
-    ["Discord und Geburtstag teilen"] = "Discord und Geburtstag teilen",
-    ["Berechtigungen pro Gildenrang"] = "Berechtigungen pro Gildenrang",
-    ["Auswertung"] = "Auswertung",
-    ["Position teilen: "] = "Position teilen: ",
-    ["an"] = "an",
-    ["aus"] = "aus",
-    ["Ordenshalle %s · /oh hilfe zeigt alle Befehle"] = "Ordenshalle %s · /oh hilfe zeigt alle Befehle",
-    ["/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"] = "/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose",
-}
-
-OH.Locales["deDE"]["Dashboard"] = "Dashboard"
-
-OH.Locales["deDE"]["Orden"] = "Orden"
-
-OH.Locales["deDE"]["Aktivitäten"] = "Aktivitäten"
-
-OH.Locales["deDE"]["Wirtschaft"] = "Wirtschaft"
-
-OH.Locales["deDE"]["Verwaltung"] = "Verwaltung"
-
-OH.Locales["deDE"]["Darstellung"] = "Darstellung"
-
-OH.Locales["deDE"]["Design"] = "Design"
-
-OH.Locales["deDE"]["Fenster & Design"] = "Fenster & Design"
-
-OH.Locales["deDE"]["UI-Skalierung"] = "UI-Skalierung"
-
-OH.Locales["deDE"]["Fensterverwaltung"] = "Fensterverwaltung"
-
-OH.Locales["deDE"]["Aktive Gruppen"] = "Aktive Gruppen"
-
-OH.Locales["deDE"]["Letzte Aktivitäten"] = "Letzte Aktivitäten"
-
-OH.Locales["deDE"]["Charaktere"] = "Charaktere"
-
-OH.Locales["deDE"]["Online"] = "Online"
-
-OH.Locales["deDE"]["Willkommen"] = "Willkommen"
-
-OH.Locales["deDE"]["Keine Ergebnisse"] = "Keine Ergebnisse"
-
-OH.Locales["deDE"]["Keine aktiven Gruppen"] = "Keine aktiven Gruppen"
-
-OH.Locales["deDE"]["Keine Aktivitäten vorhanden"] = "Keine Aktivitäten vorhanden"
-
-OH.Locales["deDE"]["Positionsfreigabe"] = "Positionsfreigabe"
-
-OH.Locales["deDE"]["Navigation einklappen"] = "Navigation einklappen"
-
-OH.Locales["deDE"]["Letzte Ansicht merken"] = "Letzte Ansicht merken"
-
-OH.Locales["deDE"]["Schließen"] = "Schließen"
-
-OH.Locales["deDE"]["Minimieren"] = "Minimieren"
-
-OH.Locales["deDE"]["Maximieren / Wiederherstellen"] = "Maximieren / Wiederherstellen"
-
-OH.Locales["deDE"]["Fensterlayout zurücksetzen"] = "Fensterlayout zurücksetzen"
-
-OH.Locales["deDE"]["Ansicht konnte nicht geladen werden."] = "Ansicht konnte nicht geladen werden."
-
-OH.Locales["deDE"]["Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."] = "Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."
-
-OH.Locales["deDE"]["Einstellungen werden pro Charakter gespeichert."] = "Einstellungen werden pro Charakter gespeichert."
-
-OH.Locales["deDE"]["Fenster bei Kampfbeginn ausblenden"] = "Fenster bei Kampfbeginn ausblenden"
-
-OH.Locales["deDE"]["Fensterposition und Größe fixieren"] = "Fensterposition und Größe fixieren"
-
-OH.Locales["deDE"]["Navigation ein-/ausklappen"] = "Navigation ein-/ausklappen"
-
-OH.Locales["deDE"]["Rollen basieren auf bekannten Skillungen und Selbstauskünften."] = "Rollen basieren auf bekannten Skillungen und Selbstauskünften."
-
-OH.Locales["deDE"]["Rollenverteilung der Mains"] = "Rollenverteilung der Mains"
-
-OH.Locales["deDE"]["Sync: %d ausstehend · %d bekannte Kontakte"] = "Sync: %d ausstehend · %d bekannte Kontakte"
-
-OH.Locales["deDE"]["Modern Dark"] = "Modern Dark"
-
-OH.Locales["deDE"]["Classic Warcraft"] = "Classic Warcraft"
-
-OH.Locales["deDE"]["Alliance"] = "Alliance"
-
-OH.Locales["deDE"]["Horde"] = "Horde"
-
--- Interface & Immersion 1.3.0
-OH.Locales["deDE"]["Interface & Overlay"] = "Interface & Overlay"
-OH.Locales["deDE"]["Hauptoverlay (HUD)"] = "Hauptoverlay (HUD)"
-OH.Locales["deDE"]["MicroBar"] = "MicroBar"
-OH.Locales["deDE"]["Online-Mitglieder"] = "Online-Mitglieder"
-OH.Locales["deDE"]["Ordensradar"] = "Ordensradar"
-OH.Locales["deDE"]["Ordenssymbole auf Namensplaketten"] = "Ordenssymbole auf Namensplaketten"
-OH.Locales["deDE"]["Erweiterte Tooltips"] = "Erweiterte Tooltips"
-OH.Locales["deDE"]["Toast-Benachrichtigungen"] = "Toast-Benachrichtigungen"
-OH.Locales["deDE"]["Passende Dungeongruppen melden"] = "Passende Dungeongruppen melden"
-OH.Locales["deDE"]["Bewerbungen und Entscheidungen melden"] = "Bewerbungen und Entscheidungen melden"
-OH.Locales["deDE"]["Overlays im Kampf ausblenden"] = "Overlays im Kampf ausblenden"
-OH.Locales["deDE"]["Overlays in Instanzen ausblenden"] = "Overlays in Instanzen ausblenden"
-OH.Locales["deDE"]["Overlay-Positionen fixieren"] = "Overlay-Positionen fixieren"
-OH.Locales["deDE"]["Klicks durch Overlays erlauben"] = "Klicks durch Overlays erlauben"
-OH.Locales["deDE"]["Deckkraft"] = "Deckkraft"
-OH.Locales["deDE"]["Anzeigedauer (Sek.)"] = "Anzeigedauer (Sek.)"
-OH.Locales["deDE"]["Radar-Reichweite (Yards)"] = "Radar-Reichweite (Yards)"
-OH.Locales["deDE"]["Overlay-Layout zurücksetzen"] = "Overlay-Layout zurücksetzen"
-OH.Locales["deDE"]["Testbenachrichtigung"] = "Testbenachrichtigung"
-OH.Locales["deDE"]["Neue Gruppenausschreibung"] = "Neue Gruppenausschreibung"
-OH.Locales["deDE"]["Neue Bewerbung"] = "Neue Bewerbung"
-OH.Locales["deDE"]["Bewerbungen"] = "Bewerbungen"
-OH.Locales["deDE"]["Auf Wunschlisten"] = "Auf Wunschlisten"
-OH.Locales["deDE"]["%d online / %d Charaktere"] = "%d online / %d Charaktere"
-OH.Locales["deDE"]["%d Mitglieder · %d Yards"] = "%d Mitglieder · %d Yards"
-OH.Locales["deDE"]["ist online"] = "ist online"
-OH.Locales["deDE"]["ist offline"] = "ist offline"
-OH.Locales["deDE"]["Ding! Level"] = "Ding! Level"
-OH.Locales["deDE"]["Raidbereit"] = "Raidbereit"
-
--- v1.4.0 management workspace
-OH.Locales["deDE"]["Gildenverwaltung"] = "Gildenverwaltung"
-OH.Locales["deDE"]["Ankündigungen"] = "Ankündigungen"
-OH.Locales["deDE"]["Abwesenheiten"] = "Abwesenheiten"
-OH.Locales["deDE"]["Rekrutierung"] = "Rekrutierung"
-OH.Locales["deDE"]["Spielerakten"] = "Spielerakten"
-OH.Locales["deDE"]["Rekrutierungsbedarf"] = "Rekrutierungsbedarf"
-OH.Locales["deDE"]["Ankündigungen: %d (%d ungelesen) · Abwesend: %d"] = "Ankündigungen: %d (%d ungelesen) · Abwesend: %d"
-OH.Locales["deDE"][" · Bewerber: %d · Probezeit: %d (%d fällig)"] = " · Bewerber: %d · Probezeit: %d (%d fällig)"
-OH.Locales["deDE"]["Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen."] = "Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen."
-OH.Locales["deDE"]["Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter."] = "Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter."
-OH.Locales["deDE"]["Nur lokal gespeichert. Keine automatische Einladung oder Beförderung."] = "Nur lokal gespeichert. Keine automatische Einladung oder Beförderung."
-OH.Locales["deDE"]["Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell."] = "Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell."
-OH.Locales["deDE"]["Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen."] = "Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen."
-OH.Locales["deDE"]["%d Einträge"] = "%d Einträge"
-OH.Locales["deDE"]["Gildenliste wird geladen."] = "Gildenliste wird geladen."
-OH.Locales["deDE"]["Neue Ankündigung"] = "Neue Ankündigung"
-OH.Locales["deDE"]["Lesebestätigungen"] = "Lesebestätigungen"
-OH.Locales["deDE"]["Titel"] = "Titel"
-OH.Locales["deDE"]["Neu"] = "Neu"
-OH.Locales["deDE"]["Als gelesen markieren"] = "Als gelesen markieren"
-OH.Locales["deDE"]["Lesebestätigung senden"] = "Lesebestätigung senden"
-OH.Locales["deDE"]["Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar."] = "Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar."
-OH.Locales["deDE"]["Veröffentlichen"] = "Veröffentlichen"
-OH.Locales["deDE"]["Meine Abwesenheit"] = "Meine Abwesenheit"
-OH.Locales["deDE"]["Abwesend bis"] = "Abwesend bis"
-OH.Locales["deDE"]["Keine aktive Abwesenheit"] = "Keine aktive Abwesenheit"
-OH.Locales["deDE"]["Tage (1–90)"] = "Tage (1–90)"
-OH.Locales["deDE"]["Abwesenheit beenden"] = "Abwesenheit beenden"
-OH.Locales["deDE"]["Neuer Bewerber"] = "Neuer Bewerber"
-OH.Locales["deDE"]["Letzte Änderung"] = "Letzte Änderung"
-OH.Locales["deDE"]["Klasse / Rolle"] = "Klasse / Rolle"
-OH.Locales["deDE"]["Interne Notiz (lokal)"] = "Interne Notiz (lokal)"
-OH.Locales["deDE"]["Mitglied auswählen"] = "Mitglied auswählen"
-OH.Locales["deDE"]["Probezeit"] = "Probezeit"
-OH.Locales["deDE"]["Tage (0–90)"] = "Tage (0–90)"
-OH.Locales["deDE"]["Profil öffnen"] = "Profil öffnen"
-OH.Locales["deDE"]["Fehlend"] = "Fehlend"
-OH.Locales["deDE"]["Änderung gespeichert."] = "Änderung gespeichert."
-OH.Locales["deDE"]["Aktion nicht möglich. Eingaben und Rechte prüfen."] = "Aktion nicht möglich. Eingaben und Rechte prüfen."
-OH.Locales["deDE"]["MG_NEW"] = "Neu"
-OH.Locales["deDE"]["MG_REVIEW"] = "In Prüfung"
-OH.Locales["deDE"]["MG_ACCEPTED"] = "Angenommen"
-OH.Locales["deDE"]["MG_DECLINED"] = "Abgelehnt"
-OH.Locales["deDE"]["MG_NONE"] = "Keine"
-OH.Locales["deDE"]["MG_TRIAL"] = "In Probezeit"
-OH.Locales["deDE"]["MG_PASSED"] = "Bestanden"
-OH.Locales["deDE"]["MG_FAILED"] = "Nicht bestanden"
-OH.Locales["deDE"]["MG_EVENT_join"] = "Beigetreten"
-OH.Locales["deDE"]["MG_EVENT_leave"] = "Verlassen"
-OH.Locales["deDE"]["MG_EVENT_rank"] = "Rangänderung"
-OH.Locales["deDE"]["MG_EVENT_level"] = "Stufenaufstieg"
-OH.Locales["deDE"]["Entfernen"] = "Entfernen"
-OH.Locales["deDE"]["Main"] = "Main"
-OH.Locales["deDE"]["Stufe"] = "Stufe"
-
--- v1.5.0 economy
-OH.Locales["deDE"]["EC_ECONOMY"] = "Gildenwirtschaft"
-OH.Locales["deDE"]["EC_PROJECTS"] = "Projekte"
-OH.Locales["deDE"]["EC_DEMAND"] = "Materialbedarf"
-OH.Locales["deDE"]["EC_ORDERS"] = "Handwerksaufträge"
-OH.Locales["deDE"]["EC_WISHES"] = "Wunschlisten"
-OH.Locales["deDE"]["EC_LEDGER"] = "Kassenbuch (lokal)"
-OH.Locales["deDE"]["EC_SUMMARY"] = "Projekte: %d · Bedarf: %d · Aufträge: %d · Wunschlistenartikel: %d"
-OH.Locales["deDE"]["EC_HINT_project"] = "Gildenweite Projekte. Finanzierungsstand wird vom Autor manuell gemeldet; kein echter Bankbestand."
-OH.Locales["deDE"]["EC_HINT_demand"] = "Gildenweiter Materialbedarf. Nur sichtbare Bankfächer werden berücksichtigt."
-OH.Locales["deDE"]["EC_HINT_order"] = "Gildenweite Aufträge. Der Auftraggeber verwaltet Status und Handwerker; keine automatische Herstellung oder Zahlung."
-OH.Locales["deDE"]["EC_HINT_wish"] = "Bestehende persönliche Wunschlisten werden mit der Gilde synchronisiert. Anzahl 0 entfernt einen eigenen Wunsch."
-OH.Locales["deDE"]["EC_HINT_ledger"] = "Privates manuelles Kassenbuch dieses Charakters. Kein echter Goldbestand; Buchungen werden nicht übertragen."
-OH.Locales["deDE"]["EC_STOCK"] = "Sichtbarer Bankbestand"
-OH.Locales["deDE"]["EC_SAVED"] = "Änderung gespeichert."
-OH.Locales["deDE"]["EC_ERROR"] = "Aktion nicht möglich. Eingaben, Rechte und Synchronisation prüfen."
-OH.Locales["deDE"]["EC_BALANCE"] = "Buchsaldo (lokal)"
-OH.Locales["deDE"]["EC_DONATION"] = "Spende"
-OH.Locales["deDE"]["EC_INCOME"] = "Einnahme"
-OH.Locales["deDE"]["EC_EXPENSE"] = "Ausgabe"
-OH.Locales["deDE"]["EC_OPENING"] = "Anfangsbestand"
-OH.Locales["deDE"]["EC_REVERSAL"] = "Storno"
-OH.Locales["deDE"]["EC_CONTRIBUTORS"] = "Größte erfasste Spender"
-OH.Locales["deDE"]["EC_TYPE"] = "Buchungsart"
-OH.Locales["deDE"]["EC_AMOUNT"] = "Betrag (Gold)"
-OH.Locales["deDE"]["EC_PERSON"] = "Charaktername"
-OH.Locales["deDE"]["EC_PROJECT_REF"] = "Projektname (optional)"
-OH.Locales["deDE"]["EC_PRIVATE_NOTE"] = "Private Notiz"
-OH.Locales["deDE"]["EC_ADD"] = "Buchen"
-OH.Locales["deDE"]["EC_REVERSE"] = "Buchung stornieren"
-OH.Locales["deDE"]["EC_MY_WISH"] = "Mein Wunsch"
-OH.Locales["deDE"]["EC_TOTAL_WISH"] = "Gesamtwunsch"
-OH.Locales["deDE"]["EC_WISH_HELP"] = "Gegenstands-ID oder Gegenstandslink eingeben. Menge 0 entfernt deinen Wunsch."
-OH.Locales["deDE"]["EC_ITEM"] = "Item-ID / Link"
-OH.Locales["deDE"]["EC_QTY"] = "Menge"
-OH.Locales["deDE"]["EC_NEW_project"] = "Neues Projekt"
-OH.Locales["deDE"]["EC_NEW_demand"] = "Neuer Materialbedarf"
-OH.Locales["deDE"]["EC_NEW_order"] = "Neuer Handwerksauftrag"
-OH.Locales["deDE"]["EC_FUNDED"] = "Gemeldete Finanzierung"
-OH.Locales["deDE"]["EC_GOAL"] = "Zielbetrag (Gold)"
-OH.Locales["deDE"]["EC_MISSING"] = "Noch benötigt"
-OH.Locales["deDE"]["EC_LOCAL_PROJECT"] = "Lokale Projektbuchungen (netto)"
-OH.Locales["deDE"]["EC_MISSING_VISIBLE"] = "Bedarf abzüglich sichtbarer Bank"
-OH.Locales["deDE"]["EC_CRAFTER"] = "Handwerker"
-OH.Locales["deDE"]["EC_KNOWN_CRAFTERS"] = "Bekannte Handwerker"
-OH.Locales["deDE"]["EC_PUBLIC_HELP"] = "Bis zu fünf Einträge je Typ und Autor. 90 Tage gültig. Notizen sind für die Gilde sichtbar."
-OH.Locales["deDE"]["EC_PUBLIC_NOTE"] = "Öffentliche Notiz"
-OH.Locales["deDE"]["EC_OPEN"] = "Offen"
-OH.Locales["deDE"]["EC_ASSIGNED"] = "Zugewiesen"
-OH.Locales["deDE"]["EC_COMPLETED"] = "Abgeschlossen"
-OH.Locales["deDE"]["EC_CANCELLED"] = "Abgebrochen"
-OH.Locales["deDE"]["EC_ASSIGNED_TO_YOU"] = "Dir zugewiesener Handwerksauftrag"
-OH.Locales["deDE"]["EC_TOAST_SETTING"] = "Handwerkszuweisungen melden"
-OH.Locales["deDE"]["EC_OPEN_ORDER_QTY"] = "Offene Auftragsmenge"
-OH.Locales["deDE"]["EC_LOCAL_PROJECT"] = "Lokale Buchungen mit gleichem Projektnamen"
-
--- Raid & Events
-OH.Locales["deDE"]["RE_TITLE"] = "Raids & Events"
-OH.Locales["deDE"]["RE_AGENDA"] = "Kalender / Terminliste"
-OH.Locales["deDE"]["RE_ROSTER"] = "Anmeldungen"
-OH.Locales["deDE"]["RE_JOURNAL"] = "Raidprotokoll (lokal)"
-OH.Locales["deDE"]["RE_REMINDERS"] = "Raid-Erinnerungen"
-OH.Locales["deDE"]["RE_ALL"] = "Alle Termine (inkl. vergangene)"
-OH.Locales["deDE"]["RE_UPCOMING"] = "Anstehende Termine"
-OH.Locales["deDE"]["RE_SUMMARY"] = "%d anstehende Gildentermine · Zeiten in UTC"
-OH.Locales["deDE"]["RE_NEW_EVENT"] = "Neuer Gildentermin"
-OH.Locales["deDE"]["RE_HELP"] = "Termin auswählen oder berechtigt erstellen. Datum: JJJJ-MM-TT HH:MM UTC. Rollenlimits gesamt 1–40. Notiz ist öffentlich."
-OH.Locales["deDE"]["RE_SELECT_EVENT"] = "Zuerst einen Termin im Kalender auswählen."
-OH.Locales["deDE"]["RE_EVENT_NAME"] = "Termintitel"
-OH.Locales["deDE"]["RE_TYPE"] = "Typ"
-OH.Locales["deDE"]["RE_DATE"] = "Beginn (UTC)"
-OH.Locales["deDE"]["RE_DURATION"] = "Dauer (Min.)"
-OH.Locales["deDE"]["RE_TANKS"] = "Tanks"
-OH.Locales["deDE"]["RE_HEALERS"] = "Heiler"
-OH.Locales["deDE"]["RE_DAMAGE"] = "Schadensausteiler"
-OH.Locales["deDE"]["RE_NOTE"] = "Notiz"
-OH.Locales["deDE"]["RE_CAPACITY"] = "Tank / Heiler / DD"
-OH.Locales["deDE"]["RE_SAVE"] = "Speichern"
-OH.Locales["deDE"]["RE_CANCEL_EVENT"] = "Termin absagen"
-OH.Locales["deDE"]["RE_REPEAT"] = "Wiederholen +7 Tage"
-OH.Locales["deDE"]["RE_NEW"] = "Neu / leeren"
-OH.Locales["deDE"]["RE_SYNC"] = "Datenabgleich"
-OH.Locales["deDE"]["RE_ROLE"] = "Rolle"
-OH.Locales["deDE"]["RE_RESPONSE"] = "Rückmeldung"
-OH.Locales["deDE"]["RE_RSVP"] = "Anmeldung speichern"
-OH.Locales["deDE"]["RE_WAITLIST"] = "Warteliste"
-OH.Locales["deDE"]["RE_PERSON"] = "Charakter (voller Name)"
-OH.Locales["deDE"]["RE_POINTS"] = "DKP-Punkte"
-OH.Locales["deDE"]["RE_ITEM"] = "Gegenstands-ID"
-OH.Locales["deDE"]["RE_VOID"] = "Eintrag stornieren"
-OH.Locales["deDE"]["RE_VOIDED"] = "Storniert"
-OH.Locales["deDE"]["RE_STATS"] = "Statistik aktualisieren"
-OH.Locales["deDE"]["RE_NO_EVENT"] = "Kein Termin gewählt"
-OH.Locales["deDE"]["RE_LOCAL_ONLY"] = "Nur lokales Protokoll; kein Gildenabgleich."
-OH.Locales["deDE"]["RE_CHOOSE"] = "Auswählen"
-OH.Locales["deDE"]["RE_SAVED"] = "Aktion erfolgreich."
-OH.Locales["deDE"]["RE_ERROR"] = "Aktion abgelehnt; Eingaben, Rechte und Verbindung prüfen."
-OH.Locales["deDE"]["RE_RAID"] = "Raid"
-OH.Locales["deDE"]["RE_DUNGEON"] = "Dungeon"
-OH.Locales["deDE"]["RE_SOCIAL"] = "Gildenereignis"
-OH.Locales["deDE"]["RE_T"] = "Tank"
-OH.Locales["deDE"]["RE_H"] = "Heiler"
-OH.Locales["deDE"]["RE_D"] = "Schaden"
-OH.Locales["deDE"]["RE_YES"] = "Dabei"
-OH.Locales["deDE"]["RE_MAYBE"] = "Vielleicht"
-OH.Locales["deDE"]["RE_NO"] = "Abgesagt"
-OH.Locales["deDE"]["RE_CONFIRMED"] = "Bestätigt (Rollenlimit)"
-OH.Locales["deDE"]["RE_ATTENDED"] = "Anwesend"
-OH.Locales["deDE"]["RE_ABSENT"] = "Abwesend"
-OH.Locales["deDE"]["RE_LOOT"] = "Loot erfasst"
-OH.Locales["deDE"]["RE_AWARD"] = "DKP vergeben"
-OH.Locales["deDE"]["RE_SPEND"] = "DKP abziehen"
-OH.Locales["deDE"]["RE_REMINDER"] = "Gildentermin beginnt in höchstens 15 Minuten"
-OH.Locales["deDE"]["RE_READY"] = "Raidbereit"
-
--- Community & Collaboration 1.7.0
-OH.Locales["deDE"]["CO_TITLE"] = "Gemeinschaft"
-OH.Locales["deDE"]["CO_POLL"] = "Abstimmungen"
-OH.Locales["deDE"]["CO_TASK"] = "Aufgaben"
-OH.Locales["deDE"]["CO_LIBRARY"] = "Bibliothek"
-OH.Locales["deDE"]["CO_BOARD"] = "Schwarzes Brett"
-OH.Locales["deDE"]["CO_MILESTONE"] = "Meilensteine"
-OH.Locales["deDE"]["CO_FAVORITES"] = "Favoriten"
-OH.Locales["deDE"]["CO_HISTORY"] = "Meldungen"
-OH.Locales["deDE"]["CO_FIELD_TITLE"] = "Titel"
-OH.Locales["deDE"]["CO_BODY"] = "Beschreibung"
-OH.Locales["deDE"]["CO_OPTIONS"] = "2–4 Antworten, mit Semikolon trennen (7 Tage)"
-OH.Locales["deDE"]["CO_SUMMARY"] = "Abstimmungen: %d · Aufgaben: %d · Favoriten: %d · Meldungen: %d"
-OH.Locales["deDE"]["CO_ENTRIES"] = "Einträge"
-OH.Locales["deDE"]["CO_LOADING"] = "Gildenliste wird geladen."
-OH.Locales["deDE"]["CO_PUBLISH"] = "Veröffentlichen"
-OH.Locales["deDE"]["CO_SYNC"] = "Datenabgleich"
-OH.Locales["deDE"]["CO_NEW"] = "Neu"
-OH.Locales["deDE"]["CO_FAVORITE"] = "Favorisieren"
-OH.Locales["deDE"]["CO_UNFAVORITE"] = "Favorit entfernen"
-OH.Locales["deDE"]["CO_ENDS"] = "Endet"
-OH.Locales["deDE"]["CO_VOTE_FIELD"] = "Antwortnummer eingeben (1–4)"
-OH.Locales["deDE"]["CO_VOTE"] = "Abstimmen"
-OH.Locales["deDE"]["CO_WITHDRAW"] = "Zurückziehen"
-OH.Locales["deDE"]["CO_OPEN"] = "Offen"
-OH.Locales["deDE"]["CO_DONE"] = "Erledigt"
-OH.Locales["deDE"]["CO_UNASSIGNED"] = "Nicht zugewiesen"
-OH.Locales["deDE"]["CO_VOLUNTEERS"] = "Freiwillige"
-OH.Locales["deDE"]["CO_ASSIGNEE"] = "Charaktername (vollständig); leer = freigeben"
-OH.Locales["deDE"]["CO_SAVE"] = "Speichern"
-OH.Locales["deDE"]["CO_REOPEN"] = "Erneut öffnen"
-OH.Locales["deDE"]["CO_COMPLETE"] = "Abschließen"
-OH.Locales["deDE"]["CO_ASSIGN"] = "Zuweisen"
-OH.Locales["deDE"]["CO_VOLUNTEER"] = "Melden"
-OH.Locales["deDE"]["CO_DELETE"] = "Entfernen"
-OH.Locales["deDE"]["CO_SAVED"] = "Aktion erfolgreich."
-OH.Locales["deDE"]["CO_ERROR"] = "Aktion nicht möglich. Eingaben und Rechte prüfen."
-OH.Locales["deDE"]["CO_CLEAR"] = "Verlauf löschen"
-OH.Locales["deDE"]["CO_HISTORY_ON"] = "Verlauf aktivieren"
-OH.Locales["deDE"]["CO_HISTORY_OFF"] = "Verlauf deaktivieren"
-OH.Locales["deDE"]["CO_POLL_HINT"] = "Nicht anonyme Abstimmungen: Stimmen sind in AddOn-Nachrichten enthalten. 2–4 Optionen, Laufzeit 7 Tage."
-OH.Locales["deDE"]["CO_TASK_HINT"] = "Gemeinsame Aufgaben erstellen, Freiwillige melden sich; der Autor weist zu und schließt ab."
-OH.Locales["deDE"]["CO_LIBRARY_HINT"] = "Öffentliche Gildenartikel, Tipps und Anleitungen. Nur berechtigte Autoren."
-OH.Locales["deDE"]["CO_BOARD_HINT"] = "Öffentliche Beiträge für die Gilde. Keine vertraulichen Daten."
-OH.Locales["deDE"]["CO_MILESTONE_HINT"] = "Öffentliche Anerkennungen und Meilensteine. Nur berechtigte Autoren."
-OH.Locales["deDE"]["CO_FAVORITES_HINT"] = "Markierte Einträge, nur lokal. Änderungen eines Eintrags entfernen seine Markierung."
-OH.Locales["deDE"]["CO_HISTORY_HINT"] = "Optionaler lokaler Toast-Verlauf (100 Meldungen, 30 Tage). Kann Profilkommentare enthalten. Keine Chatprotokollierung."
-
--- v1.8 officer synchronization
-OH.Locales["deDE"]["AS_TITLE"] = "Offiziersabgleich"
-OH.Locales["deDE"]["AS_recruitment"] = "Rekrutierung"
-OH.Locales["deDE"]["AS_treasury"] = "Gildenkasse"
-OH.Locales["deDE"]["AS_raid"] = "Raidprotokoll"
-OH.Locales["deDE"]["AS_WARNING"] = "Nur Lesekopien. Veröffentlichung teilt Namen und Buchungsdaten im nativen Offizierskanal. UI-Rechte sind keine Verschlüsselung. Private Notizen bleiben lokal. Originale bleiben unverändert."
-OH.Locales["deDE"]["AS_CONFIRM"] = "Diesen Datenbestand (oder eine leere Ersatzversion) im nativen Offizierskanal veröffentlichen? Alle Kanalempfänger können ihn einsehen. Private Notizen bleiben lokal. Originale bleiben unverändert."
-OH.Locales["deDE"]["AS_PUBLISH"] = "Stand veröffentlichen"
-OH.Locales["deDE"]["AS_REVOKE"] = "Leeren Stand senden"
-OH.Locales["deDE"]["AS_REQUEST"] = "Stand anfordern"
-OH.Locales["deDE"]["AS_CLEAR_LOCAL"] = "Lokale Kopie löschen"
-OH.Locales["deDE"]["AS_CANCEL"] = "Abbrechen"
-OH.Locales["deDE"]["AS_QUEUED"] = "Lokal übernommen / eingereiht"
-OH.Locales["deDE"]["AS_REJECTED"] = "Nicht angenommen / später erneut"
-OH.Locales["deDE"]["AS_SCOPE"] = "Rangbereich"
-OH.Locales["deDE"]["AS_ALLOW"] = "Lesen / bisherige Rechte"
-OH.Locales["deDE"]["AS_DENY"] = "Bereich sperren"
-OH.Locales["deDE"]["AS_INHERIT"] = "Bisherige Rechte / kein Lesen"
-OH.Locales["deDE"]["AS_NO_DATA"] = "Kein aktueller veröffentlichter Stand. Gildenmeister bitten oder Kopie anfordern."
-OH.Locales["deDE"]["AS_NO_ACCESS"] = "Kein Zugriff: native Offiziersrechte und explizite Rangfreigabe erforderlich."
-OH.Locales["deDE"]["AS_DIAG"] = "Wartende Nachrichten: %d | Empfangene Seiten: %d / %d"
-OH.Locales["deDE"]["AS_ROWS"] = "Datensätze"
-OH.Locales["deDE"]["AS_BALANCE"] = "Veröffentlichter manueller Buchsaldo"
-OH.Locales["deDE"]["AS_RECRUIT_SUM"] = "%d Bewerber · %d aktive Probezeiten"
-OH.Locales["deDE"]["AS_VOID"] = "Storniert"
-OH.Locales["deDE"]["AS_APPLICANT"] = "Bewerber"
-OH.Locales["deDE"]["AS_TRIAL"] = "Probezeit"
-OH.Locales["deDE"]["AS_NEW"] = "Neu"
-OH.Locales["deDE"]["AS_REVIEW"] = "In Prüfung"
-OH.Locales["deDE"]["AS_ACCEPTED"] = "Angenommen"
-OH.Locales["deDE"]["AS_DECLINED"] = "Abgelehnt"
-OH.Locales["deDE"]["AS_NONE"] = "Keine"
-OH.Locales["deDE"]["AS_PASSED"] = "Bestanden"
-OH.Locales["deDE"]["AS_FAILED"] = "Nicht bestanden"
-OH.Locales["deDE"]["AS_OPENING"] = "Anfangsbestand"
-OH.Locales["deDE"]["AS_DONATION"] = "Spende"
-OH.Locales["deDE"]["AS_INCOME"] = "Einnahme"
-OH.Locales["deDE"]["AS_EXPENSE"] = "Ausgabe"
-OH.Locales["deDE"]["AS_REVERSAL"] = "Stornierung"
-OH.Locales["deDE"]["AS_AWARD"] = "DKP-Gutschrift"
-OH.Locales["deDE"]["AS_SPEND"] = "DKP-Abzug"
-OH.Locales["deDE"]["AS_LOOT"] = "Beute"
-OH.Locales["deDE"]["AS_ATTENDED"] = "Anwesend"
-OH.Locales["deDE"]["AS_ABSENT"] = "Abwesend"
-
--- v1.9 performance diagnostics and officer navigation
-OH.Locales["deDE"]["QA_TITLE"] = "Performance-Diagnose"
-OH.Locales["deDE"]["QA_QUEUE"] = "Nachrichten in Warteschlange: %d | übrige Teilpakete: %d | Empfangspuffer: %d"
-OH.Locales["deDE"]["QA_TRANSPORT"] = "Gesendet: %d | empfangen: %d | gedrosselt: %d | verworfen: %d"
-OH.Locales["deDE"]["QA_TIMERS"] = "Timer geplant: %d | ersetzt: %d | ausgeführt: %d | abgefangene Fehler: %d"
-OH.Locales["deDE"]["QA_MEMORY"] = "AddOn-Speicher: %.1f KiB"
-OH.Locales["deDE"]["QA_MEMORY_UNKNOWN"] = "AddOn-Speicher: nicht verfügbar"
-
--- v2.0 headquarters
-OH.Locales["deDE"]["HQ_CALENDAR"] = "Monatskalender"
-OH.Locales["deDE"]["HQ_TODAY"] = "Heute"
-OH.Locales["deDE"]["HQ_LOCAL"] = "Ortszeit"
-OH.Locales["deDE"]["HQ_UTC"] = "UTC"
-OH.Locales["deDE"]["HQ_SELECT_DAY"] = "Tag auswählen"
-OH.Locales["deDE"]["HQ_SELECT_EVENT"] = "Termin auswählen, um Anmeldungen zu öffnen."
-OH.Locales["deDE"]["HQ_NO_EVENTS"] = "Keine Termine an diesem Tag."
-OH.Locales["deDE"]["HQ_CAL_HINT"] = "Zahlen in Klammern zeigen die Anzahl der Termine. Ortszeit verwendet die Zeitzone des Rechners. Ein Zeitzonenwechsel setzt den Termin-Editor zurück."
-OH.Locales["deDE"]["HQ_LOCAL_HELP"] = "Termin auswählen oder erstellen. Datum JJJJ-MM-TT HH:MM in Ortszeit. Mehrdeutige oder nicht existierende Sommerzeit-Uhrzeiten in UTC eingeben."
-OH.Locales["deDE"]["HQ_LOCAL_START"] = "Beginn (Ortszeit)"
-OH.Locales["deDE"]["HQ_MON"] = "Mo"
-OH.Locales["deDE"]["HQ_TUE"] = "Di"
-OH.Locales["deDE"]["HQ_WED"] = "Mi"
-OH.Locales["deDE"]["HQ_THU"] = "Do"
-OH.Locales["deDE"]["HQ_FRI"] = "Fr"
-OH.Locales["deDE"]["HQ_SAT"] = "Sa"
-OH.Locales["deDE"]["HQ_SUN"] = "So"
-OH.Locales["deDE"]["HQ_QA_HINT"] = "Lokale Sitzungswerte; Aktualisierung auf Abruf. CPU-Profiling wird nicht aktiviert."
-OH.Locales["deDE"]["HQ_PRINT"] = "Im Chat ausgeben"
-OH.Locales["deDE"]["HQ_MEMORY"] = "AddOn-Speicher"
-OH.Locales["deDE"]["HQ_ERRORS"] = "Abgefangene Fehler"
-OH.Locales["deDE"]["HQ_MESSAGES"] = "Wartende Nachrichten"
-OH.Locales["deDE"]["HQ_CHUNKS"] = "Ausstehende Teilpakete"
-OH.Locales["deDE"]["HQ_BUFFERS"] = "Empfangspuffer"
-OH.Locales["deDE"]["HQ_SENT"] = "Gesendete Pakete"
-OH.Locales["deDE"]["HQ_RECEIVED"] = "Empfangene Nachrichten"
-OH.Locales["deDE"]["HQ_DROPPED"] = "Verworfene Übertragungen"
-OH.Locales["deDE"]["HQ_THROTTLED"] = "Gedrosselt"
-OH.Locales["deDE"]["HQ_TIMERS"] = "Geplante Timer"
-OH.Locales["deDE"]["HQ_CANCELLED"] = "Ersetzte Timer"
-OH.Locales["deDE"]["HQ_EXECUTED"] = "Ausgeführte Timer"
-OH.Locales["deDE"]["HQ_WELCOME"] = "Willkommen in der Ordenshalle"
-OH.Locales["deDE"]["HQ_MAIN_QUESTION"] = "Hauptcharakter (optional)"
-OH.Locales["deDE"]["HQ_IS_MAIN"] = "Das ist mein Main"
-OH.Locales["deDE"]["HQ_SELECT_MAIN"] = "Main auswählen …"
-OH.Locales["deDE"]["HQ_ALT_OF"] = "Twink von"
-OH.Locales["deDE"]["HQ_ROLE_QUESTION"] = "Bevorzugte Rolle (optional)"
-OH.Locales["deDE"]["HQ_PROFILE_COMMENT"] = "Profilkommentar (optional)"
-OH.Locales["deDE"]["HQ_SHARE_PROFILE"] = "Mein Profil mit der Gilde teilen"
-OH.Locales["deDE"]["HQ_SHARE_POSITION"] = "Meine Position mit der Gilde teilen"
-OH.Locales["deDE"]["HQ_PRIVACY_HINT"] = "Freigaben sind freiwillig. Änderungen sind in den Optionen möglich."
-OH.Locales["deDE"]["HQ_SAVE_SETUP"] = "Einrichtung speichern"
-OH.Locales["deDE"]["HQ_LATER"] = "Später"
-OH.Locales["deDE"]["HQ_INVALID_MAIN"] = "Main konnte nicht gespeichert werden."
-OH.Locales["deDE"]["HQ_SETUP_DONE"] = "Einrichtung gespeichert. /oh öffnet die Ordenshalle."
-OH.Locales["deDE"]["HQ_SERIES"] = "+3 Wochen (UTC)"
-OH.Locales["deDE"]["HQ_SERIES_DONE"] = "Terminserie: %d erstellt, %d bereits vorhanden."
-OH.Locales["deDE"]["HQ_SERIES_PARTIAL"] = "Terminserie gestoppt: %d erstellt, %d bereits vorhanden. Terminlimit und Datum prüfen."
-
--- Economy hotfix 2.0.2
-OH.Locales["deDE"]["EC_ERR_READY"] = "Die Gildenliste ist noch nicht bereit."
-OH.Locales["deDE"]["EC_ERR_RIGHTS"] = "Dir fehlt die Berechtigung für diese Aktion."
-OH.Locales["deDE"]["EC_ERR_SLOTS"] = "Alle fünf Plätze sind belegt. Entferne zuerst einen vorhandenen Eintrag."
-OH.Locales["deDE"]["EC_ERR_ITEM"] = "Ungültiger Gegenstand. Item-ID, Link oder Gegenstand aus dem Inventar verwenden."
-OH.Locales["deDE"]["EC_ERR_QTY"] = "Gib eine ganze Menge zwischen 1 und 1.000.000 ein."
-OH.Locales["deDE"]["EC_ERR_STATUS"] = "Wähle einen gültigen Auftragsstatus."
-OH.Locales["deDE"]["EC_ERR_CRAFTER"] = "Gib für die Zuweisung einen gültigen Gildencharakter an."
-OH.Locales["deDE"]["EC_ERR_SEND"] = "Übertragung nicht möglich oder abgewiesen. Bitte erneut versuchen."
-OH.Locales["deDE"]["EC_SYNC_RECENT"] = "Abgleich bereits angefordert. Warte auf erreichbare Autoren (120 Sek. Sperrzeit)."
-OH.Locales["deDE"]["EC_SYNC_REQUESTED"] = "Abgleich angefordert. Erreichbare Autoren antworten; Ergebnisse erscheinen automatisch."
-OH.Locales["deDE"]["EC_PUBLIC_QUEUED"] = "Lokal gespeichert. Gildenübertragung angefordert (Empfang nicht bestätigt)."
-OH.Locales["deDE"]["EC_ORDER_INPUT_HELP"] = "Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Für eine feste Zuweisung Status Zugewiesen wählen. Bei offenen Aufträgen ist der Handwerker optional."
-
--- Dungeon browser hotfix 2.0.3
-OH.Locales["deDE"][" insgesamt"] = " insgesamt"
-OH.Locales["deDE"]["%d durch Stufenfilter ausgeblendet"] = "%d durch Stufenfilter ausgeblendet"
-
--- 2.0.4 reliability hotfix
-OH.Locales["deDE"]["HERALD_ON_CHARACTER"] = "auf"
-OH.Locales["deDE"]["PROF_DATA_HINT"] = "Hauptberufe aus der Gildenliste und synchronisierten AddOn-Daten. Rezepte und Nebenberufe erfordern freigegebene Daten; Berufsfenster einmal öffnen."
-OH.Locales["deDE"]["PROF_SEARCH_HINT"] = "%d Treffer · Klick fragt Blizzard nach Herstellern (auch ohne AddOn)."
-OH.Locales["deDE"]["PROF_COOLDOWN_HINT"] = "Abklingzeiten werden beim Öffnen des Berufsfensters erfasst."
-OH.Locales["deDE"]["PROF_QUERY_HINT"] = "Hersteller werden beim Spiel abgefragt …"
-OH.Locales["deDE"]["PROF_NO_CRAFTERS"] = "niemand gefunden"
-OH.Locales["deDE"]["PROF_READY"] = "bereit"
-OH.Locales["deDE"]["SYNC_NO_GUILD"] = "Keine Gilde."
-OH.Locales["deDE"]["SYNC_BUSY"] = "Partnersuche läuft bereits."
-OH.Locales["deDE"]["SYNC_WAIT_ROSTER"] = "Gildenliste noch nicht bereit. Aktualisierung angefordert."
-OH.Locales["deDE"]["SYNC_SEND_FAILED"] = "Synchronisationsanfrage konnte nicht eingereiht werden."
-OH.Locales["deDE"]["SYNC_DISCOVERING"] = "Partnersuche angefordert. Warte auf Antworten."
-OH.Locales["deDE"]["SYNC_NO_PEERS"] = "Keine erreichbaren AddOn-Partner gefunden. Erneut versuchen, wenn Mitglieder online sind."
-OH.Locales["deDE"]["SYNC_PARTNERS"] = "Partner gefunden; Datenabgleich angefordert."
-OH.Locales["deDE"]["SYNC_FULL_PROMPT"] = "Alle verfügbaren Datensätze eines Partners erneut anfordern? Lokale Daten werden nicht gelöscht."
-OH.Locales["deDE"]["SYNC_START"] = "Starten"
-OH.Locales["deDE"]["SYNC_STATUS_COUNTS"] = "Bekannt: %d / %d · gleiche Version: %d · andere: %d · unbekannt: %d\nPartner: %d · letzter Empfang: %s · letzter ACK: %s"
-OH.Locales["deDE"]["SYNC_DATA_COUNTS"] = "Profile: %d · Rezepte: %d · Zuordnungen: %d · Chronik: %d · Bankfächer: %d\nWarteschlange: %d · ACK offen: %d · bestätigt: %d · Wiederholungen: %d · Fehler: %d · abgelehnt: %d · Konflikte: %d"
-OH.Locales["deDE"]["SYNC_NEW_VERSION"] = "Neuere Version beobachtet: %s"
-OH.Locales["deDE"]["SYNC_ACK_HINT"] = "ACK = Nachricht verarbeitet, nicht weltweiter Datenstand. Rechtsklick: direkter Abgleich. Audit lokal."
-OH.Locales["deDE"]["SYNC_DIRECT"] = "Direkter Abgleich mit %s angefordert."
-OH.Locales["deDE"]["SYNC_DIRECT_NONE"] = "Kein erreichbarer Partner für den direkten Abgleich."
-OH.Locales["deDE"]["Aktuelle Version"] = "Aktuelle Version"
-OH.Locales["deDE"]["Andere Version"] = "Andere Version"
-OH.Locales["deDE"]["Kontakt"] = "Kontakt"
-OH.Locales["deDE"]["First Aid"] = "Erste Hilfe"
-OH.Locales["deDE"]["Blacksmithing"] = "Schmiedekunst"
-OH.Locales["deDE"]["Leatherworking"] = "Lederverarbeitung"
-OH.Locales["deDE"]["Alchemy"] = "Alchemie"
-OH.Locales["deDE"]["Herbalism"] = "Kräuterkunde"
-OH.Locales["deDE"]["Cooking"] = "Kochkunst"
-OH.Locales["deDE"]["Mining"] = "Bergbau"
-OH.Locales["deDE"]["Tailoring"] = "Schneiderei"
-OH.Locales["deDE"]["Engineering"] = "Ingenieurskunst"
-OH.Locales["deDE"]["Enchanting"] = "Verzauberkunst"
-OH.Locales["deDE"]["Fishing"] = "Angeln"
-OH.Locales["deDE"]["Skinning"] = "Kürschnerei"
-OH.Locales["deDE"]["Jewelcrafting"] = "Juwelenschleifen"
-OH.Locales["deDE"]["Inscription"] = "Inschriftenkunde"
-OH.Locales["deDE"]["MAP_WAITING"] = "Noch keine Position übertragen"
-OH.Locales["deDE"]["MAP_SHARE_OFF"] = "Positionsfreigabe deaktiviert"
-OH.Locales["deDE"]["MAP_UNAVAILABLE"] = "Position nicht verfügbar (Instanz oder Client-API)"
-OH.Locales["deDE"]["MAP_QUEUED"] = "Position in Warteschlange"
-OH.Locales["deDE"]["MAP_SENT"] = "Position an Spiel übergeben"
-OH.Locales["deDE"]["MAP_SEND_FAILED"] = "Positionsübertragung fehlgeschlagen"
-OH.Locales["deDE"]["MAP_STATUS"] = "Karte: %d aktuelle Gildenpositionen · Eigene Freigabe: %s · Kartenanbieter bereit: %s"
-OH.Locales["deDE"]["unbekannt"] = "unbekannt"
-OH.Locales["deDE"]["gerade eben"] = "gerade eben"
-OH.Locales["deDE"]["vor %d Min."] = "vor %d Min."
-OH.Locales["deDE"]["vor %d Std."] = "vor %d Std."
-OH.Locales["deDE"]["gestern"] = "gestern"
-OH.Locales["deDE"]["vor %d Tagen"] = "vor %d Tagen"
-OH.Locales["deDE"]["vor %d Monaten"] = "vor %d Monaten"
-OH.Locales["deDE"]["MAP_SHARE_HINT"] = "Nur freiwillig, nie in Dungeons/Raids. /oh mapstatus zeigt den Zustand."
-OH.Locales["deDE"]["MAP_VIEW_HINT"] = "Nur Mitglieder mit aktiver Positionsfreigabe und verfügbaren Koordinaten werden angezeigt."
-
-OH.Locales["deDE"]["QA_PANELS"] = "Geladene Registerkarten: %d / %d"
-
--- 2.0.6: economy outbox and transport diagnostics
-OH.Locales["deDE"]["EC_PUBLIC_PENDING"] = "Lokal gespeichert. Versand fehlgeschlagen; Datenabgleich erneut starten."
-OH.Locales["deDE"]["EC_PENDING_COUNT"] = "Nicht an Spiel-API übergeben: %d"
-OH.Locales["deDE"]["EC_TRANSPORT_CODE"] = "Technischer Code: %s"
-OH.Locales["deDE"]["EC_RETRY_QUEUED"] = "Erneute Übertragung angefordert (Empfang nicht bestätigt)."
-OH.Locales["deDE"]["EC_RETRY_FAILED"] = "Nicht alle Einträge übergeben. Lokal gespeichert; erneut versuchen."
-OH.Locales["deDE"]["EC_STATUS_LINE"] = "Wirtschaft: %d ausstehende Einträge, letzter Sendefehler: %s"
-OH.Locales["deDE"]["EC_NO_SEND_ERROR"] = "kein Fehler in dieser Sitzung"
-
--- 2.0.7: existing party integration
-OH.Locales["deDE"]["DB_ROLE_CHECK"] = "Rollenabfrage"
-OH.Locales["deDE"]["DB_ROLE_PICK"] = "Rolle wählen"
-OH.Locales["deDE"]["DB_ROLE_PROMPT"] = "%s hat eure Gruppe ausgeschrieben. Welche Rolle übernimmst du?"
-OH.Locales["deDE"]["DB_ROLE_ASSIGN_PROMPT"] = "Rolle für %s festlegen."
-OH.Locales["deDE"]["DB_ROLE_LATER"] = "Später"
-OH.Locales["deDE"]["DB_ROLE_SENT"] = "Rollenwahl gesendet. Warte auf Bestätigung der Gruppenanzeige."
-OH.Locales["deDE"]["DB_ROLE_UNAVAILABLE"] = "Rolle nicht verfügbar oder Gruppe geändert."
-OH.Locales["deDE"]["DB_ROLE_PENDING"] = "Rollenwahl offen"
-OH.Locales["deDE"]["DB_OCCUPIED"] = "Plätze: %d/5"
-OH.Locales["deDE"]["DB_EXTERNAL"] = "%d gildenfremde Mitspieler"
-
-OH.Locales["deDE"]["DB_PARTY_STATUS"] = "Gruppenerkennung: %s · weitere Gruppenmitglieder: %d"
-OH.Locales["deDE"]["DB_PARTY_LISTING"] = "Ausschreibung: %d/5 Plätze · %d offene Rollen"
-OH.Locales["deDE"]["DB_ROLE_QUERY"] = "Keine offene Rollenabfrage gefunden. Gruppendaten angefordert."
-
--- AtlasLoot dungeon catalog display names (wire keys unchanged).
-OH.Locales["deDE"]["Der Flammenschlund"] = "Ragefireabgrund"
-OH.Locales["deDE"]["DB_LOC_Der Flammenschlund"] = "Orgrimmar"
-OH.Locales["deDE"]["Hall of Thanes"] = "Halle der Thanen"
-OH.Locales["deDE"]["DB_LOC_Hall of Thanes"] = "Dun Morogh (Eisenschmiede)"
-OH.Locales["deDE"]["Ruins of Lordaeron"] = "Ruinen von Lordaeron"
-OH.Locales["deDE"]["DB_LOC_Ruins of Lordaeron"] = "Tirisfal"
-OH.Locales["deDE"]["Die Höhlen des Wehklagens"] = "Höhlen des Wehklagens"
-OH.Locales["deDE"]["DB_LOC_Die Höhlen des Wehklagens"] = "Brachland"
-OH.Locales["deDE"]["Die Todesminen"] = "Die Todesminen"
-OH.Locales["deDE"]["DB_LOC_Die Todesminen"] = "Westfall"
-OH.Locales["deDE"]["Burg Schattenfang"] = "Burg Schattenfang"
-OH.Locales["deDE"]["DB_LOC_Burg Schattenfang"] = "Silberwald"
-OH.Locales["deDE"]["Die Tiefschwarze Grotte"] = "Tiefschwarze Grotte"
-OH.Locales["deDE"]["DB_LOC_Die Tiefschwarze Grotte"] = "Eschental"
-OH.Locales["deDE"]["Das Verlies"] = "Das Verlies"
-OH.Locales["deDE"]["DB_LOC_Das Verlies"] = "Sturmwind"
-OH.Locales["deDE"]["Excavation Site: Wetlands"] = "Ausgrabungsstätte"
-OH.Locales["deDE"]["DB_LOC_Excavation Site: Wetlands"] = "Sumpfland"
-OH.Locales["deDE"]["City of Dalaran"] = "Stadt Dalaran"
-OH.Locales["deDE"]["DB_LOC_City of Dalaran"] = "Alteracgebirge"
-OH.Locales["deDE"]["Gnomeregan"] = "Gnomeregan"
-OH.Locales["deDE"]["DB_LOC_Gnomeregan"] = "Dun Morogh"
-OH.Locales["deDE"]["Kral von Razorfen"] = "Kral der Klingenhauer"
-OH.Locales["deDE"]["DB_LOC_Kral von Razorfen"] = "Brachland"
-OH.Locales["deDE"]["Scharlachroter Friedhof"] = "Scharlachrotes Kloster (Friedhof)"
-OH.Locales["deDE"]["DB_LOC_Scharlachroter Friedhof"] = "Tirisfal"
-OH.Locales["deDE"]["Scharlachrote Bibliothek"] = "Scharlachrotes Kloster (Bibliothek)"
-OH.Locales["deDE"]["DB_LOC_Scharlachrote Bibliothek"] = "Tirisfal"
-OH.Locales["deDE"]["Die Versunkene Stadt"] = "Die Versunkene Stadt"
-OH.Locales["deDE"]["DB_LOC_Die Versunkene Stadt"] = "Schlingendorntal"
-OH.Locales["deDE"]["Scharlachrote Waffenkammer"] = "Scharlachrotes Kloster (Waffenkammer)"
-OH.Locales["deDE"]["DB_LOC_Scharlachrote Waffenkammer"] = "Tirisfal"
-OH.Locales["deDE"]["Hügel von Razorfen"] = "Hügel der Klingenhauer"
-OH.Locales["deDE"]["DB_LOC_Hügel von Razorfen"] = "Brachland"
-OH.Locales["deDE"]["Scharlachrotes Kloster – Kathedrale"] = "Scharlachrotes Kloster (Kathedrale)"
-OH.Locales["deDE"]["DB_LOC_Scharlachrotes Kloster – Kathedrale"] = "Tirisfal"
-OH.Locales["deDE"]["Krol'dok Stronghold"] = "Festung Krol'dok"
-OH.Locales["deDE"]["DB_LOC_Krol'dok Stronghold"] = "Flusslande"
-OH.Locales["deDE"]["Uldaman"] = "Uldaman"
-OH.Locales["deDE"]["DB_LOC_Uldaman"] = "Ödland"
-OH.Locales["deDE"]["Zul’Farrak"] = "Zul'Farrak"
-OH.Locales["deDE"]["DB_LOC_Zul’Farrak"] = "Tanaris"
-OH.Locales["deDE"]["Maraudon"] = "Maraudon"
-OH.Locales["deDE"]["DB_LOC_Maraudon"] = "Desolace"
-OH.Locales["deDE"]["Alcaz Prison"] = "Alcaz-Gefängnis"
-OH.Locales["deDE"]["DB_LOC_Alcaz Prison"] = "Düstermarschen"
-OH.Locales["deDE"]["Versunkener Tempel"] = "Versunkener Tempel"
-OH.Locales["deDE"]["DB_LOC_Versunkener Tempel"] = "Sümpfe des Elends"
-OH.Locales["deDE"]["Schwarzfelstiefen"] = "Schwarzfelstiefen"
-OH.Locales["deDE"]["DB_LOC_Schwarzfelstiefen"] = "Schwarzfels"
-OH.Locales["deDE"]["Düsterbruch Ost"] = "Düsterbruch (Ost)"
-OH.Locales["deDE"]["DB_LOC_Düsterbruch Ost"] = "Feralas"
-OH.Locales["deDE"]["Blackmaw Hold"] = "Schwarzschlundfeste"
-OH.Locales["deDE"]["DB_LOC_Blackmaw Hold"] = "Azshara"
-OH.Locales["deDE"]["Untere Schwarzfelsspitze"] = "Untere Schwarzfelsspitze"
-OH.Locales["deDE"]["DB_LOC_Untere Schwarzfelsspitze"] = "Schwarzfels"
-OH.Locales["deDE"]["Düsterbruch Nord"] = "Düsterbruch (Nord)"
-OH.Locales["deDE"]["DB_LOC_Düsterbruch Nord"] = "Feralas"
-OH.Locales["deDE"]["Düsterbruch West"] = "Düsterbruch (West)"
-OH.Locales["deDE"]["DB_LOC_Düsterbruch West"] = "Feralas"
-OH.Locales["deDE"]["Scholomance"] = "Scholomance"
-OH.Locales["deDE"]["DB_LOC_Scholomance"] = "Westliche Pestländer"
-OH.Locales["deDE"]["Shaper's Terrace"] = "Terrasse des Formers"
-OH.Locales["deDE"]["DB_LOC_Shaper's Terrace"] = "Krater von Un'Goro"
-OH.Locales["deDE"]["Stratholme Haupttor"] = "Stratholme (Haupttor)"
-OH.Locales["deDE"]["DB_LOC_Stratholme Haupttor"] = "Östliche Pestländer"
-OH.Locales["deDE"]["Stratholme Dienstbotentor"] = "Stratholme (Dienstbotentor)"
-OH.Locales["deDE"]["DB_LOC_Stratholme Dienstbotentor"] = "Östliche Pestländer"
-OH.Locales["deDE"]["Obere Schwarzfelsspitze"] = "Obere Schwarzfelsspitze"
-OH.Locales["deDE"]["DB_LOC_Obere Schwarzfelsspitze"] = "Schwarzfels"
-
--- v2.0.15
-OH.Locales["deDE"]["BL_LOG"] = "Bankprotokoll"
-OH.Locales["deDE"]["BL_STOCK"] = "Bankbestand"
-OH.Locales["deDE"]["BL_SYNC"] = "Protokoll abgleichen"
-OH.Locales["deDE"]["BL_TIME"] = "Zeit (ca.)"
-OH.Locales["deDE"]["BL_DEPOSIT"] = "Einzahlung"
-OH.Locales["deDE"]["BL_WITHDRAW"] = "Entnahme"
-OH.Locales["deDE"]["BL_MOVE"] = "Verschoben"
-OH.Locales["deDE"]["BL_INFO"] = "28 Tage · freigegebene Fächer synchronisiert, private lokal · Zeiten geschätzt"
-OH.Locales["deDE"]["RE_NO_CREATE"] = "Keine Berechtigung zur Terminverwaltung."
-OH.Locales["deDE"]["BL_LOCAL"] = "lokal"
-OH.Locales["deDE"]["BL_GOLD"] = "Gold"
-OH.Locales["deDE"]["BL_REPAIR"] = "Reparatur"
-OH.Locales["deDE"]["BL_EMPTY"] = "Noch keine Einträge. Gildenbank und natives Protokoll öffnen oder Protokoll abgleichen."
+OH.RegisterLocale("deDE", [==[
+ eigene / beworbene Gruppen	 eigene / beworbene Gruppen
+ insgesamt	 insgesamt
+ offene Bewerbungen · nur Gilde	 offene Bewerbungen · nur Gilde
+ sichtbare Gruppenausschreibungen	 sichtbare Gruppenausschreibungen
+ · Bewerber: %d · Probezeit: %d (%d fällig)	 · Bewerber: %d · Probezeit: %d (%d fällig)
+%d Einträge	%d Einträge
+%d Mitglieder · %d Yards	%d Mitglieder · %d Yards
+%d durch Stufenfilter ausgeblendet	%d durch Stufenfilter ausgeblendet
+%d online / %d Charaktere	%d online / %d Charaktere
+%s online von %d Charakteren · %d Spieler · %d mit Addon	%s online von %d Charakteren · %d Spieler · %d mit Addon
+/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose	/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose
+0 angezeigt	0 angezeigt
+14 Tage ignorieren	14 Tage ignorieren
+@Name hervorheben	@Name hervorheben
+AS_ABSENT	Abwesend
+AS_ACCEPTED	Angenommen
+AS_ALLOW	Lesen / bisherige Rechte
+AS_APPLICANT	Bewerber
+AS_ATTENDED	Anwesend
+AS_AWARD	DKP-Gutschrift
+AS_BALANCE	Veröffentlichter manueller Buchsaldo
+AS_CANCEL	Abbrechen
+AS_CLEAR_LOCAL	Lokale Kopie löschen
+AS_CONFIRM	Diesen Datenbestand (oder eine leere Ersatzversion) im nativen Offizierskanal veröffentlichen? Alle Kanalempfänger können ihn einsehen. Private Notizen bleiben lokal. Originale bleiben unverändert.
+AS_DECLINED	Abgelehnt
+AS_DENY	Bereich sperren
+AS_DIAG	Wartende Nachrichten: %d | Empfangene Seiten: %d / %d
+AS_DONATION	Spende
+AS_EXPENSE	Ausgabe
+AS_FAILED	Nicht bestanden
+AS_INCOME	Einnahme
+AS_INHERIT	Bisherige Rechte / kein Lesen
+AS_LOOT	Beute
+AS_NEW	Neu
+AS_NONE	Keine
+AS_NO_ACCESS	Kein Zugriff: native Offiziersrechte und explizite Rangfreigabe erforderlich.
+AS_NO_DATA	Kein aktueller veröffentlichter Stand. Gildenmeister bitten oder Kopie anfordern.
+AS_OPENING	Anfangsbestand
+AS_PASSED	Bestanden
+AS_PUBLISH	Stand veröffentlichen
+AS_QUEUED	Lokal übernommen / eingereiht
+AS_RECRUIT_SUM	%d Bewerber · %d aktive Probezeiten
+AS_REJECTED	Nicht angenommen / später erneut
+AS_REQUEST	Stand anfordern
+AS_REVERSAL	Stornierung
+AS_REVIEW	In Prüfung
+AS_REVOKE	Leeren Stand senden
+AS_ROWS	Datensätze
+AS_SCOPE	Rangbereich
+AS_SPEND	DKP-Abzug
+AS_TITLE	Offiziersabgleich
+AS_TRIAL	Probezeit
+AS_VOID	Storniert
+AS_WARNING	Nur Lesekopien. Veröffentlichung teilt Namen und Buchungsdaten im nativen Offizierskanal. UI-Rechte sind keine Verschlüsselung. Private Notizen bleiben lokal. Originale bleiben unverändert.
+AS_raid	Raidprotokoll
+AS_recruitment	Rekrutierung
+AS_treasury	Gildenkasse
+Abgelehnt	Abgelehnt
+Abgleich mit der Gilde gestartet.	Abgleich mit der Gilde gestartet.
+Abklingzeit	Abklingzeit
+Abklingzeiten	Abklingzeiten
+Ablehnen / entfernen	Ablehnen / entfernen
+Abwesend bis	Abwesend bis
+Abwesenheit beenden	Abwesenheit beenden
+Abwesenheiten	Abwesenheiten
+Addon-Status	Addon-Status
+Aktion	Aktion
+Aktion nicht möglich. Eingaben und Rechte prüfen.	Aktion nicht möglich. Eingaben und Rechte prüfen.
+Aktive Gruppen	Aktive Gruppen
+Aktive Suche: 	Aktive Suche: 
+Aktivitäten	Aktivitäten
+Aktualisieren	Aktualisieren
+Aktuelle Version	Aktuelle Version
+Alcaz Prison	Alcaz-Gefängnis
+Alchemy	Alchemie
+Alle Charaktere	Alle Charaktere
+Alle Fächer	Alle Fächer
+Alle Klassen	Alle Klassen
+Alle Rollen	Alle Rollen
+Alle Skillungen	Alle Skillungen
+Alle Stufen anzeigen	Alle Stufen anzeigen
+Alle aufklappen	Alle aufklappen
+Alle zuklappen	Alle zuklappen
+Alliance	Alliance
+Als Main festlegen	Als Main festlegen
+Als gelesen markieren	Als gelesen markieren
+Andere Version	Andere Version
+Anderes Ziel:	Anderes Ziel:
+Angefragt	Angefragt
+Angenommen	Angenommen
+Ankündigungen	Ankündigungen
+Ankündigungen: %d (%d ungelesen) · Abwesend: %d	Ankündigungen: %d (%d ungelesen) · Abwesend: %d
+Annehmen	Annehmen
+Ansicht konnte nicht geladen werden.	Ansicht konnte nicht geladen werden.
+Anteil	Anteil
+Anz.	Anz.
+Anzahl	Anzahl
+Anzeigedauer (Sek.)	Anzeigedauer (Sek.)
+Arkan	Arkan
+Assistent	Assistent
+Auf Wunschlisten	Auf Wunschlisten
+Auf die Wunschliste	Auf die Wunschliste
+Ausführen	Ausführen
+Auswahl	Auswahl
+Auswertung	Auswertung
+Automatisch	Automatisch
+BL_DEPOSIT	Einzahlung
+BL_EMPTY	Noch keine Einträge. Gildenbank und natives Protokoll öffnen oder Protokoll abgleichen.
+BL_GOLD	Gold
+BL_INFO	28 Tage · freigegebene Fächer synchronisiert, private lokal · Zeiten geschätzt
+BL_LOCAL	lokal
+BL_LOG	Bankprotokoll
+BL_MOVE	Verschoben
+BL_REPAIR	Reparatur
+BL_STOCK	Bankbestand
+BL_SYNC	Protokoll abgleichen
+BL_TIME	Zeit (ca.)
+BL_WITHDRAW	Entnahme
+Bei Twinks den Main zeigen	Bei Twinks den Main zeigen
+Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert.	Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert.
+Berechtigungen pro Gildenrang	Berechtigungen pro Gildenrang
+Bereit	Bereit
+Beruf	Beruf
+Berufe	Berufe
+Betroffen	Betroffen
+Bewerben	Bewerben
+Bewerbung	Bewerbung
+Bewerbung derzeit nicht möglich.	Bewerbung derzeit nicht möglich.
+Bewerbung nicht mehr verfügbar oder Rolle voll.	Bewerbung nicht mehr verfügbar oder Rolle voll.
+Bewerbungen	Bewerbungen
+Bewerbungen und Entscheidungen melden	Bewerbungen und Entscheidungen melden
+Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar.	Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar.
+Bitte Dungeons, Levelbereich und Spielstil prüfen.	Bitte Dungeons, Levelbereich und Spielstil prüfen.
+Blackmaw Hold	Schwarzschlundfeste
+Blacksmithing	Schmiedekunst
+Burg Schattenfang	Burg Schattenfang
+CO_ASSIGN	Zuweisen
+CO_ASSIGNEE	Charaktername (vollständig); leer = freigeben
+CO_BOARD	Schwarzes Brett
+CO_BOARD_HINT	Öffentliche Beiträge für die Gilde. Keine vertraulichen Daten.
+CO_BODY	Beschreibung
+CO_CLEAR	Verlauf löschen
+CO_COMPLETE	Abschließen
+CO_DELETE	Entfernen
+CO_DONE	Erledigt
+CO_ENDS	Endet
+CO_ENTRIES	Einträge
+CO_ERROR	Aktion nicht möglich. Eingaben und Rechte prüfen.
+CO_FAVORITE	Favorisieren
+CO_FAVORITES	Favoriten
+CO_FAVORITES_HINT	Markierte Einträge, nur lokal. Änderungen eines Eintrags entfernen seine Markierung.
+CO_FIELD_TITLE	Titel
+CO_HISTORY	Meldungen
+CO_HISTORY_HINT	Optionaler lokaler Toast-Verlauf (100 Meldungen, 30 Tage). Kann Profilkommentare enthalten. Keine Chatprotokollierung.
+CO_HISTORY_OFF	Verlauf deaktivieren
+CO_HISTORY_ON	Verlauf aktivieren
+CO_LIBRARY	Bibliothek
+CO_LIBRARY_HINT	Öffentliche Gildenartikel, Tipps und Anleitungen. Nur berechtigte Autoren.
+CO_LOADING	Gildenliste wird geladen.
+CO_MILESTONE	Meilensteine
+CO_MILESTONE_HINT	Öffentliche Anerkennungen und Meilensteine. Nur berechtigte Autoren.
+CO_NEW	Neu
+CO_OPEN	Offen
+CO_OPTIONS	2–4 Antworten, mit Semikolon trennen (7 Tage)
+CO_POLL	Abstimmungen
+CO_POLL_HINT	Nicht anonyme Abstimmungen: Stimmen sind in AddOn-Nachrichten enthalten. 2–4 Optionen, Laufzeit 7 Tage.
+CO_PUBLISH	Veröffentlichen
+CO_REOPEN	Erneut öffnen
+CO_SAVE	Speichern
+CO_SAVED	Aktion erfolgreich.
+CO_SUMMARY	Abstimmungen: %d · Aufgaben: %d · Favoriten: %d · Meldungen: %d
+CO_SYNC	Datenabgleich
+CO_TASK	Aufgaben
+CO_TASK_HINT	Gemeinsame Aufgaben erstellen, Freiwillige melden sich; der Autor weist zu und schließt ab.
+CO_TITLE	Gemeinschaft
+CO_UNASSIGNED	Nicht zugewiesen
+CO_UNFAVORITE	Favorit entfernen
+CO_VOLUNTEER	Melden
+CO_VOLUNTEERS	Freiwillige
+CO_VOTE	Abstimmen
+CO_VOTE_FIELD	Antwortnummer eingeben (1–4)
+CO_WITHDRAW	Zurückziehen
+Charakter	Charakter
+Charaktere	Charaktere
+Chronik	Chronik
+City of Dalaran	Stadt Dalaran
+Classic Warcraft	Classic Warcraft
+Client-Sprache	Client-Sprache
+Cooking	Kochkunst
+DB_EXTERNAL	%d gildenfremde Mitspieler
+DB_LOC_Alcaz Prison	Düstermarschen
+DB_LOC_Blackmaw Hold	Azshara
+DB_LOC_Burg Schattenfang	Silberwald
+DB_LOC_City of Dalaran	Alteracgebirge
+DB_LOC_Das Verlies	Sturmwind
+DB_LOC_Der Flammenschlund	Orgrimmar
+DB_LOC_Die Höhlen des Wehklagens	Brachland
+DB_LOC_Die Tiefschwarze Grotte	Eschental
+DB_LOC_Die Todesminen	Westfall
+DB_LOC_Die Versunkene Stadt	Schlingendorntal
+DB_LOC_Düsterbruch Nord	Feralas
+DB_LOC_Düsterbruch Ost	Feralas
+DB_LOC_Düsterbruch West	Feralas
+DB_LOC_Excavation Site: Wetlands	Sumpfland
+DB_LOC_Gnomeregan	Dun Morogh
+DB_LOC_Hall of Thanes	Dun Morogh (Eisenschmiede)
+DB_LOC_Hügel von Razorfen	Brachland
+DB_LOC_Kral von Razorfen	Brachland
+DB_LOC_Krol'dok Stronghold	Flusslande
+DB_LOC_Maraudon	Desolace
+DB_LOC_Obere Schwarzfelsspitze	Schwarzfels
+DB_LOC_Ruins of Lordaeron	Tirisfal
+DB_LOC_Scharlachrote Bibliothek	Tirisfal
+DB_LOC_Scharlachrote Waffenkammer	Tirisfal
+DB_LOC_Scharlachroter Friedhof	Tirisfal
+DB_LOC_Scharlachrotes Kloster – Kathedrale	Tirisfal
+DB_LOC_Scholomance	Westliche Pestländer
+DB_LOC_Schwarzfelstiefen	Schwarzfels
+DB_LOC_Shaper's Terrace	Krater von Un'Goro
+DB_LOC_Stratholme Dienstbotentor	Östliche Pestländer
+DB_LOC_Stratholme Haupttor	Östliche Pestländer
+DB_LOC_Uldaman	Ödland
+DB_LOC_Untere Schwarzfelsspitze	Schwarzfels
+DB_LOC_Versunkener Tempel	Sümpfe des Elends
+DB_LOC_Zul’Farrak	Tanaris
+DB_OCCUPIED	Plätze: %d/5
+DB_PARTY_LISTING	Ausschreibung: %d/5 Plätze · %d offene Rollen
+DB_PARTY_STATUS	Gruppenerkennung: %s · weitere Gruppenmitglieder: %d
+DB_ROLE_ASSIGN_PROMPT	Rolle für %s festlegen.
+DB_ROLE_CHECK	Rollenabfrage
+DB_ROLE_LATER	Später
+DB_ROLE_PENDING	Rollenwahl offen
+DB_ROLE_PICK	Rolle wählen
+DB_ROLE_PROMPT	%s hat eure Gruppe ausgeschrieben. Welche Rolle übernimmst du?
+DB_ROLE_QUERY	Keine offene Rollenabfrage gefunden. Gruppendaten angefordert.
+DB_ROLE_SENT	Rollenwahl gesendet. Warte auf Bestätigung der Gruppenanzeige.
+DB_ROLE_UNAVAILABLE	Rolle nicht verfügbar oder Gruppe geändert.
+DD (offen)	DD (offen)
+Darstellung	Darstellung
+Das Verlies	Das Verlies
+Das geflickte Schild	Das geflickte Schild
+Dashboard	Dashboard
+Datenabgleich starten	Datenabgleich starten
+Datenschutz / Rechte …	Datenschutz / Rechte …
+Datum	Datum
+Deckkraft	Deckkraft
+Deine Bewerbungsrolle	Deine Bewerbungsrolle
+Deine Rolle	Deine Rolle
+Der Dungeonbrowser ist in einem separaten Fenster geöffnet.	Der Dungeonbrowser ist in einem separaten Fenster geöffnet.
+Der Flammenschlund	Ragefireabgrund
+Der Metkrug	Der Metkrug
+Design	Design
+Die Höhlen des Wehklagens	Höhlen des Wehklagens
+Die Tiefschwarze Grotte	Tiefschwarze Grotte
+Die Todesminen	Die Todesminen
+Die Versunkene Stadt	Die Versunkene Stadt
+Die ewige Sanduhr	Die ewige Sanduhr
+Ding! Level	Ding! Level
+Discord und Geburtstag teilen	Discord und Geburtstag teilen
+Disziplin	Disziplin
+Druide	Druide
+Du bist in keiner Gilde.	Du bist in keiner Gilde.
+Dungeon	Dungeon
+Dungeonbrowser	Dungeonbrowser
+Dungeonbrowser …	Dungeonbrowser …
+Dungeons auswählen (Mehrfachauswahl)	Dungeons auswählen (Mehrfachauswahl)
+Dämonologie	Dämonologie
+Düsterbruch	Düsterbruch
+Düsterbruch Nord	Düsterbruch (Nord)
+Düsterbruch Ost	Düsterbruch (Ost)
+Düsterbruch West	Düsterbruch (West)
+EC_ADD	Buchen
+EC_AMOUNT	Betrag (Gold)
+EC_ASSIGNED	Zugewiesen
+EC_ASSIGNED_TO_YOU	Dir zugewiesener Handwerksauftrag
+EC_BALANCE	Buchsaldo (lokal)
+EC_CANCELLED	Abgebrochen
+EC_COMPLETED	Abgeschlossen
+EC_CONTRIBUTORS	Größte erfasste Spender
+EC_CRAFTER	Handwerker
+EC_DEMAND	Materialbedarf
+EC_DONATION	Spende
+EC_ECONOMY	Gildenwirtschaft
+EC_ERROR	Aktion nicht möglich. Eingaben, Rechte und Synchronisation prüfen.
+EC_ERR_CRAFTER	Gib für die Zuweisung einen gültigen Gildencharakter an.
+EC_ERR_ITEM	Ungültiger Gegenstand. Item-ID, Link oder Gegenstand aus dem Inventar verwenden.
+EC_ERR_QTY	Gib eine ganze Menge zwischen 1 und 1.000.000 ein.
+EC_ERR_READY	Die Gildenliste ist noch nicht bereit.
+EC_ERR_RIGHTS	Dir fehlt die Berechtigung für diese Aktion.
+EC_ERR_SEND	Übertragung nicht möglich oder abgewiesen. Bitte erneut versuchen.
+EC_ERR_SLOTS	Alle fünf Plätze sind belegt. Entferne zuerst einen vorhandenen Eintrag.
+EC_ERR_STATUS	Wähle einen gültigen Auftragsstatus.
+EC_EXPENSE	Ausgabe
+EC_FUNDED	Gemeldete Finanzierung
+EC_GOAL	Zielbetrag (Gold)
+EC_HINT_demand	Gildenweiter Materialbedarf. Nur sichtbare Bankfächer werden berücksichtigt.
+EC_HINT_ledger	Privates manuelles Kassenbuch dieses Charakters. Kein echter Goldbestand; Buchungen werden nicht übertragen.
+EC_HINT_order	Gildenweite Aufträge. Der Auftraggeber verwaltet Status und Handwerker; keine automatische Herstellung oder Zahlung.
+EC_HINT_project	Gildenweite Projekte. Finanzierungsstand wird vom Autor manuell gemeldet; kein echter Bankbestand.
+EC_HINT_wish	Bestehende persönliche Wunschlisten werden mit der Gilde synchronisiert. Anzahl 0 entfernt einen eigenen Wunsch.
+EC_INCOME	Einnahme
+EC_ITEM	Item-ID / Link
+EC_KNOWN_CRAFTERS	Bekannte Handwerker
+EC_LEDGER	Kassenbuch (lokal)
+EC_LOCAL_PROJECT	Lokale Buchungen mit gleichem Projektnamen
+EC_MISSING	Noch benötigt
+EC_MISSING_VISIBLE	Bedarf abzüglich sichtbarer Bank
+EC_MY_WISH	Mein Wunsch
+EC_NEW_demand	Neuer Materialbedarf
+EC_NEW_order	Neuer Handwerksauftrag
+EC_NEW_project	Neues Projekt
+EC_NO_SEND_ERROR	kein Fehler in dieser Sitzung
+EC_OPEN	Offen
+EC_OPENING	Anfangsbestand
+EC_OPEN_ORDER_QTY	Offene Auftragsmenge
+EC_ORDERS	Handwerksaufträge
+EC_ORDER_INPUT_HELP	Item-ID oder Link eingeben oder Inventargegenstand ins Item-Feld ziehen. Für eine feste Zuweisung Status Zugewiesen wählen. Bei offenen Aufträgen ist der Handwerker optional.
+EC_PENDING_COUNT	Nicht an Spiel-API übergeben: %d
+EC_PERSON	Charaktername
+EC_PRIVATE_NOTE	Private Notiz
+EC_PROJECTS	Projekte
+EC_PROJECT_REF	Projektname (optional)
+EC_PUBLIC_HELP	Bis zu fünf Einträge je Typ und Autor. 90 Tage gültig. Notizen sind für die Gilde sichtbar.
+EC_PUBLIC_NOTE	Öffentliche Notiz
+EC_PUBLIC_PENDING	Lokal gespeichert. Versand fehlgeschlagen; Datenabgleich erneut starten.
+EC_PUBLIC_QUEUED	Lokal gespeichert. Gildenübertragung angefordert (Empfang nicht bestätigt).
+EC_QTY	Menge
+EC_RETRY_FAILED	Nicht alle Einträge übergeben. Lokal gespeichert; erneut versuchen.
+EC_RETRY_QUEUED	Erneute Übertragung angefordert (Empfang nicht bestätigt).
+EC_REVERSAL	Storno
+EC_REVERSE	Buchung stornieren
+EC_SAVED	Änderung gespeichert.
+EC_STATUS_LINE	Wirtschaft: %d ausstehende Einträge, letzter Sendefehler: %s
+EC_STOCK	Sichtbarer Bankbestand
+EC_SUMMARY	Projekte: %d · Bedarf: %d · Aufträge: %d · Wunschlistenartikel: %d
+EC_SYNC_RECENT	Abgleich bereits angefordert. Warte auf erreichbare Autoren (120 Sek. Sperrzeit).
+EC_SYNC_REQUESTED	Abgleich angefordert. Erreichbare Autoren antworten; Ergebnisse erscheinen automatisch.
+EC_TOAST_SETTING	Handwerkszuweisungen melden
+EC_TOTAL_WISH	Gesamtwunsch
+EC_TRANSPORT_CODE	Technischer Code: %s
+EC_TYPE	Buchungsart
+EC_WISHES	Wunschlisten
+EC_WISH_HELP	Gegenstands-ID oder Gegenstandslink eingeben. Menge 0 entfernt deinen Wunsch.
+Eigene Suche beenden	Eigene Suche beenden
+Ein Satz über dich (sieht die Gilde in der Liste):	Ein Satz über dich (sieht die Gilde in der Liste):
+Einladen	Einladen
+Einstellungen werden pro Charakter gespeichert.	Einstellungen werden pro Charakter gespeichert.
+Eintrag schreiben	Eintrag schreiben
+Elementar	Elementar
+Enchanting	Verzauberkunst
+Engineering	Ingenieurskunst
+Entfernen	Entfernen
+Entspannt	Entspannt
+Ereignis	Ereignis
+Erweiterte Tooltips	Erweiterte Tooltips
+Ewiges Wappen	Ewiges Wappen
+Excavation Site: Wetlands	Ausgrabungsstätte
+Fach	Fach
+Farmrun	Farmrun
+Fehlend	Fehlend
+Fehler	Fehler
+Fenster & Design	Fenster & Design
+Fenster bei Kampfbeginn ausblenden	Fenster bei Kampfbeginn ausblenden
+Fensterlayout zurücksetzen	Fensterlayout zurücksetzen
+Fensterposition und Größe fixieren	Fensterposition und Größe fixieren
+Fensterverwaltung	Fensterverwaltung
+Fernkampf-DD	Fernkampf-DD
+Fertig	Fertig
+Feuer	Feuer
+First Aid	Erste Hilfe
+Fishing	Angeln
+Flüstern	Flüstern
+Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter.	Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter.
+Frost	Frost
+Furor	Furor
+Gebrechen	Gebrechen
+Gegenstand	Gegenstand
+Gekreuzte Klingen	Gekreuzte Klingen
+Gerade auf / Zuletzt	Gerade auf / Zuletzt
+Gespeicherten Gildenchat weitergeben	Gespeicherten Gildenchat weitergeben
+Gezinkter W20	Gezinkter W20
+Gildenbank	Gildenbank
+Gildenchat	Gildenchat
+Gildenchat lokal speichern (30 Tage)	Gildenchat lokal speichern (30 Tage)
+Gildenchat-Log	Gildenchat-Log
+Gildenchronik	Gildenchronik
+Gildeninfos im Spieler-Tooltip	Gildeninfos im Spieler-Tooltip
+Gildenkarte	Gildenkarte
+Gildenliste wird geladen.	Gildenliste wird geladen.
+Gildenmeister	Gildenmeister
+Gildenmitglieder	Gildenmitglieder
+Gildenverwaltung	Gildenverwaltung
+Gildenwappen …	Gildenwappen …
+Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen.	Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen.
+Gildies auf der Karte	Gildies auf der Karte
+Gildies auf der Minimap zeigen	Gildies auf der Minimap zeigen
+Gildies auf der Weltkarte zeigen	Gildies auf der Weltkarte zeigen
+Gleichgewicht	Gleichgewicht
+Gnomeregan	Gnomeregan
+Grund	Grund
+Gruppe ausschreiben	Gruppe ausschreiben
+Gruppe erstellen	Gruppe erstellen
+Gruppen finden	Gruppen finden
+Gruppenleiter	Gruppenleiter
+Gruppensuchen der Gilde (mein Levelbereich)	Gruppensuchen der Gilde (mein Levelbereich)
+HERALD_ON_CHARACTER	auf
+HQ_ALT_OF	Twink von
+HQ_BUFFERS	Empfangspuffer
+HQ_CALENDAR	Monatskalender
+HQ_CAL_HINT	Zahlen in Klammern zeigen die Anzahl der Termine. Ortszeit verwendet die Zeitzone des Rechners. Ein Zeitzonenwechsel setzt den Termin-Editor zurück.
+HQ_CANCELLED	Ersetzte Timer
+HQ_CHUNKS	Ausstehende Teilpakete
+HQ_DROPPED	Verworfene Übertragungen
+HQ_ERRORS	Abgefangene Fehler
+HQ_EXECUTED	Ausgeführte Timer
+HQ_FRI	Fr
+HQ_INVALID_MAIN	Main konnte nicht gespeichert werden.
+HQ_IS_MAIN	Das ist mein Main
+HQ_LATER	Später
+HQ_LOCAL	Ortszeit
+HQ_LOCAL_HELP	Termin auswählen oder erstellen. Datum JJJJ-MM-TT HH:MM in Ortszeit. Mehrdeutige oder nicht existierende Sommerzeit-Uhrzeiten in UTC eingeben.
+HQ_LOCAL_START	Beginn (Ortszeit)
+HQ_MAIN_QUESTION	Hauptcharakter (optional)
+HQ_MEMORY	AddOn-Speicher
+HQ_MESSAGES	Wartende Nachrichten
+HQ_MON	Mo
+HQ_NO_EVENTS	Keine Termine an diesem Tag.
+HQ_PRINT	Im Chat ausgeben
+HQ_PRIVACY_HINT	Freigaben sind freiwillig. Änderungen sind in den Optionen möglich.
+HQ_PROFILE_COMMENT	Profilkommentar (optional)
+HQ_QA_HINT	Lokale Sitzungswerte; Aktualisierung auf Abruf. CPU-Profiling wird nicht aktiviert.
+HQ_RECEIVED	Empfangene Nachrichten
+HQ_ROLE_QUESTION	Bevorzugte Rolle (optional)
+HQ_SAT	Sa
+HQ_SAVE_SETUP	Einrichtung speichern
+HQ_SELECT_DAY	Tag auswählen
+HQ_SELECT_EVENT	Termin auswählen, um Anmeldungen zu öffnen.
+HQ_SELECT_MAIN	Main auswählen …
+HQ_SENT	Gesendete Pakete
+HQ_SERIES	+3 Wochen (UTC)
+HQ_SERIES_DONE	Terminserie: %d erstellt, %d bereits vorhanden.
+HQ_SERIES_PARTIAL	Terminserie gestoppt: %d erstellt, %d bereits vorhanden. Terminlimit und Datum prüfen.
+HQ_SETUP_DONE	Einrichtung gespeichert. /oh öffnet die Ordenshalle.
+HQ_SHARE_POSITION	Meine Position mit der Gilde teilen
+HQ_SHARE_PROFILE	Mein Profil mit der Gilde teilen
+HQ_SUN	So
+HQ_THROTTLED	Gedrosselt
+HQ_THU	Do
+HQ_TIMERS	Geplante Timer
+HQ_TODAY	Heute
+HQ_TUE	Di
+HQ_UTC	UTC
+HQ_WED	Mi
+HQ_WELCOME	Willkommen in der Ordenshalle
+Hall of Thanes	Halle der Thanen
+Hauptoverlay (HUD)	Hauptoverlay (HUD)
+Heiler	Heiler
+Heilig	Heilig
+Herauslösen	Herauslösen
+Herbalism	Kräuterkunde
+Herold	Herold
+Hersteller (mit Addon)	Hersteller (mit Addon)
+Hexenmeister	Hexenmeister
+Horde	Horde
+Hybrid	Hybrid
+Hügel von Razorfen	Hügel der Klingenhauer
+I18N_ACTIVE	Aktiv (7 / 14 / 30 Tage)
+I18N_ALT	Twink
+I18N_ALTS	Twinks
+I18N_AVG_ILVL	Ø Itemlevel
+I18N_AVG_LEVEL	Ø Level
+I18N_CURRENT	Aktuell
+I18N_DIAG_COPY	Diagnosebericht kopieren
+I18N_DIAG_HINT	Diagnosebericht ohne Namen oder Chattexte. Mit Strg+C kopieren.
+I18N_GROWTH	Gilde (Chronik, 7 / 30 Tage)
+I18N_ILVL_GROUPS	Itemlevel-Gruppen
+I18N_KNOWN_SPEC	Skillung bekannt
+I18N_OFFLINE	Offline
+I18N_STAT_HINT	* Spielerzahl anhand bekannter Main-/Twink-Zuordnungen geschätzt. Rollen sind Schätzungen oder Selbstauskünfte.
+I18N_UNKNOWN_LANGUAGE	Unbekannte Sprache. Wähle eine über /oh language.
+Ich	Ich
+Inaktiv:	Inaktiv:
+Inscription	Inschriftenkunde
+Integrieren	Integrieren
+Interface & Overlay	Interface & Overlay
+Interne Notiz (lokal)	Interne Notiz (lokal)
+Ja, das ist mein Main	Ja, das ist mein Main
+Jewelcrafting	Juwelenschleifen
+Jäger	Jäger
+Kampf	Kampf
+Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.	Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.
+Keine Aktivitäten vorhanden	Keine Aktivitäten vorhanden
+Keine Ergebnisse	Keine Ergebnisse
+Keine Gilde	Keine Gilde
+Keine Gilde.	Keine Gilde.
+Keine aktive Abwesenheit	Keine aktive Abwesenheit
+Keine aktiven Gruppen	Keine aktiven Gruppen
+Keine eigene aktive Suche.	Keine eigene aktive Suche.
+Keine weiteren Details.	Keine weiteren Details.
+Keiner	Keiner
+Klasse	Klasse
+Klasse / Rolle	Klasse / Rolle
+Klicks durch Overlays erlauben	Klicks durch Overlays erlauben
+Kommentar	Kommentar
+Kommentar / Biete	Kommentar / Biete
+Kontakt	Kontakt
+Kral von Razorfen	Kral der Klingenhauer
+Krieger	Krieger
+Krol'dok Stronghold	Festung Krol'dok
+Krone/Schild für Gildenmeister und Offiziere	Krone/Schild für Gildenmeister und Offiziere
+Leatherworking	Lederverarbeitung
+Leitung	Leitung
+Lesebestätigung senden	Lesebestätigung senden
+Lesebestätigungen	Lesebestätigungen
+Letzte Aktivitäten	Letzte Aktivitäten
+Letzte Ansicht merken	Letzte Ansicht merken
+Letzte Änderung	Letzte Änderung
+Level	Level
+Level von / bis:	Level von / bis:
+Level vor dem Namen	Level vor dem Namen
+Level-Rennen	Level-Rennen
+Levelbereich	Levelbereich
+Linksklick: Ordenshalle · Rechtsklick: Menü	Linksklick: Ordenshalle · Rechtsklick: Menü
+Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell.	Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell.
+MAP_QUEUED	Position in Warteschlange
+MAP_SEND_FAILED	Positionsübertragung fehlgeschlagen
+MAP_SENT	Position an Spiel übergeben
+MAP_SHARE_HINT	Nur freiwillig, nie in Dungeons/Raids. /oh mapstatus zeigt den Zustand.
+MAP_SHARE_OFF	Positionsfreigabe deaktiviert
+MAP_STATUS	Karte: %d aktuelle Gildenpositionen · Eigene Freigabe: %s · Kartenanbieter bereit: %s
+MAP_UNAVAILABLE	Position nicht verfügbar (Instanz oder Client-API)
+MAP_VIEW_HINT	Nur Mitglieder mit aktiver Positionsfreigabe und verfügbaren Koordinaten werden angezeigt.
+MAP_WAITING	Noch keine Position übertragen
+MG_ACCEPTED	Angenommen
+MG_DECLINED	Abgelehnt
+MG_EVENT_join	Beigetreten
+MG_EVENT_leave	Verlassen
+MG_EVENT_level	Stufenaufstieg
+MG_EVENT_rank	Rangänderung
+MG_FAILED	Nicht bestanden
+MG_NEW	Neu
+MG_NONE	Keine
+MG_PASSED	Bestanden
+MG_REVIEW	In Prüfung
+MG_TRIAL	In Probezeit
+Magier	Magier
+Main	Main
+Main / Twink zuordnen …	Main / Twink zuordnen …
+Maraudon	Maraudon
+Maximal 12 Ziele auswählen.	Maximal 12 Ziele auswählen.
+Maximieren / Wiederherstellen	Maximieren / Wiederherstellen
+Mehr Details über Eure Gruppe (optional):	Mehr Details über Eure Gruppe (optional):
+Mein Main …	Mein Main …
+Mein Profil	Mein Profil
+Mein Profil bearbeiten	Mein Profil bearbeiten
+Mein Profil …	Mein Profil …
+Mein persönliches Profil teilen	Mein persönliches Profil teilen
+Meine Abwesenheit	Meine Abwesenheit
+Meine Gruppe	Meine Gruppe
+Meine Position auf der Gildenkarte teilen	Meine Position auf der Gildenkarte teilen
+Meine Position mit der Gilde teilen	Meine Position mit der Gilde teilen
+Meldung bei Levelaufstieg	Meldung bei Levelaufstieg
+Meldung, wenn Gildies offline gehen	Meldung, wenn Gildies offline gehen
+Meldung, wenn Gildies online kommen	Meldung, wenn Gildies online kommen
+Meucheln	Meucheln
+MicroBar	MicroBar
+Minimieren	Minimieren
+Mining	Bergbau
+Mitglied auswählen	Mitglied auswählen
+Mitglieder	Mitglieder
+Modern Dark	Modern Dark
+Nachricht	Nachricht
+Nahkampf-DD	Nahkampf-DD
+Name	Name
+Namen in Klassenfarbe	Namen in Klassenfarbe
+Navigation ein-/ausklappen	Navigation ein-/ausklappen
+Navigation einklappen	Navigation einklappen
+Neu	Neu
+Neue Ankündigung	Neue Ankündigung
+Neue Bewerbung	Neue Bewerbung
+Neue Gruppenausschreibung	Neue Gruppenausschreibung
+Neuer Bewerber	Neuer Bewerber
+Nicht mehr in Gruppe	Nicht mehr in Gruppe
+Normal	Normal
+Nur Mains	Nur Mains
+Nur Online	Nur Online
+Nur der Gildenmeister kann das Wappen festlegen.	Nur der Gildenmeister kann das Wappen festlegen.
+Nur lokal gespeichert. Keine automatische Einladung oder Beförderung.	Nur lokal gespeichert. Keine automatische Einladung oder Beförderung.
+Obere Schwarzfelsspitze	Obere Schwarzfelsspitze
+Offen	Offen
+Offizier …	Offizier …
+Offiziere	Offiziere
+Offiziersnotiz	Offiziersnotiz
+Offline zeigen	Offline zeigen
+Online	Online
+Online-Mitglieder	Online-Mitglieder
+Optionen	Optionen
+Orden	Orden
+Ordenshalle %s · /oh hilfe zeigt alle Befehle	Ordenshalle %s · /oh hilfe zeigt alle Befehle
+Ordenshalle · Datenschutz und Berechtigungen	Ordenshalle · Datenschutz und Berechtigungen
+Ordenshalle öffnen/schließen	Ordenshalle öffnen/schließen
+Ordenshalle – Dungeonbrowser	Ordenshalle – Dungeonbrowser
+Ordensradar	Ordensradar
+Ordenssymbole auf Namensplaketten	Ordenssymbole auf Namensplaketten
+Overlay-Layout zurücksetzen	Overlay-Layout zurücksetzen
+Overlay-Positionen fixieren	Overlay-Positionen fixieren
+Overlays im Kampf ausblenden	Overlays im Kampf ausblenden
+Overlays in Instanzen ausblenden	Overlays in Instanzen ausblenden
+PROF_COOLDOWN_HINT	Abklingzeiten werden beim Öffnen des Berufsfensters erfasst.
+PROF_DATA_HINT	Hauptberufe aus der Gildenliste und synchronisierten AddOn-Daten. Rezepte und Nebenberufe erfordern freigegebene Daten; Berufsfenster einmal öffnen.
+PROF_NO_CRAFTERS	niemand gefunden
+PROF_QUERY_HINT	Hersteller werden beim Spiel abgefragt …
+PROF_READY	bereit
+PROF_SEARCH_HINT	%d Treffer · Klick fragt Blizzard nach Herstellern (auch ohne AddOn).
+Paladin	Paladin
+Passende Dungeongruppen melden	Passende Dungeongruppen melden
+Persönlicher Datenschutz	Persönlicher Datenschutz
+Position teilen	Position teilen
+Position teilen: 	Position teilen: 
+Positionsfreigabe	Positionsfreigabe
+Priester	Priester
+Probezeit	Probezeit
+Probezeit:	Probezeit:
+Profil	Profil
+Profil zeigen	Profil zeigen
+Profil öffnen	Profil öffnen
+QA_MEMORY	AddOn-Speicher: %.1f KiB
+QA_MEMORY_UNKNOWN	AddOn-Speicher: nicht verfügbar
+QA_PANELS	Geladene Registerkarten: %d / %d
+QA_QUEUE	Nachrichten in Warteschlange: %d | übrige Teilpakete: %d | Empfangspuffer: %d
+QA_TIMERS	Timer geplant: %d | ersetzt: %d | ausgeführt: %d | abgefangene Fehler: %d
+QA_TITLE	Performance-Diagnose
+QA_TRANSPORT	Gesendet: %d | empfangen: %d | gedrosselt: %d | verworfen: %d
+Quelle	Quelle
+Questlauf	Questlauf
+RE_ABSENT	Abwesend
+RE_AGENDA	Kalender / Terminliste
+RE_ALL	Alle Termine (inkl. vergangene)
+RE_ATTENDED	Anwesend
+RE_AWARD	DKP vergeben
+RE_CANCEL_EVENT	Termin absagen
+RE_CAPACITY	Tank / Heiler / DD
+RE_CHOOSE	Auswählen
+RE_CONFIRMED	Bestätigt (Rollenlimit)
+RE_D	Schaden
+RE_DAMAGE	Schadensausteiler
+RE_DATE	Beginn (UTC)
+RE_DUNGEON	Dungeon
+RE_DURATION	Dauer (Min.)
+RE_ERROR	Aktion abgelehnt; Eingaben, Rechte und Verbindung prüfen.
+RE_EVENT_NAME	Termintitel
+RE_H	Heiler
+RE_HEALERS	Heiler
+RE_HELP	Termin auswählen oder berechtigt erstellen. Datum: JJJJ-MM-TT HH:MM UTC. Rollenlimits gesamt 1–40. Notiz ist öffentlich.
+RE_ITEM	Gegenstands-ID
+RE_JOURNAL	Raidprotokoll (lokal)
+RE_LOCAL_ONLY	Nur lokales Protokoll; kein Gildenabgleich.
+RE_LOOT	Loot erfasst
+RE_MAYBE	Vielleicht
+RE_NEW	Neu / leeren
+RE_NEW_EVENT	Neuer Gildentermin
+RE_NO	Abgesagt
+RE_NOTE	Notiz
+RE_NO_CREATE	Keine Berechtigung zur Terminverwaltung.
+RE_NO_EVENT	Kein Termin gewählt
+RE_PERSON	Charakter (voller Name)
+RE_POINTS	DKP-Punkte
+RE_RAID	Raid
+RE_READY	Raidbereit
+RE_REMINDER	Gildentermin beginnt in höchstens 15 Minuten
+RE_REMINDERS	Raid-Erinnerungen
+RE_REPEAT	Wiederholen +7 Tage
+RE_RESPONSE	Rückmeldung
+RE_ROLE	Rolle
+RE_ROSTER	Anmeldungen
+RE_RSVP	Anmeldung speichern
+RE_SAVE	Speichern
+RE_SAVED	Aktion erfolgreich.
+RE_SELECT_EVENT	Zuerst einen Termin im Kalender auswählen.
+RE_SOCIAL	Gildenereignis
+RE_SPEND	DKP abziehen
+RE_STATS	Statistik aktualisieren
+RE_SUMMARY	%d anstehende Gildentermine · Zeiten in UTC
+RE_SYNC	Datenabgleich
+RE_T	Tank
+RE_TANKS	Tanks
+RE_TITLE	Raids & Events
+RE_TYPE	Typ
+RE_UPCOMING	Anstehende Termine
+RE_VOID	Eintrag stornieren
+RE_VOIDED	Storniert
+RE_WAITLIST	Warteliste
+RE_YES	Dabei
+Radar-Reichweite (Yards)	Radar-Reichweite (Yards)
+Raidbereit	Raidbereit
+Raidbereit (Selbstauskunft)	Raidbereit (Selbstauskunft)
+Rang	Rang
+Rang auswählen	Rang auswählen
+Rang setzen	Rang setzen
+Rang-Regeln	Rang-Regeln
+Rassen-Icon vor dem Namen	Rassen-Icon vor dem Namen
+Rechte …	Rechte …
+Rechtsklick: auf die Wunschliste	Rechtsklick: auf die Wunschliste
+Rekrutierung	Rekrutierung
+Rekrutierungsbedarf	Rekrutierungsbedarf
+Rezept	Rezept
+Rezept oder Gegenstand suchen …	Rezept oder Gegenstand suchen …
+Rolle	Rolle
+Rolle (automatisch oder manuell)	Rolle (automatisch oder manuell)
+Rollen basieren auf bekannten Skillungen und Selbstauskünften.	Rollen basieren auf bekannten Skillungen und Selbstauskünften.
+Rollenverteilung der Mains	Rollenverteilung der Mains
+Ruins of Lordaeron	Ruinen von Lordaeron
+SYNC_ACK_HINT	ACK = Nachricht verarbeitet, nicht weltweiter Datenstand. Rechtsklick: direkter Abgleich. Audit lokal.
+SYNC_BUSY	Partnersuche läuft bereits.
+SYNC_DATA_COUNTS	Profile: %d · Rezepte: %d · Zuordnungen: %d · Chronik: %d · Bankfächer: %d\nWarteschlange: %d · ACK offen: %d · bestätigt: %d · Wiederholungen: %d · Fehler: %d · abgelehnt: %d · Konflikte: %d
+SYNC_DIRECT	Direkter Abgleich mit %s angefordert.
+SYNC_DIRECT_NONE	Kein erreichbarer Partner für den direkten Abgleich.
+SYNC_DISCOVERING	Partnersuche angefordert. Warte auf Antworten.
+SYNC_FULL_PROMPT	Alle verfügbaren Datensätze eines Partners erneut anfordern? Lokale Daten werden nicht gelöscht.
+SYNC_NEW_VERSION	Neuere Version beobachtet: %s
+SYNC_NO_GUILD	Keine Gilde.
+SYNC_NO_PEERS	Keine erreichbaren AddOn-Partner gefunden. Erneut versuchen, wenn Mitglieder online sind.
+SYNC_PARTNERS	Partner gefunden; Datenabgleich angefordert.
+SYNC_SEND_FAILED	Synchronisationsanfrage konnte nicht eingereiht werden.
+SYNC_START	Starten
+SYNC_STATUS_COUNTS	Bekannt: %d / %d · gleiche Version: %d · andere: %d · unbekannt: %d\nPartner: %d · letzter Empfang: %s · letzter ACK: %s
+SYNC_WAIT_ROSTER	Gildenliste noch nicht bereit. Aktualisierung angefordert.
+Schaden	Schaden
+Schamane	Schamane
+Scharlachrote Bibliothek	Scharlachrotes Kloster (Bibliothek)
+Scharlachrote Waffenkammer	Scharlachrotes Kloster (Waffenkammer)
+Scharlachroter Friedhof	Scharlachrotes Kloster (Friedhof)
+Scharlachrotes Kloster – Kathedrale	Scharlachrotes Kloster (Kathedrale)
+Schatten	Schatten
+Schließe zuerst deine aktive Suche.	Schließe zuerst deine aktive Suche.
+Schließen	Schließen
+Schnell	Schnell
+Schnelle Gruppensuche …	Schnelle Gruppensuche …
+Scholomance	Scholomance
+Schurke	Schurke
+Schutz	Schutz
+Schwarzfelstiefen	Schwarzfelstiefen
+Shaper's Terrace	Terrasse des Formers
+Sicherung erstellen	Sicherung erstellen
+Skillung	Skillung
+Skillung: Automatisch	Skillung: Automatisch
+Skinning	Kürschnerei
+Speichern	Speichern
+Spieler	Spieler
+Spieler & Twinks	Spieler & Twinks
+Spielerakten	Spielerakten
+Spielstil	Spielstil
+Sprache	Sprache
+Sprache gespeichert. /reload zum Anwenden.	Sprache gespeichert. /reload zum Anwenden.
+Später	Später
+Status	Status
+Stratholme Dienstbotentor	Stratholme (Dienstbotentor)
+Stratholme Haupttor	Stratholme (Haupttor)
+Stufe	Stufe
+Stufen (ca.)	Stufen (ca.)
+Suche beenden	Suche beenden
+Sync	Sync
+Sync: %d ausstehend · %d bekannte Kontakte	Sync: %d ausstehend · %d bekannte Kontakte
+Synchronisationscenter · Protokoll 3	Synchronisationscenter · Protokoll 3
+T / H / DD	T / H / DD
+Tage (0–90)	Tage (0–90)
+Tage (1–90)	Tage (1–90)
+Tailoring	Schneiderei
+Tank	Tank
+Teilnehmer / Bewerber	Teilnehmer / Bewerber
+Testbenachrichtigung	Testbenachrichtigung
+Tierherrschaft	Tierherrschaft
+Titel	Titel
+Toast-Benachrichtigungen	Toast-Benachrichtigungen
+Ton bei @Erwähnung	Ton bei @Erwähnung
+Tooltips & Button	Tooltips & Button
+Treffsicherheit	Treffsicherheit
+Twink von …	Twink von …
+Twinks:	Twinks:
+Typ	Typ
+Täuschung	Täuschung
+Töne für Meldungen	Töne für Meldungen
+UI-Skalierung	UI-Skalierung
+Uldaman	Uldaman
+Unbekannt	Unbekannt
+Untere Schwarzfelsspitze	Untere Schwarzfelsspitze
+Vergeltung	Vergeltung
+Verpassten Gildenchat abrufen / anzeigen	Verpassten Gildenchat abrufen / anzeigen
+Verpassten Gildenchat beim Einloggen zeigen	Verpassten Gildenchat beim Einloggen zeigen
+Verstärkung	Verstärkung
+Versunkener Tempel	Versunkener Tempel
+Verwaltung	Verwaltung
+Veröffentlichen	Veröffentlichen
+Voicechat	Voicechat
+Vollabgleich …	Vollabgleich …
+Vorschlag	Vorschlag
+Vorschläge	Vorschläge
+Waffen	Waffen
+Wappen an der Minimap	Wappen an der Minimap
+Wappen für die ganze Gilde	Wappen für die ganze Gilde
+Was spielst du am liebsten?	Was spielst du am liebsten?
+Weitere Statistiken (aktuelle Auswahl)	Weitere Statistiken (aktuelle Auswahl)
+Wer	Wer
+Wieder integrieren	Wieder integrieren
+Wiederherstellen …	Wiederherstellen …
+Wiederherstellung	Wiederherstellung
+Wilder Kampf	Wilder Kampf
+Willkommen	Willkommen
+Wirtschaft	Wirtschaft
+WoW-Sprachchat	WoW-Sprachchat
+Wunsch	Wunsch
+Wunsch löschen	Wunsch löschen
+Wunschliste der Gilde	Wunschliste der Gilde
+Wähle eine Gruppe aus der Liste aus.	Wähle eine Gruppe aus der Liste aus.
+Wähle eine Rolle und trete einer Gilde bei.	Wähle eine Rolle und trete einer Gilde bei.
+Wähle links jemanden aus.	Wähle links jemanden aus.
+Zeit	Zeit
+Zerstörung	Zerstörung
+Ziehen: verschieben	Ziehen: verschieben
+Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen.	Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen.
+Zone / Zuletzt	Zone / Zuletzt
+Zuletzt online	Zuletzt online
+Zul’Farrak	Zul'Farrak
+Zurückziehen	Zurückziehen
+Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.	Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.
+an	an
+aus	aus
+gerade eben	gerade eben
+gestern	gestern
+ist offline	ist offline
+ist online	ist online
+unbekannt	unbekannt
+vor %d Min.	vor %d Min.
+vor %d Monaten	vor %d Monaten
+vor %d Std.	vor %d Std.
+vor %d Tagen	vor %d Tagen
+|cffff5050Aus der Gilde entfernen|r	|cffff5050Aus der Gilde entfernen|r
+Änderung gespeichert.	Änderung gespeichert.
+Überleben	Überleben
+Übersicht	Übersicht
+„Gilde kann herstellen“ und Gildenbank im Item-Tooltip	„Gilde kann herstellen“ und Gildenbank im Item-Tooltip
+]==])

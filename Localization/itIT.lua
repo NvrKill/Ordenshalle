@@ -1,874 +1,846 @@
+-- UTF-8 packed translations: escaped key<TAB>escaped value per line.
+-- Escapes: \\, \t, \r, \n. Keep the final newline.
 local _, OH = ...
-OH.Locales["itIT"] = {
-    ["Aktualisieren"] = "Aggiorna",
-    ["Alle Charaktere"] = "Tutti i personaggi",
-    ["Alle Klassen"] = "Tutte le classi",
-    ["Alle Rollen"] = "Tutti i ruoli",
-    ["Alle Skillungen"] = "Tutte le specializzazioni",
-    ["Annehmen"] = "Accetta",
-    ["Automatisch"] = "Automatico",
-    ["Berufe"] = "Professioni",
-    ["Bewerben"] = "Candidati",
-    ["Charakter"] = "Personaggio",
-    ["Chronik"] = "Cronaca",
-    ["Du bist in keiner Gilde."] = "Non appartieni a una gilda.",
-    ["Dungeonbrowser"] = "Ricerca spedizioni",
-    ["Einladen"] = "Invita",
-    ["Fernkampf-DD"] = "DPS a distanza",
-    ["Flüstern"] = "Sussurra",
-    ["Gildenbank"] = "Banca di gilda",
-    ["Gildenkarte"] = "Mappa di gilda",
-    ["Gruppe erstellen"] = "Crea gruppo",
-    ["Gruppen finden"] = "Trova gruppi",
-    ["Heiler"] = "Guaritore",
-    ["Herauslösen"] = "Sgancia",
-    ["Integrieren"] = "Aggancia",
-    ["Keine Gilde"] = "Nessuna gilda",
-    ["Klasse"] = "Classe",
-    ["Level"] = "Livello",
-    ["Meine Gruppe"] = "Il mio gruppo",
-    ["Meine Position mit der Gilde teilen"] = "Condividi la mia posizione con la gilda",
-    ["Mitglieder"] = "Membri",
-    ["Nahkampf-DD"] = "DPS in mischia",
-    ["Name"] = "Nome",
-    ["Nur Mains"] = "Solo principali",
-    ["Nur Online"] = "Solo online",
-    ["Offiziere"] = "Ufficiali",
-    ["Optionen"] = "Impostazioni",
-    ["Position teilen"] = "Condividi posizione",
-    ["Profil"] = "Profilo",
-    ["Rang"] = "Grado",
-    ["Rolle"] = "Ruolo",
-    ["Schaden"] = "Danni",
-    ["Skillung"] = "Specializzazione",
-    ["Speichern"] = "Salva",
-    ["Spieler & Twinks"] = "Giocatori e alt",
-    ["Sprache"] = "Lingua",
-    ["Status"] = "Stato",
-    ["Sync"] = "Sincronizzazione",
-    ["Tank"] = "Difensore",
-    ["Unbekannt"] = "Sconosciuto",
-    ["Zurückziehen"] = "Ritira",
-    ["Übersicht"] = "Panoramica",
-    ["Krieger"] = "Guerriero",
-    ["Paladin"] = "Paladino",
-    ["Jäger"] = "Cacciatore",
-    ["Schurke"] = "Ladro",
-    ["Priester"] = "Sacerdote",
-    ["Schamane"] = "Sciamano",
-    ["Magier"] = "Mago",
-    ["Hexenmeister"] = "Stregone",
-    ["Druide"] = "Druido",
-    ["Waffen"] = "Armi",
-    ["Furor"] = "Furia",
-    ["Schutz"] = "Protezione",
-    ["Heilig"] = "Sacro",
-    ["Vergeltung"] = "Castigo",
-    ["Tierherrschaft"] = "Affinità Animale",
-    ["Treffsicherheit"] = "Precisione",
-    ["Überleben"] = "Sopravvivenza",
-    ["Meucheln"] = "Assassinio",
-    ["Kampf"] = "Combattimento",
-    ["Täuschung"] = "Scaltrezza",
-    ["Disziplin"] = "Disciplina",
-    ["Schatten"] = "Ombra",
-    ["Elementar"] = "Elementale",
-    ["Verstärkung"] = "Potenziamento",
-    ["Wiederherstellung"] = "Rigenerazione",
-    ["Arkan"] = "Arcano",
-    ["Feuer"] = "Fuoco",
-    ["Frost"] = "Gelo",
-    ["Gebrechen"] = "Afflizione",
-    ["Dämonologie"] = "Demonologia",
-    ["Zerstörung"] = "Distruzione",
-    ["Gleichgewicht"] = "Equilibrio",
-    ["Wilder Kampf"] = "Combattimento Ferino",
-    ["Gildies auf der Weltkarte zeigen"] = "Mostra membri sulla mappa del mondo",
-    ["Gildies auf der Minimap zeigen"] = "Mostra membri sulla minimappa",
-    ["Sprache gespeichert. /reload zum Anwenden."] = "Lingua salvata. Usa /reload per applicare.",
-    ["Client-Sprache"] = "Lingua del client",
-    ["Gruppe ausschreiben"] = "Pubblica gruppo",
-    ["Suche beenden"] = "Termina annuncio",
-    ["Alle Stufen anzeigen"] = "Mostra tutti i livelli",
-    ["Spielstil"] = "Stile di gioco",
-    ["Deine Rolle"] = "Il tuo ruolo",
-    ["Gruppenleiter"] = "Capogruppo",
-    ["Dungeons auswählen (Mehrfachauswahl)"] = "Seleziona spedizioni (multiple)",
-    ["Angenommen"] = "Accettato",
-    ["Angefragt"] = "Richiesta inviata",
-    ["Abgelehnt"] = "Rifiutato",
-    ["Als Main festlegen"] = "Imposta come principale",
-    ["Offline zeigen"] = "Mostra offline",
-}
-
-OH.Locales["itIT"]["Dashboard"] = "Pannello"
-
-OH.Locales["itIT"]["Orden"] = "Gilda"
-
-OH.Locales["itIT"]["Aktivitäten"] = "Attività"
-
-OH.Locales["itIT"]["Wirtschaft"] = "Economia"
-
-OH.Locales["itIT"]["Verwaltung"] = "Amministrazione"
-
-OH.Locales["itIT"]["Darstellung"] = "Aspetto"
-
-OH.Locales["itIT"]["Design"] = "Tema"
-
-OH.Locales["itIT"]["Fenster & Design"] = "Finestra e tema"
-
-OH.Locales["itIT"]["UI-Skalierung"] = "Scala interfaccia"
-
-OH.Locales["itIT"]["Fensterverwaltung"] = "Gestione finestre"
-
-OH.Locales["itIT"]["Aktive Gruppen"] = "Gruppi attivi"
-
-OH.Locales["itIT"]["Letzte Aktivitäten"] = "Attività recenti"
-
-OH.Locales["itIT"]["Charaktere"] = "Personaggi"
-
-OH.Locales["itIT"]["Online"] = "Online"
-
-OH.Locales["itIT"]["Willkommen"] = "Benvenuto"
-
-OH.Locales["itIT"]["Keine Ergebnisse"] = "Nessun risultato"
-
-OH.Locales["itIT"]["Keine aktiven Gruppen"] = "Nessun gruppo attivo"
-
-OH.Locales["itIT"]["Keine Aktivitäten vorhanden"] = "Nessuna attività"
-
-OH.Locales["itIT"]["Positionsfreigabe"] = "Condivisione posizione"
-
-OH.Locales["itIT"]["Navigation einklappen"] = "Comprimi navigazione"
-
-OH.Locales["itIT"]["Letzte Ansicht merken"] = "Ricorda ultima pagina"
-
-OH.Locales["itIT"]["Schließen"] = "Chiudi"
-
-OH.Locales["itIT"]["Minimieren"] = "Riduci"
-
-OH.Locales["itIT"]["Maximieren / Wiederherstellen"] = "Ingrandisci / ripristina"
-
-OH.Locales["itIT"]["Fensterlayout zurücksetzen"] = "Ripristina layout"
-
--- Interface & Immersion 1.3.0
-OH.Locales["itIT"]["Interface & Overlay"] = "Interfaccia e sovrapposizione"
-OH.Locales["itIT"]["Hauptoverlay (HUD)"] = "Pannello principale (HUD)"
-OH.Locales["itIT"]["MicroBar"] = "MicroBar"
-OH.Locales["itIT"]["Online-Mitglieder"] = "Membri online"
-OH.Locales["itIT"]["Ordensradar"] = "Radar di gilda"
-OH.Locales["itIT"]["Ordenssymbole auf Namensplaketten"] = "Emblemi sulle barre dei nomi"
-OH.Locales["itIT"]["Erweiterte Tooltips"] = "Tooltip avanzati"
-OH.Locales["itIT"]["Toast-Benachrichtigungen"] = "Notifiche"
-OH.Locales["itIT"]["Passende Dungeongruppen melden"] = "Avvisa per gruppi compatibili"
-OH.Locales["itIT"]["Bewerbungen und Entscheidungen melden"] = "Avvisa per candidature e decisioni"
-OH.Locales["itIT"]["Overlays im Kampf ausblenden"] = "Nascondi in combattimento"
-OH.Locales["itIT"]["Overlays in Instanzen ausblenden"] = "Nascondi nelle istanze"
-OH.Locales["itIT"]["Overlay-Positionen fixieren"] = "Blocca posizioni"
-OH.Locales["itIT"]["Klicks durch Overlays erlauben"] = "Consenti clic attraverso"
-OH.Locales["itIT"]["Deckkraft"] = "Opacità"
-OH.Locales["itIT"]["Anzeigedauer (Sek.)"] = "Durata (sec.)"
-OH.Locales["itIT"]["Radar-Reichweite (Yards)"] = "Portata radar (iarde)"
-OH.Locales["itIT"]["Overlay-Layout zurücksetzen"] = "Ripristina disposizione"
-OH.Locales["itIT"]["Testbenachrichtigung"] = "Notifica di prova"
-OH.Locales["itIT"]["Neue Gruppenausschreibung"] = "Nuovo gruppo"
-OH.Locales["itIT"]["Neue Bewerbung"] = "Nuova candidatura"
-OH.Locales["itIT"]["Bewerbungen"] = "Candidature"
-
--- v1.4.0 management workspace
-OH.Locales["itIT"]["Gildenverwaltung"] = "Gestione gilda"
-OH.Locales["itIT"]["Ankündigungen"] = "Annunci"
-OH.Locales["itIT"]["Abwesenheiten"] = "Assenze"
-OH.Locales["itIT"]["Rekrutierung"] = "Reclutamento"
-OH.Locales["itIT"]["Spielerakten"] = "Schede dei membri"
-OH.Locales["itIT"]["Rekrutierungsbedarf"] = "Esigenze di reclutamento"
-OH.Locales["itIT"]["MG_NEW"] = "Nuovo"
-OH.Locales["itIT"]["MG_REVIEW"] = "In valutazione"
-OH.Locales["itIT"]["MG_ACCEPTED"] = "Accettato"
-OH.Locales["itIT"]["MG_DECLINED"] = "Rifiutato"
-OH.Locales["itIT"]["MG_NONE"] = "Nessuno"
-OH.Locales["itIT"]["MG_TRIAL"] = "In prova"
-OH.Locales["itIT"]["MG_PASSED"] = "Superato"
-OH.Locales["itIT"]["MG_FAILED"] = "Non superato"
-OH.Locales["itIT"]["MG_EVENT_join"] = "Entrato"
-OH.Locales["itIT"]["MG_EVENT_leave"] = "Uscito"
-OH.Locales["itIT"]["MG_EVENT_rank"] = "Cambio di grado"
-OH.Locales["itIT"]["MG_EVENT_level"] = "Aumento di livello"
-OH.Locales["itIT"]["Titel"] = "Titolo"
-OH.Locales["itIT"]["Nachricht"] = "Messaggio"
-OH.Locales["itIT"]["Neu"] = "Nuovo"
-OH.Locales["itIT"]["Als gelesen markieren"] = "Segna come letto"
-OH.Locales["itIT"]["Lesebestätigung senden"] = "Invia conferma di lettura"
-OH.Locales["itIT"]["Veröffentlichen"] = "Pubblica"
-OH.Locales["itIT"]["Meine Abwesenheit"] = "La mia assenza"
-OH.Locales["itIT"]["Abwesend bis"] = "Assente fino al"
-OH.Locales["itIT"]["Abwesenheit beenden"] = "Termina assenza"
-OH.Locales["itIT"]["Neuer Bewerber"] = "Nuovo candidato"
-OH.Locales["itIT"]["Letzte Änderung"] = "Ultima modifica"
-OH.Locales["itIT"]["Klasse / Rolle"] = "Classe / ruolo"
-OH.Locales["itIT"]["Interne Notiz (lokal)"] = "Nota interna (locale)"
-OH.Locales["itIT"]["Mitglied auswählen"] = "Seleziona membro"
-OH.Locales["itIT"]["Probezeit"] = "Periodo di prova"
-OH.Locales["itIT"]["Profil öffnen"] = "Apri profilo"
-OH.Locales["itIT"]["Fehlend"] = "Mancanti"
-
--- v1.5.0 economy
-OH.Locales["itIT"]["EC_ECONOMY"] = "Economia di gilda"
-OH.Locales["itIT"]["EC_PROJECTS"] = "Progetti"
-OH.Locales["itIT"]["EC_DEMAND"] = "Fabbisogno materiali"
-OH.Locales["itIT"]["EC_ORDERS"] = "Ordini di creazione"
-OH.Locales["itIT"]["EC_WISHES"] = "Liste dei desideri"
-OH.Locales["itIT"]["EC_LEDGER"] = "Registro (locale)"
-OH.Locales["itIT"]["EC_OPEN"] = "Aperto"
-OH.Locales["itIT"]["EC_ASSIGNED"] = "Assegnato"
-OH.Locales["itIT"]["EC_COMPLETED"] = "Completato"
-OH.Locales["itIT"]["EC_CANCELLED"] = "Annullato"
-OH.Locales["itIT"]["EC_DONATION"] = "Donazione"
-OH.Locales["itIT"]["EC_INCOME"] = "Entrata"
-OH.Locales["itIT"]["EC_EXPENSE"] = "Spesa"
-OH.Locales["itIT"]["EC_OPENING"] = "Saldo iniziale"
-OH.Locales["itIT"]["EC_REVERSAL"] = "Storno"
-OH.Locales["itIT"]["EC_QTY"] = "Quantità"
-OH.Locales["itIT"]["EC_CRAFTER"] = "Artigiano"
-OH.Locales["itIT"]["EC_GOAL"] = "Obiettivo (oro)"
-OH.Locales["itIT"]["EC_FUNDED"] = "Finanziamento dichiarato"
-OH.Locales["itIT"]["EC_BALANCE"] = "Saldo contabile (locale)"
-
-OH.Locales["itIT"]["RE_TITLE"] = "Incursioni ed eventi"
-
--- Community navigation (remaining strings use English fallback)
-OH.Locales["itIT"]["CO_TITLE"] = "Comunità"
-OH.Locales["itIT"]["CO_POLL"] = "Sondaggi"
-OH.Locales["itIT"]["CO_TASK"] = "Compiti"
-OH.Locales["itIT"]["CO_LIBRARY"] = "Biblioteca"
-OH.Locales["itIT"]["CO_BOARD"] = "Bacheca"
-OH.Locales["itIT"]["CO_MILESTONE"] = "Traguardi"
-OH.Locales["itIT"]["CO_FAVORITES"] = "Preferiti"
-OH.Locales["itIT"]["CO_HISTORY"] = "Notifiche"
-
--- v1.9 performance diagnostics and officer navigation
-OH.Locales["itIT"]["QA_TITLE"] = "Diagnostica delle prestazioni"
-OH.Locales["itIT"]["QA_QUEUE"] = "Messaggi in coda: %d | frammenti rimanenti: %d | buffer: %d"
-OH.Locales["itIT"]["QA_TRANSPORT"] = "Inviati: %d | ricevuti: %d | limitati: %d | scartati: %d"
-OH.Locales["itIT"]["QA_TIMERS"] = "Timer pianificati: %d | sostituiti: %d | eseguiti: %d | errori: %d"
-OH.Locales["itIT"]["QA_MEMORY"] = "Memoria addon: %.1f KiB"
-OH.Locales["itIT"]["QA_MEMORY_UNKNOWN"] = "Memoria addon: non disponibile"
-OH.Locales["itIT"]["AS_TITLE"] = "Sincronizzazione ufficiali"
-OH.Locales["itIT"]["AS_recruitment"] = "Reclutamento"
-OH.Locales["itIT"]["AS_treasury"] = "Tesoreria"
-OH.Locales["itIT"]["AS_raid"] = "Registro incursioni"
-OH.Locales["itIT"]["AS_PUBLISH"] = "Pubblica copia"
-OH.Locales["itIT"]["AS_REQUEST"] = "Richiedi copia"
-OH.Locales["itIT"]["AS_CLEAR_LOCAL"] = "Cancella copia locale"
-OH.Locales["itIT"]["AS_REVOKE"] = "Pubblica copia vuota"
-OH.Locales["itIT"]["AS_CANCEL"] = "Annulla"
-
--- v2.0 calendar essentials
-OH.Locales["itIT"]["HQ_CALENDAR"] = "Calendario mensile"
-OH.Locales["itIT"]["HQ_TODAY"] = "Oggi"
-OH.Locales["itIT"]["HQ_LOCAL"] = "Ora locale"
-OH.Locales["itIT"]["HQ_SELECT_DAY"] = "Seleziona un giorno"
-OH.Locales["itIT"]["HQ_NO_EVENTS"] = "Nessun evento in questo giorno."
-OH.Locales["itIT"]["HQ_MON"] = "Lun"
-OH.Locales["itIT"]["HQ_TUE"] = "Mar"
-OH.Locales["itIT"]["HQ_WED"] = "Mer"
-OH.Locales["itIT"]["HQ_THU"] = "Gio"
-OH.Locales["itIT"]["HQ_FRI"] = "Ven"
-OH.Locales["itIT"]["HQ_SAT"] = "Sab"
-OH.Locales["itIT"]["HQ_SUN"] = "Dom"
-OH.Locales["itIT"]["HQ_WELCOME"] = "Benvenuto in Ordenshalle"
-OH.Locales["itIT"]["HQ_SAVE_SETUP"] = "Salva configurazione"
-OH.Locales["itIT"]["HQ_LATER"] = "Più tardi"
-
--- v2.0.12: dungeon catalogue and additional interface translations.
-OH.Locales["itIT"]["%d durch Stufenfilter ausgeblendet"] = "%d nascosti dal filtro di livello"
-OH.Locales["itIT"]["AS_ACCEPTED"] = "Accettato"
-OH.Locales["itIT"]["AS_DECLINED"] = "Rifiutato"
-OH.Locales["itIT"]["Abklingzeit"] = "Tempo di recupero"
-OH.Locales["itIT"]["Abklingzeiten"] = "Tempi di recupero"
-OH.Locales["itIT"]["Aktion"] = "Azione"
-OH.Locales["itIT"]["Aktuelle Version"] = "Versione corrente"
-OH.Locales["itIT"]["Alcaz Prison"] = "Prigione di Alcaz"
-OH.Locales["itIT"]["Andere Version"] = "Versione diversa"
-OH.Locales["itIT"]["Anzahl"] = "Quantità"
-OH.Locales["itIT"]["Auf die Wunschliste"] = "Aggiungi alla lista dei desideri"
-OH.Locales["itIT"]["Auswahl"] = "Selezione"
-OH.Locales["itIT"]["Bereit"] = "Pronto"
-OH.Locales["itIT"]["Beruf"] = "Professione"
-OH.Locales["itIT"]["Bewerbung derzeit nicht möglich."] = "Impossibile candidarsi al momento."
-OH.Locales["itIT"]["Bewerbung nicht mehr verfügbar oder Rolle voll."] = "Candidatura non disponibile o ruolo già occupato."
-OH.Locales["itIT"]["Bitte Dungeons, Levelbereich und Spielstil prüfen."] = "Controlla spedizioni, intervallo di livelli e stile di gioco."
-OH.Locales["itIT"]["Blackmaw Hold"] = "Forte di Fauci Nere"
-OH.Locales["itIT"]["Burg Schattenfang"] = "Forte di Zannascura"
-OH.Locales["itIT"]["CO_ASSIGN"] = "Assegna"
-OH.Locales["itIT"]["CO_BODY"] = "Descrizione"
-OH.Locales["itIT"]["CO_COMPLETE"] = "Completa"
-OH.Locales["itIT"]["CO_DONE"] = "Fatto"
-OH.Locales["itIT"]["CO_FIELD_TITLE"] = "Titolo"
-OH.Locales["itIT"]["CO_LOADING"] = "Caricamento elenco della gilda."
-OH.Locales["itIT"]["CO_NEW"] = "Nuovo"
-OH.Locales["itIT"]["CO_OPTIONS"] = "2–4 opzioni separate da punto e virgola (7 giorni)"
-OH.Locales["itIT"]["CO_PUBLISH"] = "Pubblica"
-OH.Locales["itIT"]["CO_REOPEN"] = "Riapri"
-OH.Locales["itIT"]["CO_SAVE"] = "Salva"
-OH.Locales["itIT"]["CO_UNASSIGNED"] = "Non assegnato"
-OH.Locales["itIT"]["CO_VOLUNTEER"] = "Offriti volontario"
-OH.Locales["itIT"]["CO_VOLUNTEERS"] = "Volontari"
-OH.Locales["itIT"]["CO_VOTE"] = "Vota"
-OH.Locales["itIT"]["CO_VOTE_FIELD"] = "Inserisci il numero dell'opzione (1–4)"
-OH.Locales["itIT"]["CO_WITHDRAW"] = "Ritira"
-OH.Locales["itIT"]["City of Dalaran"] = "Città di Dalaran"
-OH.Locales["itIT"]["DB_EXTERNAL"] = "%d membri del gruppo esterni alla gilda"
-OH.Locales["itIT"]["DB_LOC_Alcaz Prison"] = "Acquemorte"
-OH.Locales["itIT"]["DB_LOC_Blackmaw Hold"] = "Azshara"
-OH.Locales["itIT"]["DB_LOC_Burg Schattenfang"] = "Selva Pinargento"
-OH.Locales["itIT"]["DB_LOC_City of Dalaran"] = "Montagne d'Alterac"
-OH.Locales["itIT"]["DB_LOC_Das Verlies"] = "Roccavento"
-OH.Locales["itIT"]["DB_LOC_Der Flammenschlund"] = "Orgrimmar"
-OH.Locales["itIT"]["DB_LOC_Die Höhlen des Wehklagens"] = "Savane"
-OH.Locales["itIT"]["DB_LOC_Die Tiefschwarze Grotte"] = "Valtetra"
-OH.Locales["itIT"]["DB_LOC_Die Todesminen"] = "Marche Occidentali"
-OH.Locales["itIT"]["DB_LOC_Die Versunkene Stadt"] = "Valle di Rovotorto"
-OH.Locales["itIT"]["DB_LOC_Düsterbruch Nord"] = "Feralas"
-OH.Locales["itIT"]["DB_LOC_Düsterbruch Ost"] = "Feralas"
-OH.Locales["itIT"]["DB_LOC_Düsterbruch West"] = "Feralas"
-OH.Locales["itIT"]["DB_LOC_Excavation Site: Wetlands"] = "Zone Umide"
-OH.Locales["itIT"]["DB_LOC_Gnomeregan"] = "Dun Morogh"
-OH.Locales["itIT"]["DB_LOC_Hall of Thanes"] = "Dun Morogh (Forgiardente)"
-OH.Locales["itIT"]["DB_LOC_Hügel von Razorfen"] = "Savane"
-OH.Locales["itIT"]["DB_LOC_Kral von Razorfen"] = "Savane"
-OH.Locales["itIT"]["DB_LOC_Krol'dok Stronghold"] = "Terre Fluviali"
-OH.Locales["itIT"]["DB_LOC_Maraudon"] = "Desolanda"
-OH.Locales["itIT"]["DB_LOC_Obere Schwarzfelsspitze"] = "Monte Roccianera"
-OH.Locales["itIT"]["DB_LOC_Ruins of Lordaeron"] = "Tirisfal"
-OH.Locales["itIT"]["DB_LOC_Scharlachrote Bibliothek"] = "Tirisfal"
-OH.Locales["itIT"]["DB_LOC_Scharlachrote Waffenkammer"] = "Tirisfal"
-OH.Locales["itIT"]["DB_LOC_Scharlachroter Friedhof"] = "Tirisfal"
-OH.Locales["itIT"]["DB_LOC_Scharlachrotes Kloster – Kathedrale"] = "Tirisfal"
-OH.Locales["itIT"]["DB_LOC_Scholomance"] = "Terre Infette Occidentali"
-OH.Locales["itIT"]["DB_LOC_Schwarzfelstiefen"] = "Monte Roccianera"
-OH.Locales["itIT"]["DB_LOC_Shaper's Terrace"] = "Cratere di Un'Goro"
-OH.Locales["itIT"]["DB_LOC_Stratholme Dienstbotentor"] = "Terre Infette Orientali"
-OH.Locales["itIT"]["DB_LOC_Stratholme Haupttor"] = "Terre Infette Orientali"
-OH.Locales["itIT"]["DB_LOC_Uldaman"] = "Maleterre"
-OH.Locales["itIT"]["DB_LOC_Untere Schwarzfelsspitze"] = "Monte Roccianera"
-OH.Locales["itIT"]["DB_LOC_Versunkener Tempel"] = "Palude del Dolore"
-OH.Locales["itIT"]["DB_LOC_Zul’Farrak"] = "Tanaris"
-OH.Locales["itIT"]["DB_OCCUPIED"] = "Posti: %d/5"
-OH.Locales["itIT"]["DB_PARTY_LISTING"] = "Annuncio: %d/5 posti · %d ruoli in attesa"
-OH.Locales["itIT"]["DB_PARTY_STATUS"] = "Rilevamento gruppo: %s · altri membri: %d"
-OH.Locales["itIT"]["DB_ROLE_ASSIGN_PROMPT"] = "Assegna un ruolo a %s."
-OH.Locales["itIT"]["DB_ROLE_CHECK"] = "Verifica dei ruoli"
-OH.Locales["itIT"]["DB_ROLE_LATER"] = "Più tardi"
-OH.Locales["itIT"]["DB_ROLE_PENDING"] = "Ruolo in attesa"
-OH.Locales["itIT"]["DB_ROLE_PICK"] = "Scegli ruolo"
-OH.Locales["itIT"]["DB_ROLE_PROMPT"] = "%s ha pubblicato un annuncio per il tuo gruppo. Quale ruolo svolgerai?"
-OH.Locales["itIT"]["DB_ROLE_QUERY"] = "Nessuna verifica dei ruoli in attesa. Dati del gruppo richiesti."
-OH.Locales["itIT"]["DB_ROLE_SENT"] = "Scelta del ruolo inviata. Attendi la conferma nell'elenco del gruppo."
-OH.Locales["itIT"]["DB_ROLE_UNAVAILABLE"] = "Ruolo non disponibile o gruppo cambiato."
-OH.Locales["itIT"]["Das Verlies"] = "La Prigione"
-OH.Locales["itIT"]["Datenabgleich starten"] = "Avvia sincronizzazione"
-OH.Locales["itIT"]["Datenschutz / Rechte …"] = "Privacy / permessi …"
-OH.Locales["itIT"]["Datum"] = "Data"
-OH.Locales["itIT"]["Der Flammenschlund"] = "Voragine di Fiamma Furente"
-OH.Locales["itIT"]["Die Höhlen des Wehklagens"] = "Caverne dei Lamenti"
-OH.Locales["itIT"]["Die Tiefschwarze Grotte"] = "Abissi di Fondocupo"
-OH.Locales["itIT"]["Die Todesminen"] = "Miniere della Morte"
-OH.Locales["itIT"]["Die Versunkene Stadt"] = "La Città Sommersa"
-OH.Locales["itIT"]["Discord und Geburtstag teilen"] = "Condividi nome Discord e compleanno"
-OH.Locales["itIT"]["Düsterbruch Nord"] = "Maglio Infausto (nord)"
-OH.Locales["itIT"]["Düsterbruch Ost"] = "Maglio Infausto (est)"
-OH.Locales["itIT"]["Düsterbruch West"] = "Maglio Infausto (ovest)"
-OH.Locales["itIT"]["EC_ERR_CRAFTER"] = "Inserisci un personaggio valido della gilda."
-OH.Locales["itIT"]["EC_ERR_ITEM"] = "Oggetto non valido. Inserisci un ID, incolla un link o trascina un oggetto dall'inventario."
-OH.Locales["itIT"]["EC_ERR_QTY"] = "Inserisci una quantità intera tra 1 e 1.000.000."
-OH.Locales["itIT"]["EC_ERR_READY"] = "L'elenco della gilda non è ancora pronto."
-OH.Locales["itIT"]["EC_ERR_RIGHTS"] = "Non hai i permessi necessari."
-OH.Locales["itIT"]["EC_ERR_STATUS"] = "Seleziona uno stato valido per l'ordine."
-OH.Locales["itIT"]["EC_ITEM"] = "ID / link oggetto"
-OH.Locales["itIT"]["EC_KNOWN_CRAFTERS"] = "Artigiani noti"
-OH.Locales["itIT"]["EC_NEW_demand"] = "Nuova richiesta di materiali"
-OH.Locales["itIT"]["EC_NEW_order"] = "Nuovo ordine di creazione"
-OH.Locales["itIT"]["EC_NEW_project"] = "Nuovo progetto"
-OH.Locales["itIT"]["EC_PENDING_COUNT"] = "Non inviati all'API del gioco: %d"
-OH.Locales["itIT"]["EC_PERSON"] = "Nome del personaggio"
-OH.Locales["itIT"]["EC_PRIVATE_NOTE"] = "Nota privata"
-OH.Locales["itIT"]["EC_PUBLIC_NOTE"] = "Nota pubblica"
-OH.Locales["itIT"]["EC_PUBLIC_PENDING"] = "Salvato localmente. Trasmissione fallita; riavvia la sincronizzazione."
-OH.Locales["itIT"]["EC_PUBLIC_QUEUED"] = "Salvato localmente. Invio alla gilda richiesto (consegna non confermata)."
-OH.Locales["itIT"]["EC_SAVED"] = "Modifica salvata."
-OH.Locales["itIT"]["EC_TRANSPORT_CODE"] = "Codice tecnico: %s"
-OH.Locales["itIT"]["Eigene Suche beenden"] = "Termina il mio annuncio"
-OH.Locales["itIT"]["Entfernen"] = "Rimuovi"
-OH.Locales["itIT"]["Ereignis"] = "Evento"
-OH.Locales["itIT"]["Excavation Site: Wetlands"] = "Sito di scavo: Zone Umide"
-OH.Locales["itIT"]["Fehler"] = "Errori"
-OH.Locales["itIT"]["Fertig"] = "Fatto"
-OH.Locales["itIT"]["Gegenstand"] = "Oggetto"
-OH.Locales["itIT"]["Gespeicherten Gildenchat weitergeben"] = "Condividi la chat di gilda salvata"
-OH.Locales["itIT"]["Gildenchat"] = "Chat di gilda"
-OH.Locales["itIT"]["Gildenchat lokal speichern (30 Tage)"] = "Salva in locale la chat di gilda (30 giorni)"
-OH.Locales["itIT"]["Gildenliste wird geladen."] = "Caricamento elenco della gilda."
-OH.Locales["itIT"]["Gildenmeister"] = "Capogilda"
-OH.Locales["itIT"]["Gildenmitglieder"] = "Membri della gilda"
-OH.Locales["itIT"]["Gnomeregan"] = "Gnomeregan"
-OH.Locales["itIT"]["Grund"] = "Motivo"
-OH.Locales["itIT"]["Hall of Thanes"] = "Sala dei Thane"
-OH.Locales["itIT"]["Hügel von Razorfen"] = "Bastioni di Lamaspina"
-OH.Locales["itIT"]["Keine Gilde."] = "Nessuna gilda."
-OH.Locales["itIT"]["Keine aktive Abwesenheit"] = "Nessuna assenza attiva"
-OH.Locales["itIT"]["Keine eigene aktive Suche."] = "Nessun annuncio attivo."
-OH.Locales["itIT"]["Keine weiteren Details."] = "Nessun altro dettaglio."
-OH.Locales["itIT"]["Kommentar"] = "Commento"
-OH.Locales["itIT"]["Kontakt"] = "Contatto"
-OH.Locales["itIT"]["Kral von Razorfen"] = "Kraal di Lamaspina"
-OH.Locales["itIT"]["Krol'dok Stronghold"] = "Roccaforte di Krol'dok"
-OH.Locales["itIT"]["Maraudon"] = "Maraudon"
-OH.Locales["itIT"]["Maximal 12 Ziele auswählen."] = "Seleziona al massimo 12 destinazioni."
-OH.Locales["itIT"]["Mein Profil"] = "Il mio profilo"
-OH.Locales["itIT"]["Mein Profil bearbeiten"] = "Modifica il mio profilo"
-OH.Locales["itIT"]["Mein persönliches Profil teilen"] = "Condividi il mio profilo personale"
-OH.Locales["itIT"]["Neue Ankündigung"] = "Nuovo annuncio"
-OH.Locales["itIT"]["Nicht mehr in Gruppe"] = "Non più nel gruppo"
-OH.Locales["itIT"]["Obere Schwarzfelsspitze"] = "Bastioni Superiori di Roccianera"
-OH.Locales["itIT"]["Offiziersnotiz"] = "Nota degli ufficiali"
-OH.Locales["itIT"]["Persönlicher Datenschutz"] = "Privacy personale"
-OH.Locales["itIT"]["Quelle"] = "Fonte"
-OH.Locales["itIT"]["RE_CANCEL_EVENT"] = "Annulla evento"
-OH.Locales["itIT"]["RE_D"] = "Danni"
-OH.Locales["itIT"]["RE_DAMAGE"] = "DPS"
-OH.Locales["itIT"]["RE_DATE"] = "Inizio (UTC)"
-OH.Locales["itIT"]["RE_DURATION"] = "Durata (min)"
-OH.Locales["itIT"]["RE_EVENT_NAME"] = "Titolo dell'evento"
-OH.Locales["itIT"]["RE_H"] = "Guaritore"
-OH.Locales["itIT"]["RE_HEALERS"] = "Guaritori"
-OH.Locales["itIT"]["RE_MAYBE"] = "Forse"
-OH.Locales["itIT"]["RE_NEW_EVENT"] = "Nuovo evento di gilda"
-OH.Locales["itIT"]["RE_NO"] = "Rifiutato"
-OH.Locales["itIT"]["RE_NO_EVENT"] = "Nessun evento selezionato"
-OH.Locales["itIT"]["RE_READY"] = "Pronto"
-OH.Locales["itIT"]["RE_ROLE"] = "Ruolo"
-OH.Locales["itIT"]["RE_RSVP"] = "Invia risposta"
-OH.Locales["itIT"]["RE_SAVE"] = "Salva"
-OH.Locales["itIT"]["RE_SELECT_EVENT"] = "Seleziona prima un evento nel calendario."
-OH.Locales["itIT"]["RE_SUMMARY"] = "%d eventi di gilda in programma · orari UTC"
-OH.Locales["itIT"]["RE_T"] = "Difensore"
-OH.Locales["itIT"]["RE_TANKS"] = "Difensori"
-OH.Locales["itIT"]["RE_TYPE"] = "Tipo"
-OH.Locales["itIT"]["RE_WAITLIST"] = "Lista d'attesa"
-OH.Locales["itIT"]["RE_YES"] = "Partecipo"
-OH.Locales["itIT"]["Rezept"] = "Ricetta"
-OH.Locales["itIT"]["Rezept oder Gegenstand suchen …"] = "Cerca ricetta o oggetto …"
-OH.Locales["itIT"]["Ruins of Lordaeron"] = "Rovine di Lordaeron"
-OH.Locales["itIT"]["Scharlachrote Bibliothek"] = "Monastero Scarlatto (biblioteca)"
-OH.Locales["itIT"]["Scharlachrote Waffenkammer"] = "Monastero Scarlatto (armeria)"
-OH.Locales["itIT"]["Scharlachroter Friedhof"] = "Monastero Scarlatto (cimitero)"
-OH.Locales["itIT"]["Scharlachrotes Kloster – Kathedrale"] = "Monastero Scarlatto (cattedrale)"
-OH.Locales["itIT"]["Schließe zuerst deine aktive Suche."] = "Termina prima il tuo annuncio attivo."
-OH.Locales["itIT"]["Scholomance"] = "Scholomance"
-OH.Locales["itIT"]["Schwarzfelstiefen"] = "Sotterranei di Roccianera"
-OH.Locales["itIT"]["Shaper's Terrace"] = "Terrazza del Plasmatore"
-OH.Locales["itIT"]["Stratholme Dienstbotentor"] = "Stratholme (ingresso di servizio)"
-OH.Locales["itIT"]["Stratholme Haupttor"] = "Stratholme (ingresso principale)"
-OH.Locales["itIT"]["Stufen (ca.)"] = "Livelli (circa)"
-OH.Locales["itIT"]["Typ"] = "Tipo"
-OH.Locales["itIT"]["Uldaman"] = "Uldaman"
-OH.Locales["itIT"]["Untere Schwarzfelsspitze"] = "Bastioni Inferiori di Roccianera"
-OH.Locales["itIT"]["Versunkener Tempel"] = "Tempio Sommerso"
-OH.Locales["itIT"]["Wunsch löschen"] = "Rimuovi desiderio"
-OH.Locales["itIT"]["Wunschliste der Gilde"] = "Lista dei desideri di gilda"
-OH.Locales["itIT"]["Wähle eine Gruppe aus der Liste aus."] = "Seleziona un gruppo dall'elenco."
-OH.Locales["itIT"]["Wähle eine Rolle und trete einer Gilde bei."] = "Scegli un ruolo e unisciti a una gilda."
-OH.Locales["itIT"]["Zeit"] = "Ora"
-OH.Locales["itIT"]["Zul’Farrak"] = "Zul'Farrak"
-
--- v2.0.13: complete remaining reference keys.
-OH.Locales["itIT"][" eigene / beworbene Gruppen"] = " gruppi propri / candidature"
-OH.Locales["itIT"][" insgesamt"] = " in totale"
-OH.Locales["itIT"][" offene Bewerbungen · nur Gilde"] = " candidature in attesa · solo gilda"
-OH.Locales["itIT"][" sichtbare Gruppenausschreibungen"] = " annunci visibili"
-OH.Locales["itIT"][" · Bewerber: %d · Probezeit: %d (%d fällig)"] = " · Candidati: %d · Prove: %d (%d in scadenza)"
-OH.Locales["itIT"]["%d Einträge"] = "%d voci"
-OH.Locales["itIT"]["%d Mitglieder · %d Yards"] = "%d membri · %d iarde"
-OH.Locales["itIT"]["%d online / %d Charaktere"] = "%d online / %d personaggi"
-OH.Locales["itIT"]["%s online von %d Charakteren · %d Spieler · %d mit Addon"] = "%s online su %d personaggi · %d giocatori · %d con addon"
-OH.Locales["itIT"]["/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"] = "/oh – finestra · /oh profile · /oh dungeon · /oh gruppe <testo> · /oh map (attiva/disattiva condivisione) · /oh sync · /oh syncui · /oh security · /oh status · /oh wizard · /oh diagnose · /oh language [locale]"
-OH.Locales["itIT"]["0 angezeigt"] = "0 visualizzati"
-OH.Locales["itIT"]["14 Tage ignorieren"] = "Ignora per 14 giorni"
-OH.Locales["itIT"]["@Name hervorheben"] = "Evidenzia menzioni @nome"
-OH.Locales["itIT"]["AS_ABSENT"] = "Assente"
-OH.Locales["itIT"]["AS_ALLOW"] = "Consenti lettura / modifica preesistente"
-OH.Locales["itIT"]["AS_APPLICANT"] = "Candidato"
-OH.Locales["itIT"]["AS_ATTENDED"] = "Presente"
-OH.Locales["itIT"]["AS_AWARD"] = "Assegnazione DKP"
-OH.Locales["itIT"]["AS_BALANCE"] = "Saldo pubblicato del registro manuale"
-OH.Locales["itIT"]["AS_CONFIRM"] = "Pubblicare questi dati (o un sostituto vuoto) nel canale ufficiali nativo? Tutti i destinatari del canale possono consultarli. Le note private sono escluse. Gli originali non vengono modificati."
-OH.Locales["itIT"]["AS_DENY"] = "Nega ambito"
-OH.Locales["itIT"]["AS_DIAG"] = "Messaggi in coda: %d / Pagine ricevute: %d / %d"
-OH.Locales["itIT"]["AS_DONATION"] = "Donazione"
-OH.Locales["itIT"]["AS_EXPENSE"] = "Spesa"
-OH.Locales["itIT"]["AS_FAILED"] = "Non superato"
-OH.Locales["itIT"]["AS_INCOME"] = "Entrata"
-OH.Locales["itIT"]["AS_INHERIT"] = "Modifica preesistente / senza lettura"
-OH.Locales["itIT"]["AS_LOOT"] = "Bottino"
-OH.Locales["itIT"]["AS_NEW"] = "Nuovo"
-OH.Locales["itIT"]["AS_NONE"] = "Nessuno"
-OH.Locales["itIT"]["AS_NO_ACCESS"] = "Accesso negato: servono diritti ufficiale nativi e autorizzazione esplicita al grado."
-OH.Locales["itIT"]["AS_NO_DATA"] = "Nessuna copia pubblicata attuale. Chiedi al capo gilda di pubblicare o richiedi una copia."
-OH.Locales["itIT"]["AS_OPENING"] = "Saldo iniziale"
-OH.Locales["itIT"]["AS_PASSED"] = "Superato"
-OH.Locales["itIT"]["AS_QUEUED"] = "Accettato localmente / in coda"
-OH.Locales["itIT"]["AS_RECRUIT_SUM"] = "%d candidati · %d prove attive"
-OH.Locales["itIT"]["AS_REJECTED"] = "Non accettato / riprova più tardi"
-OH.Locales["itIT"]["AS_REVERSAL"] = "Storno"
-OH.Locales["itIT"]["AS_REVIEW"] = "In valutazione"
-OH.Locales["itIT"]["AS_ROWS"] = "record"
-OH.Locales["itIT"]["AS_SCOPE"] = "Ambito del grado"
-OH.Locales["itIT"]["AS_SPEND"] = "Detrazione DKP"
-OH.Locales["itIT"]["AS_TRIAL"] = "Periodo di prova"
-OH.Locales["itIT"]["AS_VOID"] = "Stornato"
-OH.Locales["itIT"]["AS_WARNING"] = "Copie in sola lettura. La pubblicazione condivide nomi e dettagli dei record nel canale ufficiali nativo; i diritti dell’interfaccia non sono cifratura. Note private escluse. Originali invariati."
-OH.Locales["itIT"]["Abgleich mit der Gilde gestartet."] = "Sincronizzazione gilda avviata."
-OH.Locales["itIT"]["Ablehnen / entfernen"] = "Rifiuta / rimuovi"
-OH.Locales["itIT"]["Addon-Status"] = "Stato addon"
-OH.Locales["itIT"]["Aktion nicht möglich. Eingaben und Rechte prüfen."] = "Azione non disponibile. Controlla dati e permessi."
-OH.Locales["itIT"]["Aktive Suche: "] = "Annuncio attivo: "
-OH.Locales["itIT"]["Alchemy"] = "Alchimia"
-OH.Locales["itIT"]["Alle Fächer"] = "Tutte le schede"
-OH.Locales["itIT"]["Alle aufklappen"] = "Espandi tutto"
-OH.Locales["itIT"]["Alle zuklappen"] = "Comprimi tutto"
-OH.Locales["itIT"]["Alliance"] = "Alleanza"
-OH.Locales["itIT"]["Anderes Ziel:"] = "Altra destinazione:"
-OH.Locales["itIT"]["Ankündigungen: %d (%d ungelesen) · Abwesend: %d"] = "Annunci: %d (%d non letti) · Assenti: %d"
-OH.Locales["itIT"]["Ansicht konnte nicht geladen werden."] = "Impossibile caricare questa pagina."
-OH.Locales["itIT"]["Anteil"] = "Quota"
-OH.Locales["itIT"]["Anz."] = "Numero"
-OH.Locales["itIT"]["Assistent"] = "Configurazione guidata"
-OH.Locales["itIT"]["Auf Wunschlisten"] = "Nelle liste dei desideri"
-OH.Locales["itIT"]["Ausführen"] = "Esegui"
-OH.Locales["itIT"]["Auswertung"] = "Vista"
-OH.Locales["itIT"]["Bei Twinks den Main zeigen"] = "Mostra il principale per i personaggi secondari"
-OH.Locales["itIT"]["Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."] = "L’interfaccia si riduce automaticamente su schermi piccoli."
-OH.Locales["itIT"]["Berechtigungen pro Gildenrang"] = "Permessi per grado di gilda"
-OH.Locales["itIT"]["Betroffen"] = "Interessato"
-OH.Locales["itIT"]["Bewerbung"] = "Candidatura"
-OH.Locales["itIT"]["Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar."] = "Fino a cinque annunci per autore; visibili 30 giorni."
-OH.Locales["itIT"]["Blacksmithing"] = "Forgiatura"
-OH.Locales["itIT"]["CO_ASSIGNEE"] = "Nome completo del personaggio; vuoto = rimuovi assegnazione"
-OH.Locales["itIT"]["CO_BOARD_HINT"] = "Post visibili alla gilda. Non includere dati riservati."
-OH.Locales["itIT"]["CO_CLEAR"] = "Cancella cronologia"
-OH.Locales["itIT"]["CO_DELETE"] = "Elimina"
-OH.Locales["itIT"]["CO_ENDS"] = "Termina"
-OH.Locales["itIT"]["CO_ENTRIES"] = "voci"
-OH.Locales["itIT"]["CO_ERROR"] = "Azione rifiutata; controlla campi e permessi."
-OH.Locales["itIT"]["CO_FAVORITE"] = "Aggiungi ai preferiti"
-OH.Locales["itIT"]["CO_FAVORITES_HINT"] = "Voci preferite, solo locali. Le revisioni della voce rimuovono il segnalibro."
-OH.Locales["itIT"]["CO_HISTORY_HINT"] = "Cronologia locale facoltativa delle notifiche (100 voci, 30 giorni). Può contenere commenti del profilo. Nessun registro chat."
-OH.Locales["itIT"]["CO_HISTORY_OFF"] = "Disattiva cronologia"
-OH.Locales["itIT"]["CO_HISTORY_ON"] = "Attiva cronologia"
-OH.Locales["itIT"]["CO_LIBRARY_HINT"] = "Articoli, consigli e guide pubblici di gilda. Solo autori autorizzati."
-OH.Locales["itIT"]["CO_MILESTONE_HINT"] = "Riconoscimenti e traguardi pubblici. Solo autori autorizzati."
-OH.Locales["itIT"]["CO_OPEN"] = "Aperto"
-OH.Locales["itIT"]["CO_POLL_HINT"] = "Sondaggi non anonimi: i voti sono inclusi nei messaggi addon. 2–4 opzioni, 7 giorni."
-OH.Locales["itIT"]["CO_SAVED"] = "Azione riuscita."
-OH.Locales["itIT"]["CO_SUMMARY"] = "Sondaggi: %d · Compiti: %d · Preferiti: %d · Notifiche: %d"
-OH.Locales["itIT"]["CO_SYNC"] = "Richiedi sincronizzazione"
-OH.Locales["itIT"]["CO_TASK_HINT"] = "Crea compiti condivisi, accetta volontari e assegna o completa come autore."
-OH.Locales["itIT"]["CO_UNFAVORITE"] = "Rimuovi dai preferiti"
-OH.Locales["itIT"]["Classic Warcraft"] = "Warcraft classico"
-OH.Locales["itIT"]["Cooking"] = "Cucina"
-OH.Locales["itIT"]["DD (offen)"] = "DPS (non specificato)"
-OH.Locales["itIT"]["Das geflickte Schild"] = "Lo scudo rattoppato"
-OH.Locales["itIT"]["Deine Bewerbungsrolle"] = "Il tuo ruolo di candidatura"
-OH.Locales["itIT"]["Der Dungeonbrowser ist in einem separaten Fenster geöffnet."] = "La ricerca spedizioni è aperta in una finestra separata."
-OH.Locales["itIT"]["Der Metkrug"] = "Il boccale d’idromele"
-OH.Locales["itIT"]["Die ewige Sanduhr"] = "La clessidra eterna"
-OH.Locales["itIT"]["Ding! Level"] = "Livello aumentato! Livello"
-OH.Locales["itIT"]["Dungeon"] = "Spedizione"
-OH.Locales["itIT"]["Dungeonbrowser …"] = "Ricerca spedizioni …"
-OH.Locales["itIT"]["Düsterbruch"] = "Maglio Infausto"
-OH.Locales["itIT"]["EC_ADD"] = "Registra voce"
-OH.Locales["itIT"]["EC_AMOUNT"] = "Importo (oro)"
-OH.Locales["itIT"]["EC_ASSIGNED_TO_YOU"] = "Ordine di produzione assegnato a te"
-OH.Locales["itIT"]["EC_CONTRIBUTORS"] = "Principali donatori registrati"
-OH.Locales["itIT"]["EC_ERROR"] = "Azione non disponibile. Controlla dati, permessi e sincronizzazione."
-OH.Locales["itIT"]["EC_ERR_SEND"] = "Invio rifiutato o impossibile da accodare. Riprova."
-OH.Locales["itIT"]["EC_ERR_SLOTS"] = "Tutti e cinque gli spazi sono occupati. Rimuovi prima una voce."
-OH.Locales["itIT"]["EC_HINT_demand"] = "Richieste di materiali di gilda. Si contano solo le schede accessibili della banca."
-OH.Locales["itIT"]["EC_HINT_ledger"] = "Registro manuale privato di questo personaggio. Non è il saldo reale d’oro; le voci non vengono trasmesse."
-OH.Locales["itIT"]["EC_HINT_order"] = "Ordini di gilda. Il richiedente gestisce stato e artigiano; nessuna produzione o pagamento automatico."
-OH.Locales["itIT"]["EC_HINT_project"] = "Progetti di gilda. Il finanziamento è indicato manualmente dall’autore, non è il saldo bancario reale."
-OH.Locales["itIT"]["EC_HINT_wish"] = "Le liste desideri personali esistenti sono condivise con la gilda. Quantità 0 rimuove il tuo desiderio."
-OH.Locales["itIT"]["EC_LOCAL_PROJECT"] = "Voci locali con lo stesso nome di progetto"
-OH.Locales["itIT"]["EC_MISSING"] = "Rimanente"
-OH.Locales["itIT"]["EC_MISSING_VISIBLE"] = "Richiesta meno scorte visibili"
-OH.Locales["itIT"]["EC_MY_WISH"] = "Il mio desiderio"
-OH.Locales["itIT"]["EC_NO_SEND_ERROR"] = "nessun errore in questa sessione"
-OH.Locales["itIT"]["EC_OPEN_ORDER_QTY"] = "Quantità degli ordini di produzione aperti"
-OH.Locales["itIT"]["EC_ORDER_INPUT_HELP"] = "Inserisci un ID o link, oppure trascina un oggetto dell’inventario nel campo. Scegli Assegnato per un’assegnazione definitiva. L’artigiano è facoltativo per gli ordini aperti."
-OH.Locales["itIT"]["EC_PROJECT_REF"] = "Nome progetto (facoltativo)"
-OH.Locales["itIT"]["EC_PUBLIC_HELP"] = "Fino a cinque record per tipo e autore. Validi 90 giorni. Note visibili alla gilda."
-OH.Locales["itIT"]["EC_RETRY_FAILED"] = "Alcune voci non sono state inviate. Salvate localmente; riprova."
-OH.Locales["itIT"]["EC_RETRY_QUEUED"] = "Reinvio richiesto (consegna non confermata)."
-OH.Locales["itIT"]["EC_REVERSE"] = "Storna voce"
-OH.Locales["itIT"]["EC_STATUS_LINE"] = "Economia: %d voci in attesa, ultimo errore di invio: %s"
-OH.Locales["itIT"]["EC_STOCK"] = "Scorte visibili in banca"
-OH.Locales["itIT"]["EC_SUMMARY"] = "Progetti: %d · Richieste: %d · Ordini: %d · Desideri: %d"
-OH.Locales["itIT"]["EC_SYNC_RECENT"] = "Sincronizzazione richiesta di recente. In attesa degli autori online (120 s di attesa)."
-OH.Locales["itIT"]["EC_SYNC_REQUESTED"] = "Sincronizzazione richiesta. Gli autori online possono rispondere; i risultati appaiono automaticamente."
-OH.Locales["itIT"]["EC_TOAST_SETTING"] = "Notifica gli ordini di produzione assegnati"
-OH.Locales["itIT"]["EC_TOTAL_WISH"] = "Totale richiesto"
-OH.Locales["itIT"]["EC_TYPE"] = "Tipo di voce"
-OH.Locales["itIT"]["EC_WISH_HELP"] = "Inserisci un ID o link oggetto. Quantità 0 rimuove il desiderio."
-OH.Locales["itIT"]["Ein Satz über dich (sieht die Gilde in der Liste):"] = "Una frase su di te (visibile alla gilda):"
-OH.Locales["itIT"]["Einstellungen werden pro Charakter gespeichert."] = "Queste impostazioni sono salvate per personaggio."
-OH.Locales["itIT"]["Eintrag schreiben"] = "Scrivi voce"
-OH.Locales["itIT"]["Enchanting"] = "Incantamento"
-OH.Locales["itIT"]["Engineering"] = "Ingegneria"
-OH.Locales["itIT"]["Entspannt"] = "Rilassato"
-OH.Locales["itIT"]["Ewiges Wappen"] = "Stemma eterno"
-OH.Locales["itIT"]["Fach"] = "Scheda"
-OH.Locales["itIT"]["Farmrun"] = "Farm"
-OH.Locales["itIT"]["Fenster bei Kampfbeginn ausblenden"] = "Nascondi finestra all’inizio del combattimento"
-OH.Locales["itIT"]["Fensterposition und Größe fixieren"] = "Blocca posizione e dimensioni finestra"
-OH.Locales["itIT"]["First Aid"] = "Primo soccorso"
-OH.Locales["itIT"]["Fishing"] = "Pesca"
-OH.Locales["itIT"]["Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter."] = "Avviso volontario alla gilda, senza motivazione condivisa. Il periodo vale solo per questo personaggio."
-OH.Locales["itIT"]["Gekreuzte Klingen"] = "Lame incrociate"
-OH.Locales["itIT"]["Gerade auf / Zuletzt"] = "Attuale / Ultima volta"
-OH.Locales["itIT"]["Gezinkter W20"] = "D20 truccato"
-OH.Locales["itIT"]["Gildenchat-Log"] = "Registro chat di gilda"
-OH.Locales["itIT"]["Gildenchronik"] = "Cronaca di gilda"
-OH.Locales["itIT"]["Gildeninfos im Spieler-Tooltip"] = "Info gilda nei tooltip giocatore"
-OH.Locales["itIT"]["Gildenwappen …"] = "Stemma di gilda …"
-OH.Locales["itIT"]["Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen."] = "Visibile alla gilda. Solo membri autorizzati possono pubblicare."
-OH.Locales["itIT"]["Gildies auf der Karte"] = "Membri di gilda sulla mappa"
-OH.Locales["itIT"]["Gruppensuchen der Gilde (mein Levelbereich)"] = "Ricerche gruppo di gilda (mia fascia di livello)"
-OH.Locales["itIT"]["HERALD_ON_CHARACTER"] = "su"
-OH.Locales["itIT"]["HQ_ALT_OF"] = "Secondario di"
-OH.Locales["itIT"]["HQ_BUFFERS"] = "Buffer di ricezione"
-OH.Locales["itIT"]["HQ_CAL_HINT"] = "I numeri tra parentesi indicano il numero di eventi. L’ora locale usa il fuso del computer. Cambiare fuso reimposta l’editor eventi."
-OH.Locales["itIT"]["HQ_CANCELLED"] = "Timer sostituiti"
-OH.Locales["itIT"]["HQ_CHUNKS"] = "Frammenti in attesa"
-OH.Locales["itIT"]["HQ_DROPPED"] = "Trasmissioni scartate"
-OH.Locales["itIT"]["HQ_ERRORS"] = "Errori intercettati"
-OH.Locales["itIT"]["HQ_EXECUTED"] = "Timer eseguiti"
-OH.Locales["itIT"]["HQ_INVALID_MAIN"] = "Impossibile salvare il personaggio principale."
-OH.Locales["itIT"]["HQ_IS_MAIN"] = "Questo è il mio personaggio principale"
-OH.Locales["itIT"]["HQ_LOCAL_HELP"] = "Seleziona o crea un evento. Inserisci YYYY-MM-DD HH:MM in ora locale. Gli orari ambigui o inesistenti per l’ora legale vanno inseriti in UTC."
-OH.Locales["itIT"]["HQ_LOCAL_START"] = "Inizio (ora locale)"
-OH.Locales["itIT"]["HQ_MAIN_QUESTION"] = "Personaggio principale (facoltativo)"
-OH.Locales["itIT"]["HQ_MEMORY"] = "Memoria addon"
-OH.Locales["itIT"]["HQ_MESSAGES"] = "Messaggi in coda"
-OH.Locales["itIT"]["HQ_PRINT"] = "Mostra in chat"
-OH.Locales["itIT"]["HQ_PRIVACY_HINT"] = "La condivisione è facoltativa. Puoi cambiare le preferenze nelle impostazioni."
-OH.Locales["itIT"]["HQ_PROFILE_COMMENT"] = "Commento profilo (facoltativo)"
-OH.Locales["itIT"]["HQ_QA_HINT"] = "Misure della sessione; aggiorna su richiesta. Nessuna profilazione CPU attiva."
-OH.Locales["itIT"]["HQ_RECEIVED"] = "Messaggi ricevuti"
-OH.Locales["itIT"]["HQ_ROLE_QUESTION"] = "Ruolo preferito (facoltativo)"
-OH.Locales["itIT"]["HQ_SELECT_EVENT"] = "Seleziona un evento per aprire le iscrizioni."
-OH.Locales["itIT"]["HQ_SELECT_MAIN"] = "Seleziona principale…"
-OH.Locales["itIT"]["HQ_SENT"] = "Pacchetti inviati"
-OH.Locales["itIT"]["HQ_SERIES"] = "+3 settimane (UTC)"
-OH.Locales["itIT"]["HQ_SERIES_DONE"] = "Serie: %d creati, %d già esistenti."
-OH.Locales["itIT"]["HQ_SERIES_PARTIAL"] = "Serie interrotta: %d creati, %d già esistenti. Controlla limite e date."
-OH.Locales["itIT"]["HQ_SETUP_DONE"] = "Configurazione salvata. Usa /oh per aprire Ordenshalle."
-OH.Locales["itIT"]["HQ_SHARE_POSITION"] = "Condividi la mia posizione con la gilda"
-OH.Locales["itIT"]["HQ_SHARE_PROFILE"] = "Condividi il mio profilo con la gilda"
-OH.Locales["itIT"]["HQ_THROTTLED"] = "Limitati per frequenza"
-OH.Locales["itIT"]["HQ_TIMERS"] = "Timer pianificati"
-OH.Locales["itIT"]["HQ_UTC"] = "UTC"
-OH.Locales["itIT"]["Herbalism"] = "Erbalismo"
-OH.Locales["itIT"]["Herold"] = "Araldo"
-OH.Locales["itIT"]["Hersteller (mit Addon)"] = "Artigiani (con addon)"
-OH.Locales["itIT"]["Horde"] = "Orda"
-OH.Locales["itIT"]["Hybrid"] = "Ibrido"
-OH.Locales["itIT"]["Ich"] = "Personale"
-OH.Locales["itIT"]["Inaktiv:"] = "Inattivo:"
-OH.Locales["itIT"]["Inscription"] = "Runografia"
-OH.Locales["itIT"]["Ja, das ist mein Main"] = "Sì, è il mio principale"
-OH.Locales["itIT"]["Jewelcrafting"] = "Oreficeria"
-OH.Locales["itIT"]["Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt."] = "Nessuna scorta. Apri la banca; si sincronizzano solo le schede condivise."
-OH.Locales["itIT"]["Keiner"] = "Nessuno"
-OH.Locales["itIT"]["Kommentar / Biete"] = "Commento / Offerte"
-OH.Locales["itIT"]["Krone/Schild für Gildenmeister und Offiziere"] = "Corona/scudo per capo e ufficiali di gilda"
-OH.Locales["itIT"]["Leatherworking"] = "Conciatura"
-OH.Locales["itIT"]["Leitung"] = "Capogruppo"
-OH.Locales["itIT"]["Lesebestätigungen"] = "Conferme di lettura"
-OH.Locales["itIT"]["Level von / bis:"] = "Livello da / a:"
-OH.Locales["itIT"]["Level vor dem Namen"] = "Mostra livello prima del nome"
-OH.Locales["itIT"]["Level-Rennen"] = "Corsa ai livelli"
-OH.Locales["itIT"]["Levelbereich"] = "Fascia di livello"
-OH.Locales["itIT"]["Linksklick: Ordenshalle · Rechtsklick: Menü"] = "Clic sinistro: Ordenshalle · Destro: menu"
-OH.Locales["itIT"]["Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell."] = "Schede locali dei membri e cronaca di gilda esistente. I cambi di grado restano manuali."
-OH.Locales["itIT"]["MAP_QUEUED"] = "Posizione in coda"
-OH.Locales["itIT"]["MAP_SEND_FAILED"] = "Invio posizione fallito"
-OH.Locales["itIT"]["MAP_SENT"] = "Posizione inoltrata al gioco"
-OH.Locales["itIT"]["MAP_SHARE_HINT"] = "Solo su consenso, mai in spedizioni/incursioni. /oh mapstatus mostra lo stato."
-OH.Locales["itIT"]["MAP_SHARE_OFF"] = "Condivisione posizione disattivata"
-OH.Locales["itIT"]["MAP_STATUS"] = "Mappa: %d posizioni attuali di gilda · Mia condivisione: %s · Fornitore pronto: %s"
-OH.Locales["itIT"]["MAP_UNAVAILABLE"] = "Posizione non disponibile (istanza o API client)"
-OH.Locales["itIT"]["MAP_VIEW_HINT"] = "Mostra solo membri con condivisione attiva e coordinate disponibili."
-OH.Locales["itIT"]["MAP_WAITING"] = "Nessuna posizione ancora inviata"
-OH.Locales["itIT"]["Main"] = "Principale"
-OH.Locales["itIT"]["Main / Twink zuordnen …"] = "Associa principale / secondario …"
-OH.Locales["itIT"]["Mehr Details über Eure Gruppe (optional):"] = "Altri dettagli sul gruppo (facoltativo):"
-OH.Locales["itIT"]["Mein Main …"] = "Il mio principale …"
-OH.Locales["itIT"]["Mein Profil …"] = "Il mio profilo …"
-OH.Locales["itIT"]["Meine Position auf der Gildenkarte teilen"] = "Condividi la mia posizione sulla mappa di gilda"
-OH.Locales["itIT"]["Meldung bei Levelaufstieg"] = "Notifica aumento di livello"
-OH.Locales["itIT"]["Meldung, wenn Gildies offline gehen"] = "Notifica quando i membri si disconnettono"
-OH.Locales["itIT"]["Meldung, wenn Gildies online kommen"] = "Notifica quando i membri si connettono"
-OH.Locales["itIT"]["Mining"] = "Estrazione"
-OH.Locales["itIT"]["Modern Dark"] = "Scuro moderno"
-OH.Locales["itIT"]["Namen in Klassenfarbe"] = "Nomi col colore di classe"
-OH.Locales["itIT"]["Navigation ein-/ausklappen"] = "Mostra/nascondi navigazione"
-OH.Locales["itIT"]["Normal"] = "Normale"
-OH.Locales["itIT"]["Nur der Gildenmeister kann das Wappen festlegen."] = "Solo il capo gilda può scegliere lo stemma."
-OH.Locales["itIT"]["Nur lokal gespeichert. Keine automatische Einladung oder Beförderung."] = "Salvato solo in locale. Nessun invito o promozione automatica."
-OH.Locales["itIT"]["Offen"] = "In attesa"
-OH.Locales["itIT"]["Offizier …"] = "Ufficiale …"
-OH.Locales["itIT"]["Ordenshalle %s · /oh hilfe zeigt alle Befehle"] = "Ordenshalle %s · /oh help elenca tutti i comandi"
-OH.Locales["itIT"]["Ordenshalle · Datenschutz und Berechtigungen"] = "Ordenshalle · Privacy e permessi"
-OH.Locales["itIT"]["Ordenshalle öffnen/schließen"] = "Apri/chiudi Ordenshalle"
-OH.Locales["itIT"]["Ordenshalle – Dungeonbrowser"] = "Ordenshalle – Ricerca spedizioni"
-OH.Locales["itIT"]["PROF_COOLDOWN_HINT"] = "I tempi di recupero sono rilevati aprendo la finestra di professione."
-OH.Locales["itIT"]["PROF_DATA_HINT"] = "Professioni primarie da elenco gilda e dati sincronizzati. Ricette e professioni secondarie richiedono condivisione; apri ogni professione una volta."
-OH.Locales["itIT"]["PROF_NO_CRAFTERS"] = "nessun artigiano trovato"
-OH.Locales["itIT"]["PROF_QUERY_HINT"] = "Ricerca artigiani di gilda nel gioco …"
-OH.Locales["itIT"]["PROF_READY"] = "pronto"
-OH.Locales["itIT"]["PROF_SEARCH_HINT"] = "%d risultati · Clicca per interrogare Blizzard sugli artigiani (anche senza addon)."
-OH.Locales["itIT"]["Position teilen: "] = "Condividi posizione: "
-OH.Locales["itIT"]["Probezeit:"] = "Periodo di prova:"
-OH.Locales["itIT"]["Profil zeigen"] = "Mostra profilo"
-OH.Locales["itIT"]["QA_PANELS"] = "Schede caricate: %d / %d"
-OH.Locales["itIT"]["Questlauf"] = "Missioni"
-OH.Locales["itIT"]["RE_ABSENT"] = "Assente"
-OH.Locales["itIT"]["RE_AGENDA"] = "Calendario / agenda"
-OH.Locales["itIT"]["RE_ALL"] = "Tutti gli eventi (anche passati)"
-OH.Locales["itIT"]["RE_ATTENDED"] = "Presente"
-OH.Locales["itIT"]["RE_AWARD"] = "Assegna DKP"
-OH.Locales["itIT"]["RE_CAPACITY"] = "Tank / Cure / DPS"
-OH.Locales["itIT"]["RE_CHOOSE"] = "Scegli"
-OH.Locales["itIT"]["RE_CONFIRMED"] = "Confermati (quota ruolo)"
-OH.Locales["itIT"]["RE_DUNGEON"] = "Spedizione"
-OH.Locales["itIT"]["RE_ERROR"] = "Azione rifiutata; controlla campi, permessi e connessione."
-OH.Locales["itIT"]["RE_HELP"] = "Seleziona un evento o creane uno se autorizzato. Date: YYYY-MM-DD HH:MM UTC. Limiti ruoli: 1–40 in totale. Note pubbliche."
-OH.Locales["itIT"]["RE_ITEM"] = "ID oggetto"
-OH.Locales["itIT"]["RE_JOURNAL"] = "Registro incursioni (locale)"
-OH.Locales["itIT"]["RE_LOCAL_ONLY"] = "Solo registro locale; nessuna sincronizzazione di gilda."
-OH.Locales["itIT"]["RE_LOOT"] = "Bottino registrato"
-OH.Locales["itIT"]["RE_NEW"] = "Nuovo / svuota"
-OH.Locales["itIT"]["RE_NOTE"] = "Nota"
-OH.Locales["itIT"]["RE_PERSON"] = "Personaggio (nome completo)"
-OH.Locales["itIT"]["RE_POINTS"] = "Punti DKP"
-OH.Locales["itIT"]["RE_RAID"] = "Incursione"
-OH.Locales["itIT"]["RE_REMINDER"] = "L’evento di gilda inizia entro 15 minuti"
-OH.Locales["itIT"]["RE_REMINDERS"] = "Promemoria incursioni"
-OH.Locales["itIT"]["RE_REPEAT"] = "Ripeti +7 giorni"
-OH.Locales["itIT"]["RE_RESPONSE"] = "Risposta"
-OH.Locales["itIT"]["RE_ROSTER"] = "Iscrizioni"
-OH.Locales["itIT"]["RE_SAVED"] = "Azione riuscita."
-OH.Locales["itIT"]["RE_SOCIAL"] = "Evento di gilda"
-OH.Locales["itIT"]["RE_SPEND"] = "Spendi DKP"
-OH.Locales["itIT"]["RE_STATS"] = "Aggiorna statistiche"
-OH.Locales["itIT"]["RE_SYNC"] = "Sincronizza richieste"
-OH.Locales["itIT"]["RE_UPCOMING"] = "Prossimi eventi"
-OH.Locales["itIT"]["RE_VOID"] = "Annulla voce"
-OH.Locales["itIT"]["RE_VOIDED"] = "Annullato"
-OH.Locales["itIT"]["Raidbereit"] = "Pronto per incursione"
-OH.Locales["itIT"]["Raidbereit (Selbstauskunft)"] = "Pronto per incursione (autodichiarato)"
-OH.Locales["itIT"]["Rang auswählen"] = "Seleziona grado"
-OH.Locales["itIT"]["Rang setzen"] = "Imposta grado"
-OH.Locales["itIT"]["Rang-Regeln"] = "Regole dei gradi"
-OH.Locales["itIT"]["Rassen-Icon vor dem Namen"] = "Icona razza prima del nome"
-OH.Locales["itIT"]["Rechte …"] = "Permessi …"
-OH.Locales["itIT"]["Rechtsklick: auf die Wunschliste"] = "Clic destro: aggiungi ai desideri"
-OH.Locales["itIT"]["Rolle (automatisch oder manuell)"] = "Ruolo (automatico o manuale)"
-OH.Locales["itIT"]["Rollen basieren auf bekannten Skillungen und Selbstauskünften."] = "I ruoli si basano su specializzazioni note e autodichiarazioni."
-OH.Locales["itIT"]["Rollenverteilung der Mains"] = "Distribuzione ruoli dei principali"
-OH.Locales["itIT"]["SYNC_ACK_HINT"] = "ACK = messaggio elaborato, non convergenza globale. Clic destro: sync diretta. Audit locale."
-OH.Locales["itIT"]["SYNC_BUSY"] = "Ricerca peer già in corso."
-OH.Locales["itIT"]["SYNC_DATA_COUNTS"] = "Profili: %d · Ricette: %d · Collegamenti: %d · Cronaca: %d · Schede banca: %d\nCoda: %d · ACK in attesa: %d · Confermati: %d · Tentativi: %d · Falliti: %d · Rifiutati: %d · Conflitti: %d"
-OH.Locales["itIT"]["SYNC_DIRECT"] = "Richiesta sincronizzazione diretta con %s."
-OH.Locales["itIT"]["SYNC_DIRECT_NONE"] = "Nessun peer raggiungibile per sincronizzazione diretta."
-OH.Locales["itIT"]["SYNC_DISCOVERING"] = "Ricerca peer richiesta. In attesa delle risposte."
-OH.Locales["itIT"]["SYNC_FULL_PROMPT"] = "Richiedere di nuovo tutti i record disponibili a un peer? I dati locali non verranno eliminati."
-OH.Locales["itIT"]["SYNC_NEW_VERSION"] = "Versione più recente rilevata: %s"
-OH.Locales["itIT"]["SYNC_NO_GUILD"] = "Nessuna gilda."
-OH.Locales["itIT"]["SYNC_NO_PEERS"] = "Nessun peer addon raggiungibile. Riprova quando i membri sono online."
-OH.Locales["itIT"]["SYNC_PARTNERS"] = "Peer trovati; scambio dati richiesto."
-OH.Locales["itIT"]["SYNC_SEND_FAILED"] = "Impossibile accodare la richiesta di sincronizzazione."
-OH.Locales["itIT"]["SYNC_START"] = "Avvia"
-OH.Locales["itIT"]["SYNC_STATUS_COUNTS"] = "Noti: %d / %d · stessa versione: %d · altra: %d · ignota: %d\nPeer: %d · ultima ricezione: %s · ultimo ACK: %s"
-OH.Locales["itIT"]["SYNC_WAIT_ROSTER"] = "Elenco gilda non pronto. Aggiornamento richiesto."
-OH.Locales["itIT"]["Schnell"] = "Veloce"
-OH.Locales["itIT"]["Schnelle Gruppensuche …"] = "Ricerca gruppo rapida …"
-OH.Locales["itIT"]["Sicherung erstellen"] = "Crea backup"
-OH.Locales["itIT"]["Skillung: Automatisch"] = "Specializzazione: automatica"
-OH.Locales["itIT"]["Skinning"] = "Scuoiatura"
-OH.Locales["itIT"]["Spieler"] = "Giocatori"
-OH.Locales["itIT"]["Später"] = "Più tardi"
-OH.Locales["itIT"]["Stufe"] = "Livello"
-OH.Locales["itIT"]["Sync: %d ausstehend · %d bekannte Kontakte"] = "Sync: %d in attesa · %d contatti noti"
-OH.Locales["itIT"]["Synchronisationscenter · Protokoll 3"] = "Centro sincronizzazione · Protocollo 3"
-OH.Locales["itIT"]["T / H / DD"] = "T / Cure / DPS"
-OH.Locales["itIT"]["Tage (0–90)"] = "Giorni (0–90)"
-OH.Locales["itIT"]["Tage (1–90)"] = "Giorni (1–90)"
-OH.Locales["itIT"]["Tailoring"] = "Sartoria"
-OH.Locales["itIT"]["Teilnehmer / Bewerber"] = "Membri / candidati"
-OH.Locales["itIT"]["Ton bei @Erwähnung"] = "Suono per menzione @"
-OH.Locales["itIT"]["Tooltips & Button"] = "Tooltip e pulsante"
-OH.Locales["itIT"]["Twink von …"] = "Secondario di …"
-OH.Locales["itIT"]["Twinks:"] = "Secondari:"
-OH.Locales["itIT"]["Töne für Meldungen"] = "Suoni di notifica"
-OH.Locales["itIT"]["Verpassten Gildenchat abrufen / anzeigen"] = "Recupera/mostra chat di gilda persa"
-OH.Locales["itIT"]["Verpassten Gildenchat beim Einloggen zeigen"] = "Mostra chat di gilda persa all’accesso"
-OH.Locales["itIT"]["Voicechat"] = "Chat vocale"
-OH.Locales["itIT"]["Vollabgleich …"] = "Sincronizzazione completa …"
-OH.Locales["itIT"]["Vorschlag"] = "Suggerimento"
-OH.Locales["itIT"]["Vorschläge"] = "Suggerimenti"
-OH.Locales["itIT"]["Wappen an der Minimap"] = "Stemma sulla minimappa"
-OH.Locales["itIT"]["Wappen für die ganze Gilde"] = "Stemma per tutta la gilda"
-OH.Locales["itIT"]["Was spielst du am liebsten?"] = "Cosa preferisci giocare?"
-OH.Locales["itIT"]["Weitere Statistiken (aktuelle Auswahl)"] = "Altre statistiche (selezione attuale)"
-OH.Locales["itIT"]["Wer"] = "Chi"
-OH.Locales["itIT"]["Wieder integrieren"] = "Riaggancia"
-OH.Locales["itIT"]["Wiederherstellen …"] = "Ripristina …"
-OH.Locales["itIT"]["WoW-Sprachchat"] = "Chat vocale WoW"
-OH.Locales["itIT"]["Wunsch"] = "Desiderio"
-OH.Locales["itIT"]["Wähle links jemanden aus."] = "Seleziona un personaggio a sinistra."
-OH.Locales["itIT"]["Ziehen: verschieben"] = "Trascina: sposta"
-OH.Locales["itIT"]["Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen."] = "Obiettivi dei ruoli noti dei principali. Le specializzazioni ignote sono elencate a parte."
-OH.Locales["itIT"]["Zone / Zuletzt"] = "Zona / Ultima volta"
-OH.Locales["itIT"]["Zuletzt online"] = "Ultima connessione"
-OH.Locales["itIT"]["Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil."] = "Accettare non invia inviti WoW. Clic destro su un giocatore apre il profilo."
-OH.Locales["itIT"]["an"] = "attivo"
-OH.Locales["itIT"]["aus"] = "disattivo"
-OH.Locales["itIT"]["gerade eben"] = "proprio ora"
-OH.Locales["itIT"]["gestern"] = "ieri"
-OH.Locales["itIT"]["ist offline"] = "è offline"
-OH.Locales["itIT"]["ist online"] = "è online"
-OH.Locales["itIT"]["unbekannt"] = "sconosciuto"
-OH.Locales["itIT"]["vor %d Min."] = "%d min fa"
-OH.Locales["itIT"]["vor %d Monaten"] = "%d mesi fa"
-OH.Locales["itIT"]["vor %d Std."] = "%d h fa"
-OH.Locales["itIT"]["vor %d Tagen"] = "%d giorni fa"
-OH.Locales["itIT"]["|cffff5050Aus der Gilde entfernen|r"] = "|cffff5050Rimuovi dalla gilda|r"
-OH.Locales["itIT"]["Änderung gespeichert."] = "Modifica salvata."
-OH.Locales["itIT"]["„Gilde kann herstellen“ und Gildenbank im Item-Tooltip"] = "Info produzione gilda e banca nei tooltip oggetto"
-
--- v2.0.15
-OH.Locales["itIT"]["BL_LOG"] = "Registro banca"
-OH.Locales["itIT"]["BL_STOCK"] = "Inventario banca"
-OH.Locales["itIT"]["BL_SYNC"] = "Sincronizza registro"
-OH.Locales["itIT"]["BL_TIME"] = "Ora (circa)"
-OH.Locales["itIT"]["BL_DEPOSIT"] = "Deposito"
-OH.Locales["itIT"]["BL_WITHDRAW"] = "Prelievo"
-OH.Locales["itIT"]["BL_MOVE"] = "Spostamento"
-OH.Locales["itIT"]["BL_INFO"] = "28 giorni · schede pubbliche condivise, private locali · orari approssimativi"
-OH.Locales["itIT"]["RE_NO_CREATE"] = "Non hai il permesso di gestire gli eventi."
-OH.Locales["itIT"]["BL_LOCAL"] = "locale"
-OH.Locales["itIT"]["BL_GOLD"] = "Oro"
-OH.Locales["itIT"]["BL_REPAIR"] = "Riparazione"
-OH.Locales["itIT"]["BL_EMPTY"] = "Nessuna voce. Apri la banca di gilda e il registro oppure sincronizza il registro."
+OH.RegisterLocale("itIT", [==[
+ eigene / beworbene Gruppen	 gruppi propri / candidature
+ insgesamt	 in totale
+ offene Bewerbungen · nur Gilde	 candidature in attesa · solo gilda
+ sichtbare Gruppenausschreibungen	 annunci visibili
+ · Bewerber: %d · Probezeit: %d (%d fällig)	 · Candidati: %d · Prove: %d (%d in scadenza)
+%d Einträge	%d voci
+%d Mitglieder · %d Yards	%d membri · %d iarde
+%d durch Stufenfilter ausgeblendet	%d nascosti dal filtro di livello
+%d online / %d Charaktere	%d online / %d personaggi
+%s online von %d Charakteren · %d Spieler · %d mit Addon	%s online su %d personaggi · %d giocatori · %d con addon
+/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose	/oh – finestra · /oh profile · /oh dungeon · /oh gruppe <testo> · /oh map (attiva/disattiva condivisione) · /oh sync · /oh syncui · /oh security · /oh status · /oh wizard · /oh diagnose · /oh language [locale]
+0 angezeigt	0 visualizzati
+14 Tage ignorieren	Ignora per 14 giorni
+@Name hervorheben	Evidenzia menzioni @nome
+AS_ABSENT	Assente
+AS_ACCEPTED	Accettato
+AS_ALLOW	Consenti lettura / modifica preesistente
+AS_APPLICANT	Candidato
+AS_ATTENDED	Presente
+AS_AWARD	Assegnazione DKP
+AS_BALANCE	Saldo pubblicato del registro manuale
+AS_CANCEL	Annulla
+AS_CLEAR_LOCAL	Cancella copia locale
+AS_CONFIRM	Pubblicare questi dati (o un sostituto vuoto) nel canale ufficiali nativo? Tutti i destinatari del canale possono consultarli. Le note private sono escluse. Gli originali non vengono modificati.
+AS_DECLINED	Rifiutato
+AS_DENY	Nega ambito
+AS_DIAG	Messaggi in coda: %d / Pagine ricevute: %d / %d
+AS_DONATION	Donazione
+AS_EXPENSE	Spesa
+AS_FAILED	Non superato
+AS_INCOME	Entrata
+AS_INHERIT	Modifica preesistente / senza lettura
+AS_LOOT	Bottino
+AS_NEW	Nuovo
+AS_NONE	Nessuno
+AS_NO_ACCESS	Accesso negato: servono diritti ufficiale nativi e autorizzazione esplicita al grado.
+AS_NO_DATA	Nessuna copia pubblicata attuale. Chiedi al capo gilda di pubblicare o richiedi una copia.
+AS_OPENING	Saldo iniziale
+AS_PASSED	Superato
+AS_PUBLISH	Pubblica copia
+AS_QUEUED	Accettato localmente / in coda
+AS_RECRUIT_SUM	%d candidati · %d prove attive
+AS_REJECTED	Non accettato / riprova più tardi
+AS_REQUEST	Richiedi copia
+AS_REVERSAL	Storno
+AS_REVIEW	In valutazione
+AS_REVOKE	Pubblica copia vuota
+AS_ROWS	record
+AS_SCOPE	Ambito del grado
+AS_SPEND	Detrazione DKP
+AS_TITLE	Sincronizzazione ufficiali
+AS_TRIAL	Periodo di prova
+AS_VOID	Stornato
+AS_WARNING	Copie in sola lettura. La pubblicazione condivide nomi e dettagli dei record nel canale ufficiali nativo; i diritti dell’interfaccia non sono cifratura. Note private escluse. Originali invariati.
+AS_raid	Registro incursioni
+AS_recruitment	Reclutamento
+AS_treasury	Tesoreria
+Abgelehnt	Rifiutato
+Abgleich mit der Gilde gestartet.	Sincronizzazione gilda avviata.
+Abklingzeit	Tempo di recupero
+Abklingzeiten	Tempi di recupero
+Ablehnen / entfernen	Rifiuta / rimuovi
+Abwesend bis	Assente fino al
+Abwesenheit beenden	Termina assenza
+Abwesenheiten	Assenze
+Addon-Status	Stato addon
+Aktion	Azione
+Aktion nicht möglich. Eingaben und Rechte prüfen.	Azione non disponibile. Controlla dati e permessi.
+Aktive Gruppen	Gruppi attivi
+Aktive Suche: 	Annuncio attivo: 
+Aktivitäten	Attività
+Aktualisieren	Aggiorna
+Aktuelle Version	Versione corrente
+Alcaz Prison	Prigione di Alcaz
+Alchemy	Alchimia
+Alle Charaktere	Tutti i personaggi
+Alle Fächer	Tutte le schede
+Alle Klassen	Tutte le classi
+Alle Rollen	Tutti i ruoli
+Alle Skillungen	Tutte le specializzazioni
+Alle Stufen anzeigen	Mostra tutti i livelli
+Alle aufklappen	Espandi tutto
+Alle zuklappen	Comprimi tutto
+Alliance	Alleanza
+Als Main festlegen	Imposta come principale
+Als gelesen markieren	Segna come letto
+Andere Version	Versione diversa
+Anderes Ziel:	Altra destinazione:
+Angefragt	Richiesta inviata
+Angenommen	Accettato
+Ankündigungen	Annunci
+Ankündigungen: %d (%d ungelesen) · Abwesend: %d	Annunci: %d (%d non letti) · Assenti: %d
+Annehmen	Accetta
+Ansicht konnte nicht geladen werden.	Impossibile caricare questa pagina.
+Anteil	Quota
+Anz.	Numero
+Anzahl	Quantità
+Anzeigedauer (Sek.)	Durata (sec.)
+Arkan	Arcano
+Assistent	Configurazione guidata
+Auf Wunschlisten	Nelle liste dei desideri
+Auf die Wunschliste	Aggiungi alla lista dei desideri
+Ausführen	Esegui
+Auswahl	Selezione
+Auswertung	Vista
+Automatisch	Automatico
+BL_DEPOSIT	Deposito
+BL_EMPTY	Nessuna voce. Apri la banca di gilda e il registro oppure sincronizza il registro.
+BL_GOLD	Oro
+BL_INFO	28 giorni · schede pubbliche condivise, private locali · orari approssimativi
+BL_LOCAL	locale
+BL_LOG	Registro banca
+BL_MOVE	Spostamento
+BL_REPAIR	Riparazione
+BL_STOCK	Inventario banca
+BL_SYNC	Sincronizza registro
+BL_TIME	Ora (circa)
+BL_WITHDRAW	Prelievo
+Bei Twinks den Main zeigen	Mostra il principale per i personaggi secondari
+Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert.	L’interfaccia si riduce automaticamente su schermi piccoli.
+Berechtigungen pro Gildenrang	Permessi per grado di gilda
+Bereit	Pronto
+Beruf	Professione
+Berufe	Professioni
+Betroffen	Interessato
+Bewerben	Candidati
+Bewerbung	Candidatura
+Bewerbung derzeit nicht möglich.	Impossibile candidarsi al momento.
+Bewerbung nicht mehr verfügbar oder Rolle voll.	Candidatura non disponibile o ruolo già occupato.
+Bewerbungen	Candidature
+Bewerbungen und Entscheidungen melden	Avvisa per candidature e decisioni
+Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar.	Fino a cinque annunci per autore; visibili 30 giorni.
+Bitte Dungeons, Levelbereich und Spielstil prüfen.	Controlla spedizioni, intervallo di livelli e stile di gioco.
+Blackmaw Hold	Forte di Fauci Nere
+Blacksmithing	Forgiatura
+Burg Schattenfang	Forte di Zannascura
+CO_ASSIGN	Assegna
+CO_ASSIGNEE	Nome completo del personaggio; vuoto = rimuovi assegnazione
+CO_BOARD	Bacheca
+CO_BOARD_HINT	Post visibili alla gilda. Non includere dati riservati.
+CO_BODY	Descrizione
+CO_CLEAR	Cancella cronologia
+CO_COMPLETE	Completa
+CO_DELETE	Elimina
+CO_DONE	Fatto
+CO_ENDS	Termina
+CO_ENTRIES	voci
+CO_ERROR	Azione rifiutata; controlla campi e permessi.
+CO_FAVORITE	Aggiungi ai preferiti
+CO_FAVORITES	Preferiti
+CO_FAVORITES_HINT	Voci preferite, solo locali. Le revisioni della voce rimuovono il segnalibro.
+CO_FIELD_TITLE	Titolo
+CO_HISTORY	Notifiche
+CO_HISTORY_HINT	Cronologia locale facoltativa delle notifiche (100 voci, 30 giorni). Può contenere commenti del profilo. Nessun registro chat.
+CO_HISTORY_OFF	Disattiva cronologia
+CO_HISTORY_ON	Attiva cronologia
+CO_LIBRARY	Biblioteca
+CO_LIBRARY_HINT	Articoli, consigli e guide pubblici di gilda. Solo autori autorizzati.
+CO_LOADING	Caricamento elenco della gilda.
+CO_MILESTONE	Traguardi
+CO_MILESTONE_HINT	Riconoscimenti e traguardi pubblici. Solo autori autorizzati.
+CO_NEW	Nuovo
+CO_OPEN	Aperto
+CO_OPTIONS	2–4 opzioni separate da punto e virgola (7 giorni)
+CO_POLL	Sondaggi
+CO_POLL_HINT	Sondaggi non anonimi: i voti sono inclusi nei messaggi addon. 2–4 opzioni, 7 giorni.
+CO_PUBLISH	Pubblica
+CO_REOPEN	Riapri
+CO_SAVE	Salva
+CO_SAVED	Azione riuscita.
+CO_SUMMARY	Sondaggi: %d · Compiti: %d · Preferiti: %d · Notifiche: %d
+CO_SYNC	Richiedi sincronizzazione
+CO_TASK	Compiti
+CO_TASK_HINT	Crea compiti condivisi, accetta volontari e assegna o completa come autore.
+CO_TITLE	Comunità
+CO_UNASSIGNED	Non assegnato
+CO_UNFAVORITE	Rimuovi dai preferiti
+CO_VOLUNTEER	Offriti volontario
+CO_VOLUNTEERS	Volontari
+CO_VOTE	Vota
+CO_VOTE_FIELD	Inserisci il numero dell'opzione (1–4)
+CO_WITHDRAW	Ritira
+Charakter	Personaggio
+Charaktere	Personaggi
+Chronik	Cronaca
+City of Dalaran	Città di Dalaran
+Classic Warcraft	Warcraft classico
+Client-Sprache	Lingua del client
+Cooking	Cucina
+DB_EXTERNAL	%d membri del gruppo esterni alla gilda
+DB_LOC_Alcaz Prison	Acquemorte
+DB_LOC_Blackmaw Hold	Azshara
+DB_LOC_Burg Schattenfang	Selva Pinargento
+DB_LOC_City of Dalaran	Montagne d'Alterac
+DB_LOC_Das Verlies	Roccavento
+DB_LOC_Der Flammenschlund	Orgrimmar
+DB_LOC_Die Höhlen des Wehklagens	Savane
+DB_LOC_Die Tiefschwarze Grotte	Valtetra
+DB_LOC_Die Todesminen	Marche Occidentali
+DB_LOC_Die Versunkene Stadt	Valle di Rovotorto
+DB_LOC_Düsterbruch Nord	Feralas
+DB_LOC_Düsterbruch Ost	Feralas
+DB_LOC_Düsterbruch West	Feralas
+DB_LOC_Excavation Site: Wetlands	Zone Umide
+DB_LOC_Gnomeregan	Dun Morogh
+DB_LOC_Hall of Thanes	Dun Morogh (Forgiardente)
+DB_LOC_Hügel von Razorfen	Savane
+DB_LOC_Kral von Razorfen	Savane
+DB_LOC_Krol'dok Stronghold	Terre Fluviali
+DB_LOC_Maraudon	Desolanda
+DB_LOC_Obere Schwarzfelsspitze	Monte Roccianera
+DB_LOC_Ruins of Lordaeron	Tirisfal
+DB_LOC_Scharlachrote Bibliothek	Tirisfal
+DB_LOC_Scharlachrote Waffenkammer	Tirisfal
+DB_LOC_Scharlachroter Friedhof	Tirisfal
+DB_LOC_Scharlachrotes Kloster – Kathedrale	Tirisfal
+DB_LOC_Scholomance	Terre Infette Occidentali
+DB_LOC_Schwarzfelstiefen	Monte Roccianera
+DB_LOC_Shaper's Terrace	Cratere di Un'Goro
+DB_LOC_Stratholme Dienstbotentor	Terre Infette Orientali
+DB_LOC_Stratholme Haupttor	Terre Infette Orientali
+DB_LOC_Uldaman	Maleterre
+DB_LOC_Untere Schwarzfelsspitze	Monte Roccianera
+DB_LOC_Versunkener Tempel	Palude del Dolore
+DB_LOC_Zul’Farrak	Tanaris
+DB_OCCUPIED	Posti: %d/5
+DB_PARTY_LISTING	Annuncio: %d/5 posti · %d ruoli in attesa
+DB_PARTY_STATUS	Rilevamento gruppo: %s · altri membri: %d
+DB_ROLE_ASSIGN_PROMPT	Assegna un ruolo a %s.
+DB_ROLE_CHECK	Verifica dei ruoli
+DB_ROLE_LATER	Più tardi
+DB_ROLE_PENDING	Ruolo in attesa
+DB_ROLE_PICK	Scegli ruolo
+DB_ROLE_PROMPT	%s ha pubblicato un annuncio per il tuo gruppo. Quale ruolo svolgerai?
+DB_ROLE_QUERY	Nessuna verifica dei ruoli in attesa. Dati del gruppo richiesti.
+DB_ROLE_SENT	Scelta del ruolo inviata. Attendi la conferma nell'elenco del gruppo.
+DB_ROLE_UNAVAILABLE	Ruolo non disponibile o gruppo cambiato.
+DD (offen)	DPS (non specificato)
+Darstellung	Aspetto
+Das Verlies	La Prigione
+Das geflickte Schild	Lo scudo rattoppato
+Dashboard	Pannello
+Datenabgleich starten	Avvia sincronizzazione
+Datenschutz / Rechte …	Privacy / permessi …
+Datum	Data
+Deckkraft	Opacità
+Deine Bewerbungsrolle	Il tuo ruolo di candidatura
+Deine Rolle	Il tuo ruolo
+Der Dungeonbrowser ist in einem separaten Fenster geöffnet.	La ricerca spedizioni è aperta in una finestra separata.
+Der Flammenschlund	Voragine di Fiamma Furente
+Der Metkrug	Il boccale d’idromele
+Design	Tema
+Die Höhlen des Wehklagens	Caverne dei Lamenti
+Die Tiefschwarze Grotte	Abissi di Fondocupo
+Die Todesminen	Miniere della Morte
+Die Versunkene Stadt	La Città Sommersa
+Die ewige Sanduhr	La clessidra eterna
+Ding! Level	Livello aumentato! Livello
+Discord und Geburtstag teilen	Condividi nome Discord e compleanno
+Disziplin	Disciplina
+Druide	Druido
+Du bist in keiner Gilde.	Non appartieni a una gilda.
+Dungeon	Spedizione
+Dungeonbrowser	Ricerca spedizioni
+Dungeonbrowser …	Ricerca spedizioni …
+Dungeons auswählen (Mehrfachauswahl)	Seleziona spedizioni (multiple)
+Dämonologie	Demonologia
+Düsterbruch	Maglio Infausto
+Düsterbruch Nord	Maglio Infausto (nord)
+Düsterbruch Ost	Maglio Infausto (est)
+Düsterbruch West	Maglio Infausto (ovest)
+EC_ADD	Registra voce
+EC_AMOUNT	Importo (oro)
+EC_ASSIGNED	Assegnato
+EC_ASSIGNED_TO_YOU	Ordine di produzione assegnato a te
+EC_BALANCE	Saldo contabile (locale)
+EC_CANCELLED	Annullato
+EC_COMPLETED	Completato
+EC_CONTRIBUTORS	Principali donatori registrati
+EC_CRAFTER	Artigiano
+EC_DEMAND	Fabbisogno materiali
+EC_DONATION	Donazione
+EC_ECONOMY	Economia di gilda
+EC_ERROR	Azione non disponibile. Controlla dati, permessi e sincronizzazione.
+EC_ERR_CRAFTER	Inserisci un personaggio valido della gilda.
+EC_ERR_ITEM	Oggetto non valido. Inserisci un ID, incolla un link o trascina un oggetto dall'inventario.
+EC_ERR_QTY	Inserisci una quantità intera tra 1 e 1.000.000.
+EC_ERR_READY	L'elenco della gilda non è ancora pronto.
+EC_ERR_RIGHTS	Non hai i permessi necessari.
+EC_ERR_SEND	Invio rifiutato o impossibile da accodare. Riprova.
+EC_ERR_SLOTS	Tutti e cinque gli spazi sono occupati. Rimuovi prima una voce.
+EC_ERR_STATUS	Seleziona uno stato valido per l'ordine.
+EC_EXPENSE	Spesa
+EC_FUNDED	Finanziamento dichiarato
+EC_GOAL	Obiettivo (oro)
+EC_HINT_demand	Richieste di materiali di gilda. Si contano solo le schede accessibili della banca.
+EC_HINT_ledger	Registro manuale privato di questo personaggio. Non è il saldo reale d’oro; le voci non vengono trasmesse.
+EC_HINT_order	Ordini di gilda. Il richiedente gestisce stato e artigiano; nessuna produzione o pagamento automatico.
+EC_HINT_project	Progetti di gilda. Il finanziamento è indicato manualmente dall’autore, non è il saldo bancario reale.
+EC_HINT_wish	Le liste desideri personali esistenti sono condivise con la gilda. Quantità 0 rimuove il tuo desiderio.
+EC_INCOME	Entrata
+EC_ITEM	ID / link oggetto
+EC_KNOWN_CRAFTERS	Artigiani noti
+EC_LEDGER	Registro (locale)
+EC_LOCAL_PROJECT	Voci locali con lo stesso nome di progetto
+EC_MISSING	Rimanente
+EC_MISSING_VISIBLE	Richiesta meno scorte visibili
+EC_MY_WISH	Il mio desiderio
+EC_NEW_demand	Nuova richiesta di materiali
+EC_NEW_order	Nuovo ordine di creazione
+EC_NEW_project	Nuovo progetto
+EC_NO_SEND_ERROR	nessun errore in questa sessione
+EC_OPEN	Aperto
+EC_OPENING	Saldo iniziale
+EC_OPEN_ORDER_QTY	Quantità degli ordini di produzione aperti
+EC_ORDERS	Ordini di creazione
+EC_ORDER_INPUT_HELP	Inserisci un ID o link, oppure trascina un oggetto dell’inventario nel campo. Scegli Assegnato per un’assegnazione definitiva. L’artigiano è facoltativo per gli ordini aperti.
+EC_PENDING_COUNT	Non inviati all'API del gioco: %d
+EC_PERSON	Nome del personaggio
+EC_PRIVATE_NOTE	Nota privata
+EC_PROJECTS	Progetti
+EC_PROJECT_REF	Nome progetto (facoltativo)
+EC_PUBLIC_HELP	Fino a cinque record per tipo e autore. Validi 90 giorni. Note visibili alla gilda.
+EC_PUBLIC_NOTE	Nota pubblica
+EC_PUBLIC_PENDING	Salvato localmente. Trasmissione fallita; riavvia la sincronizzazione.
+EC_PUBLIC_QUEUED	Salvato localmente. Invio alla gilda richiesto (consegna non confermata).
+EC_QTY	Quantità
+EC_RETRY_FAILED	Alcune voci non sono state inviate. Salvate localmente; riprova.
+EC_RETRY_QUEUED	Reinvio richiesto (consegna non confermata).
+EC_REVERSAL	Storno
+EC_REVERSE	Storna voce
+EC_SAVED	Modifica salvata.
+EC_STATUS_LINE	Economia: %d voci in attesa, ultimo errore di invio: %s
+EC_STOCK	Scorte visibili in banca
+EC_SUMMARY	Progetti: %d · Richieste: %d · Ordini: %d · Desideri: %d
+EC_SYNC_RECENT	Sincronizzazione richiesta di recente. In attesa degli autori online (120 s di attesa).
+EC_SYNC_REQUESTED	Sincronizzazione richiesta. Gli autori online possono rispondere; i risultati appaiono automaticamente.
+EC_TOAST_SETTING	Notifica gli ordini di produzione assegnati
+EC_TOTAL_WISH	Totale richiesto
+EC_TRANSPORT_CODE	Codice tecnico: %s
+EC_TYPE	Tipo di voce
+EC_WISHES	Liste dei desideri
+EC_WISH_HELP	Inserisci un ID o link oggetto. Quantità 0 rimuove il desiderio.
+Eigene Suche beenden	Termina il mio annuncio
+Ein Satz über dich (sieht die Gilde in der Liste):	Una frase su di te (visibile alla gilda):
+Einladen	Invita
+Einstellungen werden pro Charakter gespeichert.	Queste impostazioni sono salvate per personaggio.
+Eintrag schreiben	Scrivi voce
+Elementar	Elementale
+Enchanting	Incantamento
+Engineering	Ingegneria
+Entfernen	Rimuovi
+Entspannt	Rilassato
+Ereignis	Evento
+Erweiterte Tooltips	Tooltip avanzati
+Ewiges Wappen	Stemma eterno
+Excavation Site: Wetlands	Sito di scavo: Zone Umide
+Fach	Scheda
+Farmrun	Farm
+Fehlend	Mancanti
+Fehler	Errori
+Fenster & Design	Finestra e tema
+Fenster bei Kampfbeginn ausblenden	Nascondi finestra all’inizio del combattimento
+Fensterlayout zurücksetzen	Ripristina layout
+Fensterposition und Größe fixieren	Blocca posizione e dimensioni finestra
+Fensterverwaltung	Gestione finestre
+Fernkampf-DD	DPS a distanza
+Fertig	Fatto
+Feuer	Fuoco
+First Aid	Primo soccorso
+Fishing	Pesca
+Flüstern	Sussurra
+Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter.	Avviso volontario alla gilda, senza motivazione condivisa. Il periodo vale solo per questo personaggio.
+Frost	Gelo
+Furor	Furia
+Gebrechen	Afflizione
+Gegenstand	Oggetto
+Gekreuzte Klingen	Lame incrociate
+Gerade auf / Zuletzt	Attuale / Ultima volta
+Gespeicherten Gildenchat weitergeben	Condividi la chat di gilda salvata
+Gezinkter W20	D20 truccato
+Gildenbank	Banca di gilda
+Gildenchat	Chat di gilda
+Gildenchat lokal speichern (30 Tage)	Salva in locale la chat di gilda (30 giorni)
+Gildenchat-Log	Registro chat di gilda
+Gildenchronik	Cronaca di gilda
+Gildeninfos im Spieler-Tooltip	Info gilda nei tooltip giocatore
+Gildenkarte	Mappa di gilda
+Gildenliste wird geladen.	Caricamento elenco della gilda.
+Gildenmeister	Capogilda
+Gildenmitglieder	Membri della gilda
+Gildenverwaltung	Gestione gilda
+Gildenwappen …	Stemma di gilda …
+Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen.	Visibile alla gilda. Solo membri autorizzati possono pubblicare.
+Gildies auf der Karte	Membri di gilda sulla mappa
+Gildies auf der Minimap zeigen	Mostra membri sulla minimappa
+Gildies auf der Weltkarte zeigen	Mostra membri sulla mappa del mondo
+Gleichgewicht	Equilibrio
+Gnomeregan	Gnomeregan
+Grund	Motivo
+Gruppe ausschreiben	Pubblica gruppo
+Gruppe erstellen	Crea gruppo
+Gruppen finden	Trova gruppi
+Gruppenleiter	Capogruppo
+Gruppensuchen der Gilde (mein Levelbereich)	Ricerche gruppo di gilda (mia fascia di livello)
+HERALD_ON_CHARACTER	su
+HQ_ALT_OF	Secondario di
+HQ_BUFFERS	Buffer di ricezione
+HQ_CALENDAR	Calendario mensile
+HQ_CAL_HINT	I numeri tra parentesi indicano il numero di eventi. L’ora locale usa il fuso del computer. Cambiare fuso reimposta l’editor eventi.
+HQ_CANCELLED	Timer sostituiti
+HQ_CHUNKS	Frammenti in attesa
+HQ_DROPPED	Trasmissioni scartate
+HQ_ERRORS	Errori intercettati
+HQ_EXECUTED	Timer eseguiti
+HQ_FRI	Ven
+HQ_INVALID_MAIN	Impossibile salvare il personaggio principale.
+HQ_IS_MAIN	Questo è il mio personaggio principale
+HQ_LATER	Più tardi
+HQ_LOCAL	Ora locale
+HQ_LOCAL_HELP	Seleziona o crea un evento. Inserisci YYYY-MM-DD HH:MM in ora locale. Gli orari ambigui o inesistenti per l’ora legale vanno inseriti in UTC.
+HQ_LOCAL_START	Inizio (ora locale)
+HQ_MAIN_QUESTION	Personaggio principale (facoltativo)
+HQ_MEMORY	Memoria addon
+HQ_MESSAGES	Messaggi in coda
+HQ_MON	Lun
+HQ_NO_EVENTS	Nessun evento in questo giorno.
+HQ_PRINT	Mostra in chat
+HQ_PRIVACY_HINT	La condivisione è facoltativa. Puoi cambiare le preferenze nelle impostazioni.
+HQ_PROFILE_COMMENT	Commento profilo (facoltativo)
+HQ_QA_HINT	Misure della sessione; aggiorna su richiesta. Nessuna profilazione CPU attiva.
+HQ_RECEIVED	Messaggi ricevuti
+HQ_ROLE_QUESTION	Ruolo preferito (facoltativo)
+HQ_SAT	Sab
+HQ_SAVE_SETUP	Salva configurazione
+HQ_SELECT_DAY	Seleziona un giorno
+HQ_SELECT_EVENT	Seleziona un evento per aprire le iscrizioni.
+HQ_SELECT_MAIN	Seleziona principale…
+HQ_SENT	Pacchetti inviati
+HQ_SERIES	+3 settimane (UTC)
+HQ_SERIES_DONE	Serie: %d creati, %d già esistenti.
+HQ_SERIES_PARTIAL	Serie interrotta: %d creati, %d già esistenti. Controlla limite e date.
+HQ_SETUP_DONE	Configurazione salvata. Usa /oh per aprire Ordenshalle.
+HQ_SHARE_POSITION	Condividi la mia posizione con la gilda
+HQ_SHARE_PROFILE	Condividi il mio profilo con la gilda
+HQ_SUN	Dom
+HQ_THROTTLED	Limitati per frequenza
+HQ_THU	Gio
+HQ_TIMERS	Timer pianificati
+HQ_TODAY	Oggi
+HQ_TUE	Mar
+HQ_UTC	UTC
+HQ_WED	Mer
+HQ_WELCOME	Benvenuto in Ordenshalle
+Hall of Thanes	Sala dei Thane
+Hauptoverlay (HUD)	Pannello principale (HUD)
+Heiler	Guaritore
+Heilig	Sacro
+Herauslösen	Sgancia
+Herbalism	Erbalismo
+Herold	Araldo
+Hersteller (mit Addon)	Artigiani (con addon)
+Hexenmeister	Stregone
+Horde	Orda
+Hybrid	Ibrido
+Hügel von Razorfen	Bastioni di Lamaspina
+I18N_ACTIVE	Attivi (7 / 14 / 30 giorni)
+I18N_ALT	Secondario
+I18N_ALTS	Personaggi secondari
+I18N_AVG_ILVL	Livello oggetti medio
+I18N_AVG_LEVEL	Livello medio
+I18N_CURRENT	Attuale
+I18N_DIAG_COPY	Copia rapporto diagnostico
+I18N_DIAG_HINT	Rapporto senza nomi o messaggi di chat. Premi Ctrl+C per copiare.
+I18N_GROWTH	Gilda (cronaca, 7 / 30 giorni)
+I18N_ILVL_GROUPS	Fasce livello oggetti
+I18N_KNOWN_SPEC	Specializzazione nota
+I18N_OFFLINE	Offline
+I18N_STAT_HINT	* Giocatori stimati dai legami noti tra principali e secondari. Ruoli stimati o dichiarati.
+I18N_UNKNOWN_LANGUAGE	Lingua sconosciuta. Selezionane una con /oh language.
+Ich	Personale
+Inaktiv:	Inattivo:
+Inscription	Runografia
+Integrieren	Aggancia
+Interface & Overlay	Interfaccia e sovrapposizione
+Interne Notiz (lokal)	Nota interna (locale)
+Ja, das ist mein Main	Sì, è il mio principale
+Jewelcrafting	Oreficeria
+Jäger	Cacciatore
+Kampf	Combattimento
+Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.	Nessuna scorta. Apri la banca; si sincronizzano solo le schede condivise.
+Keine Aktivitäten vorhanden	Nessuna attività
+Keine Ergebnisse	Nessun risultato
+Keine Gilde	Nessuna gilda
+Keine Gilde.	Nessuna gilda.
+Keine aktive Abwesenheit	Nessuna assenza attiva
+Keine aktiven Gruppen	Nessun gruppo attivo
+Keine eigene aktive Suche.	Nessun annuncio attivo.
+Keine weiteren Details.	Nessun altro dettaglio.
+Keiner	Nessuno
+Klasse	Classe
+Klasse / Rolle	Classe / ruolo
+Klicks durch Overlays erlauben	Consenti clic attraverso
+Kommentar	Commento
+Kommentar / Biete	Commento / Offerte
+Kontakt	Contatto
+Kral von Razorfen	Kraal di Lamaspina
+Krieger	Guerriero
+Krol'dok Stronghold	Roccaforte di Krol'dok
+Krone/Schild für Gildenmeister und Offiziere	Corona/scudo per capo e ufficiali di gilda
+Leatherworking	Conciatura
+Leitung	Capogruppo
+Lesebestätigung senden	Invia conferma di lettura
+Lesebestätigungen	Conferme di lettura
+Letzte Aktivitäten	Attività recenti
+Letzte Ansicht merken	Ricorda ultima pagina
+Letzte Änderung	Ultima modifica
+Level	Livello
+Level von / bis:	Livello da / a:
+Level vor dem Namen	Mostra livello prima del nome
+Level-Rennen	Corsa ai livelli
+Levelbereich	Fascia di livello
+Linksklick: Ordenshalle · Rechtsklick: Menü	Clic sinistro: Ordenshalle · Destro: menu
+Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell.	Schede locali dei membri e cronaca di gilda esistente. I cambi di grado restano manuali.
+MAP_QUEUED	Posizione in coda
+MAP_SEND_FAILED	Invio posizione fallito
+MAP_SENT	Posizione inoltrata al gioco
+MAP_SHARE_HINT	Solo su consenso, mai in spedizioni/incursioni. /oh mapstatus mostra lo stato.
+MAP_SHARE_OFF	Condivisione posizione disattivata
+MAP_STATUS	Mappa: %d posizioni attuali di gilda · Mia condivisione: %s · Fornitore pronto: %s
+MAP_UNAVAILABLE	Posizione non disponibile (istanza o API client)
+MAP_VIEW_HINT	Mostra solo membri con condivisione attiva e coordinate disponibili.
+MAP_WAITING	Nessuna posizione ancora inviata
+MG_ACCEPTED	Accettato
+MG_DECLINED	Rifiutato
+MG_EVENT_join	Entrato
+MG_EVENT_leave	Uscito
+MG_EVENT_level	Aumento di livello
+MG_EVENT_rank	Cambio di grado
+MG_FAILED	Non superato
+MG_NEW	Nuovo
+MG_NONE	Nessuno
+MG_PASSED	Superato
+MG_REVIEW	In valutazione
+MG_TRIAL	In prova
+Magier	Mago
+Main	Principale
+Main / Twink zuordnen …	Associa principale / secondario …
+Maraudon	Maraudon
+Maximal 12 Ziele auswählen.	Seleziona al massimo 12 destinazioni.
+Maximieren / Wiederherstellen	Ingrandisci / ripristina
+Mehr Details über Eure Gruppe (optional):	Altri dettagli sul gruppo (facoltativo):
+Mein Main …	Il mio principale …
+Mein Profil	Il mio profilo
+Mein Profil bearbeiten	Modifica il mio profilo
+Mein Profil …	Il mio profilo …
+Mein persönliches Profil teilen	Condividi il mio profilo personale
+Meine Abwesenheit	La mia assenza
+Meine Gruppe	Il mio gruppo
+Meine Position auf der Gildenkarte teilen	Condividi la mia posizione sulla mappa di gilda
+Meine Position mit der Gilde teilen	Condividi la mia posizione con la gilda
+Meldung bei Levelaufstieg	Notifica aumento di livello
+Meldung, wenn Gildies offline gehen	Notifica quando i membri si disconnettono
+Meldung, wenn Gildies online kommen	Notifica quando i membri si connettono
+Meucheln	Assassinio
+MicroBar	MicroBar
+Minimieren	Riduci
+Mining	Estrazione
+Mitglied auswählen	Seleziona membro
+Mitglieder	Membri
+Modern Dark	Scuro moderno
+Nachricht	Messaggio
+Nahkampf-DD	DPS in mischia
+Name	Nome
+Namen in Klassenfarbe	Nomi col colore di classe
+Navigation ein-/ausklappen	Mostra/nascondi navigazione
+Navigation einklappen	Comprimi navigazione
+Neu	Nuovo
+Neue Ankündigung	Nuovo annuncio
+Neue Bewerbung	Nuova candidatura
+Neue Gruppenausschreibung	Nuovo gruppo
+Neuer Bewerber	Nuovo candidato
+Nicht mehr in Gruppe	Non più nel gruppo
+Normal	Normale
+Nur Mains	Solo principali
+Nur Online	Solo online
+Nur der Gildenmeister kann das Wappen festlegen.	Solo il capo gilda può scegliere lo stemma.
+Nur lokal gespeichert. Keine automatische Einladung oder Beförderung.	Salvato solo in locale. Nessun invito o promozione automatica.
+Obere Schwarzfelsspitze	Bastioni Superiori di Roccianera
+Offen	In attesa
+Offizier …	Ufficiale …
+Offiziere	Ufficiali
+Offiziersnotiz	Nota degli ufficiali
+Offline zeigen	Mostra offline
+Online	Online
+Online-Mitglieder	Membri online
+Optionen	Impostazioni
+Orden	Gilda
+Ordenshalle %s · /oh hilfe zeigt alle Befehle	Ordenshalle %s · /oh help elenca tutti i comandi
+Ordenshalle · Datenschutz und Berechtigungen	Ordenshalle · Privacy e permessi
+Ordenshalle öffnen/schließen	Apri/chiudi Ordenshalle
+Ordenshalle – Dungeonbrowser	Ordenshalle – Ricerca spedizioni
+Ordensradar	Radar di gilda
+Ordenssymbole auf Namensplaketten	Emblemi sulle barre dei nomi
+Overlay-Layout zurücksetzen	Ripristina disposizione
+Overlay-Positionen fixieren	Blocca posizioni
+Overlays im Kampf ausblenden	Nascondi in combattimento
+Overlays in Instanzen ausblenden	Nascondi nelle istanze
+PROF_COOLDOWN_HINT	I tempi di recupero sono rilevati aprendo la finestra di professione.
+PROF_DATA_HINT	Professioni primarie da elenco gilda e dati sincronizzati. Ricette e professioni secondarie richiedono condivisione; apri ogni professione una volta.
+PROF_NO_CRAFTERS	nessun artigiano trovato
+PROF_QUERY_HINT	Ricerca artigiani di gilda nel gioco …
+PROF_READY	pronto
+PROF_SEARCH_HINT	%d risultati · Clicca per interrogare Blizzard sugli artigiani (anche senza addon).
+Paladin	Paladino
+Passende Dungeongruppen melden	Avvisa per gruppi compatibili
+Persönlicher Datenschutz	Privacy personale
+Position teilen	Condividi posizione
+Position teilen: 	Condividi posizione: 
+Positionsfreigabe	Condivisione posizione
+Priester	Sacerdote
+Probezeit	Periodo di prova
+Probezeit:	Periodo di prova:
+Profil	Profilo
+Profil zeigen	Mostra profilo
+Profil öffnen	Apri profilo
+QA_MEMORY	Memoria addon: %.1f KiB
+QA_MEMORY_UNKNOWN	Memoria addon: non disponibile
+QA_PANELS	Schede caricate: %d / %d
+QA_QUEUE	Messaggi in coda: %d | frammenti rimanenti: %d | buffer: %d
+QA_TIMERS	Timer pianificati: %d | sostituiti: %d | eseguiti: %d | errori: %d
+QA_TITLE	Diagnostica delle prestazioni
+QA_TRANSPORT	Inviati: %d | ricevuti: %d | limitati: %d | scartati: %d
+Quelle	Fonte
+Questlauf	Missioni
+RE_ABSENT	Assente
+RE_AGENDA	Calendario / agenda
+RE_ALL	Tutti gli eventi (anche passati)
+RE_ATTENDED	Presente
+RE_AWARD	Assegna DKP
+RE_CANCEL_EVENT	Annulla evento
+RE_CAPACITY	Tank / Cure / DPS
+RE_CHOOSE	Scegli
+RE_CONFIRMED	Confermati (quota ruolo)
+RE_D	Danni
+RE_DAMAGE	DPS
+RE_DATE	Inizio (UTC)
+RE_DUNGEON	Spedizione
+RE_DURATION	Durata (min)
+RE_ERROR	Azione rifiutata; controlla campi, permessi e connessione.
+RE_EVENT_NAME	Titolo dell'evento
+RE_H	Guaritore
+RE_HEALERS	Guaritori
+RE_HELP	Seleziona un evento o creane uno se autorizzato. Date: YYYY-MM-DD HH:MM UTC. Limiti ruoli: 1–40 in totale. Note pubbliche.
+RE_ITEM	ID oggetto
+RE_JOURNAL	Registro incursioni (locale)
+RE_LOCAL_ONLY	Solo registro locale; nessuna sincronizzazione di gilda.
+RE_LOOT	Bottino registrato
+RE_MAYBE	Forse
+RE_NEW	Nuovo / svuota
+RE_NEW_EVENT	Nuovo evento di gilda
+RE_NO	Rifiutato
+RE_NOTE	Nota
+RE_NO_CREATE	Non hai il permesso di gestire gli eventi.
+RE_NO_EVENT	Nessun evento selezionato
+RE_PERSON	Personaggio (nome completo)
+RE_POINTS	Punti DKP
+RE_RAID	Incursione
+RE_READY	Pronto
+RE_REMINDER	L’evento di gilda inizia entro 15 minuti
+RE_REMINDERS	Promemoria incursioni
+RE_REPEAT	Ripeti +7 giorni
+RE_RESPONSE	Risposta
+RE_ROLE	Ruolo
+RE_ROSTER	Iscrizioni
+RE_RSVP	Invia risposta
+RE_SAVE	Salva
+RE_SAVED	Azione riuscita.
+RE_SELECT_EVENT	Seleziona prima un evento nel calendario.
+RE_SOCIAL	Evento di gilda
+RE_SPEND	Spendi DKP
+RE_STATS	Aggiorna statistiche
+RE_SUMMARY	%d eventi di gilda in programma · orari UTC
+RE_SYNC	Sincronizza richieste
+RE_T	Difensore
+RE_TANKS	Difensori
+RE_TITLE	Incursioni ed eventi
+RE_TYPE	Tipo
+RE_UPCOMING	Prossimi eventi
+RE_VOID	Annulla voce
+RE_VOIDED	Annullato
+RE_WAITLIST	Lista d'attesa
+RE_YES	Partecipo
+Radar-Reichweite (Yards)	Portata radar (iarde)
+Raidbereit	Pronto per incursione
+Raidbereit (Selbstauskunft)	Pronto per incursione (autodichiarato)
+Rang	Grado
+Rang auswählen	Seleziona grado
+Rang setzen	Imposta grado
+Rang-Regeln	Regole dei gradi
+Rassen-Icon vor dem Namen	Icona razza prima del nome
+Rechte …	Permessi …
+Rechtsklick: auf die Wunschliste	Clic destro: aggiungi ai desideri
+Rekrutierung	Reclutamento
+Rekrutierungsbedarf	Esigenze di reclutamento
+Rezept	Ricetta
+Rezept oder Gegenstand suchen …	Cerca ricetta o oggetto …
+Rolle	Ruolo
+Rolle (automatisch oder manuell)	Ruolo (automatico o manuale)
+Rollen basieren auf bekannten Skillungen und Selbstauskünften.	I ruoli si basano su specializzazioni note e autodichiarazioni.
+Rollenverteilung der Mains	Distribuzione ruoli dei principali
+Ruins of Lordaeron	Rovine di Lordaeron
+SYNC_ACK_HINT	ACK = messaggio elaborato, non convergenza globale. Clic destro: sync diretta. Audit locale.
+SYNC_BUSY	Ricerca peer già in corso.
+SYNC_DATA_COUNTS	Profili: %d · Ricette: %d · Collegamenti: %d · Cronaca: %d · Schede banca: %d\nCoda: %d · ACK in attesa: %d · Confermati: %d · Tentativi: %d · Falliti: %d · Rifiutati: %d · Conflitti: %d
+SYNC_DIRECT	Richiesta sincronizzazione diretta con %s.
+SYNC_DIRECT_NONE	Nessun peer raggiungibile per sincronizzazione diretta.
+SYNC_DISCOVERING	Ricerca peer richiesta. In attesa delle risposte.
+SYNC_FULL_PROMPT	Richiedere di nuovo tutti i record disponibili a un peer? I dati locali non verranno eliminati.
+SYNC_NEW_VERSION	Versione più recente rilevata: %s
+SYNC_NO_GUILD	Nessuna gilda.
+SYNC_NO_PEERS	Nessun peer addon raggiungibile. Riprova quando i membri sono online.
+SYNC_PARTNERS	Peer trovati; scambio dati richiesto.
+SYNC_SEND_FAILED	Impossibile accodare la richiesta di sincronizzazione.
+SYNC_START	Avvia
+SYNC_STATUS_COUNTS	Noti: %d / %d · stessa versione: %d · altra: %d · ignota: %d\nPeer: %d · ultima ricezione: %s · ultimo ACK: %s
+SYNC_WAIT_ROSTER	Elenco gilda non pronto. Aggiornamento richiesto.
+Schaden	Danni
+Schamane	Sciamano
+Scharlachrote Bibliothek	Monastero Scarlatto (biblioteca)
+Scharlachrote Waffenkammer	Monastero Scarlatto (armeria)
+Scharlachroter Friedhof	Monastero Scarlatto (cimitero)
+Scharlachrotes Kloster – Kathedrale	Monastero Scarlatto (cattedrale)
+Schatten	Ombra
+Schließe zuerst deine aktive Suche.	Termina prima il tuo annuncio attivo.
+Schließen	Chiudi
+Schnell	Veloce
+Schnelle Gruppensuche …	Ricerca gruppo rapida …
+Scholomance	Scholomance
+Schurke	Ladro
+Schutz	Protezione
+Schwarzfelstiefen	Sotterranei di Roccianera
+Shaper's Terrace	Terrazza del Plasmatore
+Sicherung erstellen	Crea backup
+Skillung	Specializzazione
+Skillung: Automatisch	Specializzazione: automatica
+Skinning	Scuoiatura
+Speichern	Salva
+Spieler	Giocatori
+Spieler & Twinks	Giocatori e alt
+Spielerakten	Schede dei membri
+Spielstil	Stile di gioco
+Sprache	Lingua
+Sprache gespeichert. /reload zum Anwenden.	Lingua salvata. Usa /reload per applicare.
+Später	Più tardi
+Status	Stato
+Stratholme Dienstbotentor	Stratholme (ingresso di servizio)
+Stratholme Haupttor	Stratholme (ingresso principale)
+Stufe	Livello
+Stufen (ca.)	Livelli (circa)
+Suche beenden	Termina annuncio
+Sync	Sincronizzazione
+Sync: %d ausstehend · %d bekannte Kontakte	Sync: %d in attesa · %d contatti noti
+Synchronisationscenter · Protokoll 3	Centro sincronizzazione · Protocollo 3
+T / H / DD	T / Cure / DPS
+Tage (0–90)	Giorni (0–90)
+Tage (1–90)	Giorni (1–90)
+Tailoring	Sartoria
+Tank	Difensore
+Teilnehmer / Bewerber	Membri / candidati
+Testbenachrichtigung	Notifica di prova
+Tierherrschaft	Affinità Animale
+Titel	Titolo
+Toast-Benachrichtigungen	Notifiche
+Ton bei @Erwähnung	Suono per menzione @
+Tooltips & Button	Tooltip e pulsante
+Treffsicherheit	Precisione
+Twink von …	Secondario di …
+Twinks:	Secondari:
+Typ	Tipo
+Täuschung	Scaltrezza
+Töne für Meldungen	Suoni di notifica
+UI-Skalierung	Scala interfaccia
+Uldaman	Uldaman
+Unbekannt	Sconosciuto
+Untere Schwarzfelsspitze	Bastioni Inferiori di Roccianera
+Vergeltung	Castigo
+Verpassten Gildenchat abrufen / anzeigen	Recupera/mostra chat di gilda persa
+Verpassten Gildenchat beim Einloggen zeigen	Mostra chat di gilda persa all’accesso
+Verstärkung	Potenziamento
+Versunkener Tempel	Tempio Sommerso
+Verwaltung	Amministrazione
+Veröffentlichen	Pubblica
+Voicechat	Chat vocale
+Vollabgleich …	Sincronizzazione completa …
+Vorschlag	Suggerimento
+Vorschläge	Suggerimenti
+Waffen	Armi
+Wappen an der Minimap	Stemma sulla minimappa
+Wappen für die ganze Gilde	Stemma per tutta la gilda
+Was spielst du am liebsten?	Cosa preferisci giocare?
+Weitere Statistiken (aktuelle Auswahl)	Altre statistiche (selezione attuale)
+Wer	Chi
+Wieder integrieren	Riaggancia
+Wiederherstellen …	Ripristina …
+Wiederherstellung	Rigenerazione
+Wilder Kampf	Combattimento Ferino
+Willkommen	Benvenuto
+Wirtschaft	Economia
+WoW-Sprachchat	Chat vocale WoW
+Wunsch	Desiderio
+Wunsch löschen	Rimuovi desiderio
+Wunschliste der Gilde	Lista dei desideri di gilda
+Wähle eine Gruppe aus der Liste aus.	Seleziona un gruppo dall'elenco.
+Wähle eine Rolle und trete einer Gilde bei.	Scegli un ruolo e unisciti a una gilda.
+Wähle links jemanden aus.	Seleziona un personaggio a sinistra.
+Zeit	Ora
+Zerstörung	Distruzione
+Ziehen: verschieben	Trascina: sposta
+Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen.	Obiettivi dei ruoli noti dei principali. Le specializzazioni ignote sono elencate a parte.
+Zone / Zuletzt	Zona / Ultima volta
+Zuletzt online	Ultima connessione
+Zul’Farrak	Zul'Farrak
+Zurückziehen	Ritira
+Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.	Accettare non invia inviti WoW. Clic destro su un giocatore apre il profilo.
+an	attivo
+aus	disattivo
+gerade eben	proprio ora
+gestern	ieri
+ist offline	è offline
+ist online	è online
+unbekannt	sconosciuto
+vor %d Min.	%d min fa
+vor %d Monaten	%d mesi fa
+vor %d Std.	%d h fa
+vor %d Tagen	%d giorni fa
+|cffff5050Aus der Gilde entfernen|r	|cffff5050Rimuovi dalla gilda|r
+Änderung gespeichert.	Modifica salvata.
+Überleben	Sopravvivenza
+Übersicht	Panoramica
+„Gilde kann herstellen“ und Gildenbank im Item-Tooltip	Info produzione gilda e banca nei tooltip oggetto
+]==])

@@ -1,874 +1,846 @@
+-- UTF-8 packed translations: escaped key<TAB>escaped value per line.
+-- Escapes: \\, \t, \r, \n. Keep the final newline.
 local _, OH = ...
-OH.Locales["ukUA"] = {
-    ["Aktualisieren"] = "Оновити",
-    ["Alle Charaktere"] = "Усі персонажі",
-    ["Alle Klassen"] = "Усі класи",
-    ["Alle Rollen"] = "Усі ролі",
-    ["Alle Skillungen"] = "Усі спеціалізації",
-    ["Annehmen"] = "Прийняти",
-    ["Automatisch"] = "Автоматично",
-    ["Berufe"] = "Професії",
-    ["Bewerben"] = "Подати заявку",
-    ["Charakter"] = "Персонаж",
-    ["Chronik"] = "Хроніка",
-    ["Du bist in keiner Gilde."] = "Ви не в гільдії.",
-    ["Dungeonbrowser"] = "Пошук підземель",
-    ["Einladen"] = "Запросити",
-    ["Fernkampf-DD"] = "Далекий бій",
-    ["Flüstern"] = "Шепнути",
-    ["Gildenbank"] = "Банк гільдії",
-    ["Gildenkarte"] = "Мапа гільдії",
-    ["Gruppe erstellen"] = "Створити групу",
-    ["Gruppen finden"] = "Знайти групи",
-    ["Heiler"] = "Цілитель",
-    ["Herauslösen"] = "Від’єднати",
-    ["Integrieren"] = "Закріпити",
-    ["Keine Gilde"] = "Немає гільдії",
-    ["Klasse"] = "Клас",
-    ["Level"] = "Рівень",
-    ["Meine Gruppe"] = "Моя група",
-    ["Meine Position mit der Gilde teilen"] = "Ділитися позицією з гільдією",
-    ["Mitglieder"] = "Учасники",
-    ["Nahkampf-DD"] = "Ближній бій",
-    ["Name"] = "Ім’я",
-    ["Nur Mains"] = "Лише основні",
-    ["Nur Online"] = "Лише онлайн",
-    ["Offiziere"] = "Офіцери",
-    ["Optionen"] = "Налаштування",
-    ["Position teilen"] = "Ділитися позицією",
-    ["Profil"] = "Профіль",
-    ["Rang"] = "Ранг",
-    ["Rolle"] = "Роль",
-    ["Schaden"] = "Шкода",
-    ["Skillung"] = "Спеціалізація",
-    ["Speichern"] = "Зберегти",
-    ["Spieler & Twinks"] = "Гравці й альти",
-    ["Sprache"] = "Мова",
-    ["Status"] = "Статус",
-    ["Sync"] = "Синхронізація",
-    ["Tank"] = "Танк",
-    ["Unbekannt"] = "Невідомо",
-    ["Zurückziehen"] = "Відкликати",
-    ["Übersicht"] = "Огляд",
-    ["Krieger"] = "Воїн",
-    ["Paladin"] = "Паладин",
-    ["Jäger"] = "Мисливець",
-    ["Schurke"] = "Розбійник",
-    ["Priester"] = "Жрець",
-    ["Schamane"] = "Шаман",
-    ["Magier"] = "Маг",
-    ["Hexenmeister"] = "Чорнокнижник",
-    ["Druide"] = "Друїд",
-    ["Waffen"] = "Зброя",
-    ["Furor"] = "Лють",
-    ["Schutz"] = "Захист",
-    ["Heilig"] = "Світло",
-    ["Vergeltung"] = "Відплата",
-    ["Tierherrschaft"] = "Володар звірів",
-    ["Treffsicherheit"] = "Стрільба",
-    ["Überleben"] = "Виживання",
-    ["Meucheln"] = "Ліквідація",
-    ["Kampf"] = "Бій",
-    ["Täuschung"] = "Прихованість",
-    ["Disziplin"] = "Дисципліна",
-    ["Schatten"] = "Тінь",
-    ["Elementar"] = "Стихії",
-    ["Verstärkung"] = "Вдосконалення",
-    ["Wiederherstellung"] = "Відновлення",
-    ["Arkan"] = "Таємна магія",
-    ["Feuer"] = "Вогонь",
-    ["Frost"] = "Мороз",
-    ["Gebrechen"] = "Страждання",
-    ["Dämonologie"] = "Демонологія",
-    ["Zerstörung"] = "Руйнування",
-    ["Gleichgewicht"] = "Баланс",
-    ["Wilder Kampf"] = "Дикий бій",
-    ["Gildies auf der Weltkarte zeigen"] = "Показувати членів на мапі світу",
-    ["Gildies auf der Minimap zeigen"] = "Показувати членів на мінімапі",
-    ["Sprache gespeichert. /reload zum Anwenden."] = "Мову збережено. Виконайте /reload.",
-    ["Client-Sprache"] = "Мова клієнта",
-    ["Gruppe ausschreiben"] = "Опублікувати групу",
-    ["Suche beenden"] = "Завершити оголошення",
-    ["Alle Stufen anzeigen"] = "Показати всі рівні",
-    ["Spielstil"] = "Стиль гри",
-    ["Deine Rolle"] = "Ваша роль",
-    ["Gruppenleiter"] = "Лідер групи",
-    ["Dungeons auswählen (Mehrfachauswahl)"] = "Виберіть підземелля (кілька)",
-    ["Angenommen"] = "Прийнято",
-    ["Angefragt"] = "Подано заявку",
-    ["Abgelehnt"] = "Відхилено",
-    ["Als Main festlegen"] = "Призначити основним",
-    ["Offline zeigen"] = "Показати офлайн",
-}
-
-OH.Locales["ukUA"]["Dashboard"] = "Головна"
-
-OH.Locales["ukUA"]["Orden"] = "Гільдія"
-
-OH.Locales["ukUA"]["Aktivitäten"] = "Активності"
-
-OH.Locales["ukUA"]["Wirtschaft"] = "Економіка"
-
-OH.Locales["ukUA"]["Verwaltung"] = "Керування"
-
-OH.Locales["ukUA"]["Darstellung"] = "Оформлення"
-
-OH.Locales["ukUA"]["Design"] = "Тема"
-
-OH.Locales["ukUA"]["Fenster & Design"] = "Вікно й тема"
-
-OH.Locales["ukUA"]["UI-Skalierung"] = "Масштаб інтерфейсу"
-
-OH.Locales["ukUA"]["Fensterverwaltung"] = "Керування вікном"
-
-OH.Locales["ukUA"]["Aktive Gruppen"] = "Активні групи"
-
-OH.Locales["ukUA"]["Letzte Aktivitäten"] = "Останні події"
-
-OH.Locales["ukUA"]["Charaktere"] = "Персонажі"
-
-OH.Locales["ukUA"]["Online"] = "У мережі"
-
-OH.Locales["ukUA"]["Willkommen"] = "Вітаємо"
-
-OH.Locales["ukUA"]["Keine Ergebnisse"] = "Немає результатів"
-
-OH.Locales["ukUA"]["Keine aktiven Gruppen"] = "Немає активних груп"
-
-OH.Locales["ukUA"]["Keine Aktivitäten vorhanden"] = "Немає подій"
-
-OH.Locales["ukUA"]["Positionsfreigabe"] = "Поширення позиції"
-
-OH.Locales["ukUA"]["Navigation einklappen"] = "Згорнути навігацію"
-
-OH.Locales["ukUA"]["Letzte Ansicht merken"] = "Запам’ятати сторінку"
-
-OH.Locales["ukUA"]["Schließen"] = "Закрити"
-
-OH.Locales["ukUA"]["Minimieren"] = "Згорнути"
-
-OH.Locales["ukUA"]["Maximieren / Wiederherstellen"] = "Розгорнути / відновити"
-
-OH.Locales["ukUA"]["Fensterlayout zurücksetzen"] = "Скинути розташування"
-
--- Interface & Immersion 1.3.0
-OH.Locales["ukUA"]["Interface & Overlay"] = "Інтерфейс і накладка"
-OH.Locales["ukUA"]["Hauptoverlay (HUD)"] = "Головна панель (HUD)"
-OH.Locales["ukUA"]["MicroBar"] = "MicroBar"
-OH.Locales["ukUA"]["Online-Mitglieder"] = "Учасники онлайн"
-OH.Locales["ukUA"]["Ordensradar"] = "Радар гільдії"
-OH.Locales["ukUA"]["Ordenssymbole auf Namensplaketten"] = "Емблеми на індикаторах імен"
-OH.Locales["ukUA"]["Erweiterte Tooltips"] = "Розширені підказки"
-OH.Locales["ukUA"]["Toast-Benachrichtigungen"] = "Сповіщення"
-OH.Locales["ukUA"]["Passende Dungeongruppen melden"] = "Сповіщати про відповідні групи"
-OH.Locales["ukUA"]["Bewerbungen und Entscheidungen melden"] = "Сповіщати про заявки та рішення"
-OH.Locales["ukUA"]["Overlays im Kampf ausblenden"] = "Приховувати в бою"
-OH.Locales["ukUA"]["Overlays in Instanzen ausblenden"] = "Приховувати в інстансах"
-OH.Locales["ukUA"]["Overlay-Positionen fixieren"] = "Закріпити позиції"
-OH.Locales["ukUA"]["Klicks durch Overlays erlauben"] = "Пропускати натискання"
-OH.Locales["ukUA"]["Deckkraft"] = "Непрозорість"
-OH.Locales["ukUA"]["Anzeigedauer (Sek.)"] = "Тривалість (с)"
-OH.Locales["ukUA"]["Radar-Reichweite (Yards)"] = "Радіус радара (ярди)"
-OH.Locales["ukUA"]["Overlay-Layout zurücksetzen"] = "Скинути розташування"
-OH.Locales["ukUA"]["Testbenachrichtigung"] = "Тестове сповіщення"
-OH.Locales["ukUA"]["Neue Gruppenausschreibung"] = "Нова група"
-OH.Locales["ukUA"]["Neue Bewerbung"] = "Нова заявка"
-OH.Locales["ukUA"]["Bewerbungen"] = "Заявки"
-
--- v1.4.0 management workspace
-OH.Locales["ukUA"]["Gildenverwaltung"] = "Керування гільдією"
-OH.Locales["ukUA"]["Ankündigungen"] = "Оголошення"
-OH.Locales["ukUA"]["Abwesenheiten"] = "Відсутності"
-OH.Locales["ukUA"]["Rekrutierung"] = "Набір"
-OH.Locales["ukUA"]["Spielerakten"] = "Картки учасників"
-OH.Locales["ukUA"]["Rekrutierungsbedarf"] = "Потреби набору"
-OH.Locales["ukUA"]["MG_NEW"] = "Новий"
-OH.Locales["ukUA"]["MG_REVIEW"] = "На розгляді"
-OH.Locales["ukUA"]["MG_ACCEPTED"] = "Прийнято"
-OH.Locales["ukUA"]["MG_DECLINED"] = "Відхилено"
-OH.Locales["ukUA"]["MG_NONE"] = "Немає"
-OH.Locales["ukUA"]["MG_TRIAL"] = "На випробуванні"
-OH.Locales["ukUA"]["MG_PASSED"] = "Пройдено"
-OH.Locales["ukUA"]["MG_FAILED"] = "Не пройдено"
-OH.Locales["ukUA"]["MG_EVENT_join"] = "Вступ"
-OH.Locales["ukUA"]["MG_EVENT_leave"] = "Вихід"
-OH.Locales["ukUA"]["MG_EVENT_rank"] = "Зміна рангу"
-OH.Locales["ukUA"]["MG_EVENT_level"] = "Новий рівень"
-OH.Locales["ukUA"]["Titel"] = "Заголовок"
-OH.Locales["ukUA"]["Nachricht"] = "Повідомлення"
-OH.Locales["ukUA"]["Neu"] = "Нове"
-OH.Locales["ukUA"]["Als gelesen markieren"] = "Позначити прочитаним"
-OH.Locales["ukUA"]["Lesebestätigung senden"] = "Надіслати підтвердження"
-OH.Locales["ukUA"]["Veröffentlichen"] = "Опублікувати"
-OH.Locales["ukUA"]["Meine Abwesenheit"] = "Моя відсутність"
-OH.Locales["ukUA"]["Abwesend bis"] = "Відсутній до"
-OH.Locales["ukUA"]["Abwesenheit beenden"] = "Завершити відсутність"
-OH.Locales["ukUA"]["Neuer Bewerber"] = "Новий кандидат"
-OH.Locales["ukUA"]["Letzte Änderung"] = "Остання зміна"
-OH.Locales["ukUA"]["Klasse / Rolle"] = "Клас / роль"
-OH.Locales["ukUA"]["Interne Notiz (lokal)"] = "Внутрішня нотатка (локально)"
-OH.Locales["ukUA"]["Mitglied auswählen"] = "Вибрати учасника"
-OH.Locales["ukUA"]["Probezeit"] = "Випробувальний термін"
-OH.Locales["ukUA"]["Profil öffnen"] = "Відкрити профіль"
-OH.Locales["ukUA"]["Fehlend"] = "Бракує"
-
--- v1.5.0 economy
-OH.Locales["ukUA"]["EC_ECONOMY"] = "Економіка гільдії"
-OH.Locales["ukUA"]["EC_PROJECTS"] = "Проєкти"
-OH.Locales["ukUA"]["EC_DEMAND"] = "Потреба в матеріалах"
-OH.Locales["ukUA"]["EC_ORDERS"] = "Ремісничі замовлення"
-OH.Locales["ukUA"]["EC_WISHES"] = "Списки бажань"
-OH.Locales["ukUA"]["EC_LEDGER"] = "Журнал (локальний)"
-OH.Locales["ukUA"]["EC_OPEN"] = "Відкрито"
-OH.Locales["ukUA"]["EC_ASSIGNED"] = "Призначено"
-OH.Locales["ukUA"]["EC_COMPLETED"] = "Завершено"
-OH.Locales["ukUA"]["EC_CANCELLED"] = "Скасовано"
-OH.Locales["ukUA"]["EC_DONATION"] = "Пожертва"
-OH.Locales["ukUA"]["EC_INCOME"] = "Дохід"
-OH.Locales["ukUA"]["EC_EXPENSE"] = "Витрата"
-OH.Locales["ukUA"]["EC_OPENING"] = "Початковий залишок"
-OH.Locales["ukUA"]["EC_REVERSAL"] = "Сторно"
-OH.Locales["ukUA"]["EC_QTY"] = "Кількість"
-OH.Locales["ukUA"]["EC_CRAFTER"] = "Ремісник"
-OH.Locales["ukUA"]["EC_GOAL"] = "Ціль (золото)"
-OH.Locales["ukUA"]["EC_FUNDED"] = "Заявлене фінансування"
-OH.Locales["ukUA"]["EC_BALANCE"] = "Баланс журналу (локальний)"
-
-OH.Locales["ukUA"]["RE_TITLE"] = "Рейди та події"
-
--- Community navigation (remaining strings use English fallback)
-OH.Locales["ukUA"]["CO_TITLE"] = "Спільнота"
-OH.Locales["ukUA"]["CO_POLL"] = "Опитування"
-OH.Locales["ukUA"]["CO_TASK"] = "Завдання"
-OH.Locales["ukUA"]["CO_LIBRARY"] = "Бібліотека"
-OH.Locales["ukUA"]["CO_BOARD"] = "Дошка оголошень"
-OH.Locales["ukUA"]["CO_MILESTONE"] = "Досягнення"
-OH.Locales["ukUA"]["CO_FAVORITES"] = "Обране"
-OH.Locales["ukUA"]["CO_HISTORY"] = "Сповіщення"
-
--- v1.9 performance diagnostics and officer navigation
-OH.Locales["ukUA"]["QA_TITLE"] = "Діагностика продуктивності"
-OH.Locales["ukUA"]["QA_QUEUE"] = "У черзі: %d | залишилось частин: %d | буферів: %d"
-OH.Locales["ukUA"]["QA_TRANSPORT"] = "Надіслано: %d | отримано: %d | обмежено: %d | відкинуто: %d"
-OH.Locales["ukUA"]["QA_TIMERS"] = "Таймерів: %d | замінено: %d | виконано: %d | помилок: %d"
-OH.Locales["ukUA"]["QA_MEMORY"] = "Пам’ять додатка: %.1f КіБ"
-OH.Locales["ukUA"]["QA_MEMORY_UNKNOWN"] = "Пам’ять додатка: недоступна"
-OH.Locales["ukUA"]["AS_TITLE"] = "Синхронізація офіцерів"
-OH.Locales["ukUA"]["AS_recruitment"] = "Набір"
-OH.Locales["ukUA"]["AS_treasury"] = "Скарбниця"
-OH.Locales["ukUA"]["AS_raid"] = "Журнал рейдів"
-OH.Locales["ukUA"]["AS_PUBLISH"] = "Опублікувати копію"
-OH.Locales["ukUA"]["AS_REQUEST"] = "Запросити копію"
-OH.Locales["ukUA"]["AS_CLEAR_LOCAL"] = "Видалити локальну копію"
-OH.Locales["ukUA"]["AS_REVOKE"] = "Опублікувати порожню копію"
-OH.Locales["ukUA"]["AS_CANCEL"] = "Скасувати"
-
--- v2.0 calendar essentials
-OH.Locales["ukUA"]["HQ_CALENDAR"] = "Календар на місяць"
-OH.Locales["ukUA"]["HQ_TODAY"] = "Сьогодні"
-OH.Locales["ukUA"]["HQ_LOCAL"] = "Місцевий час"
-OH.Locales["ukUA"]["HQ_SELECT_DAY"] = "Виберіть день"
-OH.Locales["ukUA"]["HQ_NO_EVENTS"] = "У цей день немає подій."
-OH.Locales["ukUA"]["HQ_MON"] = "Пн"
-OH.Locales["ukUA"]["HQ_TUE"] = "Вт"
-OH.Locales["ukUA"]["HQ_WED"] = "Ср"
-OH.Locales["ukUA"]["HQ_THU"] = "Чт"
-OH.Locales["ukUA"]["HQ_FRI"] = "Пт"
-OH.Locales["ukUA"]["HQ_SAT"] = "Сб"
-OH.Locales["ukUA"]["HQ_SUN"] = "Нд"
-OH.Locales["ukUA"]["HQ_WELCOME"] = "Вітаємо в Ordenshalle"
-OH.Locales["ukUA"]["HQ_SAVE_SETUP"] = "Зберегти налаштування"
-OH.Locales["ukUA"]["HQ_LATER"] = "Пізніше"
-
--- v2.0.12: dungeon catalogue and additional interface translations.
-OH.Locales["ukUA"]["%d durch Stufenfilter ausgeblendet"] = "Приховано фільтром рівнів: %d"
-OH.Locales["ukUA"]["AS_ACCEPTED"] = "Прийнято"
-OH.Locales["ukUA"]["AS_DECLINED"] = "Відхилено"
-OH.Locales["ukUA"]["Abklingzeit"] = "Час відновлення"
-OH.Locales["ukUA"]["Abklingzeiten"] = "Час відновлення"
-OH.Locales["ukUA"]["Aktion"] = "Дія"
-OH.Locales["ukUA"]["Aktuelle Version"] = "Поточна версія"
-OH.Locales["ukUA"]["Alcaz Prison"] = "В’язниця Алькац"
-OH.Locales["ukUA"]["Andere Version"] = "Інша версія"
-OH.Locales["ukUA"]["Anzahl"] = "Кількість"
-OH.Locales["ukUA"]["Auf die Wunschliste"] = "Додати до списку бажань"
-OH.Locales["ukUA"]["Auswahl"] = "Вибір"
-OH.Locales["ukUA"]["Bereit"] = "Готовий"
-OH.Locales["ukUA"]["Beruf"] = "Професія"
-OH.Locales["ukUA"]["Bewerbung derzeit nicht möglich."] = "Зараз неможливо подати заявку."
-OH.Locales["ukUA"]["Bewerbung nicht mehr verfügbar oder Rolle voll."] = "Заявка недоступна або роль зайнята."
-OH.Locales["ukUA"]["Bitte Dungeons, Levelbereich und Spielstil prüfen."] = "Перевірте підземелля, діапазон рівнів і стиль гри."
-OH.Locales["ukUA"]["Blackmaw Hold"] = "Фортеця Чорної Пащі"
-OH.Locales["ukUA"]["Burg Schattenfang"] = "Фортеця Темного Ікла"
-OH.Locales["ukUA"]["CO_ASSIGN"] = "Призначити"
-OH.Locales["ukUA"]["CO_BODY"] = "Опис"
-OH.Locales["ukUA"]["CO_COMPLETE"] = "Завершити"
-OH.Locales["ukUA"]["CO_DONE"] = "Готово"
-OH.Locales["ukUA"]["CO_FIELD_TITLE"] = "Заголовок"
-OH.Locales["ukUA"]["CO_LOADING"] = "Завантаження списку гільдії."
-OH.Locales["ukUA"]["CO_NEW"] = "Нове"
-OH.Locales["ukUA"]["CO_OPTIONS"] = "2–4 варіанти через крапку з комою (7 днів)"
-OH.Locales["ukUA"]["CO_PUBLISH"] = "Опублікувати"
-OH.Locales["ukUA"]["CO_REOPEN"] = "Відкрити знову"
-OH.Locales["ukUA"]["CO_SAVE"] = "Зберегти"
-OH.Locales["ukUA"]["CO_UNASSIGNED"] = "Не призначено"
-OH.Locales["ukUA"]["CO_VOLUNTEER"] = "Зголоситися"
-OH.Locales["ukUA"]["CO_VOLUNTEERS"] = "Добровольці"
-OH.Locales["ukUA"]["CO_VOTE"] = "Голосувати"
-OH.Locales["ukUA"]["CO_VOTE_FIELD"] = "Введіть номер варіанта (1–4)"
-OH.Locales["ukUA"]["CO_WITHDRAW"] = "Відкликати"
-OH.Locales["ukUA"]["City of Dalaran"] = "Місто Даларан"
-OH.Locales["ukUA"]["DB_EXTERNAL"] = "%d учасників групи поза гільдією"
-OH.Locales["ukUA"]["DB_LOC_Alcaz Prison"] = "Пилові болота"
-OH.Locales["ukUA"]["DB_LOC_Blackmaw Hold"] = "Азшара"
-OH.Locales["ukUA"]["DB_LOC_Burg Schattenfang"] = "Срібний бір"
-OH.Locales["ukUA"]["DB_LOC_City of Dalaran"] = "Альтерацькі гори"
-OH.Locales["ukUA"]["DB_LOC_Das Verlies"] = "Штормград"
-OH.Locales["ukUA"]["DB_LOC_Der Flammenschlund"] = "Орґріммар"
-OH.Locales["ukUA"]["DB_LOC_Die Höhlen des Wehklagens"] = "Степи"
-OH.Locales["ukUA"]["DB_LOC_Die Tiefschwarze Grotte"] = "Ясеневий ліс"
-OH.Locales["ukUA"]["DB_LOC_Die Todesminen"] = "Західний край"
-OH.Locales["ukUA"]["DB_LOC_Die Versunkene Stadt"] = "Терниста долина"
-OH.Locales["ukUA"]["DB_LOC_Düsterbruch Nord"] = "Фералас"
-OH.Locales["ukUA"]["DB_LOC_Düsterbruch Ost"] = "Фералас"
-OH.Locales["ukUA"]["DB_LOC_Düsterbruch West"] = "Фералас"
-OH.Locales["ukUA"]["DB_LOC_Excavation Site: Wetlands"] = "Болотина"
-OH.Locales["ukUA"]["DB_LOC_Gnomeregan"] = "Дун Мороґ"
-OH.Locales["ukUA"]["DB_LOC_Hall of Thanes"] = "Дун Мороґ (Сталегарт)"
-OH.Locales["ukUA"]["DB_LOC_Hügel von Razorfen"] = "Степи"
-OH.Locales["ukUA"]["DB_LOC_Kral von Razorfen"] = "Степи"
-OH.Locales["ukUA"]["DB_LOC_Krol'dok Stronghold"] = "Річкові землі"
-OH.Locales["ukUA"]["DB_LOC_Maraudon"] = "Пустки"
-OH.Locales["ukUA"]["DB_LOC_Obere Schwarzfelsspitze"] = "Чорна скеля"
-OH.Locales["ukUA"]["DB_LOC_Ruins of Lordaeron"] = "Тірісфаль"
-OH.Locales["ukUA"]["DB_LOC_Scharlachrote Bibliothek"] = "Тірісфаль"
-OH.Locales["ukUA"]["DB_LOC_Scharlachrote Waffenkammer"] = "Тірісфаль"
-OH.Locales["ukUA"]["DB_LOC_Scharlachroter Friedhof"] = "Тірісфаль"
-OH.Locales["ukUA"]["DB_LOC_Scharlachrotes Kloster – Kathedrale"] = "Тірісфаль"
-OH.Locales["ukUA"]["DB_LOC_Scholomance"] = "Західні Чумні землі"
-OH.Locales["ukUA"]["DB_LOC_Schwarzfelstiefen"] = "Чорна скеля"
-OH.Locales["ukUA"]["DB_LOC_Shaper's Terrace"] = "Кратер Ун'Ґоро"
-OH.Locales["ukUA"]["DB_LOC_Stratholme Dienstbotentor"] = "Східні Чумні землі"
-OH.Locales["ukUA"]["DB_LOC_Stratholme Haupttor"] = "Східні Чумні землі"
-OH.Locales["ukUA"]["DB_LOC_Uldaman"] = "Безплідні землі"
-OH.Locales["ukUA"]["DB_LOC_Untere Schwarzfelsspitze"] = "Чорна скеля"
-OH.Locales["ukUA"]["DB_LOC_Versunkener Tempel"] = "Болото Смутку"
-OH.Locales["ukUA"]["DB_LOC_Zul’Farrak"] = "Танаріс"
-OH.Locales["ukUA"]["DB_OCCUPIED"] = "Місця: %d/5"
-OH.Locales["ukUA"]["DB_PARTY_LISTING"] = "Оголошення: %d/5 місць · %d ролей очікують вибору"
-OH.Locales["ukUA"]["DB_PARTY_STATUS"] = "Виявлення групи: %s · інші учасники: %d"
-OH.Locales["ukUA"]["DB_ROLE_ASSIGN_PROMPT"] = "Призначте роль гравцеві %s."
-OH.Locales["ukUA"]["DB_ROLE_CHECK"] = "Перевірка ролей"
-OH.Locales["ukUA"]["DB_ROLE_LATER"] = "Пізніше"
-OH.Locales["ukUA"]["DB_ROLE_PENDING"] = "Очікування ролі"
-OH.Locales["ukUA"]["DB_ROLE_PICK"] = "Вибрати роль"
-OH.Locales["ukUA"]["DB_ROLE_PROMPT"] = "%s опублікував оголошення вашої групи. Яку роль ви оберете?"
-OH.Locales["ukUA"]["DB_ROLE_QUERY"] = "Немає очікуваної перевірки ролей. Запитано дані групи."
-OH.Locales["ukUA"]["DB_ROLE_SENT"] = "Вибір ролі надіслано. Дочекайтеся підтвердження у списку групи."
-OH.Locales["ukUA"]["DB_ROLE_UNAVAILABLE"] = "Роль недоступна або група змінилася."
-OH.Locales["ukUA"]["Das Verlies"] = "В’язниця"
-OH.Locales["ukUA"]["Datenabgleich starten"] = "Почати синхронізацію"
-OH.Locales["ukUA"]["Datenschutz / Rechte …"] = "Конфіденційність / права …"
-OH.Locales["ukUA"]["Datum"] = "Дата"
-OH.Locales["ukUA"]["Der Flammenschlund"] = "Вогняна прірва"
-OH.Locales["ukUA"]["Die Höhlen des Wehklagens"] = "Печери Стогону"
-OH.Locales["ukUA"]["Die Tiefschwarze Grotte"] = "Непроглядна безодня"
-OH.Locales["ukUA"]["Die Todesminen"] = "Мертві копальні"
-OH.Locales["ukUA"]["Die Versunkene Stadt"] = "Затонуле місто"
-OH.Locales["ukUA"]["Discord und Geburtstag teilen"] = "Поділитися ім'ям Discord і днем народження"
-OH.Locales["ukUA"]["Düsterbruch Nord"] = "Забуте місто (північ)"
-OH.Locales["ukUA"]["Düsterbruch Ost"] = "Забуте місто (схід)"
-OH.Locales["ukUA"]["Düsterbruch West"] = "Забуте місто (захід)"
-OH.Locales["ukUA"]["EC_ERR_CRAFTER"] = "Введіть дійсне ім'я персонажа гільдії."
-OH.Locales["ukUA"]["EC_ERR_ITEM"] = "Неприпустимий предмет. Введіть ID, вставте посилання або перетягніть предмет із сумки."
-OH.Locales["ukUA"]["EC_ERR_QTY"] = "Введіть цілу кількість від 1 до 1 000 000."
-OH.Locales["ukUA"]["EC_ERR_READY"] = "Список гільдії ще не готовий."
-OH.Locales["ukUA"]["EC_ERR_RIGHTS"] = "Недостатньо прав для цієї дії."
-OH.Locales["ukUA"]["EC_ERR_STATUS"] = "Виберіть допустимий стан замовлення."
-OH.Locales["ukUA"]["EC_ITEM"] = "ID / посилання предмета"
-OH.Locales["ukUA"]["EC_KNOWN_CRAFTERS"] = "Відомі ремісники"
-OH.Locales["ukUA"]["EC_NEW_demand"] = "Новий запит матеріалів"
-OH.Locales["ukUA"]["EC_NEW_order"] = "Нове замовлення на виготовлення"
-OH.Locales["ukUA"]["EC_NEW_project"] = "Новий проєкт"
-OH.Locales["ukUA"]["EC_PENDING_COUNT"] = "Не передано API гри: %d"
-OH.Locales["ukUA"]["EC_PERSON"] = "Ім'я персонажа"
-OH.Locales["ukUA"]["EC_PRIVATE_NOTE"] = "Приватна нотатка"
-OH.Locales["ukUA"]["EC_PUBLIC_NOTE"] = "Публічна нотатка"
-OH.Locales["ukUA"]["EC_PUBLIC_PENDING"] = "Збережено локально. Передача не вдалася; повторіть синхронізацію."
-OH.Locales["ukUA"]["EC_PUBLIC_QUEUED"] = "Збережено локально. Запитано передачу гільдії (доставку не підтверджено)."
-OH.Locales["ukUA"]["EC_SAVED"] = "Зміну збережено."
-OH.Locales["ukUA"]["EC_TRANSPORT_CODE"] = "Технічний код: %s"
-OH.Locales["ukUA"]["Eigene Suche beenden"] = "Завершити власне оголошення"
-OH.Locales["ukUA"]["Entfernen"] = "Видалити"
-OH.Locales["ukUA"]["Ereignis"] = "Подія"
-OH.Locales["ukUA"]["Excavation Site: Wetlands"] = "Місце розкопок: Болотина"
-OH.Locales["ukUA"]["Fehler"] = "Помилки"
-OH.Locales["ukUA"]["Fertig"] = "Готово"
-OH.Locales["ukUA"]["Gegenstand"] = "Предмет"
-OH.Locales["ukUA"]["Gespeicherten Gildenchat weitergeben"] = "Передавати збережений чат гільдії"
-OH.Locales["ukUA"]["Gildenchat"] = "Чат гільдії"
-OH.Locales["ukUA"]["Gildenchat lokal speichern (30 Tage)"] = "Зберігати чат гільдії локально (30 днів)"
-OH.Locales["ukUA"]["Gildenliste wird geladen."] = "Завантаження списку гільдії."
-OH.Locales["ukUA"]["Gildenmeister"] = "Голова гільдії"
-OH.Locales["ukUA"]["Gildenmitglieder"] = "Члени гільдії"
-OH.Locales["ukUA"]["Gnomeregan"] = "Гномреґан"
-OH.Locales["ukUA"]["Grund"] = "Причина"
-OH.Locales["ukUA"]["Hall of Thanes"] = "Зала танів"
-OH.Locales["ukUA"]["Hügel von Razorfen"] = "Кургани Голкошкурих"
-OH.Locales["ukUA"]["Keine Gilde."] = "Немає гільдії."
-OH.Locales["ukUA"]["Keine aktive Abwesenheit"] = "Немає активної відсутності"
-OH.Locales["ukUA"]["Keine eigene aktive Suche."] = "Немає власного активного оголошення."
-OH.Locales["ukUA"]["Keine weiteren Details."] = "Немає додаткових відомостей."
-OH.Locales["ukUA"]["Kommentar"] = "Коментар"
-OH.Locales["ukUA"]["Kontakt"] = "Контакт"
-OH.Locales["ukUA"]["Kral von Razorfen"] = "Лабіринти Голкошкурих"
-OH.Locales["ukUA"]["Krol'dok Stronghold"] = "Фортеця Крол'док"
-OH.Locales["ukUA"]["Maraudon"] = "Мародон"
-OH.Locales["ukUA"]["Maximal 12 Ziele auswählen."] = "Виберіть не більше 12 цілей."
-OH.Locales["ukUA"]["Mein Profil"] = "Мій профіль"
-OH.Locales["ukUA"]["Mein Profil bearbeiten"] = "Редагувати мій профіль"
-OH.Locales["ukUA"]["Mein persönliches Profil teilen"] = "Поділитися особистим профілем"
-OH.Locales["ukUA"]["Neue Ankündigung"] = "Нове оголошення"
-OH.Locales["ukUA"]["Nicht mehr in Gruppe"] = "Більше не в групі"
-OH.Locales["ukUA"]["Obere Schwarzfelsspitze"] = "Верхня частина піка Чорної скелі"
-OH.Locales["ukUA"]["Offiziersnotiz"] = "Нотатка офіцера"
-OH.Locales["ukUA"]["Persönlicher Datenschutz"] = "Особиста конфіденційність"
-OH.Locales["ukUA"]["Quelle"] = "Джерело"
-OH.Locales["ukUA"]["RE_CANCEL_EVENT"] = "Скасувати подію"
-OH.Locales["ukUA"]["RE_D"] = "Шкода"
-OH.Locales["ukUA"]["RE_DAMAGE"] = "Бійці"
-OH.Locales["ukUA"]["RE_DATE"] = "Початок (UTC)"
-OH.Locales["ukUA"]["RE_DURATION"] = "Тривалість (хв)"
-OH.Locales["ukUA"]["RE_EVENT_NAME"] = "Назва події"
-OH.Locales["ukUA"]["RE_H"] = "Цілитель"
-OH.Locales["ukUA"]["RE_HEALERS"] = "Цілителі"
-OH.Locales["ukUA"]["RE_MAYBE"] = "Можливо"
-OH.Locales["ukUA"]["RE_NEW_EVENT"] = "Нова подія гільдії"
-OH.Locales["ukUA"]["RE_NO"] = "Відмова"
-OH.Locales["ukUA"]["RE_NO_EVENT"] = "Подію не вибрано"
-OH.Locales["ukUA"]["RE_READY"] = "Готовий"
-OH.Locales["ukUA"]["RE_ROLE"] = "Роль"
-OH.Locales["ukUA"]["RE_RSVP"] = "Надіслати відповідь"
-OH.Locales["ukUA"]["RE_SAVE"] = "Зберегти"
-OH.Locales["ukUA"]["RE_SELECT_EVENT"] = "Спочатку виберіть подію в календарі."
-OH.Locales["ukUA"]["RE_SUMMARY"] = "Майбутні події гільдії: %d · час UTC"
-OH.Locales["ukUA"]["RE_T"] = "Танк"
-OH.Locales["ukUA"]["RE_TANKS"] = "Танки"
-OH.Locales["ukUA"]["RE_TYPE"] = "Тип"
-OH.Locales["ukUA"]["RE_WAITLIST"] = "Список очікування"
-OH.Locales["ukUA"]["RE_YES"] = "Беру участь"
-OH.Locales["ukUA"]["Rezept"] = "Рецепт"
-OH.Locales["ukUA"]["Rezept oder Gegenstand suchen …"] = "Пошук рецепта чи предмета …"
-OH.Locales["ukUA"]["Ruins of Lordaeron"] = "Руїни Лордерона"
-OH.Locales["ukUA"]["Scharlachrote Bibliothek"] = "Монастир Багряного ордену (бібліотека)"
-OH.Locales["ukUA"]["Scharlachrote Waffenkammer"] = "Монастир Багряного ордену (зброярня)"
-OH.Locales["ukUA"]["Scharlachroter Friedhof"] = "Монастир Багряного ордену (кладовище)"
-OH.Locales["ukUA"]["Scharlachrotes Kloster – Kathedrale"] = "Монастир Багряного ордену (собор)"
-OH.Locales["ukUA"]["Schließe zuerst deine aktive Suche."] = "Спочатку завершіть активне оголошення."
-OH.Locales["ukUA"]["Scholomance"] = "Некроситет"
-OH.Locales["ukUA"]["Schwarzfelstiefen"] = "Глибини Чорної скелі"
-OH.Locales["ukUA"]["Shaper's Terrace"] = "Тераса Творця"
-OH.Locales["ukUA"]["Stratholme Dienstbotentor"] = "Стратгольм (службовий вхід)"
-OH.Locales["ukUA"]["Stratholme Haupttor"] = "Стратгольм (головна брама)"
-OH.Locales["ukUA"]["Stufen (ca.)"] = "Рівні (прибл.)"
-OH.Locales["ukUA"]["Typ"] = "Тип"
-OH.Locales["ukUA"]["Uldaman"] = "Ульдаман"
-OH.Locales["ukUA"]["Untere Schwarzfelsspitze"] = "Нижня частина піка Чорної скелі"
-OH.Locales["ukUA"]["Versunkener Tempel"] = "Затонулий храм"
-OH.Locales["ukUA"]["Wunsch löschen"] = "Видалити побажання"
-OH.Locales["ukUA"]["Wunschliste der Gilde"] = "Список бажань гільдії"
-OH.Locales["ukUA"]["Wähle eine Gruppe aus der Liste aus."] = "Виберіть групу зі списку."
-OH.Locales["ukUA"]["Wähle eine Rolle und trete einer Gilde bei."] = "Виберіть роль і вступіть до гільдії."
-OH.Locales["ukUA"]["Zeit"] = "Час"
-OH.Locales["ukUA"]["Zul’Farrak"] = "Зул'Фаррак"
-
--- v2.0.13: complete remaining reference keys.
-OH.Locales["ukUA"][" eigene / beworbene Gruppen"] = " власні групи / заявки"
-OH.Locales["ukUA"][" insgesamt"] = " усього"
-OH.Locales["ukUA"][" offene Bewerbungen · nur Gilde"] = " очікувані заявки · лише гільдія"
-OH.Locales["ukUA"][" sichtbare Gruppenausschreibungen"] = " видимі оголошення"
-OH.Locales["ukUA"][" · Bewerber: %d · Probezeit: %d (%d fällig)"] = " · Кандидати: %d · Випробування: %d (%d до перевірки)"
-OH.Locales["ukUA"]["%d Einträge"] = "%d записів"
-OH.Locales["ukUA"]["%d Mitglieder · %d Yards"] = "%d учасників · %d ярдів"
-OH.Locales["ukUA"]["%d online / %d Charaktere"] = "%d онлайн / %d персонажів"
-OH.Locales["ukUA"]["%s online von %d Charakteren · %d Spieler · %d mit Addon"] = "%s онлайн із %d персонажів · %d гравців · %d з аддоном"
-OH.Locales["ukUA"]["/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose"] = "/oh – вікно · /oh profile · /oh dungeon · /oh gruppe <текст> · /oh map (перемкнути обмін) · /oh sync · /oh syncui · /oh security · /oh status · /oh wizard · /oh diagnose · /oh language [locale]"
-OH.Locales["ukUA"]["0 angezeigt"] = "Показано 0"
-OH.Locales["ukUA"]["14 Tage ignorieren"] = "Ігнорувати 14 днів"
-OH.Locales["ukUA"]["@Name hervorheben"] = "Виділяти згадки @ім’я"
-OH.Locales["ukUA"]["AS_ABSENT"] = "Відсутній"
-OH.Locales["ukUA"]["AS_ALLOW"] = "Дозволити перегляд / попереднє редагування"
-OH.Locales["ukUA"]["AS_APPLICANT"] = "Кандидат"
-OH.Locales["ukUA"]["AS_ATTENDED"] = "Присутній"
-OH.Locales["ukUA"]["AS_AWARD"] = "Нарахування DKP"
-OH.Locales["ukUA"]["AS_BALANCE"] = "Опублікований баланс ручного журналу"
-OH.Locales["ukUA"]["AS_CONFIRM"] = "Опублікувати ці дані (або порожню заміну) у вбудованому каналі офіцерів? Усі отримувачі каналу можуть їх переглянути. Приватні нотатки виключено. Оригінали не змінюються."
-OH.Locales["ukUA"]["AS_DENY"] = "Заборонити область доступу"
-OH.Locales["ukUA"]["AS_DIAG"] = "Повідомлень у черзі: %d / Отримано сторінок: %d / %d"
-OH.Locales["ukUA"]["AS_DONATION"] = "Пожертва"
-OH.Locales["ukUA"]["AS_EXPENSE"] = "Витрата"
-OH.Locales["ukUA"]["AS_FAILED"] = "Не пройдено"
-OH.Locales["ukUA"]["AS_INCOME"] = "Дохід"
-OH.Locales["ukUA"]["AS_INHERIT"] = "Попереднє редагування / без перегляду"
-OH.Locales["ukUA"]["AS_LOOT"] = "Здобич"
-OH.Locales["ukUA"]["AS_NEW"] = "Новий"
-OH.Locales["ukUA"]["AS_NONE"] = "Немає"
-OH.Locales["ukUA"]["AS_NO_ACCESS"] = "Немає доступу: потрібні вбудовані права офіцера та явний дозвіл рангу."
-OH.Locales["ukUA"]["AS_NO_DATA"] = "Немає актуального опублікованого знімка. Попросіть голову гільдії опублікувати дані або запросіть копію."
-OH.Locales["ukUA"]["AS_OPENING"] = "Початковий залишок"
-OH.Locales["ukUA"]["AS_PASSED"] = "Пройдено"
-OH.Locales["ukUA"]["AS_QUEUED"] = "Прийнято локально / у черзі"
-OH.Locales["ukUA"]["AS_RECRUIT_SUM"] = "%d кандидатів · %d активних випробувань"
-OH.Locales["ukUA"]["AS_REJECTED"] = "Не прийнято / повторіть пізніше"
-OH.Locales["ukUA"]["AS_REVERSAL"] = "Сторно"
-OH.Locales["ukUA"]["AS_REVIEW"] = "На розгляді"
-OH.Locales["ukUA"]["AS_ROWS"] = "записів"
-OH.Locales["ukUA"]["AS_SCOPE"] = "Область прав рангу"
-OH.Locales["ukUA"]["AS_SPEND"] = "Списання DKP"
-OH.Locales["ukUA"]["AS_TRIAL"] = "Випробувальний термін"
-OH.Locales["ukUA"]["AS_VOID"] = "Сторновано"
-OH.Locales["ukUA"]["AS_WARNING"] = "Копії лише для читання. Публікація передає імена й деталі записів у вбудований канал офіцерів; права інтерфейсу не є шифруванням. Приватні нотатки виключено. Оригінали незмінні."
-OH.Locales["ukUA"]["Abgleich mit der Gilde gestartet."] = "Синхронізацію гільдії розпочато."
-OH.Locales["ukUA"]["Ablehnen / entfernen"] = "Відхилити / видалити"
-OH.Locales["ukUA"]["Addon-Status"] = "Стан аддона"
-OH.Locales["ukUA"]["Aktion nicht möglich. Eingaben und Rechte prüfen."] = "Дія недоступна. Перевірте дані та права."
-OH.Locales["ukUA"]["Aktive Suche: "] = "Активне оголошення: "
-OH.Locales["ukUA"]["Alchemy"] = "Алхімія"
-OH.Locales["ukUA"]["Alle Fächer"] = "Усі вкладки"
-OH.Locales["ukUA"]["Alle aufklappen"] = "Розгорнути все"
-OH.Locales["ukUA"]["Alle zuklappen"] = "Згорнути все"
-OH.Locales["ukUA"]["Alliance"] = "Альянс"
-OH.Locales["ukUA"]["Anderes Ziel:"] = "Інша ціль:"
-OH.Locales["ukUA"]["Ankündigungen: %d (%d ungelesen) · Abwesend: %d"] = "Оголошення: %d (%d непрочитаних) · Відсутні: %d"
-OH.Locales["ukUA"]["Ansicht konnte nicht geladen werden."] = "Не вдалося завантажити сторінку."
-OH.Locales["ukUA"]["Anteil"] = "Частка"
-OH.Locales["ukUA"]["Anz."] = "Кількість"
-OH.Locales["ukUA"]["Assistent"] = "Майстер налаштування"
-OH.Locales["ukUA"]["Auf Wunschlisten"] = "У списках бажань"
-OH.Locales["ukUA"]["Ausführen"] = "Виконати"
-OH.Locales["ukUA"]["Auswertung"] = "Перегляд"
-OH.Locales["ukUA"]["Bei Twinks den Main zeigen"] = "Показувати ім’я основного для альтів"
-OH.Locales["ukUA"]["Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert."] = "На малих екранах інтерфейс автоматично зменшується."
-OH.Locales["ukUA"]["Berechtigungen pro Gildenrang"] = "Права за рангом гільдії"
-OH.Locales["ukUA"]["Betroffen"] = "Зачеплені"
-OH.Locales["ukUA"]["Bewerbung"] = "Заявка"
-OH.Locales["ukUA"]["Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar."] = "До п’яти оголошень на автора; видимі 30 днів."
-OH.Locales["ukUA"]["Blacksmithing"] = "Ковальство"
-OH.Locales["ukUA"]["CO_ASSIGNEE"] = "Повне ім’я персонажа; порожньо = зняти призначення"
-OH.Locales["ukUA"]["CO_BOARD_HINT"] = "Публікації для гільдії. Не додавайте конфіденційні дані."
-OH.Locales["ukUA"]["CO_CLEAR"] = "Очистити історію"
-OH.Locales["ukUA"]["CO_DELETE"] = "Видалити"
-OH.Locales["ukUA"]["CO_ENDS"] = "Завершення"
-OH.Locales["ukUA"]["CO_ENTRIES"] = "записів"
-OH.Locales["ukUA"]["CO_ERROR"] = "Дію відхилено; перевірте поля та права."
-OH.Locales["ukUA"]["CO_FAVORITE"] = "Додати до обраного"
-OH.Locales["ukUA"]["CO_FAVORITES_HINT"] = "Обрані записи лише локально. Зміна запису видаляє закладку."
-OH.Locales["ukUA"]["CO_HISTORY_HINT"] = "Необов’язкова локальна історія сповіщень (100 записів, 30 днів). Може містити коментарі профілю. Чат не записується."
-OH.Locales["ukUA"]["CO_HISTORY_OFF"] = "Вимкнути історію"
-OH.Locales["ukUA"]["CO_HISTORY_ON"] = "Увімкнути історію"
-OH.Locales["ukUA"]["CO_LIBRARY_HINT"] = "Публічні статті, поради й посібники гільдії. Лише уповноважені автори."
-OH.Locales["ukUA"]["CO_MILESTONE_HINT"] = "Публічні відзнаки й віхи. Лише уповноважені автори."
-OH.Locales["ukUA"]["CO_OPEN"] = "Відкрито"
-OH.Locales["ukUA"]["CO_POLL_HINT"] = "Неанонімні опитування: голоси входять до повідомлень аддона. 2–4 варіанти, 7 днів."
-OH.Locales["ukUA"]["CO_SAVED"] = "Дію виконано."
-OH.Locales["ukUA"]["CO_SUMMARY"] = "Опитування: %d · Завдання: %d · Обране: %d · Сповіщення: %d"
-OH.Locales["ukUA"]["CO_SYNC"] = "Запросити синхронізацію"
-OH.Locales["ukUA"]["CO_TASK_HINT"] = "Створюйте спільні завдання, приймайте добровольців, призначайте чи завершуйте завдання як автор."
-OH.Locales["ukUA"]["CO_UNFAVORITE"] = "Видалити з обраного"
-OH.Locales["ukUA"]["Classic Warcraft"] = "Класичний Warcraft"
-OH.Locales["ukUA"]["Cooking"] = "Кулінарія"
-OH.Locales["ukUA"]["DD (offen)"] = "Боєць (не уточнено)"
-OH.Locales["ukUA"]["Das geflickte Schild"] = "Полагоджений щит"
-OH.Locales["ukUA"]["Deine Bewerbungsrolle"] = "Ваша роль у заявці"
-OH.Locales["ukUA"]["Der Dungeonbrowser ist in einem separaten Fenster geöffnet."] = "Пошук підземель відкрито в окремому вікні."
-OH.Locales["ukUA"]["Der Metkrug"] = "Кухоль медовухи"
-OH.Locales["ukUA"]["Die ewige Sanduhr"] = "Вічний пісочний годинник"
-OH.Locales["ukUA"]["Ding! Level"] = "Новий рівень! Рівень"
-OH.Locales["ukUA"]["Dungeon"] = "Підземелля"
-OH.Locales["ukUA"]["Dungeonbrowser …"] = "Пошук підземель …"
-OH.Locales["ukUA"]["Düsterbruch"] = "Забуте місто"
-OH.Locales["ukUA"]["EC_ADD"] = "Додати запис"
-OH.Locales["ukUA"]["EC_AMOUNT"] = "Сума (золото)"
-OH.Locales["ukUA"]["EC_ASSIGNED_TO_YOU"] = "Вам призначено замовлення на виготовлення"
-OH.Locales["ukUA"]["EC_CONTRIBUTORS"] = "Найбільші обліковані донори"
-OH.Locales["ukUA"]["EC_ERROR"] = "Дія недоступна. Перевірте дані, права та синхронізацію."
-OH.Locales["ukUA"]["EC_ERR_SEND"] = "Надсилання відхилено або не додано до черги. Повторіть спробу."
-OH.Locales["ukUA"]["EC_ERR_SLOTS"] = "Усі п’ять місць зайняті. Спочатку видаліть запис."
-OH.Locales["ukUA"]["EC_HINT_demand"] = "Запити матеріалів гільдії. Враховуються лише доступні вкладки банку."
-OH.Locales["ukUA"]["EC_HINT_ledger"] = "Приватний ручний журнал персонажа. Це не фактичний запас золота; записи не передаються."
-OH.Locales["ukUA"]["EC_HINT_order"] = "Замовлення гільдії. Замовник керує станом і майстром; автоматичного виготовлення й оплати немає."
-OH.Locales["ukUA"]["EC_HINT_project"] = "Проєкти гільдії. Фінансування автор вказує вручну; це не фактичний баланс банку."
-OH.Locales["ukUA"]["EC_HINT_wish"] = "Особисті списки бажань доступні гільдії. Кількість 0 видаляє ваше бажання."
-OH.Locales["ukUA"]["EC_LOCAL_PROJECT"] = "Локальні записи з такою самою назвою проєкту"
-OH.Locales["ukUA"]["EC_MISSING"] = "Залишок"
-OH.Locales["ukUA"]["EC_MISSING_VISIBLE"] = "Потреба мінус видимий запас"
-OH.Locales["ukUA"]["EC_MY_WISH"] = "Моє бажання"
-OH.Locales["ukUA"]["EC_NO_SEND_ERROR"] = "немає збоїв за сеанс"
-OH.Locales["ukUA"]["EC_OPEN_ORDER_QTY"] = "Кількість у відкритих замовленнях"
-OH.Locales["ukUA"]["EC_ORDER_INPUT_HELP"] = "Введіть ID чи посилання предмета або перетягніть предмет із сумки в поле. Для остаточного призначення оберіть «Призначено». У відкритих замовленнях майстер необов’язковий."
-OH.Locales["ukUA"]["EC_PROJECT_REF"] = "Назва проєкту (необов’язково)"
-OH.Locales["ukUA"]["EC_PUBLIC_HELP"] = "До п’яти записів на тип і автора. Дійсні 90 днів. Примітки видимі гільдії."
-OH.Locales["ukUA"]["EC_RETRY_FAILED"] = "Частину записів не надіслано. Збережено локально; повторіть спробу."
-OH.Locales["ukUA"]["EC_RETRY_QUEUED"] = "Повторне надсилання запитано (доставку не підтверджено)."
-OH.Locales["ukUA"]["EC_REVERSE"] = "Сторнувати запис"
-OH.Locales["ukUA"]["EC_STATUS_LINE"] = "Економіка: %d записів у черзі, останній збій надсилання: %s"
-OH.Locales["ukUA"]["EC_STOCK"] = "Видимий запас банку"
-OH.Locales["ukUA"]["EC_SUMMARY"] = "Проєкти: %d · Запити: %d · Замовлення: %d · Бажання: %d"
-OH.Locales["ukUA"]["EC_SYNC_RECENT"] = "Синхронізацію вже запитано. Очікування авторів онлайн (пауза 120 с)."
-OH.Locales["ukUA"]["EC_SYNC_REQUESTED"] = "Синхронізацію запитано. Автори онлайн можуть відповісти; результати з’являться автоматично."
-OH.Locales["ukUA"]["EC_TOAST_SETTING"] = "Сповіщати про призначені замовлення"
-OH.Locales["ukUA"]["EC_TOTAL_WISH"] = "Усього запитано"
-OH.Locales["ukUA"]["EC_TYPE"] = "Тип запису"
-OH.Locales["ukUA"]["EC_WISH_HELP"] = "Введіть ID або посилання предмета. Кількість 0 видаляє бажання."
-OH.Locales["ukUA"]["Ein Satz über dich (sieht die Gilde in der Liste):"] = "Речення про себе (видиме гільдії):"
-OH.Locales["ukUA"]["Einstellungen werden pro Charakter gespeichert."] = "Налаштування зберігаються окремо для персонажа."
-OH.Locales["ukUA"]["Eintrag schreiben"] = "Написати запис"
-OH.Locales["ukUA"]["Enchanting"] = "Накладання чар"
-OH.Locales["ukUA"]["Engineering"] = "Інженерна справа"
-OH.Locales["ukUA"]["Entspannt"] = "Спокійно"
-OH.Locales["ukUA"]["Ewiges Wappen"] = "Вічний герб"
-OH.Locales["ukUA"]["Fach"] = "Вкладка"
-OH.Locales["ukUA"]["Farmrun"] = "Фарм"
-OH.Locales["ukUA"]["Fenster bei Kampfbeginn ausblenden"] = "Приховувати вікно на початку бою"
-OH.Locales["ukUA"]["Fensterposition und Größe fixieren"] = "Зафіксувати положення й розмір вікна"
-OH.Locales["ukUA"]["First Aid"] = "Перша допомога"
-OH.Locales["ukUA"]["Fishing"] = "Риболовля"
-OH.Locales["ukUA"]["Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter."] = "Добровільне сповіщення гільдії без зазначення причини. Строк діє лише для цього персонажа."
-OH.Locales["ukUA"]["Gekreuzte Klingen"] = "Схрещені клинки"
-OH.Locales["ukUA"]["Gerade auf / Zuletzt"] = "Зараз / Востаннє"
-OH.Locales["ukUA"]["Gezinkter W20"] = "Шахрайський d20"
-OH.Locales["ukUA"]["Gildenchat-Log"] = "Журнал чату гільдії"
-OH.Locales["ukUA"]["Gildenchronik"] = "Хроніка гільдії"
-OH.Locales["ukUA"]["Gildeninfos im Spieler-Tooltip"] = "Дані гільдії в підказках гравців"
-OH.Locales["ukUA"]["Gildenwappen …"] = "Герб гільдії …"
-OH.Locales["ukUA"]["Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen."] = "Видимо гільдії. Публікують лише уповноважені учасники."
-OH.Locales["ukUA"]["Gildies auf der Karte"] = "Члени гільдії на карті"
-OH.Locales["ukUA"]["Gruppensuchen der Gilde (mein Levelbereich)"] = "Пошук груп гільдії (мій рівень)"
-OH.Locales["ukUA"]["HERALD_ON_CHARACTER"] = "на"
-OH.Locales["ukUA"]["HQ_ALT_OF"] = "Альт персонажа"
-OH.Locales["ukUA"]["HQ_BUFFERS"] = "Буфери приймання"
-OH.Locales["ukUA"]["HQ_CAL_HINT"] = "Числа в дужках показують кількість подій. Місцевий час використовує часовий пояс комп’ютера. Зміна поясу скидає редактор подій."
-OH.Locales["ukUA"]["HQ_CANCELLED"] = "Замінені таймери"
-OH.Locales["ukUA"]["HQ_CHUNKS"] = "Очікувані фрагменти"
-OH.Locales["ukUA"]["HQ_DROPPED"] = "Відкинуті надсилання"
-OH.Locales["ukUA"]["HQ_ERRORS"] = "Перехоплені помилки"
-OH.Locales["ukUA"]["HQ_EXECUTED"] = "Виконані таймери"
-OH.Locales["ukUA"]["HQ_INVALID_MAIN"] = "Не вдалося зберегти основного персонажа."
-OH.Locales["ukUA"]["HQ_IS_MAIN"] = "Це мій основний персонаж"
-OH.Locales["ukUA"]["HQ_LOCAL_HELP"] = "Оберіть або створіть подію. Введіть YYYY-MM-DD HH:MM за місцевим часом. Неоднозначний або неіснуючий час при переведенні годинника вводьте в UTC."
-OH.Locales["ukUA"]["HQ_LOCAL_START"] = "Початок (місцевий час)"
-OH.Locales["ukUA"]["HQ_MAIN_QUESTION"] = "Основний персонаж (необов’язково)"
-OH.Locales["ukUA"]["HQ_MEMORY"] = "Пам’ять аддона"
-OH.Locales["ukUA"]["HQ_MESSAGES"] = "Повідомлення в черзі"
-OH.Locales["ukUA"]["HQ_PRINT"] = "Вивести в чат"
-OH.Locales["ukUA"]["HQ_PRIVACY_HINT"] = "Обмін необов’язковий. Ці параметри можна змінити в налаштуваннях."
-OH.Locales["ukUA"]["HQ_PROFILE_COMMENT"] = "Коментар профілю (необов’язково)"
-OH.Locales["ukUA"]["HQ_QA_HINT"] = "Вимірювання поточного сеансу; оновлення за запитом. Профілювання CPU не ввімкнено."
-OH.Locales["ukUA"]["HQ_RECEIVED"] = "Отримані повідомлення"
-OH.Locales["ukUA"]["HQ_ROLE_QUESTION"] = "Бажана роль (необов’язково)"
-OH.Locales["ukUA"]["HQ_SELECT_EVENT"] = "Виберіть подію, щоб відкрити реєстрації."
-OH.Locales["ukUA"]["HQ_SELECT_MAIN"] = "Вибрати основного…"
-OH.Locales["ukUA"]["HQ_SENT"] = "Надіслані пакети"
-OH.Locales["ukUA"]["HQ_SERIES"] = "+3 тижні (UTC)"
-OH.Locales["ukUA"]["HQ_SERIES_DONE"] = "Серія: створено %d, уже було %d."
-OH.Locales["ukUA"]["HQ_SERIES_PARTIAL"] = "Серію зупинено: створено %d, уже було %d. Перевірте ліміт і дати."
-OH.Locales["ukUA"]["HQ_SETUP_DONE"] = "Налаштування збережено. Відкрийте Ordenshalle командою /oh."
-OH.Locales["ukUA"]["HQ_SHARE_POSITION"] = "Ділитися моєю позицією з гільдією"
-OH.Locales["ukUA"]["HQ_SHARE_PROFILE"] = "Ділитися моїм профілем із гільдією"
-OH.Locales["ukUA"]["HQ_THROTTLED"] = "Обмежено за частотою"
-OH.Locales["ukUA"]["HQ_TIMERS"] = "Заплановані таймери"
-OH.Locales["ukUA"]["HQ_UTC"] = "UTC"
-OH.Locales["ukUA"]["Herbalism"] = "Травництво"
-OH.Locales["ukUA"]["Herold"] = "Глашатай"
-OH.Locales["ukUA"]["Hersteller (mit Addon)"] = "Майстри (з аддоном)"
-OH.Locales["ukUA"]["Horde"] = "Орда"
-OH.Locales["ukUA"]["Hybrid"] = "Гібрид"
-OH.Locales["ukUA"]["Ich"] = "Особисте"
-OH.Locales["ukUA"]["Inaktiv:"] = "Неактивний:"
-OH.Locales["ukUA"]["Inscription"] = "Накреслення"
-OH.Locales["ukUA"]["Ja, das ist mein Main"] = "Так, це мій основний"
-OH.Locales["ukUA"]["Jewelcrafting"] = "Ювелірна справа"
-OH.Locales["ukUA"]["Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt."] = "Немає запасів. Відкрийте банк; синхронізуються лише спільні вкладки."
-OH.Locales["ukUA"]["Keiner"] = "Немає"
-OH.Locales["ukUA"]["Kommentar / Biete"] = "Коментар / Пропоную"
-OH.Locales["ukUA"]["Krone/Schild für Gildenmeister und Offiziere"] = "Корона/щит для голови й офіцерів гільдії"
-OH.Locales["ukUA"]["Leatherworking"] = "Шкіряництво"
-OH.Locales["ukUA"]["Leitung"] = "Лідер"
-OH.Locales["ukUA"]["Lesebestätigungen"] = "Підтвердження прочитання"
-OH.Locales["ukUA"]["Level von / bis:"] = "Рівень від / до:"
-OH.Locales["ukUA"]["Level vor dem Namen"] = "Показувати рівень перед ім’ям"
-OH.Locales["ukUA"]["Level-Rennen"] = "Перегони рівнів"
-OH.Locales["ukUA"]["Levelbereich"] = "Діапазон рівнів"
-OH.Locales["ukUA"]["Linksklick: Ordenshalle · Rechtsklick: Menü"] = "Ліва кнопка: Ordenshalle · Права кнопка: меню"
-OH.Locales["ukUA"]["Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell."] = "Локальні записи учасників і наявна хроніка гільдії. Ранги й далі змінюються вручну."
-OH.Locales["ukUA"]["MAP_QUEUED"] = "Позиція в черзі"
-OH.Locales["ukUA"]["MAP_SEND_FAILED"] = "Збій надсилання позиції"
-OH.Locales["ukUA"]["MAP_SENT"] = "Позицію передано грі"
-OH.Locales["ukUA"]["MAP_SHARE_HINT"] = "Лише за згодою, ніколи в підземеллях/рейдах. /oh mapstatus показує стан."
-OH.Locales["ukUA"]["MAP_SHARE_OFF"] = "Обмін позицією вимкнено"
-OH.Locales["ukUA"]["MAP_STATUS"] = "Мапа: %d поточних позицій гільдії · Мій обмін: %s · Джерело мапи готове: %s"
-OH.Locales["ukUA"]["MAP_UNAVAILABLE"] = "Позиція недоступна (підземелля або API клієнта)"
-OH.Locales["ukUA"]["MAP_VIEW_HINT"] = "Показано лише учасників з увімкненим обміном позицією та доступними координатами."
-OH.Locales["ukUA"]["MAP_WAITING"] = "Позицію ще не надіслано"
-OH.Locales["ukUA"]["Main"] = "Основний"
-OH.Locales["ukUA"]["Main / Twink zuordnen …"] = "Пов’язати основного / альта …"
-OH.Locales["ukUA"]["Mehr Details über Eure Gruppe (optional):"] = "Докладніше про групу (необов’язково):"
-OH.Locales["ukUA"]["Mein Main …"] = "Мій основний …"
-OH.Locales["ukUA"]["Mein Profil …"] = "Мій профіль …"
-OH.Locales["ukUA"]["Meine Position auf der Gildenkarte teilen"] = "Ділитися моєю позицією на мапі гільдії"
-OH.Locales["ukUA"]["Meldung bei Levelaufstieg"] = "Сповіщати про підвищення рівня"
-OH.Locales["ukUA"]["Meldung, wenn Gildies offline gehen"] = "Сповіщати про вихід членів гільдії з гри"
-OH.Locales["ukUA"]["Meldung, wenn Gildies online kommen"] = "Сповіщати про вхід членів гільдії в гру"
-OH.Locales["ukUA"]["Mining"] = "Гірнича справа"
-OH.Locales["ukUA"]["Modern Dark"] = "Сучасний темний"
-OH.Locales["ukUA"]["Namen in Klassenfarbe"] = "Імена в кольорах класів"
-OH.Locales["ukUA"]["Navigation ein-/ausklappen"] = "Згорнути/розгорнути навігацію"
-OH.Locales["ukUA"]["Normal"] = "Звичайний"
-OH.Locales["ukUA"]["Nur der Gildenmeister kann das Wappen festlegen."] = "Лише голова гільдії може обрати герб."
-OH.Locales["ukUA"]["Nur lokal gespeichert. Keine automatische Einladung oder Beförderung."] = "Зберігається лише локально. Автоматичних запрошень і підвищень немає."
-OH.Locales["ukUA"]["Offen"] = "Очікує"
-OH.Locales["ukUA"]["Offizier …"] = "Офіцер …"
-OH.Locales["ukUA"]["Ordenshalle %s · /oh hilfe zeigt alle Befehle"] = "Ordenshalle %s · /oh help показує всі команди"
-OH.Locales["ukUA"]["Ordenshalle · Datenschutz und Berechtigungen"] = "Ordenshalle · Приватність і права"
-OH.Locales["ukUA"]["Ordenshalle öffnen/schließen"] = "Відкрити/закрити Ordenshalle"
-OH.Locales["ukUA"]["Ordenshalle – Dungeonbrowser"] = "Ordenshalle – Пошук підземель"
-OH.Locales["ukUA"]["PROF_COOLDOWN_HINT"] = "Час відновлення зчитується при відкритті вікна професії."
-OH.Locales["ukUA"]["PROF_DATA_HINT"] = "Основні професії зі списку гільдії та синхронізованих даних. Рецепти й додаткові професії потребують обміну даними; відкрийте кожну професію раз."
-OH.Locales["ukUA"]["PROF_NO_CRAFTERS"] = "майстрів не знайдено"
-OH.Locales["ukUA"]["PROF_QUERY_HINT"] = "Запит майстрів гільдії у гри …"
-OH.Locales["ukUA"]["PROF_READY"] = "готово"
-OH.Locales["ukUA"]["PROF_SEARCH_HINT"] = "%d результатів · Натисніть, щоб запитати майстрів у Blizzard (також без аддона)."
-OH.Locales["ukUA"]["Position teilen: "] = "Обмін позицією: "
-OH.Locales["ukUA"]["Probezeit:"] = "Випробувальний термін:"
-OH.Locales["ukUA"]["Profil zeigen"] = "Показати профіль"
-OH.Locales["ukUA"]["QA_PANELS"] = "Завантажені вкладки: %d / %d"
-OH.Locales["ukUA"]["Questlauf"] = "Виконання завдань"
-OH.Locales["ukUA"]["RE_ABSENT"] = "Відсутній"
-OH.Locales["ukUA"]["RE_AGENDA"] = "Календар / розклад"
-OH.Locales["ukUA"]["RE_ALL"] = "Усі події (включно з минулими)"
-OH.Locales["ukUA"]["RE_ATTENDED"] = "Присутній"
-OH.Locales["ukUA"]["RE_AWARD"] = "Нарахувати DKP"
-OH.Locales["ukUA"]["RE_CAPACITY"] = "Танк / Цілитель / Боєць"
-OH.Locales["ukUA"]["RE_CHOOSE"] = "Обрати"
-OH.Locales["ukUA"]["RE_CONFIRMED"] = "Підтверджені (квота ролі)"
-OH.Locales["ukUA"]["RE_DUNGEON"] = "Підземелля"
-OH.Locales["ukUA"]["RE_ERROR"] = "Дію відхилено; перевірте поля, права та з’єднання."
-OH.Locales["ukUA"]["RE_HELP"] = "Оберіть подію або створіть її за наявності прав. Дати: YYYY-MM-DD HH:MM UTC. Загалом місць за ролями: 1–40. Примітки публічні."
-OH.Locales["ukUA"]["RE_ITEM"] = "ID предмета"
-OH.Locales["ukUA"]["RE_JOURNAL"] = "Журнал рейдів (локальний)"
-OH.Locales["ukUA"]["RE_LOCAL_ONLY"] = "Лише локальний журнал; без синхронізації з гільдією."
-OH.Locales["ukUA"]["RE_LOOT"] = "Здобич записано"
-OH.Locales["ukUA"]["RE_NEW"] = "Новий / очистити"
-OH.Locales["ukUA"]["RE_NOTE"] = "Примітка"
-OH.Locales["ukUA"]["RE_PERSON"] = "Персонаж (повне ім’я)"
-OH.Locales["ukUA"]["RE_POINTS"] = "Очки DKP"
-OH.Locales["ukUA"]["RE_RAID"] = "Рейд"
-OH.Locales["ukUA"]["RE_REMINDER"] = "Подія гільдії почнеться протягом 15 хвилин"
-OH.Locales["ukUA"]["RE_REMINDERS"] = "Нагадування про рейди"
-OH.Locales["ukUA"]["RE_REPEAT"] = "Повтор через 7 днів"
-OH.Locales["ukUA"]["RE_RESPONSE"] = "Відповідь"
-OH.Locales["ukUA"]["RE_ROSTER"] = "Реєстрації"
-OH.Locales["ukUA"]["RE_SAVED"] = "Дію виконано."
-OH.Locales["ukUA"]["RE_SOCIAL"] = "Подія гільдії"
-OH.Locales["ukUA"]["RE_SPEND"] = "Витратити DKP"
-OH.Locales["ukUA"]["RE_STATS"] = "Оновити статистику"
-OH.Locales["ukUA"]["RE_SYNC"] = "Синхронізувати запити"
-OH.Locales["ukUA"]["RE_UPCOMING"] = "Майбутні події"
-OH.Locales["ukUA"]["RE_VOID"] = "Анулювати запис"
-OH.Locales["ukUA"]["RE_VOIDED"] = "Анульовано"
-OH.Locales["ukUA"]["Raidbereit"] = "Готовий до рейду"
-OH.Locales["ukUA"]["Raidbereit (Selbstauskunft)"] = "Готовий до рейду (самооцінка)"
-OH.Locales["ukUA"]["Rang auswählen"] = "Обрати ранг"
-OH.Locales["ukUA"]["Rang setzen"] = "Встановити ранг"
-OH.Locales["ukUA"]["Rang-Regeln"] = "Правила рангів"
-OH.Locales["ukUA"]["Rassen-Icon vor dem Namen"] = "Значок раси перед ім’ям"
-OH.Locales["ukUA"]["Rechte …"] = "Права …"
-OH.Locales["ukUA"]["Rechtsklick: auf die Wunschliste"] = "ПКМ: додати до списку бажань"
-OH.Locales["ukUA"]["Rolle (automatisch oder manuell)"] = "Роль (автоматична або ручна)"
-OH.Locales["ukUA"]["Rollen basieren auf bekannten Skillungen und Selbstauskünften."] = "Ролі ґрунтуються на відомих спеціалізаціях і самооцінці гравців."
-OH.Locales["ukUA"]["Rollenverteilung der Mains"] = "Розподіл ролей основних персонажів"
-OH.Locales["ukUA"]["SYNC_ACK_HINT"] = "ACK = повідомлення оброблено, не глобальна збіжність. ПКМ: пряма синхронізація. Аудит локальний."
-OH.Locales["ukUA"]["SYNC_BUSY"] = "Пошук учасників уже триває."
-OH.Locales["ukUA"]["SYNC_DATA_COUNTS"] = "Профілі: %d · Рецепти: %d · Зв’язки: %d · Хроніка: %d · Вкладки банку: %d\nЧерга: %d · Очікують ACK: %d · Підтверджені: %d · Повтори: %d · Збої: %d · Відхилені: %d · Конфлікти: %d"
-OH.Locales["ukUA"]["SYNC_DIRECT"] = "Запитано пряму синхронізацію з %s."
-OH.Locales["ukUA"]["SYNC_DIRECT_NONE"] = "Немає доступних учасників для прямої синхронізації."
-OH.Locales["ukUA"]["SYNC_DISCOVERING"] = "Запитано пошук учасників. Очікування відповідей."
-OH.Locales["ukUA"]["SYNC_FULL_PROMPT"] = "Повторно запитати всі доступні записи в учасника? Локальні дані не буде видалено."
-OH.Locales["ukUA"]["SYNC_NEW_VERSION"] = "Виявлено новішу версію: %s"
-OH.Locales["ukUA"]["SYNC_NO_GUILD"] = "Немає гільдії."
-OH.Locales["ukUA"]["SYNC_NO_PEERS"] = "Немає доступних учасників з аддоном. Повторіть, коли члени гільдії будуть онлайн."
-OH.Locales["ukUA"]["SYNC_PARTNERS"] = "Учасників знайдено; запитано обмін даними."
-OH.Locales["ukUA"]["SYNC_SEND_FAILED"] = "Не вдалося додати запит синхронізації до черги."
-OH.Locales["ukUA"]["SYNC_START"] = "Запустити"
-OH.Locales["ukUA"]["SYNC_STATUS_COUNTS"] = "Відомо: %d / %d · та сама версія: %d · інша: %d · невідома: %d\nУчасники: %d · останнє отримання: %s · останній ACK: %s"
-OH.Locales["ukUA"]["SYNC_WAIT_ROSTER"] = "Список гільдії не готовий. Запитано оновлення."
-OH.Locales["ukUA"]["Schnell"] = "Швидко"
-OH.Locales["ukUA"]["Schnelle Gruppensuche …"] = "Швидкий пошук групи …"
-OH.Locales["ukUA"]["Sicherung erstellen"] = "Створити резервну копію"
-OH.Locales["ukUA"]["Skillung: Automatisch"] = "Спеціалізація: автоматично"
-OH.Locales["ukUA"]["Skinning"] = "Зняття шкур"
-OH.Locales["ukUA"]["Spieler"] = "Гравці"
-OH.Locales["ukUA"]["Später"] = "Пізніше"
-OH.Locales["ukUA"]["Stufe"] = "Рівень"
-OH.Locales["ukUA"]["Sync: %d ausstehend · %d bekannte Kontakte"] = "Синхронізація: %d у черзі · %d відомих контактів"
-OH.Locales["ukUA"]["Synchronisationscenter · Protokoll 3"] = "Центр синхронізації · Протокол 3"
-OH.Locales["ukUA"]["T / H / DD"] = "Т / Ц / Б"
-OH.Locales["ukUA"]["Tage (0–90)"] = "Дні (0–90)"
-OH.Locales["ukUA"]["Tage (1–90)"] = "Дні (1–90)"
-OH.Locales["ukUA"]["Tailoring"] = "Кравецтво"
-OH.Locales["ukUA"]["Teilnehmer / Bewerber"] = "Учасники / кандидати"
-OH.Locales["ukUA"]["Ton bei @Erwähnung"] = "Звук при @згадці"
-OH.Locales["ukUA"]["Tooltips & Button"] = "Підказки та кнопка"
-OH.Locales["ukUA"]["Twink von …"] = "Альт персонажа …"
-OH.Locales["ukUA"]["Twinks:"] = "Альти:"
-OH.Locales["ukUA"]["Töne für Meldungen"] = "Звуки сповіщень"
-OH.Locales["ukUA"]["Verpassten Gildenchat abrufen / anzeigen"] = "Отримати/показати пропущений чат гільдії"
-OH.Locales["ukUA"]["Verpassten Gildenchat beim Einloggen zeigen"] = "Показувати пропущений чат гільдії при вході"
-OH.Locales["ukUA"]["Voicechat"] = "Голосовий чат"
-OH.Locales["ukUA"]["Vollabgleich …"] = "Повна синхронізація …"
-OH.Locales["ukUA"]["Vorschlag"] = "Пропозиція"
-OH.Locales["ukUA"]["Vorschläge"] = "Пропозиції"
-OH.Locales["ukUA"]["Wappen an der Minimap"] = "Герб на мінімапі"
-OH.Locales["ukUA"]["Wappen für die ganze Gilde"] = "Герб для всієї гільдії"
-OH.Locales["ukUA"]["Was spielst du am liebsten?"] = "Ким ви волієте грати?"
-OH.Locales["ukUA"]["Weitere Statistiken (aktuelle Auswahl)"] = "Додаткова статистика (поточний вибір)"
-OH.Locales["ukUA"]["Wer"] = "Хто"
-OH.Locales["ukUA"]["Wieder integrieren"] = "Закріпити назад"
-OH.Locales["ukUA"]["Wiederherstellen …"] = "Відновити …"
-OH.Locales["ukUA"]["WoW-Sprachchat"] = "Голосовий чат WoW"
-OH.Locales["ukUA"]["Wunsch"] = "Бажання"
-OH.Locales["ukUA"]["Wähle links jemanden aus."] = "Оберіть персонажа ліворуч."
-OH.Locales["ukUA"]["Ziehen: verschieben"] = "Перетягніть для переміщення"
-OH.Locales["ukUA"]["Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen."] = "Цілі відомих ролей основних персонажів. Невідомі спеціалізації вказано окремо."
-OH.Locales["ukUA"]["Zone / Zuletzt"] = "Зона / Востаннє"
-OH.Locales["ukUA"]["Zuletzt online"] = "Востаннє онлайн"
-OH.Locales["ukUA"]["Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil."] = "Прийняття заявки не надсилає запрошення WoW. ПКМ по гравцю відкриває профіль."
-OH.Locales["ukUA"]["an"] = "увімк."
-OH.Locales["ukUA"]["aus"] = "вимк."
-OH.Locales["ukUA"]["gerade eben"] = "щойно"
-OH.Locales["ukUA"]["gestern"] = "вчора"
-OH.Locales["ukUA"]["ist offline"] = "не в мережі"
-OH.Locales["ukUA"]["ist online"] = "в мережі"
-OH.Locales["ukUA"]["unbekannt"] = "невідомо"
-OH.Locales["ukUA"]["vor %d Min."] = "%d хв тому"
-OH.Locales["ukUA"]["vor %d Monaten"] = "%d міс. тому"
-OH.Locales["ukUA"]["vor %d Std."] = "%d год тому"
-OH.Locales["ukUA"]["vor %d Tagen"] = "%d дн. тому"
-OH.Locales["ukUA"]["|cffff5050Aus der Gilde entfernen|r"] = "|cffff5050Виключити з гільдії|r"
-OH.Locales["ukUA"]["Änderung gespeichert."] = "Зміну збережено."
-OH.Locales["ukUA"]["„Gilde kann herstellen“ und Gildenbank im Item-Tooltip"] = "Виготовлення в гільдії та банк у підказках предметів"
-
--- v2.0.15
-OH.Locales["ukUA"]["BL_LOG"] = "Журнал банку"
-OH.Locales["ukUA"]["BL_STOCK"] = "Запаси банку"
-OH.Locales["ukUA"]["BL_SYNC"] = "Синхр. журналу"
-OH.Locales["ukUA"]["BL_TIME"] = "Час (прибл.)"
-OH.Locales["ukUA"]["BL_DEPOSIT"] = "Внесення"
-OH.Locales["ukUA"]["BL_WITHDRAW"] = "Вилучення"
-OH.Locales["ukUA"]["BL_MOVE"] = "Переміщення"
-OH.Locales["ukUA"]["BL_INFO"] = "28 днів · відкриті вкладки спільні, закриті локальні · приблизний час"
-OH.Locales["ukUA"]["RE_NO_CREATE"] = "Ви не маєте дозволу керувати подіями."
-OH.Locales["ukUA"]["BL_LOCAL"] = "локально"
-OH.Locales["ukUA"]["BL_GOLD"] = "Золото"
-OH.Locales["ukUA"]["BL_REPAIR"] = "Ремонт"
-OH.Locales["ukUA"]["BL_EMPTY"] = "Записів ще немає. Відкрийте банк гільдії та його журнал або синхронізуйте журнал."
+OH.RegisterLocale("ukUA", [==[
+ eigene / beworbene Gruppen	 власні групи / заявки
+ insgesamt	 усього
+ offene Bewerbungen · nur Gilde	 очікувані заявки · лише гільдія
+ sichtbare Gruppenausschreibungen	 видимі оголошення
+ · Bewerber: %d · Probezeit: %d (%d fällig)	 · Кандидати: %d · Випробування: %d (%d до перевірки)
+%d Einträge	%d записів
+%d Mitglieder · %d Yards	%d учасників · %d ярдів
+%d durch Stufenfilter ausgeblendet	Приховано фільтром рівнів: %d
+%d online / %d Charaktere	%d онлайн / %d персонажів
+%s online von %d Charakteren · %d Spieler · %d mit Addon	%s онлайн із %d персонажів · %d гравців · %d з аддоном
+/oh – Fenster · /oh profil · /oh gruppe · /oh dungeon · /oh gruppe <wofür> · /oh karte (Position teilen an/aus) · /oh sync · /oh syncui · /oh sicherheit · /oh status · /oh assistent · /oh diagnose	/oh – вікно · /oh profile · /oh dungeon · /oh gruppe <текст> · /oh map (перемкнути обмін) · /oh sync · /oh syncui · /oh security · /oh status · /oh wizard · /oh diagnose · /oh language [locale]
+0 angezeigt	Показано 0
+14 Tage ignorieren	Ігнорувати 14 днів
+@Name hervorheben	Виділяти згадки @ім’я
+AS_ABSENT	Відсутній
+AS_ACCEPTED	Прийнято
+AS_ALLOW	Дозволити перегляд / попереднє редагування
+AS_APPLICANT	Кандидат
+AS_ATTENDED	Присутній
+AS_AWARD	Нарахування DKP
+AS_BALANCE	Опублікований баланс ручного журналу
+AS_CANCEL	Скасувати
+AS_CLEAR_LOCAL	Видалити локальну копію
+AS_CONFIRM	Опублікувати ці дані (або порожню заміну) у вбудованому каналі офіцерів? Усі отримувачі каналу можуть їх переглянути. Приватні нотатки виключено. Оригінали не змінюються.
+AS_DECLINED	Відхилено
+AS_DENY	Заборонити область доступу
+AS_DIAG	Повідомлень у черзі: %d / Отримано сторінок: %d / %d
+AS_DONATION	Пожертва
+AS_EXPENSE	Витрата
+AS_FAILED	Не пройдено
+AS_INCOME	Дохід
+AS_INHERIT	Попереднє редагування / без перегляду
+AS_LOOT	Здобич
+AS_NEW	Новий
+AS_NONE	Немає
+AS_NO_ACCESS	Немає доступу: потрібні вбудовані права офіцера та явний дозвіл рангу.
+AS_NO_DATA	Немає актуального опублікованого знімка. Попросіть голову гільдії опублікувати дані або запросіть копію.
+AS_OPENING	Початковий залишок
+AS_PASSED	Пройдено
+AS_PUBLISH	Опублікувати копію
+AS_QUEUED	Прийнято локально / у черзі
+AS_RECRUIT_SUM	%d кандидатів · %d активних випробувань
+AS_REJECTED	Не прийнято / повторіть пізніше
+AS_REQUEST	Запросити копію
+AS_REVERSAL	Сторно
+AS_REVIEW	На розгляді
+AS_REVOKE	Опублікувати порожню копію
+AS_ROWS	записів
+AS_SCOPE	Область прав рангу
+AS_SPEND	Списання DKP
+AS_TITLE	Синхронізація офіцерів
+AS_TRIAL	Випробувальний термін
+AS_VOID	Сторновано
+AS_WARNING	Копії лише для читання. Публікація передає імена й деталі записів у вбудований канал офіцерів; права інтерфейсу не є шифруванням. Приватні нотатки виключено. Оригінали незмінні.
+AS_raid	Журнал рейдів
+AS_recruitment	Набір
+AS_treasury	Скарбниця
+Abgelehnt	Відхилено
+Abgleich mit der Gilde gestartet.	Синхронізацію гільдії розпочато.
+Abklingzeit	Час відновлення
+Abklingzeiten	Час відновлення
+Ablehnen / entfernen	Відхилити / видалити
+Abwesend bis	Відсутній до
+Abwesenheit beenden	Завершити відсутність
+Abwesenheiten	Відсутності
+Addon-Status	Стан аддона
+Aktion	Дія
+Aktion nicht möglich. Eingaben und Rechte prüfen.	Дія недоступна. Перевірте дані та права.
+Aktive Gruppen	Активні групи
+Aktive Suche: 	Активне оголошення: 
+Aktivitäten	Активності
+Aktualisieren	Оновити
+Aktuelle Version	Поточна версія
+Alcaz Prison	В’язниця Алькац
+Alchemy	Алхімія
+Alle Charaktere	Усі персонажі
+Alle Fächer	Усі вкладки
+Alle Klassen	Усі класи
+Alle Rollen	Усі ролі
+Alle Skillungen	Усі спеціалізації
+Alle Stufen anzeigen	Показати всі рівні
+Alle aufklappen	Розгорнути все
+Alle zuklappen	Згорнути все
+Alliance	Альянс
+Als Main festlegen	Призначити основним
+Als gelesen markieren	Позначити прочитаним
+Andere Version	Інша версія
+Anderes Ziel:	Інша ціль:
+Angefragt	Подано заявку
+Angenommen	Прийнято
+Ankündigungen	Оголошення
+Ankündigungen: %d (%d ungelesen) · Abwesend: %d	Оголошення: %d (%d непрочитаних) · Відсутні: %d
+Annehmen	Прийняти
+Ansicht konnte nicht geladen werden.	Не вдалося завантажити сторінку.
+Anteil	Частка
+Anz.	Кількість
+Anzahl	Кількість
+Anzeigedauer (Sek.)	Тривалість (с)
+Arkan	Таємна магія
+Assistent	Майстер налаштування
+Auf Wunschlisten	У списках бажань
+Auf die Wunschliste	Додати до списку бажань
+Ausführen	Виконати
+Auswahl	Вибір
+Auswertung	Перегляд
+Automatisch	Автоматично
+BL_DEPOSIT	Внесення
+BL_EMPTY	Записів ще немає. Відкрийте банк гільдії та його журнал або синхронізуйте журнал.
+BL_GOLD	Золото
+BL_INFO	28 днів · відкриті вкладки спільні, закриті локальні · приблизний час
+BL_LOCAL	локально
+BL_LOG	Журнал банку
+BL_MOVE	Переміщення
+BL_REPAIR	Ремонт
+BL_STOCK	Запаси банку
+BL_SYNC	Синхр. журналу
+BL_TIME	Час (прибл.)
+BL_WITHDRAW	Вилучення
+Bei Twinks den Main zeigen	Показувати ім’я основного для альтів
+Bei kleinen Bildschirmen wird die Oberfläche automatisch verkleinert.	На малих екранах інтерфейс автоматично зменшується.
+Berechtigungen pro Gildenrang	Права за рангом гільдії
+Bereit	Готовий
+Beruf	Професія
+Berufe	Професії
+Betroffen	Зачеплені
+Bewerben	Подати заявку
+Bewerbung	Заявка
+Bewerbung derzeit nicht möglich.	Зараз неможливо подати заявку.
+Bewerbung nicht mehr verfügbar oder Rolle voll.	Заявка недоступна або роль зайнята.
+Bewerbungen	Заявки
+Bewerbungen und Entscheidungen melden	Сповіщати про заявки та рішення
+Bis zu fünf Ankündigungen pro Autor; 30 Tage sichtbar.	До п’яти оголошень на автора; видимі 30 днів.
+Bitte Dungeons, Levelbereich und Spielstil prüfen.	Перевірте підземелля, діапазон рівнів і стиль гри.
+Blackmaw Hold	Фортеця Чорної Пащі
+Blacksmithing	Ковальство
+Burg Schattenfang	Фортеця Темного Ікла
+CO_ASSIGN	Призначити
+CO_ASSIGNEE	Повне ім’я персонажа; порожньо = зняти призначення
+CO_BOARD	Дошка оголошень
+CO_BOARD_HINT	Публікації для гільдії. Не додавайте конфіденційні дані.
+CO_BODY	Опис
+CO_CLEAR	Очистити історію
+CO_COMPLETE	Завершити
+CO_DELETE	Видалити
+CO_DONE	Готово
+CO_ENDS	Завершення
+CO_ENTRIES	записів
+CO_ERROR	Дію відхилено; перевірте поля та права.
+CO_FAVORITE	Додати до обраного
+CO_FAVORITES	Обране
+CO_FAVORITES_HINT	Обрані записи лише локально. Зміна запису видаляє закладку.
+CO_FIELD_TITLE	Заголовок
+CO_HISTORY	Сповіщення
+CO_HISTORY_HINT	Необов’язкова локальна історія сповіщень (100 записів, 30 днів). Може містити коментарі профілю. Чат не записується.
+CO_HISTORY_OFF	Вимкнути історію
+CO_HISTORY_ON	Увімкнути історію
+CO_LIBRARY	Бібліотека
+CO_LIBRARY_HINT	Публічні статті, поради й посібники гільдії. Лише уповноважені автори.
+CO_LOADING	Завантаження списку гільдії.
+CO_MILESTONE	Досягнення
+CO_MILESTONE_HINT	Публічні відзнаки й віхи. Лише уповноважені автори.
+CO_NEW	Нове
+CO_OPEN	Відкрито
+CO_OPTIONS	2–4 варіанти через крапку з комою (7 днів)
+CO_POLL	Опитування
+CO_POLL_HINT	Неанонімні опитування: голоси входять до повідомлень аддона. 2–4 варіанти, 7 днів.
+CO_PUBLISH	Опублікувати
+CO_REOPEN	Відкрити знову
+CO_SAVE	Зберегти
+CO_SAVED	Дію виконано.
+CO_SUMMARY	Опитування: %d · Завдання: %d · Обране: %d · Сповіщення: %d
+CO_SYNC	Запросити синхронізацію
+CO_TASK	Завдання
+CO_TASK_HINT	Створюйте спільні завдання, приймайте добровольців, призначайте чи завершуйте завдання як автор.
+CO_TITLE	Спільнота
+CO_UNASSIGNED	Не призначено
+CO_UNFAVORITE	Видалити з обраного
+CO_VOLUNTEER	Зголоситися
+CO_VOLUNTEERS	Добровольці
+CO_VOTE	Голосувати
+CO_VOTE_FIELD	Введіть номер варіанта (1–4)
+CO_WITHDRAW	Відкликати
+Charakter	Персонаж
+Charaktere	Персонажі
+Chronik	Хроніка
+City of Dalaran	Місто Даларан
+Classic Warcraft	Класичний Warcraft
+Client-Sprache	Мова клієнта
+Cooking	Кулінарія
+DB_EXTERNAL	%d учасників групи поза гільдією
+DB_LOC_Alcaz Prison	Пилові болота
+DB_LOC_Blackmaw Hold	Азшара
+DB_LOC_Burg Schattenfang	Срібний бір
+DB_LOC_City of Dalaran	Альтерацькі гори
+DB_LOC_Das Verlies	Штормград
+DB_LOC_Der Flammenschlund	Орґріммар
+DB_LOC_Die Höhlen des Wehklagens	Степи
+DB_LOC_Die Tiefschwarze Grotte	Ясеневий ліс
+DB_LOC_Die Todesminen	Західний край
+DB_LOC_Die Versunkene Stadt	Терниста долина
+DB_LOC_Düsterbruch Nord	Фералас
+DB_LOC_Düsterbruch Ost	Фералас
+DB_LOC_Düsterbruch West	Фералас
+DB_LOC_Excavation Site: Wetlands	Болотина
+DB_LOC_Gnomeregan	Дун Мороґ
+DB_LOC_Hall of Thanes	Дун Мороґ (Сталегарт)
+DB_LOC_Hügel von Razorfen	Степи
+DB_LOC_Kral von Razorfen	Степи
+DB_LOC_Krol'dok Stronghold	Річкові землі
+DB_LOC_Maraudon	Пустки
+DB_LOC_Obere Schwarzfelsspitze	Чорна скеля
+DB_LOC_Ruins of Lordaeron	Тірісфаль
+DB_LOC_Scharlachrote Bibliothek	Тірісфаль
+DB_LOC_Scharlachrote Waffenkammer	Тірісфаль
+DB_LOC_Scharlachroter Friedhof	Тірісфаль
+DB_LOC_Scharlachrotes Kloster – Kathedrale	Тірісфаль
+DB_LOC_Scholomance	Західні Чумні землі
+DB_LOC_Schwarzfelstiefen	Чорна скеля
+DB_LOC_Shaper's Terrace	Кратер Ун'Ґоро
+DB_LOC_Stratholme Dienstbotentor	Східні Чумні землі
+DB_LOC_Stratholme Haupttor	Східні Чумні землі
+DB_LOC_Uldaman	Безплідні землі
+DB_LOC_Untere Schwarzfelsspitze	Чорна скеля
+DB_LOC_Versunkener Tempel	Болото Смутку
+DB_LOC_Zul’Farrak	Танаріс
+DB_OCCUPIED	Місця: %d/5
+DB_PARTY_LISTING	Оголошення: %d/5 місць · %d ролей очікують вибору
+DB_PARTY_STATUS	Виявлення групи: %s · інші учасники: %d
+DB_ROLE_ASSIGN_PROMPT	Призначте роль гравцеві %s.
+DB_ROLE_CHECK	Перевірка ролей
+DB_ROLE_LATER	Пізніше
+DB_ROLE_PENDING	Очікування ролі
+DB_ROLE_PICK	Вибрати роль
+DB_ROLE_PROMPT	%s опублікував оголошення вашої групи. Яку роль ви оберете?
+DB_ROLE_QUERY	Немає очікуваної перевірки ролей. Запитано дані групи.
+DB_ROLE_SENT	Вибір ролі надіслано. Дочекайтеся підтвердження у списку групи.
+DB_ROLE_UNAVAILABLE	Роль недоступна або група змінилася.
+DD (offen)	Боєць (не уточнено)
+Darstellung	Оформлення
+Das Verlies	В’язниця
+Das geflickte Schild	Полагоджений щит
+Dashboard	Головна
+Datenabgleich starten	Почати синхронізацію
+Datenschutz / Rechte …	Конфіденційність / права …
+Datum	Дата
+Deckkraft	Непрозорість
+Deine Bewerbungsrolle	Ваша роль у заявці
+Deine Rolle	Ваша роль
+Der Dungeonbrowser ist in einem separaten Fenster geöffnet.	Пошук підземель відкрито в окремому вікні.
+Der Flammenschlund	Вогняна прірва
+Der Metkrug	Кухоль медовухи
+Design	Тема
+Die Höhlen des Wehklagens	Печери Стогону
+Die Tiefschwarze Grotte	Непроглядна безодня
+Die Todesminen	Мертві копальні
+Die Versunkene Stadt	Затонуле місто
+Die ewige Sanduhr	Вічний пісочний годинник
+Ding! Level	Новий рівень! Рівень
+Discord und Geburtstag teilen	Поділитися ім'ям Discord і днем народження
+Disziplin	Дисципліна
+Druide	Друїд
+Du bist in keiner Gilde.	Ви не в гільдії.
+Dungeon	Підземелля
+Dungeonbrowser	Пошук підземель
+Dungeonbrowser …	Пошук підземель …
+Dungeons auswählen (Mehrfachauswahl)	Виберіть підземелля (кілька)
+Dämonologie	Демонологія
+Düsterbruch	Забуте місто
+Düsterbruch Nord	Забуте місто (північ)
+Düsterbruch Ost	Забуте місто (схід)
+Düsterbruch West	Забуте місто (захід)
+EC_ADD	Додати запис
+EC_AMOUNT	Сума (золото)
+EC_ASSIGNED	Призначено
+EC_ASSIGNED_TO_YOU	Вам призначено замовлення на виготовлення
+EC_BALANCE	Баланс журналу (локальний)
+EC_CANCELLED	Скасовано
+EC_COMPLETED	Завершено
+EC_CONTRIBUTORS	Найбільші обліковані донори
+EC_CRAFTER	Ремісник
+EC_DEMAND	Потреба в матеріалах
+EC_DONATION	Пожертва
+EC_ECONOMY	Економіка гільдії
+EC_ERROR	Дія недоступна. Перевірте дані, права та синхронізацію.
+EC_ERR_CRAFTER	Введіть дійсне ім'я персонажа гільдії.
+EC_ERR_ITEM	Неприпустимий предмет. Введіть ID, вставте посилання або перетягніть предмет із сумки.
+EC_ERR_QTY	Введіть цілу кількість від 1 до 1 000 000.
+EC_ERR_READY	Список гільдії ще не готовий.
+EC_ERR_RIGHTS	Недостатньо прав для цієї дії.
+EC_ERR_SEND	Надсилання відхилено або не додано до черги. Повторіть спробу.
+EC_ERR_SLOTS	Усі п’ять місць зайняті. Спочатку видаліть запис.
+EC_ERR_STATUS	Виберіть допустимий стан замовлення.
+EC_EXPENSE	Витрата
+EC_FUNDED	Заявлене фінансування
+EC_GOAL	Ціль (золото)
+EC_HINT_demand	Запити матеріалів гільдії. Враховуються лише доступні вкладки банку.
+EC_HINT_ledger	Приватний ручний журнал персонажа. Це не фактичний запас золота; записи не передаються.
+EC_HINT_order	Замовлення гільдії. Замовник керує станом і майстром; автоматичного виготовлення й оплати немає.
+EC_HINT_project	Проєкти гільдії. Фінансування автор вказує вручну; це не фактичний баланс банку.
+EC_HINT_wish	Особисті списки бажань доступні гільдії. Кількість 0 видаляє ваше бажання.
+EC_INCOME	Дохід
+EC_ITEM	ID / посилання предмета
+EC_KNOWN_CRAFTERS	Відомі ремісники
+EC_LEDGER	Журнал (локальний)
+EC_LOCAL_PROJECT	Локальні записи з такою самою назвою проєкту
+EC_MISSING	Залишок
+EC_MISSING_VISIBLE	Потреба мінус видимий запас
+EC_MY_WISH	Моє бажання
+EC_NEW_demand	Новий запит матеріалів
+EC_NEW_order	Нове замовлення на виготовлення
+EC_NEW_project	Новий проєкт
+EC_NO_SEND_ERROR	немає збоїв за сеанс
+EC_OPEN	Відкрито
+EC_OPENING	Початковий залишок
+EC_OPEN_ORDER_QTY	Кількість у відкритих замовленнях
+EC_ORDERS	Ремісничі замовлення
+EC_ORDER_INPUT_HELP	Введіть ID чи посилання предмета або перетягніть предмет із сумки в поле. Для остаточного призначення оберіть «Призначено». У відкритих замовленнях майстер необов’язковий.
+EC_PENDING_COUNT	Не передано API гри: %d
+EC_PERSON	Ім'я персонажа
+EC_PRIVATE_NOTE	Приватна нотатка
+EC_PROJECTS	Проєкти
+EC_PROJECT_REF	Назва проєкту (необов’язково)
+EC_PUBLIC_HELP	До п’яти записів на тип і автора. Дійсні 90 днів. Примітки видимі гільдії.
+EC_PUBLIC_NOTE	Публічна нотатка
+EC_PUBLIC_PENDING	Збережено локально. Передача не вдалася; повторіть синхронізацію.
+EC_PUBLIC_QUEUED	Збережено локально. Запитано передачу гільдії (доставку не підтверджено).
+EC_QTY	Кількість
+EC_RETRY_FAILED	Частину записів не надіслано. Збережено локально; повторіть спробу.
+EC_RETRY_QUEUED	Повторне надсилання запитано (доставку не підтверджено).
+EC_REVERSAL	Сторно
+EC_REVERSE	Сторнувати запис
+EC_SAVED	Зміну збережено.
+EC_STATUS_LINE	Економіка: %d записів у черзі, останній збій надсилання: %s
+EC_STOCK	Видимий запас банку
+EC_SUMMARY	Проєкти: %d · Запити: %d · Замовлення: %d · Бажання: %d
+EC_SYNC_RECENT	Синхронізацію вже запитано. Очікування авторів онлайн (пауза 120 с).
+EC_SYNC_REQUESTED	Синхронізацію запитано. Автори онлайн можуть відповісти; результати з’являться автоматично.
+EC_TOAST_SETTING	Сповіщати про призначені замовлення
+EC_TOTAL_WISH	Усього запитано
+EC_TRANSPORT_CODE	Технічний код: %s
+EC_TYPE	Тип запису
+EC_WISHES	Списки бажань
+EC_WISH_HELP	Введіть ID або посилання предмета. Кількість 0 видаляє бажання.
+Eigene Suche beenden	Завершити власне оголошення
+Ein Satz über dich (sieht die Gilde in der Liste):	Речення про себе (видиме гільдії):
+Einladen	Запросити
+Einstellungen werden pro Charakter gespeichert.	Налаштування зберігаються окремо для персонажа.
+Eintrag schreiben	Написати запис
+Elementar	Стихії
+Enchanting	Накладання чар
+Engineering	Інженерна справа
+Entfernen	Видалити
+Entspannt	Спокійно
+Ereignis	Подія
+Erweiterte Tooltips	Розширені підказки
+Ewiges Wappen	Вічний герб
+Excavation Site: Wetlands	Місце розкопок: Болотина
+Fach	Вкладка
+Farmrun	Фарм
+Fehlend	Бракує
+Fehler	Помилки
+Fenster & Design	Вікно й тема
+Fenster bei Kampfbeginn ausblenden	Приховувати вікно на початку бою
+Fensterlayout zurücksetzen	Скинути розташування
+Fensterposition und Größe fixieren	Зафіксувати положення й розмір вікна
+Fensterverwaltung	Керування вікном
+Fernkampf-DD	Далекий бій
+Fertig	Готово
+Feuer	Вогонь
+First Aid	Перша допомога
+Fishing	Риболовля
+Flüstern	Шепнути
+Freiwillige Meldung an die Gilde; ohne Grund. Die Frist gilt nur für diesen Charakter.	Добровільне сповіщення гільдії без зазначення причини. Строк діє лише для цього персонажа.
+Frost	Мороз
+Furor	Лють
+Gebrechen	Страждання
+Gegenstand	Предмет
+Gekreuzte Klingen	Схрещені клинки
+Gerade auf / Zuletzt	Зараз / Востаннє
+Gespeicherten Gildenchat weitergeben	Передавати збережений чат гільдії
+Gezinkter W20	Шахрайський d20
+Gildenbank	Банк гільдії
+Gildenchat	Чат гільдії
+Gildenchat lokal speichern (30 Tage)	Зберігати чат гільдії локально (30 днів)
+Gildenchat-Log	Журнал чату гільдії
+Gildenchronik	Хроніка гільдії
+Gildeninfos im Spieler-Tooltip	Дані гільдії в підказках гравців
+Gildenkarte	Мапа гільдії
+Gildenliste wird geladen.	Завантаження списку гільдії.
+Gildenmeister	Голова гільдії
+Gildenmitglieder	Члени гільдії
+Gildenverwaltung	Керування гільдією
+Gildenwappen …	Герб гільдії …
+Gildenweit sichtbar. Nur berechtigte Mitglieder veröffentlichen.	Видимо гільдії. Публікують лише уповноважені учасники.
+Gildies auf der Karte	Члени гільдії на карті
+Gildies auf der Minimap zeigen	Показувати членів на мінімапі
+Gildies auf der Weltkarte zeigen	Показувати членів на мапі світу
+Gleichgewicht	Баланс
+Gnomeregan	Гномреґан
+Grund	Причина
+Gruppe ausschreiben	Опублікувати групу
+Gruppe erstellen	Створити групу
+Gruppen finden	Знайти групи
+Gruppenleiter	Лідер групи
+Gruppensuchen der Gilde (mein Levelbereich)	Пошук груп гільдії (мій рівень)
+HERALD_ON_CHARACTER	на
+HQ_ALT_OF	Альт персонажа
+HQ_BUFFERS	Буфери приймання
+HQ_CALENDAR	Календар на місяць
+HQ_CAL_HINT	Числа в дужках показують кількість подій. Місцевий час використовує часовий пояс комп’ютера. Зміна поясу скидає редактор подій.
+HQ_CANCELLED	Замінені таймери
+HQ_CHUNKS	Очікувані фрагменти
+HQ_DROPPED	Відкинуті надсилання
+HQ_ERRORS	Перехоплені помилки
+HQ_EXECUTED	Виконані таймери
+HQ_FRI	Пт
+HQ_INVALID_MAIN	Не вдалося зберегти основного персонажа.
+HQ_IS_MAIN	Це мій основний персонаж
+HQ_LATER	Пізніше
+HQ_LOCAL	Місцевий час
+HQ_LOCAL_HELP	Оберіть або створіть подію. Введіть YYYY-MM-DD HH:MM за місцевим часом. Неоднозначний або неіснуючий час при переведенні годинника вводьте в UTC.
+HQ_LOCAL_START	Початок (місцевий час)
+HQ_MAIN_QUESTION	Основний персонаж (необов’язково)
+HQ_MEMORY	Пам’ять аддона
+HQ_MESSAGES	Повідомлення в черзі
+HQ_MON	Пн
+HQ_NO_EVENTS	У цей день немає подій.
+HQ_PRINT	Вивести в чат
+HQ_PRIVACY_HINT	Обмін необов’язковий. Ці параметри можна змінити в налаштуваннях.
+HQ_PROFILE_COMMENT	Коментар профілю (необов’язково)
+HQ_QA_HINT	Вимірювання поточного сеансу; оновлення за запитом. Профілювання CPU не ввімкнено.
+HQ_RECEIVED	Отримані повідомлення
+HQ_ROLE_QUESTION	Бажана роль (необов’язково)
+HQ_SAT	Сб
+HQ_SAVE_SETUP	Зберегти налаштування
+HQ_SELECT_DAY	Виберіть день
+HQ_SELECT_EVENT	Виберіть подію, щоб відкрити реєстрації.
+HQ_SELECT_MAIN	Вибрати основного…
+HQ_SENT	Надіслані пакети
+HQ_SERIES	+3 тижні (UTC)
+HQ_SERIES_DONE	Серія: створено %d, уже було %d.
+HQ_SERIES_PARTIAL	Серію зупинено: створено %d, уже було %d. Перевірте ліміт і дати.
+HQ_SETUP_DONE	Налаштування збережено. Відкрийте Ordenshalle командою /oh.
+HQ_SHARE_POSITION	Ділитися моєю позицією з гільдією
+HQ_SHARE_PROFILE	Ділитися моїм профілем із гільдією
+HQ_SUN	Нд
+HQ_THROTTLED	Обмежено за частотою
+HQ_THU	Чт
+HQ_TIMERS	Заплановані таймери
+HQ_TODAY	Сьогодні
+HQ_TUE	Вт
+HQ_UTC	UTC
+HQ_WED	Ср
+HQ_WELCOME	Вітаємо в Ordenshalle
+Hall of Thanes	Зала танів
+Hauptoverlay (HUD)	Головна панель (HUD)
+Heiler	Цілитель
+Heilig	Світло
+Herauslösen	Від’єднати
+Herbalism	Травництво
+Herold	Глашатай
+Hersteller (mit Addon)	Майстри (з аддоном)
+Hexenmeister	Чорнокнижник
+Horde	Орда
+Hybrid	Гібрид
+Hügel von Razorfen	Кургани Голкошкурих
+I18N_ACTIVE	Активні (7 / 14 / 30 днів)
+I18N_ALT	Альт
+I18N_ALTS	Альти
+I18N_AVG_ILVL	Середній рівень предметів
+I18N_AVG_LEVEL	Середній рівень
+I18N_CURRENT	Поточний
+I18N_DIAG_COPY	Копіювати діагностичний звіт
+I18N_DIAG_HINT	Звіт без імен і повідомлень чату. Натисніть Ctrl+C для копіювання.
+I18N_GROWTH	Гільдія (хроніка, 7 / 30 днів)
+I18N_ILVL_GROUPS	Діапазони рівня предметів
+I18N_KNOWN_SPEC	Відома спеціалізація
+I18N_OFFLINE	Поза мережею
+I18N_STAT_HINT	* Кількість гравців оцінено за відомими зв’язками основних і додаткових персонажів. Ролі оцінені або вказані гравцями.
+I18N_UNKNOWN_LANGUAGE	Невідома мова. Виберіть мову через /oh language.
+Ich	Особисте
+Inaktiv:	Неактивний:
+Inscription	Накреслення
+Integrieren	Закріпити
+Interface & Overlay	Інтерфейс і накладка
+Interne Notiz (lokal)	Внутрішня нотатка (локально)
+Ja, das ist mein Main	Так, це мій основний
+Jewelcrafting	Ювелірна справа
+Jäger	Мисливець
+Kampf	Бій
+Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.	Немає запасів. Відкрийте банк; синхронізуються лише спільні вкладки.
+Keine Aktivitäten vorhanden	Немає подій
+Keine Ergebnisse	Немає результатів
+Keine Gilde	Немає гільдії
+Keine Gilde.	Немає гільдії.
+Keine aktive Abwesenheit	Немає активної відсутності
+Keine aktiven Gruppen	Немає активних груп
+Keine eigene aktive Suche.	Немає власного активного оголошення.
+Keine weiteren Details.	Немає додаткових відомостей.
+Keiner	Немає
+Klasse	Клас
+Klasse / Rolle	Клас / роль
+Klicks durch Overlays erlauben	Пропускати натискання
+Kommentar	Коментар
+Kommentar / Biete	Коментар / Пропоную
+Kontakt	Контакт
+Kral von Razorfen	Лабіринти Голкошкурих
+Krieger	Воїн
+Krol'dok Stronghold	Фортеця Крол'док
+Krone/Schild für Gildenmeister und Offiziere	Корона/щит для голови й офіцерів гільдії
+Leatherworking	Шкіряництво
+Leitung	Лідер
+Lesebestätigung senden	Надіслати підтвердження
+Lesebestätigungen	Підтвердження прочитання
+Letzte Aktivitäten	Останні події
+Letzte Ansicht merken	Запам’ятати сторінку
+Letzte Änderung	Остання зміна
+Level	Рівень
+Level von / bis:	Рівень від / до:
+Level vor dem Namen	Показувати рівень перед ім’ям
+Level-Rennen	Перегони рівнів
+Levelbereich	Діапазон рівнів
+Linksklick: Ordenshalle · Rechtsklick: Menü	Ліва кнопка: Ordenshalle · Права кнопка: меню
+Lokale Spielerakten und vorhandene Gildenchronik. Rangänderungen erfolgen weiterhin manuell.	Локальні записи учасників і наявна хроніка гільдії. Ранги й далі змінюються вручну.
+MAP_QUEUED	Позиція в черзі
+MAP_SEND_FAILED	Збій надсилання позиції
+MAP_SENT	Позицію передано грі
+MAP_SHARE_HINT	Лише за згодою, ніколи в підземеллях/рейдах. /oh mapstatus показує стан.
+MAP_SHARE_OFF	Обмін позицією вимкнено
+MAP_STATUS	Мапа: %d поточних позицій гільдії · Мій обмін: %s · Джерело мапи готове: %s
+MAP_UNAVAILABLE	Позиція недоступна (підземелля або API клієнта)
+MAP_VIEW_HINT	Показано лише учасників з увімкненим обміном позицією та доступними координатами.
+MAP_WAITING	Позицію ще не надіслано
+MG_ACCEPTED	Прийнято
+MG_DECLINED	Відхилено
+MG_EVENT_join	Вступ
+MG_EVENT_leave	Вихід
+MG_EVENT_level	Новий рівень
+MG_EVENT_rank	Зміна рангу
+MG_FAILED	Не пройдено
+MG_NEW	Новий
+MG_NONE	Немає
+MG_PASSED	Пройдено
+MG_REVIEW	На розгляді
+MG_TRIAL	На випробуванні
+Magier	Маг
+Main	Основний
+Main / Twink zuordnen …	Пов’язати основного / альта …
+Maraudon	Мародон
+Maximal 12 Ziele auswählen.	Виберіть не більше 12 цілей.
+Maximieren / Wiederherstellen	Розгорнути / відновити
+Mehr Details über Eure Gruppe (optional):	Докладніше про групу (необов’язково):
+Mein Main …	Мій основний …
+Mein Profil	Мій профіль
+Mein Profil bearbeiten	Редагувати мій профіль
+Mein Profil …	Мій профіль …
+Mein persönliches Profil teilen	Поділитися особистим профілем
+Meine Abwesenheit	Моя відсутність
+Meine Gruppe	Моя група
+Meine Position auf der Gildenkarte teilen	Ділитися моєю позицією на мапі гільдії
+Meine Position mit der Gilde teilen	Ділитися позицією з гільдією
+Meldung bei Levelaufstieg	Сповіщати про підвищення рівня
+Meldung, wenn Gildies offline gehen	Сповіщати про вихід членів гільдії з гри
+Meldung, wenn Gildies online kommen	Сповіщати про вхід членів гільдії в гру
+Meucheln	Ліквідація
+MicroBar	MicroBar
+Minimieren	Згорнути
+Mining	Гірнича справа
+Mitglied auswählen	Вибрати учасника
+Mitglieder	Учасники
+Modern Dark	Сучасний темний
+Nachricht	Повідомлення
+Nahkampf-DD	Ближній бій
+Name	Ім’я
+Namen in Klassenfarbe	Імена в кольорах класів
+Navigation ein-/ausklappen	Згорнути/розгорнути навігацію
+Navigation einklappen	Згорнути навігацію
+Neu	Нове
+Neue Ankündigung	Нове оголошення
+Neue Bewerbung	Нова заявка
+Neue Gruppenausschreibung	Нова група
+Neuer Bewerber	Новий кандидат
+Nicht mehr in Gruppe	Більше не в групі
+Normal	Звичайний
+Nur Mains	Лише основні
+Nur Online	Лише онлайн
+Nur der Gildenmeister kann das Wappen festlegen.	Лише голова гільдії може обрати герб.
+Nur lokal gespeichert. Keine automatische Einladung oder Beförderung.	Зберігається лише локально. Автоматичних запрошень і підвищень немає.
+Obere Schwarzfelsspitze	Верхня частина піка Чорної скелі
+Offen	Очікує
+Offizier …	Офіцер …
+Offiziere	Офіцери
+Offiziersnotiz	Нотатка офіцера
+Offline zeigen	Показати офлайн
+Online	У мережі
+Online-Mitglieder	Учасники онлайн
+Optionen	Налаштування
+Orden	Гільдія
+Ordenshalle %s · /oh hilfe zeigt alle Befehle	Ordenshalle %s · /oh help показує всі команди
+Ordenshalle · Datenschutz und Berechtigungen	Ordenshalle · Приватність і права
+Ordenshalle öffnen/schließen	Відкрити/закрити Ordenshalle
+Ordenshalle – Dungeonbrowser	Ordenshalle – Пошук підземель
+Ordensradar	Радар гільдії
+Ordenssymbole auf Namensplaketten	Емблеми на індикаторах імен
+Overlay-Layout zurücksetzen	Скинути розташування
+Overlay-Positionen fixieren	Закріпити позиції
+Overlays im Kampf ausblenden	Приховувати в бою
+Overlays in Instanzen ausblenden	Приховувати в інстансах
+PROF_COOLDOWN_HINT	Час відновлення зчитується при відкритті вікна професії.
+PROF_DATA_HINT	Основні професії зі списку гільдії та синхронізованих даних. Рецепти й додаткові професії потребують обміну даними; відкрийте кожну професію раз.
+PROF_NO_CRAFTERS	майстрів не знайдено
+PROF_QUERY_HINT	Запит майстрів гільдії у гри …
+PROF_READY	готово
+PROF_SEARCH_HINT	%d результатів · Натисніть, щоб запитати майстрів у Blizzard (також без аддона).
+Paladin	Паладин
+Passende Dungeongruppen melden	Сповіщати про відповідні групи
+Persönlicher Datenschutz	Особиста конфіденційність
+Position teilen	Ділитися позицією
+Position teilen: 	Обмін позицією: 
+Positionsfreigabe	Поширення позиції
+Priester	Жрець
+Probezeit	Випробувальний термін
+Probezeit:	Випробувальний термін:
+Profil	Профіль
+Profil zeigen	Показати профіль
+Profil öffnen	Відкрити профіль
+QA_MEMORY	Пам’ять додатка: %.1f КіБ
+QA_MEMORY_UNKNOWN	Пам’ять додатка: недоступна
+QA_PANELS	Завантажені вкладки: %d / %d
+QA_QUEUE	У черзі: %d | залишилось частин: %d | буферів: %d
+QA_TIMERS	Таймерів: %d | замінено: %d | виконано: %d | помилок: %d
+QA_TITLE	Діагностика продуктивності
+QA_TRANSPORT	Надіслано: %d | отримано: %d | обмежено: %d | відкинуто: %d
+Quelle	Джерело
+Questlauf	Виконання завдань
+RE_ABSENT	Відсутній
+RE_AGENDA	Календар / розклад
+RE_ALL	Усі події (включно з минулими)
+RE_ATTENDED	Присутній
+RE_AWARD	Нарахувати DKP
+RE_CANCEL_EVENT	Скасувати подію
+RE_CAPACITY	Танк / Цілитель / Боєць
+RE_CHOOSE	Обрати
+RE_CONFIRMED	Підтверджені (квота ролі)
+RE_D	Шкода
+RE_DAMAGE	Бійці
+RE_DATE	Початок (UTC)
+RE_DUNGEON	Підземелля
+RE_DURATION	Тривалість (хв)
+RE_ERROR	Дію відхилено; перевірте поля, права та з’єднання.
+RE_EVENT_NAME	Назва події
+RE_H	Цілитель
+RE_HEALERS	Цілителі
+RE_HELP	Оберіть подію або створіть її за наявності прав. Дати: YYYY-MM-DD HH:MM UTC. Загалом місць за ролями: 1–40. Примітки публічні.
+RE_ITEM	ID предмета
+RE_JOURNAL	Журнал рейдів (локальний)
+RE_LOCAL_ONLY	Лише локальний журнал; без синхронізації з гільдією.
+RE_LOOT	Здобич записано
+RE_MAYBE	Можливо
+RE_NEW	Новий / очистити
+RE_NEW_EVENT	Нова подія гільдії
+RE_NO	Відмова
+RE_NOTE	Примітка
+RE_NO_CREATE	Ви не маєте дозволу керувати подіями.
+RE_NO_EVENT	Подію не вибрано
+RE_PERSON	Персонаж (повне ім’я)
+RE_POINTS	Очки DKP
+RE_RAID	Рейд
+RE_READY	Готовий
+RE_REMINDER	Подія гільдії почнеться протягом 15 хвилин
+RE_REMINDERS	Нагадування про рейди
+RE_REPEAT	Повтор через 7 днів
+RE_RESPONSE	Відповідь
+RE_ROLE	Роль
+RE_ROSTER	Реєстрації
+RE_RSVP	Надіслати відповідь
+RE_SAVE	Зберегти
+RE_SAVED	Дію виконано.
+RE_SELECT_EVENT	Спочатку виберіть подію в календарі.
+RE_SOCIAL	Подія гільдії
+RE_SPEND	Витратити DKP
+RE_STATS	Оновити статистику
+RE_SUMMARY	Майбутні події гільдії: %d · час UTC
+RE_SYNC	Синхронізувати запити
+RE_T	Танк
+RE_TANKS	Танки
+RE_TITLE	Рейди та події
+RE_TYPE	Тип
+RE_UPCOMING	Майбутні події
+RE_VOID	Анулювати запис
+RE_VOIDED	Анульовано
+RE_WAITLIST	Список очікування
+RE_YES	Беру участь
+Radar-Reichweite (Yards)	Радіус радара (ярди)
+Raidbereit	Готовий до рейду
+Raidbereit (Selbstauskunft)	Готовий до рейду (самооцінка)
+Rang	Ранг
+Rang auswählen	Обрати ранг
+Rang setzen	Встановити ранг
+Rang-Regeln	Правила рангів
+Rassen-Icon vor dem Namen	Значок раси перед ім’ям
+Rechte …	Права …
+Rechtsklick: auf die Wunschliste	ПКМ: додати до списку бажань
+Rekrutierung	Набір
+Rekrutierungsbedarf	Потреби набору
+Rezept	Рецепт
+Rezept oder Gegenstand suchen …	Пошук рецепта чи предмета …
+Rolle	Роль
+Rolle (automatisch oder manuell)	Роль (автоматична або ручна)
+Rollen basieren auf bekannten Skillungen und Selbstauskünften.	Ролі ґрунтуються на відомих спеціалізаціях і самооцінці гравців.
+Rollenverteilung der Mains	Розподіл ролей основних персонажів
+Ruins of Lordaeron	Руїни Лордерона
+SYNC_ACK_HINT	ACK = повідомлення оброблено, не глобальна збіжність. ПКМ: пряма синхронізація. Аудит локальний.
+SYNC_BUSY	Пошук учасників уже триває.
+SYNC_DATA_COUNTS	Профілі: %d · Рецепти: %d · Зв’язки: %d · Хроніка: %d · Вкладки банку: %d\nЧерга: %d · Очікують ACK: %d · Підтверджені: %d · Повтори: %d · Збої: %d · Відхилені: %d · Конфлікти: %d
+SYNC_DIRECT	Запитано пряму синхронізацію з %s.
+SYNC_DIRECT_NONE	Немає доступних учасників для прямої синхронізації.
+SYNC_DISCOVERING	Запитано пошук учасників. Очікування відповідей.
+SYNC_FULL_PROMPT	Повторно запитати всі доступні записи в учасника? Локальні дані не буде видалено.
+SYNC_NEW_VERSION	Виявлено новішу версію: %s
+SYNC_NO_GUILD	Немає гільдії.
+SYNC_NO_PEERS	Немає доступних учасників з аддоном. Повторіть, коли члени гільдії будуть онлайн.
+SYNC_PARTNERS	Учасників знайдено; запитано обмін даними.
+SYNC_SEND_FAILED	Не вдалося додати запит синхронізації до черги.
+SYNC_START	Запустити
+SYNC_STATUS_COUNTS	Відомо: %d / %d · та сама версія: %d · інша: %d · невідома: %d\nУчасники: %d · останнє отримання: %s · останній ACK: %s
+SYNC_WAIT_ROSTER	Список гільдії не готовий. Запитано оновлення.
+Schaden	Шкода
+Schamane	Шаман
+Scharlachrote Bibliothek	Монастир Багряного ордену (бібліотека)
+Scharlachrote Waffenkammer	Монастир Багряного ордену (зброярня)
+Scharlachroter Friedhof	Монастир Багряного ордену (кладовище)
+Scharlachrotes Kloster – Kathedrale	Монастир Багряного ордену (собор)
+Schatten	Тінь
+Schließe zuerst deine aktive Suche.	Спочатку завершіть активне оголошення.
+Schließen	Закрити
+Schnell	Швидко
+Schnelle Gruppensuche …	Швидкий пошук групи …
+Scholomance	Некроситет
+Schurke	Розбійник
+Schutz	Захист
+Schwarzfelstiefen	Глибини Чорної скелі
+Shaper's Terrace	Тераса Творця
+Sicherung erstellen	Створити резервну копію
+Skillung	Спеціалізація
+Skillung: Automatisch	Спеціалізація: автоматично
+Skinning	Зняття шкур
+Speichern	Зберегти
+Spieler	Гравці
+Spieler & Twinks	Гравці й альти
+Spielerakten	Картки учасників
+Spielstil	Стиль гри
+Sprache	Мова
+Sprache gespeichert. /reload zum Anwenden.	Мову збережено. Виконайте /reload.
+Später	Пізніше
+Status	Статус
+Stratholme Dienstbotentor	Стратгольм (службовий вхід)
+Stratholme Haupttor	Стратгольм (головна брама)
+Stufe	Рівень
+Stufen (ca.)	Рівні (прибл.)
+Suche beenden	Завершити оголошення
+Sync	Синхронізація
+Sync: %d ausstehend · %d bekannte Kontakte	Синхронізація: %d у черзі · %d відомих контактів
+Synchronisationscenter · Protokoll 3	Центр синхронізації · Протокол 3
+T / H / DD	Т / Ц / Б
+Tage (0–90)	Дні (0–90)
+Tage (1–90)	Дні (1–90)
+Tailoring	Кравецтво
+Tank	Танк
+Teilnehmer / Bewerber	Учасники / кандидати
+Testbenachrichtigung	Тестове сповіщення
+Tierherrschaft	Володар звірів
+Titel	Заголовок
+Toast-Benachrichtigungen	Сповіщення
+Ton bei @Erwähnung	Звук при @згадці
+Tooltips & Button	Підказки та кнопка
+Treffsicherheit	Стрільба
+Twink von …	Альт персонажа …
+Twinks:	Альти:
+Typ	Тип
+Täuschung	Прихованість
+Töne für Meldungen	Звуки сповіщень
+UI-Skalierung	Масштаб інтерфейсу
+Uldaman	Ульдаман
+Unbekannt	Невідомо
+Untere Schwarzfelsspitze	Нижня частина піка Чорної скелі
+Vergeltung	Відплата
+Verpassten Gildenchat abrufen / anzeigen	Отримати/показати пропущений чат гільдії
+Verpassten Gildenchat beim Einloggen zeigen	Показувати пропущений чат гільдії при вході
+Verstärkung	Вдосконалення
+Versunkener Tempel	Затонулий храм
+Verwaltung	Керування
+Veröffentlichen	Опублікувати
+Voicechat	Голосовий чат
+Vollabgleich …	Повна синхронізація …
+Vorschlag	Пропозиція
+Vorschläge	Пропозиції
+Waffen	Зброя
+Wappen an der Minimap	Герб на мінімапі
+Wappen für die ganze Gilde	Герб для всієї гільдії
+Was spielst du am liebsten?	Ким ви волієте грати?
+Weitere Statistiken (aktuelle Auswahl)	Додаткова статистика (поточний вибір)
+Wer	Хто
+Wieder integrieren	Закріпити назад
+Wiederherstellen …	Відновити …
+Wiederherstellung	Відновлення
+Wilder Kampf	Дикий бій
+Willkommen	Вітаємо
+Wirtschaft	Економіка
+WoW-Sprachchat	Голосовий чат WoW
+Wunsch	Бажання
+Wunsch löschen	Видалити побажання
+Wunschliste der Gilde	Список бажань гільдії
+Wähle eine Gruppe aus der Liste aus.	Виберіть групу зі списку.
+Wähle eine Rolle und trete einer Gilde bei.	Виберіть роль і вступіть до гільдії.
+Wähle links jemanden aus.	Оберіть персонажа ліворуч.
+Zeit	Час
+Zerstörung	Руйнування
+Ziehen: verschieben	Перетягніть для переміщення
+Ziele für bekannte Main-Rollen. Unbekannte Skillungen werden separat ausgewiesen.	Цілі відомих ролей основних персонажів. Невідомі спеціалізації вказано окремо.
+Zone / Zuletzt	Зона / Востаннє
+Zuletzt online	Востаннє онлайн
+Zul’Farrak	Зул'Фаррак
+Zurückziehen	Відкликати
+Zusage im Browser ≠ WoW-Einladung. Rechtsklick auf Spieler öffnet das Profil.	Прийняття заявки не надсилає запрошення WoW. ПКМ по гравцю відкриває профіль.
+an	увімк.
+aus	вимк.
+gerade eben	щойно
+gestern	вчора
+ist offline	не в мережі
+ist online	в мережі
+unbekannt	невідомо
+vor %d Min.	%d хв тому
+vor %d Monaten	%d міс. тому
+vor %d Std.	%d год тому
+vor %d Tagen	%d дн. тому
+|cffff5050Aus der Gilde entfernen|r	|cffff5050Виключити з гільдії|r
+Änderung gespeichert.	Зміну збережено.
+Überleben	Виживання
+Übersicht	Огляд
+„Gilde kann herstellen“ und Gildenbank im Item-Tooltip	Виготовлення в гільдії та банк у підказках предметів
+]==])
