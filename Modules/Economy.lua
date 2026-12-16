@@ -83,21 +83,88 @@ function E:Merge(kind,owner,r)
  if old and type(old.rev)=='number' and old.rev>=r.rev then return false end
  list[r.slot]=r; return true
 end
-function E:Send(t,data,channel,target)
+-- Persistent outbox contains only revision references, not duplicate records.
+-- The records themselves already live in the per-guild public economy store.
+function E:PendingStore(create)
+ local p=self:Public(); if not p then return nil end
+ if create then return tbl(tbl(p,'pending'),OH.playerName) end
+ return type(p.pending)=='table' and p.pending[OH.playerName] or nil
+end
+function E:PendingCount()
+ local p=self:Public(); local pending=self:PendingStore(); local n=0
+ if p and type(pending)=='table' then for _,k in ipairs(self.KINDS) do
+  local own=(p[k] or {})[OH.playerName] or {}
+  for slot,rev in pairs(pending[k] or {}) do
+   local row=valid(k,own[slot]); if row and row.rev==rev then n=n+1 end
+  end
+ end end
+ return n
+end
+function E:Send(t,data,channel,target,onDone,guard)
  if not self:Ready() then return false end
  local guild=OH.guildKey; data.t=t; data.g=guild
  local delivered
- local accepted=OH.Comm:Send(self.PREFIX,data,channel or 'GUILD',target,false,function(ok)
+ local function allowed() return OH.guildKey==guild and self:Ready() and (not guard or guard()) end
+ local function complete(ok,reason)
   delivered=ok
-  if not ok and OH.guildKey==guild then
+  local failed=not ok and allowed()
+  if failed then
    self.lastSendFailure=(self.lastSendFailure or 0)+1
+   self.lastSendReason=reason or 'QUEUE_REJECTED'
    if t=='EC_Q' then self.lastRequest=nil end
-   fire()
   end
- end,function() return OH.guildKey==guild and self:Ready() end)
- -- Comm:Send reports queue admission, not server delivery. An immediate
- -- native rejection must not be reported as a successful publication.
+  if onDone then onDone(ok,reason) end
+  if failed then fire() end
+ end
+ local accepted,reason=OH.Comm:Send(self.PREFIX,data,channel or 'GUILD',target,false,complete,allowed)
+ if not accepted and delivered==nil then complete(false,reason) end
  return accepted and delivered~=false
+end
+function E:Publish(kind,r)
+ local p=self:Public(); if not p or not self:CanOwn(kind,OH.playerName) then return false end
+ local owner=OH.playerName; local pending=tbl(self:PendingStore(true),kind)
+ local key=kind..':'..r.slot; self.inflight=self.inflight or {}; local inflight=self.inflight
+ if inflight[key] and inflight[key].rev==r.rev then return true end
+ pending[r.slot]=r.rev
+ local token={rev=r.rev}; inflight[key]=token
+ local function current()
+  local own=(p[kind] or {})[owner]; local row=own and own[r.slot]
+  return self:Public()==p and OH.playerName==owner and self:CanOwn(kind,owner)
+    and row and row.rev==r.rev and valid(kind,row)~=nil and self.inflight==inflight and inflight[key]==token
+ end
+ return self:Send('EC_UP',{k=kind,r=r},nil,nil,function(ok)
+  if inflight[key]~=token then return end
+  local stillCurrent=current()
+  inflight[key]=nil
+  if ok and stillCurrent and pending[r.slot]==r.rev then pending[r.slot]=nil; fire() end
+ end,current)
+end
+function E:RetryPending()
+ local p=self:Public(); local pending=self:PendingStore(); local attempted,queued=0,0
+ if not p or type(pending)~='table' then return attempted,queued end
+ for _,k in ipairs(self.KINDS) do
+  local own=(p[k] or {})[OH.playerName] or {}
+  local slots=pending[k] or {}
+  for slot,rev in pairs(slots) do
+   local row=valid(k,own[slot]); local flight=self.inflight and self.inflight[k..':'..slot]
+   if not row or row.rev~=rev then slots[slot]=nil
+   elseif self:CanOwn(k,OH.playerName) and not (flight and flight.rev==rev) then
+    attempted=attempted+1; if self:Publish(k,row) then queued=queued+1 end
+   end
+  end
+ end
+ return attempted,queued
+end
+-- An explicit user request also republishes own valid records (including
+-- tombstones) at a bounded cadence: native acceptance is not a peer ACK.
+function E:MarkOwnForRepublish()
+ local p=self:Public(); if not p then return end
+ local now=U.Now(); if self.lastRepublish and now-self.lastRepublish<30 then return end
+ self.lastRepublish=now
+ for _,k in ipairs(self.KINDS) do if self:CanOwn(k,OH.playerName) then
+  local own=(p[k] or {})[OH.playerName] or {}; local pending=tbl(self:PendingStore(true),k)
+  for i=1,self.SLOTS do local row=valid(k,own[i]); if row then pending[i]=row.rev end end
+ end end
 end
 function E:Save(kind,data,slot)
  if not self:Ready() then return false,'EC_ERR_READY' end
@@ -119,14 +186,15 @@ function E:Save(kind,data,slot)
   end
  end
  r=valid(kind,r); if not r then return false,'EC_ERROR' end
- if not self:Send('EC_UP',{k=kind,r=r}) then return false,'EC_ERR_SEND' end
- if not self:Merge(kind,OH.playerName,r) then return false end; fire(); return true
+ if not self:Merge(kind,OH.playerName,r) then return false end
+ local queued=self:Publish(kind,r); fire(); return true,queued and 'EC_PUBLIC_QUEUED' or 'EC_PUBLIC_PENDING'
 end
 function E:Delete(kind,slot)
  if not self:Ready() or not self:CanOwn(kind,OH.playerName) or not int(slot,1,self.SLOTS) then return false end
  local own=tbl(tbl(self:Public(),kind),OH.playerName); local old=own[slot]; if not old or old.deleted or not valid(kind,old) then return false end
- local r={slot=slot,rev=nextrev(old),deleted=true}; if not self:Send('EC_UP',{k=kind,r=r}) then return false end
- if not self:Merge(kind,OH.playerName,r) then return false end; fire(); return true
+ local r={slot=slot,rev=nextrev(old),deleted=true}
+ if not self:Merge(kind,OH.playerName,r) then return false end
+ local queued=self:Publish(kind,r); fire(); return true,queued and 'EC_PUBLIC_QUEUED' or 'EC_PUBLIC_PENDING'
 end
 function E:List(kind)
  local out={}; local p=self:Public(); if not p or not has(self.KINDS,kind) then return out end
@@ -135,10 +203,19 @@ function E:List(kind)
  end end
  table.sort(out,function(a,b) if a.r.rev==b.r.rev then return a.key<b.key end; return a.r.rev>b.r.rev end); return out
 end
-function E:Request()
+function E:Request(manual)
  if not self:Ready() then return false,'EC_ERR_READY' end
- local now=U.Now(); if self.lastRequest and now-self.lastRequest<120 then return false,'EC_SYNC_RECENT' end
- if not self:Send('EC_Q',{}) then return false,'EC_ERR_SEND' end; self.lastRequest=now; return true,'EC_SYNC_REQUESTED'
+ if manual then self:MarkOwnForRepublish() end
+ local attempted,queued=self:RetryPending()
+ local now=U.Now()
+ if self.lastRequest and now-self.lastRequest<120 then
+  if attempted>0 then return queued==attempted,queued==attempted and 'EC_RETRY_QUEUED' or 'EC_RETRY_FAILED' end
+  return false,'EC_SYNC_RECENT'
+ end
+ if not self:Send('EC_Q',{}) then return false,'EC_ERR_SEND' end
+ self.lastRequest=now
+ if queued<attempted then return false,'EC_RETRY_FAILED' end
+ return true,'EC_SYNC_REQUESTED'
 end
 function E:ShareOwn(target)
  local p=self:Public(); if not p then return false end
@@ -235,6 +312,15 @@ function E:Purge()
  for _,kind in ipairs(self.KINDS) do for n,list in pairs(p[kind] or {}) do if not member(n) or type(list)~='table' then p[kind][n]=nil else
   for slot,r in pairs(list) do if not valid(kind,r) then list[slot]=nil end end; if not next(list) then p[kind][n]=nil end
  end end end
+ if type(p.pending)=='table' then for owner,kinds in pairs(p.pending) do
+  if not member(owner) or type(kinds)~='table' then p.pending[owner]=nil else
+   for _,k in ipairs(self.KINDS) do local slots=kinds[k]; if type(slots)=='table' then
+    local own=(p[k] or {})[owner] or {}; for slot,rev in pairs(slots) do local row=valid(k,own[slot]); if not row or row.rev~=rev then slots[slot]=nil end end
+    if not next(slots) then kinds[k]=nil end
+   end end
+   if not next(kinds) then p.pending[owner]=nil end
+  end
+ end end
 end
 function E:OnInit()
  OH.Comm:Register(self.PREFIX,function(...) self:Receive(...) end)
@@ -242,5 +328,5 @@ function E:OnInit()
  OH.Every(120,function() if self:Ready() then self:Purge(); fire() end end)
  OH.Every(300+math.random(0,90),function() if self:Ready() and OH.Comm:Pending(self.PREFIX)<20 then self:Request() end end)
 end
-function E:OnGuildReady() self.primed=nil; self.lastRequest=nil; self.lastToast=nil; self.lastSendFailure=nil; self.replies={} end
+function E:OnGuildReady() self.primed=nil; self.lastRequest=nil; self.lastToast=nil; self.lastSendFailure=nil; self.lastSendReason=nil; self.inflight={}; self.lastRepublish=nil; self.replies={} end
 function E:OnGuildLeft() self:OnGuildReady(); if OH.Comm.DiscardKind then OH.Comm:DiscardKind('EC_UP','EC_Q','EC_S') end; fire() end

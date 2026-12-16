@@ -47,8 +47,8 @@ UI:RegisterTab({
         }, y1 - 8)
 
         local y2 = column(400, T("Gildenkarte"), {
-            { "map", "share", T("Meine Position mit der Gilde teilen"), "Nie in Dungeons/Raids. Auch per /oh karte umschaltbar.", function() OH.Map:SettingsChanged() end },
-            { "map", "world", T("Gildies auf der Weltkarte zeigen"), nil, function() OH.Map:SettingsChanged() end },
+            { "map", "share", T("Meine Position mit der Gilde teilen"), T("MAP_SHARE_HINT"), function() OH.Map:SettingsChanged() end },
+            { "map", "world", T("Gildies auf der Weltkarte zeigen"), T("MAP_VIEW_HINT"), function() OH.Map:SettingsChanged() end },
             { "map", "minimap", T("Gildies auf der Minimap zeigen"), nil, function() OH.Map:SettingsChanged() end },
         }, -4)
 

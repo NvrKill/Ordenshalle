@@ -900,3 +900,18 @@ OH.Locales["enUS"]["Stratholme Dienstbotentor"] = "Stratholme (Service Entrance)
 OH.Locales["enUS"]["DB_LOC_Stratholme Dienstbotentor"] = "Eastern Plaguelands"
 OH.Locales["enUS"]["Obere Schwarzfelsspitze"] = "Upper Blackrock Spire"
 OH.Locales["enUS"]["DB_LOC_Obere Schwarzfelsspitze"] = "Blackrock Mountain"
+
+-- v2.0.15
+OH.Locales["enUS"]["BL_LOG"] = "Bank log"
+OH.Locales["enUS"]["BL_STOCK"] = "Bank inventory"
+OH.Locales["enUS"]["BL_SYNC"] = "Sync log"
+OH.Locales["enUS"]["BL_TIME"] = "Time (approx.)"
+OH.Locales["enUS"]["BL_DEPOSIT"] = "Deposit"
+OH.Locales["enUS"]["BL_WITHDRAW"] = "Withdrawal"
+OH.Locales["enUS"]["BL_MOVE"] = "Move"
+OH.Locales["enUS"]["BL_INFO"] = "28 days · public tabs shared, private local · approximate times"
+OH.Locales["enUS"]["RE_NO_CREATE"] = "You do not have permission to manage events."
+OH.Locales["enUS"]["BL_LOCAL"] = "local"
+OH.Locales["enUS"]["BL_GOLD"] = "Gold"
+OH.Locales["enUS"]["BL_REPAIR"] = "Repair"
+OH.Locales["enUS"]["BL_EMPTY"] = "No entries yet. Open the guild bank and its native log, or sync the log."

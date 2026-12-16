@@ -54,7 +54,7 @@ local frame
 local groups={
  {title='Orden',items={{'dashboard','Interface\\Icons\\INV_Misc_Book_11'},{'members','Interface\\Icons\\INV_Misc_GroupLooking'},{'players','Interface\\Icons\\INV_Misc_Book_09'},{'statistics','Interface\\Icons\\INV_Misc_Spyglass_03'}}},
  {title='Aktivitäten',items={{'raidevents','Interface\\Icons\\INV_Misc_Book_11'},{'dungeons','Interface\\Icons\\Ability_DualWield'},{'chronicle','Interface\\Icons\\INV_Scroll_03'},{'community','Interface\\Icons\\INV_Letter_15'}}},
- {title='Wirtschaft',items={{'economy','Interface\\Icons\\INV_Misc_Coin_01'},{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
+ {title='Wirtschaft',items={{'economy','Interface\\Icons\\INV_Misc_Coin_01'},{'bank','Interface\\Icons\\INV_Misc_Coin_01'},{'banklog','Interface\\Icons\\INV_Scroll_03'},{'professions','Interface\\Icons\\Trade_BlackSmithing'}}},
  {title='Verwaltung',items={{'management','Interface\\Icons\\INV_Misc_Book_11'},{'officers','Interface\\Icons\\INV_Shield_04'},{'sync','Interface\\Icons\\INV_Misc_Gear_01'},{'adminsync','Interface\\Icons\\INV_Misc_Book_11'},{'options','Interface\\Icons\\INV_Misc_Wrench_01'},{'appearance','Interface\\Icons\\INV_Misc_Note_01'},{'immersion','Interface\\Icons\\INV_Misc_Spyglass_02'}}},
 }
 local function visible(def) return not def.visible or def.visible() end
@@ -82,19 +82,44 @@ local function updateHeader()
  frame.motd:SetText(motd)
  frame.status:SetText(string.format(T('Sync: %d ausstehend · %d bekannte Kontakte'),Util.Count(OH.Sync.pending or {}),Util.Count(OH.Sync.peers or {})))
 end
+-- WoW frames cannot be destroyed reliably during a session. Build each page
+-- only when actually selected; retain it afterwards to preserve drafts and state.
+local function ensurePanel(def)
+ if def.panel then return def.panel end
+ local panel=CreateFrame('Frame',nil,frame.content); panel:SetAllPoints(frame.content); panel:Hide(); def.panel=panel
+ def.building=true
+ local ok=OH.SafeCall(def.build,panel)
+ def.building=nil
+ if not ok then def.failed=true; local err=UI.Text(panel,T('Ansicht konnte nicht geladen werden.'),'accent'); err:SetPoint('TOPLEFT',8,-8) end
+ return panel
+end
+function UI:PanelCounts()
+ local count=0
+ for _,def in ipairs(self.tabs) do if def.panel then count=count+1 end end
+ return count,#self.tabs
+end
+local function refreshPanel(def, force)
+ if def and def.panel and def.refresh and not def.failed and not def.building then
+  UI.RefreshInputScope(def.panel,function() def.refresh(def.panel) end,function() return UI.InputContext(def.panel) end,force)
+ end
+end
 local function selectTab(index)
  if not frame then return end
  local def=UI.tabs[index]
  if not def or not visible(def) then index,def=findTab('dashboard') end
- if not def then return end
+ if not def or def.building then return end
  frame.selectedTabIndex=index
  UI:Appearance().lastPage=def.name
+ ensurePanel(def)
  for i,d in ipairs(UI.tabs) do
-  if d.panel then d.panel:SetShown(i==index) end
+  if d.panel then
+   if i~=index then UI.CancelInputRefresh(d.panel) end
+   UI.SetInputShown(d.panel,i==index)
+  end
   if d.tab then d.tab:SetSelected(i==index) end
  end
  frame.pageTitle:SetText(def.tabLabel and def.tabLabel() or T(def.label))
- if def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
+ refreshPanel(def,true)
 end
 function UI:SelectTabByName(name)
  local i=findTab(name); if i then
@@ -121,7 +146,7 @@ local function updateTabVisibility()
      d.tab:SetShown(visible(d))
      if visible(d) then
       d.tab:ClearAllPoints(); d.tab:SetPoint('TOPLEFT',frame.sidebar,'TOPLEFT',6,y); d.tab:SetPoint('RIGHT',frame.sidebar,'RIGHT',-6,0)
-      d.tab:SetText(compact and '' or navLabel(d)); y=y-23
+      d.tab:SetText(compact and '' or navLabel(d)); y=y-22
      end
     end
    end
@@ -165,6 +190,7 @@ local function setMinimized(value)
  frame.sidebar:SetShown(not value); frame.footer:SetShown(not value); frame.titlebar:SetShown(not value); frame.content:SetShown(not value)
  if frame.grip then frame.grip:SetShown(not value) end
  applyGeometry()
+ if not value and frame:IsShown() then refreshPanel(UI.tabs[frame.selectedTabIndex or 0],true) end
 end
 function UI:RestoreWindow() setMinimized(false) end
 local function maximize()
@@ -226,18 +252,12 @@ local function createFrame()
   g.heading=UI.Text(sidebar,T(g.title),'muted','GameFontNormalSmall')
   for _,item in ipairs(g.items) do
    local index,def=findTab(item[1]); if def then
-    local tab=UI.FlatButton(sidebar,T(def.label),176,22,function() selectTab(index) end)
+    local tab=UI.FlatButton(sidebar,T(def.label),176,21,function() selectTab(index) end)
     tab.label:ClearAllPoints(); tab.label:SetPoint('LEFT',31,0); tab.label:SetPoint('RIGHT',-4,0); tab.label:SetJustifyH('LEFT')
     local icon=tab:CreateTexture(nil,'ARTWORK'); icon:SetSize(17,17); icon:SetPoint('LEFT',8,0); icon:SetTexture(item[2]); tab.icon=icon
     UI.Tooltip(tab,T(def.label)); def.tab=tab
    end
   end
- end
- -- Build panels once, including legacy frames and the reparentable dungeon browser.
- for _,def in ipairs(UI.tabs) do
-  local panel=CreateFrame('Frame',nil,content); panel:SetAllPoints(content); panel:Hide(); def.panel=panel
-  local ok=OH.SafeCall(def.build,panel)
-  if not ok then def.failed=true; local err=UI.Text(panel,T('Ansicht konnte nicht geladen werden.'),'accent'); err:SetPoint('TOPLEFT',8,-8) end
  end
  local results=CreateFrame('Frame',nil,frame); results:SetFrameStrata('DIALOG'); results:SetSize(295,36); results:SetPoint('TOPRIGHT',header,'TOPRIGHT',-163,-34); UI.Surface(results,'raised'); results:Hide(); results:EnableMouse(true)
  local resultButtons={}; local resultEntries={}; local search
@@ -272,7 +292,7 @@ local function createFrame()
   applyGeometry(); updateHeader()
   local index=frame.selectedTabIndex or findTab(p.remember and p.lastPage or 'dashboard') or findTab('dashboard'); selectTab(index)
  end)
- frame:HookScript('OnHide',function() dismiss(); search:ClearFocus(); frame:StopMovingOrSizing() end)
+ frame:HookScript('OnHide',function() dismiss(); search:ClearFocus(); frame:StopMovingOrSizing(); for _,d in ipairs(UI.tabs) do UI.CancelInputRefresh(d.panel) end end)
  applyGeometry()
 end
 function UI:Toggle(tabName)
@@ -281,8 +301,11 @@ function UI:Toggle(tabName)
   if frame.minimized then setMinimized(false) else frame:Hide() end; return
  end
  if frame.minimized then setMinimized(false) end
- if not frame:IsShown() and not tabName and not self:Appearance().remember then frame.selectedTabIndex=nil end
- frame:Show(); if tabName then self:SelectTabByName(tabName) end
+ if not frame:IsShown() then
+  if tabName then frame.selectedTabIndex=findTab(tabName) or frame.selectedTabIndex
+  elseif not self:Appearance().remember then frame.selectedTabIndex=nil end
+  frame:Show() -- OnShow selects the requested page without building the dashboard first.
+ elseif tabName then self:SelectTabByName(tabName) end
 end
 function UI:IsShown() return frame~=nil and frame:IsShown() end
 function UI:Refresh()
@@ -291,7 +314,7 @@ function UI:Refresh()
   if not UI:IsShown() then return end
   updateHeader(); updateTabVisibility()
   local def=UI.tabs[frame.selectedTabIndex or 0]
-  if def and def.panel and def.refresh and not def.failed then OH.SafeCall(def.refresh,def.panel) end
+  refreshPanel(def,false)
  end)
 end
 function Main:OnInit()
@@ -379,6 +402,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
     elseif message == "calendar" or message == "kalender" then UI:Toggle("calendar")
     elseif message == "events" or message == "raid" or message == "dkp" then UI:Toggle("raidevents")
     elseif message == "economy" or message == "wirtschaft" or message == "treasury" or message == "crafting" then UI:Toggle("economy")
+    elseif message == "banklog" or message == "bankprotokoll" then
+        if findTab("banklog") then UI:Toggle("banklog") else Util.Print(T("Ansicht konnte nicht geladen werden.").." (UI/BankLogTab.lua)") end
     elseif message == "management" or message == "verwaltung" or message == "recruitment" then UI:Toggle("management")
     elseif message == "overlay" or message == "interface" then UI:Toggle("immersion")
     elseif message == "hud" or message == "micro" or message == "roster" or message == "radar" then
@@ -394,7 +419,7 @@ SlashCmdList.ORDENSHALLE = function(raw)
         end
         if chosen and OH.SetLanguage(chosen) then Util.Print(T("Sprache gespeichert. /reload zum Anwenden."))
         else Util.Print("Unknown language. Use /oh language to select one.") end
-    elseif message == "sync" then OH.Sync:Hello() Util.Print(T("Abgleich mit der Gilde gestartet."))
+    elseif message == "sync" then local _,reason=OH.Sync:Manual(); Util.Print(T(reason or "SYNC_SEND_FAILED"))
     elseif message == "syncui" then UI:Toggle("sync")
     elseif message == "adminsync" or message == "officersync" then UI:Toggle("adminsync")
     elseif message == "sicherheit" or message == "security" then UI.OpenSecurityWindow()
@@ -402,10 +427,17 @@ SlashCmdList.ORDENSHALLE = function(raw)
         local stats = OH.Comm.stats
         Util.Print(string.format("Version %s · %d Datensätze · gesendet %d, empfangen %d, gedrosselt %d · Partner: %s",
             OH.version, OH.Sync:RecordCount(), stats.sent, stats.received, stats.throttled, OH.Sync.partner or "keiner"))
+    elseif message == "economystatus" then
+        Util.Print(string.format(T("EC_STATUS_LINE"),OH.Economy:PendingCount(),OH.Economy.lastSendReason or T("EC_NO_SEND_ERROR")))
+    elseif message == "mapstatus" then
+        local n,state,provider=OH.Map:Status()
+        Util.Print(string.format(T("MAP_STATUS"),n,T(state),T(provider and "an" or "aus")))
     elseif message == "karte" or message == "map" then
         OH.settings.map.share = not OH.settings.map.share
         OH.Map:SettingsChanged()
         Util.Print(T("Position teilen: ") .. T(OH.settings.map.share and "an" or "aus"))
+    elseif message == "partystatus" then OH.DungeonBrowser:PrintPartyStatus()
+    elseif message == "rolecheck" then UI.OpenDungeonRoleCheck()
     elseif message == "dungeon" or message == "dungeons" or message == "browser" then
         UI.OpenDungeonBrowser()
     elseif message:match("^gruppe") then
@@ -424,6 +456,8 @@ SlashCmdList.ORDENSHALLE = function(raw)
         Util.Print("/oh adminsync – " .. T("AS_TITLE"))
         Util.Print("/oh events – " .. T("RE_TITLE"))
         Util.Print("/oh economy – " .. T("EC_ECONOMY"))
+        Util.Print("/oh economystatus – " .. T("EC_ECONOMY"))
+        Util.Print("/oh banklog – " .. T("BL_LOG"))
         Util.Print("/oh management – " .. T("Gildenverwaltung"))
     else
         UI:Toggle()

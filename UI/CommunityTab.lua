@@ -48,7 +48,12 @@ UI:RegisterTab({name='community',label='CO_TITLE',visible=function() return OH.g
   end); b:SetPoint('BOTTOMLEFT',12+((i-1)%3)*195,10+math.floor((i-1)/3)*28); actions[i]=b
  end
  local function action(i,label,fn) local b=actions[i]; b.fn=fn; b:SetText(T(label)); b:SetShown(fn~=nil) end
- local function fields(a,b,c,lab) title:SetShown(a); titleLabel:SetShown(a); extra:SetShown(b); extraLabel:SetShown(b); extraLabel:SetText(T(lab or '')); bodyScroll:SetShown(c); bodyLabel:SetShown(c) end
+ local layout
+ local function fields(a,b,c,lab) layout={a,b,c,lab} end
+ local function applyLayout()
+  local a,b,c,lab=layout[1],layout[2],layout[3],layout[4]
+  UI.SetInputShown(title,a); titleLabel:SetShown(a); UI.SetInputShown(extra,b); extraLabel:SetShown(b); extraLabel:SetText(T(lab or '')); UI.SetInputShown(bodyScroll,c); bodyLabel:SetShown(c)
+ end
  local function new() clear(); refresh(); return true end
  local function saveNew()
   local options,days
@@ -56,7 +61,7 @@ UI:RegisterTab({name='community',label='CO_TITLE',visible=function() return OH.g
   if M:Publish(mode,title:GetText(),body:GetText(),options,days) then return new() end
   return false
  end
- refresh=function()
+ local function render()
   if context~=OH.guildKey then context=OH.guildKey; mode='POLL'; clear(); result:SetText(''); filter:SetText('') end
   local old=selected; selected=nil; local all={}; entries={}
   if mode=='HISTORY' then for i,r in ipairs(M:History()) do all[#all+1]={hist=r,key=r,label=U.DateTime(r.at)..' · '..r.title} end
@@ -98,6 +103,12 @@ UI:RegisterTab({name='community',label='CO_TITLE',visible=function() return OH.g
   elseif own then fields(true,false,true); action(1,'CO_SAVE',function() return M:Publish(r.kind,title:GetText(),body:GetText(),nil,nil,r.slot) end) end
   if own then action(6,'CO_DELETE',function() if M:Delete(r.kind,r.slot) then return new() end end) end
   detail:SetText(table.concat(lines,'\n'))
+ end
+ refresh=function() layout={false,false,false}; render(); applyLayout() end
+ panel.inputContext=function()
+  if not selected or not selected.r then return '' end
+  local r=M:Get(selected.owner,selected.r.kind,selected.r.slot)
+  return tostring(r and r.rev or 'missing')
  end
  panel.refresh=refresh; refresh()
 end,refresh=function(panel) panel.refresh() end})

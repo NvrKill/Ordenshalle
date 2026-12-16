@@ -62,10 +62,17 @@ UI:RegisterTab({name='management',label='Gildenverwaltung',visible=function() re
   end); b:SetPoint('BOTTOMLEFT',12+(i-1)*181,10); actions[i]=b
  end
  local function val(i) return fields[i].edit:GetText() or '' end
- local function field(i,label,show) local f=fields[i]; f.choices=nil; f.picker:Hide(); f.label:SetText(T(label)); f.label:SetShown(show); f.edit:SetShown(show) end
- local function noteShow(label,show) noteLabel:SetText(T(label)); noteLabel:SetShown(show); noteScroll:SetShown(show) end
- local function stateChoice(i,values)
-  local f=fields[i]; f.choices=values; f.edit:Hide(); f.label:SetText(T('Status')); f.label:Show(); f.picker:SetText(statusText(f.edit:GetText())); f.picker:Show()
+ local layout,noteLayout
+ local function field(i,label,show) layout[i]={label=label,show=show} end
+ local function noteShow(label,show) noteLayout={label=label,show=show} end
+ local function stateChoice(i,values) layout[i]={label='Status',show=true,choices=values} end
+ local function applyLayout()
+  for i,f in ipairs(fields) do
+   local spec=layout[i] or {}; f.choices=spec.choices; f.label:SetText(T(spec.label or '')); f.label:SetShown(not not spec.show)
+   UI.SetInputShown(f.edit,spec.show and not spec.choices); f.picker:SetShown(spec.choices~=nil)
+   if spec.choices then f.picker:SetText(statusText(f.edit:GetText())) end
+  end
+  local spec=noteLayout or {}; noteLabel:SetText(T(spec.label or '')); noteLabel:SetShown(not not spec.show); UI.SetInputShown(noteScroll,spec.show)
  end
  function panel.clearEditor()
   for _,f in ipairs(fields) do f.edit:SetText(''); f.edit:ClearFocus() end
@@ -107,7 +114,7 @@ UI:RegisterTab({name='management',label='Gildenverwaltung',visible=function() re
   page=math.max(1,math.min(page,math.max(1,math.ceil(#entries/10))))
   for i,b in ipairs(rows) do local e=entries[(page-1)*10+i]; b:SetShown(e~=nil); b:SetText(e and e.label or ''); b:SetSelected(e~=nil and keyOf(e)==keyOf(selected)) end
   listTitle:SetText(string.format(T('%d Einträge'),#entries)); pagination:SetText(page..' / '..math.max(1,math.ceil(#entries/10)))
-  filter:SetShown(mode~='demand'); left:SetShown(true)
+  UI.SetInputShown(filter,mode~='demand'); UI.SetInputShown(left,true)
   for i,d in ipairs(modes) do nav[i]:SetShown(i<=2 or admin); nav[i]:SetSelected(d[1]==mode) end
   for i=1,3 do field(i,'',false); action(i,'',nil) end; noteShow('',false); detail:SetText(''); head:SetText('')
   if not ready then head:SetText(T('Gildenliste wird geladen.')); return end
@@ -163,7 +170,18 @@ UI:RegisterTab({name='management',label='Gildenverwaltung',visible=function() re
  panel.refresh=function()
   local key=OH.guildKey; if context~=key then context=key; mode='ann'; clear(); panel.clearEditor(); filter:SetText(''); defaultEditor() end
   if mode~='ann' and mode~='abs' and not M:CanManage() then mode='ann'; clear(); panel.clearEditor(); defaultEditor() end
-  config()
+  layout={}; noteLayout=nil; config(); applyLayout()
+ end
+ panel.inputContext=function()
+  if not selected then return '' end
+  if mode=='ann' then
+   local p=M:Public(); local r=p and (p.announcements[selected.owner] or {})[selected.slot]
+   return tostring(r and not r.deleted and M:CanPublish(selected.owner) and r.rev or 'missing')
+  elseif mode=='members' then return tostring(OH.Roster:Get(selected.owner)~=nil)
+  elseif mode=='rec' then
+   local p=M:Local(); local r=p and p.applicants[selected.key]; return tostring(r and r.updated or 'missing')
+  end
+  return ''
  end
  panel.clearEditor(); defaultEditor()
 end,refresh=function(panel) panel.refresh() end})

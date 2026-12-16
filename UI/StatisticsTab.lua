@@ -55,7 +55,7 @@ UI:RegisterTab({name="statistics",label="Übersicht",build=function(panel)
         local c=d.classes[selected]
         local breakdown={}
         if selected~="?" then for i=1,3 do breakdown[#breakdown+1]=S:SpecLabel(selected,i)..": "..(c.specs[i] or 0) end end
-        breakdown[#breakdown+1]="Hybrid: "..(c.specs[0] or 0) breakdown[#breakdown+1]="Unbekannt: "..(c.specs[-1] or 0)
+        breakdown[#breakdown+1]=T("Hybrid")..": "..(c.specs[0] or 0) breakdown[#breakdown+1]=T("Unbekannt")..": "..(c.specs[-1] or 0)
         specInfo:SetText(Util.ClassColored(S:ClassLabel(selected),selected).." ("..c.n..")\n"..table.concat(breakdown,"  ·  "))
         members:SetItems(c.members)
         local bands,prof={},{}
@@ -66,6 +66,6 @@ UI:RegisterTab({name="statistics",label="Übersicht",build=function(panel)
         local itemBands,keys={},{}
         for k in pairs(d.ilvlBands) do keys[#keys+1]=k end table.sort(keys)
         for _,k in ipairs(keys) do itemBands[#itemBands+1]=k.."–"..(k+19)..": "..d.ilvlBands[k] end
-        extra:SetText("Level: "..table.concat(bands,"  |  ").."  ·  Ø Level: "..level.."\nAktiv (7 / 14 / 30 Tage): "..table.concat(d.activity," / ").."  ·  Raidbereit: "..d.ready.."  ·  Ø Itemlevel: "..ilvl.."\nItemlevel-Gruppen: "..(#itemBands>0 and table.concat(itemBands,"  ·  ") or "Unbekannt").."\nGilde (Chronik, 7 / 30 Tage): +"..d.growth[1].." / -"..d.growth[2].."  |  +"..d.growth[3].." / -"..d.growth[4].."\nBerufe: "..(#prof>0 and table.concat(prof,"  ·  ") or "Unbekannt").."\n* Spielerzahl geschätzt anhand bekannter Main-/Twink-Zuordnungen. Rollen sind Schätzungen oder Selbstauskünfte.")
+        extra:SetText(T("Level")..": "..table.concat(bands,"  |  ").."  ·  Ø Level: "..level.."\nAktiv (7 / 14 / 30 Tage): "..table.concat(d.activity," / ").."  ·  "..T("Raidbereit")..": "..d.ready.."  ·  Ø Itemlevel: "..ilvl.."\nItemlevel-Gruppen: "..(#itemBands>0 and table.concat(itemBands,"  ·  ") or T("Unbekannt")).."\nGilde (Chronik, 7 / 30 Tage): +"..d.growth[1].." / -"..d.growth[2].."  |  +"..d.growth[3].." / -"..d.growth[4].."\n"..T("Berufe")..": "..(#prof>0 and table.concat(prof,"  ·  ") or T("Unbekannt")).."\n* Spielerzahl geschätzt anhand bekannter Main-/Twink-Zuordnungen. Rollen sind Schätzungen oder Selbstauskünfte.")
     end
 end,refresh=function(panel) panel.refresh() end})

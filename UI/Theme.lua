@@ -34,7 +34,9 @@ function UI:Theme()
 end
 local bindings=setmetatable({}, {__mode='k'})
 function UI:Tint(object, key, kind)
- bindings[object]={key=key,kind=kind}
+ local binding=bindings[object]
+ if binding then binding.key=key; binding.kind=kind
+ else bindings[object]={key=key,kind=kind} end
  local c=self:Theme()[key]
  if kind=='text' then object:SetTextColor(c[1],c[2],c[3],c[4])
  elseif kind=='backdrop' then object:SetBackdropColor(c[1],c[2],c[3],c[4])

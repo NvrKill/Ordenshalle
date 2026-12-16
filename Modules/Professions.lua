@@ -24,8 +24,8 @@ local function skillOf(skillLine, rank, maxRank)
 end
 Professions.SkillOf = skillOf
 
-local function scanOwnSkills()
-    if not GetProfessions then return end
+local function scanOwnSkills(allowEmpty)
+    if not OH.guild or not GetProfessions or not GetProfessionInfo then return end
     local list = {}
     local indices = { GetProfessions() }
     for i = 1, 7 do
@@ -38,7 +38,7 @@ local function scanOwnSkills()
             end
         end
     end
-    OH.Sync:SetOwn("pf", list)
+    if #list>0 or allowEmpty then OH.Sync:SetOwn("pf", list) end
 end
 
 local function professionName(skillLine)
@@ -99,45 +99,46 @@ end
 -- Guild-wide queries
 ---------------------------------------------------------------------------
 -- Professions of a member: addon data when available, otherwise the roster.
+local standardNames={[129]="First Aid",[164]="Blacksmithing",[165]="Leatherworking",[171]="Alchemy",[182]="Herbalism",[185]="Cooking",[186]="Mining",[197]="Tailoring",[202]="Engineering",[333]="Enchanting",[356]="Fishing",[393]="Skinning",[755]="Jewelcrafting",[773]="Inscription"}
+local function displayName(id,fallback)
+    local fn=C_TradeSkillUI and C_TradeSkillUI.GetProfessionInfoBySkillLineID
+    if fn and id then local ok,info=pcall(fn,id); if ok and type(info)=="table" and Util.Accessible(info.professionName) and type(info.professionName)=="string" and info.professionName~="" then return info.professionName end end
+    if standardNames[id] then return OH.T(standardNames[id]) end
+    return fallback or ("#"..tostring(id))
+end
 function Professions:Of(name)
     local record = OH.guild and OH.guild.records[name]
-    if record and type(record.pf) == "table" and #record.pf > 0 then
-        local list = {}
-        for _, prof in ipairs(record.pf) do
-            list[#list + 1] = { id = prof.id, name = prof.n, rank = prof.r, max = prof.m, icon = prof.i }
-        end
-        return list, "addon"
-    end
-    -- Forever's guild list reports every profession at skill 1, so a roster
-    -- rank of 1 or less means "unknown".
     local member = OH.Roster:Get(name)
-    local list = {}
-    for _, prof in ipairs(member and member.profs or {}) do
-        local rank = (tonumber(prof.rank) or 0) > 1 and prof.rank or nil
-        list[#list + 1] = { id = prof.id, name = prof.name, rank = rank }
+    local list,byID={},{}
+    local function add(id,label,rank,max,icon,fromAddon)
+        id=tonumber(id); if not id or id<=0 then return end
+        local e=byID[id]
+        if not e then e={id=id,name=displayName(id,label)}; byID[id]=e; list[#list+1]=e end
+        if fromAddon or not e.rank then e.rank=tonumber(rank) or e.rank; e.max=tonumber(max) or e.max end
+        e.icon=icon or e.icon
     end
-    return list, "roster"
+    for _,prof in ipairs(member and member.profs or {}) do
+        local rank=tonumber(prof.rank); add(prof.id,prof.name,rank and rank>1 and rank or nil,nil,nil,false)
+    end
+    for _,prof in ipairs(record and type(record.pf)=="table" and record.pf or {}) do add(prof.id,prof.n,prof.r,prof.m,prof.i,true) end
+    return list,record and type(record.pf)=="table" and #record.pf>0 and "addon" or "roster"
 end
 
--- All professions in the guild: { [name] = { members = { {name, rank} } } }
 function Professions:Overview()
-    local overview = {}
-    for _, member in ipairs(OH.Roster:All()) do
-        for _, prof in ipairs((self:Of(member.name))) do
-            if prof.name then
-                local entry = overview[prof.name] or { name = prof.name, id = prof.id, icon = prof.icon, members = {} }
-                entry.icon = entry.icon or prof.icon
-                entry.members[#entry.members + 1] = { name = member.name, rank = prof.rank or 0, max = prof.max }
-                overview[prof.name] = entry
-            end
+    local overview={}
+    for _,member in ipairs(OH.Roster:All()) do
+        for _,prof in ipairs((self:Of(member.name))) do
+            local entry=overview[prof.id] or {name=prof.name,id=prof.id,icon=prof.icon,members={}}
+            entry.icon=entry.icon or prof.icon
+            entry.members[#entry.members+1]={name=member.name,rank=prof.rank or 0,max=prof.max}
+            overview[prof.id]=entry
         end
     end
-    local list = {}
-    for _, entry in pairs(overview) do
-        table.sort(entry.members, function(a, b) return a.rank > b.rank end)
-        list[#list + 1] = entry
+    local list={}; for _,entry in pairs(overview) do
+        table.sort(entry.members,function(a,b) if a.rank==b.rank then return a.name<b.name end return a.rank>b.rank end)
+        list[#list+1]=entry
     end
-    table.sort(list, function(a, b) return #a.members > #b.members end)
+    table.sort(list,function(a,b) if #a.members==#b.members then return a.name<b.name end return #a.members>#b.members end)
     return list
 end
 
@@ -199,7 +200,7 @@ function Professions:QueryNative(skillLine, recipeID, callback)
     if not (C_GuildInfo and C_GuildInfo.QueryGuildMembersForRecipe) then return false end
     local queried = C_GuildInfo.QueryGuildMembersForRecipe(skillLine, recipeID)
     if not queried then return false end
-    pendingQuery = { recipeID = queried, callback = callback }
+    pendingQuery = { recipeID = queried, callback = callback, guild=OH.guild }
     return true
 end
 
@@ -209,6 +210,7 @@ OH:RegisterEvent("GUILD_RECIPE_KNOWN_BY_MEMBERS", function()
     local query = pendingQuery
     if recipeID ~= query.recipeID then return end
     pendingQuery = nil
+    if query.guild~=OH.guild then return end
     local list = {}
     for i = 1, count or 0 do
         local _, fullName, classFileName, online = GetGuildRecipeMember(i)
@@ -240,11 +242,12 @@ function Professions:OnInit()
 end
 
 function Professions:OnGuildReady()
-    OH.After(4, scanOwnSkills)
+    local guild=OH.guild
+    for _,delay in ipairs({4,15,45}) do OH.After(delay,function() if OH.guild==guild then scanOwnSkills() end end) end
     indexDirty = true
 end
 
-OH:RegisterEvent("SKILL_LINES_CHANGED", function() if OH.guild then OH.Debounce("Professions.skills", 3, scanOwnSkills) end end)
+OH:RegisterEvent("SKILL_LINES_CHANGED", function() if OH.guild then OH.Debounce("Professions.skills", 3, function() scanOwnSkills(true) end) end end)
 OH:RegisterEvent("TRADE_SKILL_SHOW", function() OH.Debounce("Professions.scan", 1.5, scanRecipes) end)
 OH:RegisterEvent("TRADE_SKILL_LIST_UPDATE", function() OH.Debounce("Professions.scan", 2, scanRecipes) end)
 OH:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED", function() OH.Debounce("Professions.scan", 2, scanRecipes) end)

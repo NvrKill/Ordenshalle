@@ -1,7 +1,0 @@
-Ordenshalle 2.0.10 - Dungeon Catalog Update
-- Baseline: 2.0.9.
-- 35 dungeon entries, suggested level ranges and locations from the supplied final list.
-- German and English names and locations; no raids in the catalog.
-- Separate Dire Maul and Stratholme entries; legacy listing names remain readable.
-- All levels shown by default; existing application restrictions and role limits unchanged.
-- Existing party logic and synchronization protocol retained.

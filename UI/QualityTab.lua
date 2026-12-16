@@ -16,6 +16,8 @@ UI:RegisterTab({name='quality',label='QA_TITLE',build=function(panel)
  panel.refresh=function(force)
   if sampled and not force then return end
   sampled=true
-  local r=OH.Quality:Report(); for i,d in ipairs(cards) do local value=r[d[2]]; rows[i]:SetText(value==nil and '–' or d[2]=='memoryKB' and string.format('%.1f KiB',value) or tostring(value)) end
+  local r=OH.Quality:Report()
+  hint:SetText(T('HQ_QA_HINT')..(r.panels and ('\n'..string.format(T('QA_PANELS'),r.panels,r.totalPanels)) or ''))
+  for i,d in ipairs(cards) do local value=r[d[2]]; rows[i]:SetText(value==nil and '–' or d[2]=='memoryKB' and string.format('%.1f KiB',value) or tostring(value)) end
  end
 end,refresh=function(panel) panel.refresh() end})

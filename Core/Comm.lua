@@ -71,16 +71,60 @@ local function split(payload)
     return chunks
 end
 
+-- Some client generations return a boolean, others a result enum, and
+-- transitional builds may return both. Keep the final API result, never
+-- log message payloads or exception text (which may contain private data).
+local function lastResult(...)
+    if select("#",...)>0 then return select(-1,...) end
+end
 local function sendRaw(prefix, text, channel, target)
-    -- Same realm: whisper the plain name, as Blizzard's own whisper does.
     if target then target = OH.Util.ShortName(target) end
-    local ok, result = pcall(C_ChatInfo.SendAddonMessage, prefix, text, channel, target)
-    if not ok then return "drop" end
+    local ok, result = pcall(function()
+        if target then return lastResult(C_ChatInfo.SendAddonMessage(prefix,text,channel,target)) end
+        return lastResult(C_ChatInfo.SendAddonMessage(prefix,text,channel))
+    end)
+    if not ok then return "drop", "API_EXCEPTION" end
+    if not OH.Util.Accessible(result) then return "drop", "API_RESTRICTED_RESULT" end
     if result == nil or result == true or result == RESULT_SUCCESS then return "ok" end
-    if result == false then return "throttle" end
-    if RESULT_THROTTLE[result] then return "throttle" end
-    if result == RESULT_LOCKDOWN then return "lockdown" end
-    return "drop"
+    if channel=="WHISPER" and result==(Enum and Enum.SendAddonMessageResult and Enum.SendAddonMessageResult.TargetOffline or 12) then
+        return "drop", "TARGET_OFFLINE"
+    end
+    if result == false then return "throttle", "API_FALSE" end
+    if RESULT_THROTTLE[result] then return "throttle", "API_"..result end
+    if result == RESULT_LOCKDOWN then return "lockdown", "API_"..result end
+    if type(result)=="number" then return "drop", "API_"..tostring(result) end
+    return "drop", "API_UNKNOWN_RESULT"
+end
+
+-- A single gate for every module and every native WHISPER chunk.
+function Comm:CanWhisper(target)
+    local roster=OH.Roster
+    if not OH.guild or not roster or not roster:IsLoaded() or not target or target==OH.playerName then return false end
+    if not roster.CanWhisper then return false end
+    local ok,allowed=pcall(roster.CanWhisper,roster,target)
+    return ok and allowed==true
+end
+
+local function discardWhispers(predicate)
+    local removed={}
+    for _,q in pairs(queues) do
+        for i=#q.items,1,-1 do
+            local item=q.items[i]
+            if item.channel=="WHISPER" and predicate(item.target) then
+                table.remove(q.items,i)
+                item.cancelled=true
+                Comm.stats.dropped=Comm.stats.dropped+1
+                removed[#removed+1]=item
+            end
+        end
+    end
+    -- Remove all entries first; callbacks may re-enter the transport.
+    for _,item in ipairs(removed) do
+        if item.done then OH.SafeCall(item.done,false,"TARGET_UNAVAILABLE") end
+    end
+end
+function Comm:DiscardTarget(name)
+    discardWhispers(function(target) return target==name end)
 end
 
 local function pumpImpl()
@@ -97,13 +141,20 @@ local function pumpImpl()
             queue.last = now
             while queues[prefix]==queue and #items > 0 and queue.tokens >= 1 and now >= queue.pausedUntil do
                 local item = items[1]
-                local status
-                if item.guard then
-                    local ok, allowed = pcall(item.guard)
-                    if not ok or allowed ~= true then status = "drop" end
+                local status,reason
+                if item.channel=="WHISPER" and not Comm:CanWhisper(item.target) then
+                    status,reason="drop","TARGET_UNAVAILABLE"
                 end
-                status = status or sendRaw(prefix, item.chunks[item.index], item.channel, item.target)
-                if status == "ok" then
+                if not status and item.guard then
+                    local ok, allowed = pcall(item.guard)
+                    if not ok or allowed ~= true then status,reason = "drop","GUARD_REJECTED" end
+                end
+                if not status then status,reason = sendRaw(prefix, item.chunks[item.index], item.channel, item.target) end
+                if item.cancelled then
+                    -- A synchronous native failure event may already have removed
+                    -- this item. Never remove the next message in its place.
+                    if status=="ok" then Comm.stats.sent=Comm.stats.sent+1; queue.tokens=queue.tokens-1 end
+                elseif status == "ok" then
                     Comm.stats.sent = Comm.stats.sent + 1
                     queue.tokens = queue.tokens - 1
                     item.index = item.index + 1
@@ -116,9 +167,14 @@ local function pumpImpl()
                     queue.pausedUntil = now + LOCKDOWN_PAUSE
                     break
                 else
-                    Comm.stats.dropped = Comm.stats.dropped + 1
-                    table.remove(items, 1)
-                    if item.done then OH.SafeCall(item.done,false) end
+                    if reason=="TARGET_UNAVAILABLE" or reason=="TARGET_OFFLINE" then
+                        if reason=="TARGET_OFFLINE" and OH.Roster.BlockWhisper then OH.Roster:BlockWhisper(item.target) end
+                        Comm:DiscardTarget(item.target)
+                    else
+                        Comm.stats.dropped = Comm.stats.dropped + 1
+                        table.remove(items, 1)
+                        if item.done then OH.SafeCall(item.done,false,reason) end
+                    end
                 end
             end
         end
@@ -152,17 +208,22 @@ end
 -- urgent = true puts small control messages ahead of bulk sync traffic.
 function Comm:Send(prefix, data, channel, target, urgent, onDone, guard)
     if channel == "GUILD" or channel == "OFFICER" then
-        if not IsInGuild() then return false end
+        if not IsInGuild() then return false,"NOT_IN_GUILD" end
     elseif channel == "WHISPER" then
-        if not target or target == OH.playerName then return false end
+        target=OH.Util.FullName(target)
+        if not target or target == OH.playerName then return false,"INVALID_TARGET" end
+        if not self:CanWhisper(target) then
+            self:DiscardTarget(target)
+            return false,"TARGET_UNAVAILABLE"
+        end
     end
     local ok, payload = pcall(Serialize.Encode, data)
-    if not ok then return false end
+    if not ok then return false,"ENCODE_FAILED" end
     payload=envelope(prefix,payload)
-    if #payload>MAX_PAYLOAD then return false end
+    if #payload>MAX_PAYLOAD then return false,"PAYLOAD_TOO_LARGE" end
     local item = { chunks = split(payload), index = 1, channel = channel, target = target, kind=type(data)=="table" and data.t, mid=type(data)=="table" and data.mid, done=onDone, guard=guard }
     local items = queueFor(prefix).items
-    if #items>=2500 then return false end
+    if #items>=2500 then return false,"QUEUE_FULL" end
     if urgent then
         -- Never jump into the middle of a message that is already half sent.
         local position = (#items > 0 and items[1].index > 1) and 2 or 1
@@ -172,6 +233,7 @@ function Comm:Send(prefix, data, channel, target, urgent, onDone, guard)
     end
     ensureTicker()
     pump()
+    if item.cancelled then return false,"TARGET_UNAVAILABLE" end
     return true
 end
 
@@ -182,7 +244,7 @@ end
 
 function Comm:DiscardKind(...)
     local kinds={} for i=1,select("#",...) do kinds[select(i,...)]=true end
-    for _,q in pairs(queues) do for i=#q.items,1,-1 do if kinds[q.items[i].kind] then local item=table.remove(q.items,i) if item.done then item.done(false) end end end end
+    for _,q in pairs(queues) do for i=#q.items,1,-1 do if kinds[q.items[i].kind] then local item=table.remove(q.items,i) if item.done then item.done(false,"CANCELLED") end end end end
 end
 
 function Comm:DiscardID(id)
@@ -248,6 +310,16 @@ OH:RegisterEvent("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender)
     if not handlers[prefix] then return end
     if not OH.Util.Accessible(text, sender) then return end
     receive(prefix, text, channel, sender)
+end)
+
+OH:Listen("MEMBER_OFFLINE",function(name) Comm:DiscardTarget(name) end)
+OH:Listen("WHISPER_UNREACHABLE",function(name) Comm:DiscardTarget(name) end)
+OH:Listen("ROSTER_UPDATED",function()
+    local checked={}
+    discardWhispers(function(target)
+        if checked[target]==nil then checked[target]=Comm:CanWhisper(target) end
+        return not checked[target]
+    end)
 end)
 
 OH:Listen("GUILD_LEFT",function()

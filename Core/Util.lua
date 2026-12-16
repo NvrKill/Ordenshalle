@@ -72,15 +72,16 @@ function Util.Now()
 end
 
 function Util.Ago(timestamp)
-    if not timestamp or timestamp <= 0 then return "unbekannt" end
+    local T=OH.T or function(k) return k end
+    if not timestamp or timestamp <= 0 then return T("unbekannt") end
     local diff = Util.Now() - timestamp
-    if diff < 90 then return "gerade eben" end
-    if diff < 3600 then return format("vor %d Min.", floor(diff / 60)) end
-    if diff < 86400 then return format("vor %d Std.", floor(diff / 3600)) end
+    if diff < 90 then return T("gerade eben") end
+    if diff < 3600 then return format(T("vor %d Min."), floor(diff / 60)) end
+    if diff < 86400 then return format(T("vor %d Std."), floor(diff / 3600)) end
     local days = floor(diff / 86400)
-    if days == 1 then return "gestern" end
-    if days < 60 then return format("vor %d Tagen", days) end
-    return format("vor %d Monaten", floor(days / 30))
+    if days == 1 then return T("gestern") end
+    if days < 60 then return format(T("vor %d Tagen"), days) end
+    return format(T("vor %d Monaten"), floor(days / 30))
 end
 
 function Util.Date(timestamp)
@@ -198,6 +199,6 @@ end
 
 -- Secret values (Midnight engine) must never reach string functions.
 function Util.Accessible(...)
-    if canaccessvalue then return canaccessvalue(...) end
+    if canaccessvalue then for i=1,select("#",...) do local v=select(i,...); if not canaccessvalue(v) then return false end end end
     return true
 end

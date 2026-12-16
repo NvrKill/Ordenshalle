@@ -21,6 +21,9 @@ local MINIMAP_YARDS = {
 Map.positions = {}             -- [name] = { m, x, y, X, Y, i, at }
 local lastSent = { at = 0 }
 local sharingAnnounced = false
+local shareEpoch=0
+local lastShareSetting
+local sendState="MAP_WAITING"
 
 local sqrt, cos, sin, floor = math.sqrt, math.cos, math.sin, math.floor
 
@@ -34,50 +37,68 @@ end
 ---------------------------------------------------------------------------
 local function currentPosition()
     if IsInInstance() then return nil end
+    if not C_Map or not C_Map.GetBestMapForUnit or not C_Map.GetPlayerMapPosition then return nil end
     local mapID = C_Map.GetBestMapForUnit("player")
-    if not mapID then return nil end
+    if not Util.Accessible(mapID) or not OH.Validation.Number(mapID,1,100000,true) then return nil end
     local pos = C_Map.GetPlayerMapPosition(mapID, "player")
     if not pos then return nil end
-    local x, y = pos:GetXY()
-    local worldX, worldY, _, instance = UnitPosition("player")
-    if not x or not worldX or not Util.Accessible(x, worldX) then return nil end
-    return { m = mapID, x = round(x, 4), y = round(y, 4), X = round(worldX, 1), Y = round(worldY, 1), i = instance }
+    local x,y=pos:GetXY()
+    if not Util.Accessible(x,y) or not OH.Validation.Number(x,0,1) or not OH.Validation.Number(y,0,1) then return nil end
+    local result={m=mapID,x=round(x,4),y=round(y,4)}
+    if UnitPosition then
+        local ok,X,Y,_,i=pcall(UnitPosition,"player")
+        if ok and Util.Accessible(X,Y,i) and OH.Validation.Number(X,-10000000,10000000) and OH.Validation.Number(Y,-10000000,10000000) and OH.Validation.Number(i,0,1000000,true) then
+            result.X,result.Y,result.i=round(X,1),round(Y,1),i
+        end
+    end
+    return result
 end
 
 local function sendPosition()
     if not OH.guild then return end
-    if not OH.settings.map.share then
+    local sharing=OH.settings.map.share==true
+    if lastShareSetting~=sharing then shareEpoch=shareEpoch+1; lastShareSetting=sharing; lastSent={at=0} end
+    if not sharing then
+        sendState="MAP_SHARE_OFF"
         if sharingAnnounced then
-            OH.Comm:Send(PREFIX, { off = true }, "GUILD")
-            sharingAnnounced = false
+            local accepted=OH.Comm:Send(PREFIX,{off=true},"GUILD",nil,true)
+            if accepted then sharingAnnounced=false end
         end
         return
     end
     local pos = currentPosition()
     if not pos then
+        sendState="MAP_UNAVAILABLE"
         if sharingAnnounced then
-            OH.Comm:Send(PREFIX, { off = true }, "GUILD")
-            sharingAnnounced = false
+            shareEpoch=shareEpoch+1; lastSent={at=0}
+            if OH.Comm:Send(PREFIX,{off=true},"GUILD",nil,true) then sharingAnnounced=false end
         end
         return
     end
     local now = GetTime()
-    local moved = not lastSent.X or lastSent.i ~= pos.i
-        or sqrt((pos.X - lastSent.X) ^ 2 + (pos.Y - lastSent.Y) ^ 2) >= MIN_MOVE
+    local moved=lastSent.m~=pos.m or lastSent.i~=pos.i
+    if not moved and pos.X and lastSent.X then moved=sqrt((pos.X-lastSent.X)^2+(pos.Y-lastSent.Y)^2)>=MIN_MOVE
+    elseif not moved then moved=pos.x~=lastSent.x or pos.y~=lastSent.y end
     if not moved and now - lastSent.at < KEEPALIVE then return end
-    pos.l = UnitLevel("player")
-    OH.Comm:Send(PREFIX, pos, "GUILD")
-    lastSent = { at = now, X = pos.X, Y = pos.Y, i = pos.i }
-    sharingAnnounced = true
+    local guild,epoch=OH.guild,shareEpoch
+    local sent={at=now,m=pos.m,x=pos.x,y=pos.y,X=pos.X,Y=pos.Y,i=pos.i}
+    lastSent=sent; sendState="MAP_QUEUED"
+    local ok=OH.Comm:Send(PREFIX,pos,"GUILD",nil,false,function(success)
+        if OH.guild==guild and shareEpoch==epoch and lastSent==sent then
+            if success then sendState="MAP_SENT" else lastSent={at=0}; sendState="MAP_SEND_FAILED" end
+        end
+    end,function() return OH.guild==guild and shareEpoch==epoch and OH.settings.map.share and not IsInInstance() end)
+    if ok then sharingAnnounced=true else lastSent={at=0}; sendState="MAP_SEND_FAILED" end
 end
 
 local function onPosition(data, sender, channel)
     if channel~="GUILD" or not OH.guild or not OH.Roster:IsLoaded() or not OH.Roster:Get(sender) or type(data) ~= "table" then return end
     if data.off then
         Map.positions[sender] = nil
-    elseif OH.Validation.Number(data.m,1,100000,true) and OH.Validation.Number(data.x,0,1) and OH.Validation.Number(data.y,0,1) and OH.Validation.Number(data.X,-10000000,10000000) and OH.Validation.Number(data.Y,-10000000,10000000) and OH.Validation.Number(data.i,0,1000000,true) then
-        data.at = GetTime()
-        Map.positions[sender] = data
+    elseif OH.Validation.Number(data.m,1,100000,true) and OH.Validation.Number(data.x,0,1) and OH.Validation.Number(data.y,0,1) then
+        local pos={m=data.m,x=data.x,y=data.y,at=GetTime()}
+        if OH.Validation.Number(data.X,-10000000,10000000) and OH.Validation.Number(data.Y,-10000000,10000000) and OH.Validation.Number(data.i,0,1000000,true) then pos.X,pos.Y,pos.i=data.X,data.Y,data.i end
+        Map.positions[sender]=pos
     end
     Map:RefreshWorldMap()
 end
@@ -91,12 +112,13 @@ end
 ---------------------------------------------------------------------------
 function Map:Project(pos, mapID)
     if pos.m == mapID then return pos.x, pos.y end
+    if not C_Map or not C_Map.GetWorldPosFromMapPos or not C_Map.GetMapPosFromWorldPos or not CreateVector2D then return nil end
     local continent, world = C_Map.GetWorldPosFromMapPos(pos.m, CreateVector2D(pos.x, pos.y))
     if not continent or not world then return nil end
     local _, mapPos = C_Map.GetMapPosFromWorldPos(continent, world, mapID)
     if not mapPos then return nil end
     local x, y = mapPos:GetXY()
-    if not x or x < 0 or x > 1 or y < 0 or y > 1 then return nil end
+    if not Util.Accessible(x,y) or not OH.Validation.Number(x,0,1) or not OH.Validation.Number(y,0,1) then return nil end
     return x, y
 end
 
@@ -107,6 +129,7 @@ end
 OrdenshalleMapPinMixin = {}
 
 local provider
+local refreshQueued=false
 
 -- Blizzard_WorldMap may load after us; build the pin mixin and provider once it exists.
 local function setupWorldMap()
@@ -117,7 +140,7 @@ local function setupWorldMap()
         self:SetScalingLimits(1, 1.0, 1.25)
     end
 
-    function OrdenshalleMapPinMixin:OnAcquired(name, pos)
+    function OrdenshalleMapPinMixin:OnAcquired(name, pos, x, y)
         self:UseFrameLevelType("PIN_FRAME_LEVEL_TOPMOST")
         self.name, self.pos = name, pos
         local member = OH.Roster:Get(name)
@@ -127,7 +150,7 @@ local function setupWorldMap()
         else
             self.Icon:SetTexture(OH.UI:EmblemTexture())
         end
-        self:SetPosition(Map:Project(pos, self:GetMap():GetMapID()))
+        self:SetPosition(x,y)
     end
 
     -- The default passthrough handling calls a protected function; pins only need hover.
@@ -143,34 +166,42 @@ local function setupWorldMap()
         GameTooltip:Hide()
     end
 
-    provider = CreateFromMixins(MapCanvasDataProviderMixin)
+    local newProvider = CreateFromMixins(MapCanvasDataProviderMixin)
 
-    function provider:RemoveAllData()
+    function newProvider:RemoveAllData()
         self:GetMap():RemoveAllPinsByTemplate(PIN_TEMPLATE)
     end
 
-    function provider:RefreshAllData()
+    function newProvider:RefreshAllData()
         self:RemoveAllData()
         if not OH.guild or not OH.settings.map.world then return end
         local mapID = self:GetMap():GetMapID()
         if not mapID then return end
         for name, pos in pairs(Map.positions) do
-            if fresh(pos) and OH.Roster:Get(name) and Map:Project(pos, mapID) then
-                self:GetMap():AcquirePin(PIN_TEMPLATE, name, pos)
+            if fresh(pos) and OH.Roster:Get(name) then
+                local ok,x,y=pcall(Map.Project,Map,pos,mapID)
+                if ok and x~=nil and y~=nil then self:GetMap():AcquirePin(PIN_TEMPLATE,name,pos,x,y) end
             end
         end
     end
 
-    function provider:OnMapChanged()
+    function newProvider:OnMapChanged()
         self:RefreshAllData()
     end
 
-    WorldMapFrame:AddDataProvider(provider)
+    WorldMapFrame:AddDataProvider(newProvider)
+    provider=newProvider
+    if WorldMapFrame.HookScript then WorldMapFrame:HookScript("OnShow",function() provider:RefreshAllData() end) end
 end
 
 function Map:RefreshWorldMap()
-    if provider and WorldMapFrame:IsShown() then
-        OH.Debounce("Map.world", 0.3, function() provider:RefreshAllData() end)
+    if not provider then setupWorldMap() end
+    if provider and WorldMapFrame:IsShown() and not refreshQueued then
+        refreshQueued=true
+        OH.After(0.3,function()
+            refreshQueued=false
+            if provider and WorldMapFrame:IsShown() then provider:RefreshAllData() end
+        end)
     end
 end
 
@@ -201,9 +232,9 @@ end
 
 local function updateMinimap()
     local used = 0
-    if OH.guild and OH.settings.map.minimap and not IsInInstance() then
+    if OH.guild and OH.settings.map.minimap and UnitPosition and Minimap and not IsInInstance() then
         local playerX, playerY, _, playerInstance = UnitPosition("player")
-        if playerX and Util.Accessible(playerX) then
+        if Util.Accessible(playerX,playerY,playerInstance) and type(playerX)=="number" and type(playerY)=="number" and type(playerInstance)=="number" then
             local zoom = Minimap:GetZoom()
             local yards = (IsIndoors() and MINIMAP_YARDS.indoor or MINIMAP_YARDS.outdoor)[zoom] or 466
             local radius = yards / 2
@@ -260,6 +291,12 @@ function Map:CountByZone()
     return zones
 end
 
+function Map:Status()
+    local n=0
+    for name,pos in pairs(self.positions) do if fresh(pos) and OH.Roster:Get(name) then n=n+1 end end
+    return n,sendState,provider~=nil
+end
+
 function Map:SettingsChanged()
     lastSent = { at = 0 }
     sendPosition()
@@ -278,6 +315,8 @@ function Map:OnInit()
 end
 
 function Map:OnGuildReady()
+    setupWorldMap()
+    local guild=OH.guild; OH.After(2,function() if OH.guild==guild then sendPosition() end end)
     if self.ticker then return end
     self.ticker = OH.Every(SEND_INTERVAL, sendPosition)
     minimapFrame = minimapFrame or CreateFrame("Frame")
@@ -296,11 +335,11 @@ function Map:OnGuildReady()
     end)
 end
 
-OH:Listen("MEMBER_OFFLINE", function(name) Map.positions[name] = nil end)
+OH:Listen("MEMBER_OFFLINE", function(name) Map.positions[name] = nil; Map:RefreshWorldMap() end)
 
 -- Do not retain location caches across guild changes.
 function Map:OnGuildLeft()
     self.positions = {}
-    lastSent = { at = 0 }; sharingAnnounced = false
+    lastSent = { at = 0 }; sharingAnnounced = false; shareEpoch=shareEpoch+1; lastShareSetting=nil; sendState="MAP_WAITING"
     self:RefreshWorldMap(); updateMinimap()
 end

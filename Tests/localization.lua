@@ -21,7 +21,12 @@ for _,entry in ipairs(OH.LanguageChoices) do
 end
 client='frFR'; OH.settings.language='auto'; OH.InitLanguage(); eq(OH.T('Mitglieder'),'Membres','French')
 eq(OH.SetLanguage('jaJP'),true,'manual language saved'); eq(OH.GetLanguage(),'frFR','current UI remains consistent until reload'); OH.InitLanguage(); eq(OH.GetLanguage(),'jaJP','manual overrides client'); eq(OH.T('Mitglieder'),'メンバー','Japanese')
-eq(OH.T('Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.'),'No inventory. Open the bank; only shared tabs are synchronized.','English fallback')
+local bankKey='Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt.'
+local bankJA=OH.Locales.jaJP[bankKey]
+eq(OH.T(bankKey),'在庫なし。銀行を開いてください。共有済みタブのみ同期されます。','Japanese bank message')
+OH.Locales.jaJP[bankKey]=nil
+eq(OH.T(bankKey),OH.Locales.enUS[bankKey],'English fallback with simulated missing key')
+OH.Locales.jaJP[bankKey]=bankJA
 eq(OH.SetLanguage('noSuchLocale'),false,'invalid locale rejected'); eq(OH.SetLanguage(nil),false,'nil rejected')
 eq(OH.SetLanguage('auto'),true,'restore automatic'); client='unknown'; OH.InitLanguage(); eq(OH.GetLanguage(),'enUS','unknown client falls back'); eq(OH.T('Mitglieder'),'Members','English fallback')
 OH.settings.language='esMX'; OH.InitLanguage(); eq(OH.T('Mitglieder'),'Miembros','regional fallback'); eq(OH.T('Dungeonbrowser'),'Buscador de calabozos','regional override')

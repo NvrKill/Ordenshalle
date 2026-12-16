@@ -69,6 +69,8 @@ OH.Map={positions={Alt={X=130,Y=160,i=1,at=990},Offline={X=110,Y=200,i=1,at=800}
 OH.DungeonBrowser={TTL=180,listings={Alt={id='one',at=990,lo=30,hi=50,dungeons={'Gnomeregan'},members={Alt='T'}},Offline={id='old',at=700}},pending={},applications={},Counts=function() return {T=1,H=0,D=0} end}
 local notices={}; OH.Herald={Show=function(_,a,b,icon,sound,callback) if OH.Immersion:CanToast() then notices[#notices+1]={a,b,callback=callback} end end,Clear=function() end}
 OH.Every=function() return {} end
+function OH.DungeonBrowser.Slots(r) return OH.Util.Count(r.members or {})+OH.Util.Count(r.party or {})+(r.outside or 0) end
+function OH.DungeonBrowser:CanApplyRole(r,role) return self.Slots(r)<5 and self.Counts(r)[role]<({T=1,H=1,D=3})[role] end
 local opened,openedPage,openedOwner,openedPerson; UI.Toggle=function(_,p) opened=p end; UI.OpenDungeonBrowser=function(page,owner,person) opened='dungeons'; openedPage,openedOwner,openedPerson=page,owner,person end; UI.ShowMember=function(_,n) opened=n end; UI.NameText=function(_,n) return n end; UI.EmblemTexture=function() return 'emblem' end
 local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
 load('Core/Localization.lua'); for _,e in ipairs(OH.LanguageChoices) do if e[1]~='auto' then load('Localization/'..e[1]..'.lua') end end; OH.InitLanguage(); load('UI/Theme.lua'); load('UI/Immersion.lua')

@@ -16,6 +16,11 @@ local onlineCount = 0
 local loaded = false
 local sessionPrimed = false      -- first build of the session sets the baseline quietly
 local pendingLeft = {}
+local scheduledGuild
+local knownPresence, recentPresence = {}, {}
+-- Logout evidence must outlive the five-second UI presence cache.
+local whisperBlocked = {}
+local function inGame(presence) return presence==1 or presence==4 or presence==5 end
 local classCache, raceCache = {}, {}
 
 local function guildClubId()
@@ -55,6 +60,7 @@ local function buildMember(info, memberId)
     if type(info) ~= "table" or not info.name or not Util.Accessible(info.name) then return nil end
     local name = Util.FullName(info.name)
     if not name then return nil end
+    if not Util.Accessible(info.presence) then return nil end
     local member = {
         name = name,
         memberId = memberId,
@@ -157,8 +163,23 @@ function Roster:Rebuild()
 
     local fresh, list, byId, count = {}, {}, {}, 0
     for _, memberId in ipairs(ids) do
-        local member = buildMember(C_Club.GetMemberInfo(clubId, memberId), memberId)
+        local ok, member = pcall(function() return buildMember(C_Club.GetMemberInfo(clubId, memberId), memberId) end)
+        if not ok then member=nil end
         if member then
+            -- Only raw roster evidence (not the event overlay) can confirm
+            -- an offline-to-online transition when a login event was missed.
+            if member.presence==3 or member.presence==2 then
+                whisperBlocked[member.name]="seenOffline"
+            elseif inGame(member.presence) and whisperBlocked[member.name]=="seenOffline" then
+                whisperBlocked[member.name]=nil
+            end
+            local recent=recentPresence[member.name]
+            if recent then
+                if GetTime()-recent.at<5 then
+                    member.presence=recent.value; member.online=PRESENCE_ONLINE[recent.value]==true
+                    member.mobile,member.away,member.busy=recent.value==2,recent.value==4,recent.value==5
+                else recentPresence[member.name]=nil end
+            end
             updateFacts(member)
             fresh[member.name] = member
             list[#list + 1] = member
@@ -166,9 +187,9 @@ function Roster:Rebuild()
             if member.online then count=count+1 end
         end
     end
-    if #list == 0 then return end
+    -- An incomplete/secret roster is not evidence that a player left or lost rights.
+    if #list == 0 or (OH.playerName and not fresh[OH.playerName]) then return end
 
-    local previous = byName
     members, byName, byMemberId = list, fresh, byId
     onlineCount = count
     loaded = true
@@ -176,12 +197,19 @@ function Roster:Rebuild()
     local diff = diffAgainstSnapshot(fresh)
     if sessionPrimed then
         for name, member in pairs(fresh) do
-            local before = previous[name]
-            if before and before.online ~= member.online then
-                OH:Fire(member.online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", name)
+            local before = knownPresence[name]
+            if member.presence == 0 or member.presence == nil then
+                if before~=nil then member.online=before end
+            else
+                if before~=nil and before~=member.online then OH:Fire(member.online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", name) end
+                knownPresence[name]=member.online
             end
         end
     end
+    for name,member in pairs(fresh) do if member.presence~=nil and member.presence~=0 then knownPresence[name]=member.online end end
+    for name in pairs(knownPresence) do if not fresh[name] and not pendingLeft[name] then knownPresence[name]=nil end end
+    for name in pairs(whisperBlocked) do if not fresh[name] and not pendingLeft[name] then whisperBlocked[name]=nil end end
+    onlineCount=0; for _,member in ipairs(list) do if member.online then onlineCount=onlineCount+1 end end
     sessionPrimed = true
 
     OH:Fire("ROSTER_UPDATED")
@@ -189,7 +217,14 @@ function Roster:Rebuild()
 end
 
 local function scheduleRebuild(delay)
-    OH.Debounce("Roster.rebuild", delay or 1, function() Roster:Rebuild() end)
+    local guild=OH.guild
+    if not guild or scheduledGuild==guild then return end
+    scheduledGuild=guild
+    OH.After(delay or 1,function()
+        if scheduledGuild~=guild then return end
+        scheduledGuild=nil
+        if OH.guild==guild then Roster:Rebuild() end
+    end)
 end
 
 function Roster:Request()
@@ -200,9 +235,20 @@ end
 local function onPresence(_, clubId, memberId, presence)
     if clubId ~= guildClubId() or not loaded or not Util.Accessible(memberId, presence) then return end
     local member = byMemberId[memberId]
+    if presence==nil or presence==0 then
+        if member then member.presence=0; OH:Fire("ROSTER_UPDATED") end
+        scheduleRebuild(); return
+    end
     if not member then scheduleRebuild() return end
+    if inGame(presence) then whisperBlocked[member.name]=nil
+    else
+        -- Keep a block even if the club cache still reports the old state.
+        whisperBlocked[member.name]="event"
+    end
     local online = PRESENCE_ONLINE[presence] == true
     member.presence, member.mobile, member.away, member.busy = presence, presence == 2, presence == 4, presence == 5
+    recentPresence[member.name]={value=presence,at=GetTime()}
+    knownPresence[member.name]=online
     if member.online ~= online then
         member.online = online
         onlineCount = onlineCount + (online and 1 or -1)
@@ -211,8 +257,48 @@ local function onPresence(_, clubId, memberId, presence)
         OH:Fire(online and "MEMBER_ONLINE" or "MEMBER_OFFLINE", member.name)
         OH:Fire("ROSTER_UPDATED")
     end
+    -- Mobile/unknown presence can change reachability without changing the
+    -- existing online indicator. Notify the transport in either case.
+    if not inGame(presence) then OH:Fire("WHISPER_UNREACHABLE",member.name) end
     scheduleRebuild(3)
 end
+
+-- Some clients do not emit every club presence event. Use only a matching native
+-- system message and a character already known in this guild; never parse chat posts.
+local function matchSystem(template,message)
+    if type(template)~="string" or template=="" then return nil end
+    local parts,at={},1
+    while true do
+        local first,last=template:find("%%s",at)
+        local literal=template:sub(at,first and first-1 or #template)
+        parts[#parts+1]=literal:gsub("([^%w])","%%%1")
+        if not first then break end
+        parts[#parts+1]="(.-)"; at=last+1
+    end
+    if at==1 then return nil end
+    local captures={message:match("^"..table.concat(parts).."$")}
+    for _,value in ipairs(captures) do
+        local candidate=value:match("|Hplayer:([^:|]+)") or value:match("^([^:|]+)")
+        local name=candidate and Util.FullName(candidate)
+        if name and byName[name] then return byName[name] end
+    end
+end
+OH:RegisterEvent("CHAT_MSG_SYSTEM",function(_,message)
+    if not OH.guild or not loaded or not Util.Accessible(message) or type(message)~="string" then return end
+    local member=matchSystem(ERR_FRIEND_ONLINE_SS,message)
+    local presence=1
+    if not member then member=matchSystem(ERR_FRIEND_OFFLINE_S,message); presence=3 end
+    if member and member.name~=OH.playerName then
+        onPresence(nil,guildClubId(),member.memberId,presence)
+    else
+        -- Native player-not-found replies can arrive before presence changes.
+        -- No chat filtering, no WHO query; quarantine only the identified guild peer.
+        local missing=matchSystem(ERR_CHAT_PLAYER_NOT_FOUND_S,message)
+        if missing and missing.name~=OH.playerName then
+            Roster:BlockWhisper(missing.name)
+        end
+    end
+end)
 
 ---------------------------------------------------------------------------
 -- Queries
@@ -221,6 +307,28 @@ function Roster:IsLoaded() return loaded end
 function Roster:All() return members end
 function Roster:Get(name) return name and byName[name] or nil end
 function Roster:Count() return #members end
+
+-- Local club-cache lookup only. Never issue a WHO query or a whisper probe.
+-- Unknown/secret/mobile/offline data is not permission to send.
+function Roster:BlockWhisper(name)
+    if not loaded or not byName[name] then return end
+    whisperBlocked[name]="event"
+    OH:Fire("WHISPER_UNREACHABLE",name)
+end
+
+function Roster:CanWhisper(name)
+    local member=loaded and OH.guild and byName[name]
+    if not member or member.online~=true or not inGame(member.presence) or whisperBlocked[name] then return false end
+    local clubId=guildClubId()
+    if not clubId or inLockdown() or not C_Club.GetMemberInfo then return false end
+    local ok,allowed=pcall(function()
+        local info=C_Club.GetMemberInfo(clubId,member.memberId)
+        if type(info)~="table" or not Util.Accessible(info,info.name,info.presence) or Util.FullName(info.name)~=name then return false end
+        if info.presence==3 or info.presence==2 then whisperBlocked[name]="seenOffline" end
+        return inGame(info.presence)
+    end)
+    return ok and allowed==true
+end
 
 function Roster:OnlineCount()
     return onlineCount
@@ -248,6 +356,7 @@ end
 function Roster:OnGuildReady()
     loaded, sessionPrimed, onlineCount = false, false, 0
     members, byName, byMemberId, pendingLeft = {}, {}, {}, {}
+    knownPresence={}; recentPresence={}; whisperBlocked={}; scheduledGuild=nil
     self:Request()
     scheduleRebuild(2)
     if not self.ticker then
@@ -259,6 +368,7 @@ end
 
 function Roster:OnGuildLeft()
     loaded, onlineCount = false, 0
+    knownPresence={}; recentPresence={}; whisperBlocked={}; scheduledGuild=nil
     members, byName, byMemberId = {}, {}, {}
     OH:Fire("ROSTER_UPDATED")
 end

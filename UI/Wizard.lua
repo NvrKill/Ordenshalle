@@ -38,7 +38,7 @@ local function create()
 end
 function Wizard:Open(force)
  if not OH.guild or (not force and (OH.charDB.wizardDone or deferred)) then return end
- if InCombatLockdown and InCombatLockdown() then
+ if (InCombatLockdown and InCombatLockdown()) or (not force and UI.HasEditingFocus()) then
   if not waiting then local key=OH.guildKey; waiting=true; OH.After(10,function() waiting=false; if OH.guildKey==key then Wizard:Open(force) end end) end; return
  end
  if not frame then create() end

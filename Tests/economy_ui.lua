@@ -7,7 +7,9 @@ function OH:Fire() end
 local roster={Officer={name='Officer',rankOrder=2,level=60},Member={name='Member',rankOrder=3,level=42}}
 OH.Roster={IsLoaded=function() return true end,Get=function(_,n) return roster[n] end,All=function() return {roster.Officer,roster.Member} end}
 OH.Guild={IsOfficer=function(_,n) return n=='Officer' end,RankName=function(_,r) return 'Rank '..r end}; OH.Players={MainOf=function(_,n) return n end}; OH.Statistics={Collect=function() return {roles={T=1,H=1}} end}
-OH.Comm={Send=function(_,p,d,c,target) OH.sent[#OH.sent+1]={p,d,c,target}; return true end}
+local reject=false
+OH.Comm={Send=function(_,p,d,c,target,urgent,done) if reject then if done then done(false,"API_9") end; return true end; OH.sent[#OH.sent+1]={p,d,c,target}; if done then done(true) end; return true end}
+OH.Guild.AmIGuildMaster=OH.Guild.AmIGuildMaster or function() return false end
 local function load(p) assert(loadfile(p))('Ordenshalle',OH) end
 load('Core/Util.lua'); load('Core/Localization.lua'); load('Localization/enUS.lua'); load('Localization/deDE.lua'); load('Core/Permissions.lua'); load('Modules/Economy.lua'); local E=OH.Economy
 local wishes={}; local bank=nil
@@ -26,13 +28,18 @@ function W:ClearFocus() self.focused=false end
 function W:SetFocus() self.focused=true end
 function W:HasFocus() return self.focused==true end
 local UI={}; OH.UI=UI
+load('UI/Focus.lua')
+function OH.SafeCall(fn,...) fn(...); return true end
+function OH.After(_,fn) fn() end
+function W:GetParent() return self.parent end
+function W:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
 function CreateFrame(_,_,p) return widget('frame',p) end
 function UI:RegisterTab(def) self.def=def end
 function UI.Text(p,t) return widget('text',p,t) end
 function UI.FlatButton(p,t,w,h,fn) local f=widget('button',p,t); f.label=widget('label',f,t); f.click=fn; return f end
 function UI.Surface() end
 function UI.Search(p,w,fn) local f=widget('search',p); f.change=fn; return f end
-function UI.Edit(p) return widget('edit',p) end
+function UI.Edit(p) return UI.TrackInput(widget('edit',p)) end
 function UI.MultiEdit(p) return widget('scroll',p),widget('note',p) end
 function UI:ShowMember(n) self.profile=n end
 function UI.ChoiceMenu() end
@@ -60,4 +67,29 @@ OH.playerName='Member'; UI.def.refresh(p); click('Crafting orders'); click('Save
 local input=edit(1,'123'); click('Save'); eq(textHas('Enter a whole quantity'),true,'specific missing quantity feedback')
 local cleared=false; GetCursorInfo=function() return 'item',123,'item:123:0' end; ClearCursor=function() cleared=true end
 input:OnReceiveDrag(); eq(input:GetText(),'123','dragged item ID'); eq(cleared,true,'accepted cursor cleared'); edit(2,'2'); click('Save'); eq(#E:List('order'),1,'ordinary member order'); eq(textHas('Saved locally.'),true,'publication feedback'); click('Start synchronization'); eq(textHas('Sync requested.'),true,'manual request feedback'); click('Start synchronization'); eq(textHas('Sync already requested'),true,'cooldown not generic error');
+-- The live report: valid form, native rejection, local order must remain visible.
+reject=true; edit(1,'2870'); edit(2,'1'); edit(4,'Officer'); edit(5,'Materials only'); click('Save')
+eq(#E:List('order'),2,'failed transport still saves locally'); eq(E:PendingCount(),1,'pending publication visible'); eq(textHas('Saved locally. Transmission failed'),true,'accurate failure message'); eq(textHas('API_9'),true,'numeric API reason visible'); reject=false; click('Start synchronization'); eq(E:PendingCount(),0,'manual retry bypasses discovery cooldown'); eq(textHas('Retransmission requested'),true,'manual retry feedback')
+-- Exercise each actual editor under both client languages. The stricter mock
+-- simulates clients where touching visibility during focus can lose keyboard input.
+local originalShown=W.SetShown
+function W:SetShown(v) if self.kind=='edit' and self:HasFocus() then self:ClearFocus() end; originalShown(self,v) end
+for _,locale in ipairs({'enUS','deDE'}) do
+ OH.settings.language=locale; OH.InitLanguage(); OH.playerName='Officer'; OH.guildKey='Focus-'..locale; OH.guild={events={}}; wishes={}; widgets={}
+ local panel=widget('panel'); UI.def.build(panel); UI.def.refresh(panel)
+ for _,mode in ipairs({'EC_PROJECTS','EC_DEMAND','EC_ORDERS','EC_WISHES','EC_LEDGER'}) do
+  click(OH.T(mode)); local input
+  for _,w in ipairs(widgets) do if w.kind=='edit' and w.shown then input=w; break end end
+  eq(input~=nil,true,locale..' '..mode..' editor visible')
+  local draft=string.rep('x',65); input:SetText(draft); input:SetFocus()
+  local updates=0; local function redraw() updates=updates+1; UI.def.refresh(panel) end
+  local function stamp() return UI.InputContext(panel) end
+  UI.RefreshInputScope(panel,redraw,stamp,true); updates=0
+  for i=1,20 do UI.RefreshInputScope(panel,redraw,stamp,false) end
+  eq(updates,0,locale..' '..mode..' shared background protection')
+  eq(input:HasFocus(),true,locale..' '..mode..' repeated refresh retains keyboard focus')
+  eq(input:GetText(),draft,locale..' '..mode..' draft unchanged')
+  input:ClearFocus(); input:OnEditFocusLost(); eq(updates,1,locale..' '..mode..' deferred update resumes'); eq(input:GetText(),draft,locale..' '..mode..' deferred refresh retains draft')
+ end
+end
 print('PASS: '..count..' economy UI assertions')

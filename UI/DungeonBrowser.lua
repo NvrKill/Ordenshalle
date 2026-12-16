@@ -270,7 +270,7 @@ resizeLists=function()
 end
 local moving=false
 local function moveTo(parent)
- frame:Hide(); frame:SetParent(parent); frame:ClearAllPoints(); frame:SetAllPoints(parent)
+ UI.CancelInputRefresh(frame); frame:Hide(); frame:SetParent(parent); frame:ClearAllPoints(); frame:SetAllPoints(parent)
  frame:SetFrameStrata(parent:GetFrameStrata()); frame:SetFrameLevel(parent:GetFrameLevel()+1); frame:Show(); resizeLists(); refresh()
 end
 dock=function(openMain)
@@ -309,7 +309,10 @@ undock=function()
  moving=true
  floating:Show(); moveTo(floating.Inset or floating); placeholder:Show(); detachButton:SetText(T('Integrieren')); moving=false
 end
-UI:RegisterTab({name='dungeons',label='Dungeonbrowser (0)',tabLabel=function() return UI:DungeonTabLabel() end,visible=function() return OH.guild~=nil end,build=build,refresh=function() refresh() end})
+local function backgroundRefresh()
+ if frame and frame:IsVisible() then UI.RefreshInputScope(frame,refresh,UI.InputContext,false) end
+end
+UI:RegisterTab({name='dungeons',label='Dungeonbrowser (0)',tabLabel=function() return UI:DungeonTabLabel() end,visible=function() return OH.guild~=nil end,build=build,refresh=backgroundRefresh})
 function UI.OpenDungeonBrowser(which,owner,person)
  if not OH.guild then U.Print('Der Dungeonbrowser ist nur für Gildenmitglieder verfügbar.'); return end
  UI:Toggle('dungeons')
@@ -347,20 +350,20 @@ OH:Listen('DUNGEON_UPDATED',function()
   if not notified[key] then U.Print('Neue Dungeonbewerbung: '..U.ShortName(name)..' ('..roleLabel(entry.role)..'). /oh dungeon → Meine Gruppe') end
  end
  notified=current
- refresh(); refreshRolePicker()
+ backgroundRefresh(); refreshRolePicker()
 end)
 function UI.OpenDungeonRoleCheck()
  local owner,id=B:FindRoleRequest()
  if owner then showRolePicker(owner,id) else B:Query(); U.Print(T('DB_ROLE_QUERY')) end
 end
 OH:Listen('DUNGEON_ROLE_REQUEST',function(owner,id) showRolePicker(owner,id) end)
-OH:RegisterEvent('GROUP_ROSTER_UPDATE',function() refresh(); refreshRolePicker() end)
-OH:Listen('ROSTER_UPDATED',function() refresh(); refreshRolePicker() end)
-OH:RegisterEvent('PLAYER_LEVEL_UP',function() refresh() end)
+OH:RegisterEvent('GROUP_ROSTER_UPDATE',function() backgroundRefresh(); refreshRolePicker() end)
+OH:Listen('ROSTER_UPDATED',function() backgroundRefresh(); refreshRolePicker() end)
+OH:RegisterEvent('PLAYER_LEVEL_UP',backgroundRefresh)
 OH:Listen('GUILD_LEFT',function()
  if picker then picker:Hide() end
  if frame then
-  dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=true; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
+  UI.CancelInputRefresh(frame); dock(false); selectedOwner=nil; browseOwner=nil; selectedPerson=nil; selected={}; role=nil; showAll=true; find.all=true; if find.allCheck.Refresh then find.allCheck:Refresh() end
   create.custom:SetText(''); create.note:SetText('')
   local lvl=UnitLevel('player') or 1; create.lo:SetText(tostring(math.max(1,lvl-5))); create.hi:SetText(tostring(math.min(100,lvl+5)))
   page='find'; showPage('find')

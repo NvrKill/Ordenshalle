@@ -2,7 +2,13 @@
 local _,OH=...
 local T = OH.T or function(key) return key end
 local UI,U=OH.UI,OH.Util
-StaticPopupDialogs["OH3_FULL_SYNC"]={text="Alle verfügbaren Datensätze eines Partners erneut anfordern? Bei großen Gilden kann das länger dauern. Lokale Daten werden nicht gelöscht.",button1="Starten",button2=CANCEL or "Abbrechen",OnAccept=function() OH.Sync:Hello(true) end,timeout=0,whileDead=true,hideOnEscape=true}
+local function manual(full)
+    local ok,reason=OH.Sync:Manual(full); U.Print(T(reason or "SYNC_SEND_FAILED")); OH:Fire("SYNC_STATUS")
+end
+local function fullPopup()
+    StaticPopupDialogs["OH3_FULL_SYNC"]={text=T("SYNC_FULL_PROMPT"),button1=T("SYNC_START"),button2=T("AS_CANCEL"),OnAccept=function() manual(true) end,timeout=0,whileDead=true,hideOnEscape=true}
+    StaticPopup_Show("OH3_FULL_SYNC")
+end
 local function ver(s)
     if type(s)~="string" then return nil end
     local a,b,c=s:match("^(%d+)%.(%d+)%.(%d+)$")
@@ -13,8 +19,8 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
     local status=UI.Label(panel,"", "GameFontHighlightSmall") status:SetPoint("TOPLEFT",8,-31) status:SetPoint("RIGHT",-8,0) status:SetWordWrap(true)
     local counts=UI.Label(panel,"", "GameFontHighlightSmall") counts:SetPoint("TOPLEFT",8,-72) counts:SetPoint("RIGHT",-8,0) counts:SetWordWrap(true)
     local hint=UI.Label(panel,"", "GameFontDisableSmall") hint:SetPoint("TOPLEFT",8,-105) hint:SetPoint("RIGHT",-8,0) hint:SetWordWrap(true)
-    local start=UI.Button(panel,T("Datenabgleich starten"),180,function() OH.Sync:Hello() end) start:SetPoint("TOPLEFT",8,-139)
-    local full=UI.Button(panel,T("Vollabgleich …"),130,function() StaticPopup_Show("OH3_FULL_SYNC") end) full:SetPoint("LEFT",start,"RIGHT",5,0)
+    local start=UI.Button(panel,T("Datenabgleich starten"),180,function() manual(false) end) start:SetPoint("TOPLEFT",8,-139)
+    local full=UI.Button(panel,T("Vollabgleich …"),130,fullPopup) full:SetPoint("LEFT",start,"RIGHT",5,0)
     local security=UI.Button(panel,T("Rechte …"),100,function() UI.OpenSecurityWindow() end) security:SetPoint("LEFT",full,"RIGHT",5,0)
     local officer=UI.Button(panel,T("AS_TITLE"),175,function() UI:SelectTabByName("adminsync") end) officer:SetPoint("TOPRIGHT",-10,-5)
     local quality=UI.Button(panel,T("QA_TITLE"),180,function() UI:SelectTabByName("quality") end) quality:SetPoint("RIGHT",officer,"LEFT",-8,0)
@@ -37,7 +43,7 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
             row.cells.pending:SetText(r.pending) row.cells.ack:SetText(r.ack) row.cells.failed:SetText(r.failed)
         end,onClick=function(r,mouse)
             if mouse=="RightButton" then
-                if OH.Sync:RequestPeer(r.name) then U.Print("Direkter Abgleich mit "..U.ShortName(r.name).." angefordert.") else U.Print("Kein erreichbarer Partner für den direkten Abgleich.") end
+                if OH.Sync:RequestPeer(r.name) then U.Print(string.format(T("SYNC_DIRECT"),U.ShortName(r.name))) else U.Print(T("SYNC_DIRECT_NONE")) end
             else UI:ShowMember(r.name) end
         end})
     local logs=UI.List(panel,{sortKey="at",sortAsc=false,columns={
@@ -64,16 +70,16 @@ UI:RegisterTab({name="sync",label="Sync",build=function(panel)
             local version=m.name==OH.playerName and OH.version or p.ver or record.ver
             local state
             if version then known=known+1
-                if version==OH.version then current=current+1 state="Aktuelle Version"
-                else other=other+1 state="Andere Version" end
+                if version==OH.version then current=current+1 state=T("Aktuelle Version")
+                else other=other+1 state=T("Andere Version") end
                 if ver(version) and ver(OH.version) and ver(version)>ver(OH.version) then newer=version end
-            else unknown=unknown+1 state="Unbekannt" end
-            if m.online and p.seen and U.Now()-p.seen<600 then state=state.." · Kontakt" elseif m.online then state=state.." · online" else state=state.." · offline" end
+            else unknown=unknown+1 state=T("Unbekannt") end
+            if m.online and p.seen and U.Now()-p.seen<600 then state=state.." · "..T("Kontakt") elseif m.online then state=state.." · online" else state=state.." · offline" end
             if query=="" or U.Contains(m.name,query) then rows[#rows+1]={name=m.name,version=version,state=state,seen=p.seen,pending=pendingBy[m.name] or 0,ack=p.acked or 0,failed=p.failed or 0} end
         end
-        status:SetText(string.format("Bekannt: %d / %d · gleiche Version: %d · andere: %d · unbekannt: %d\nPartner: %d · letzter Empfang: %s · letzter ACK: %s",known,OH.Roster:Count(),current,other,unknown,#(s.partners or {}),U.Ago(s.lastReceived),U.Ago(s.lastAck)))
-        counts:SetText(string.format("Profile: %d · Rezepte: %d · Zuordnungen: %d · Chronik: %d · Bankfächer: %d\nWarteschlange: %d · ACK offen: %d · bestätigt: %d · Wiederholungen: %d · Fehler: %d · abgelehnt: %d · Konflikte: %d",U.Count(g.records),U.Count(g.recipes),U.Count(g.linkEntries),#g.events,U.Count(g.bank and g.bank.tabs or {}),OH.Comm:Pending(s.PREFIX),U.Count(s.pending),h.acked,h.retries,h.failed,h.rejected,h.conflicts))
-        hint:SetText((newer and ("Neuere Version beobachtet: "..newer..". ") or "").."ACK = Nachricht verarbeitet, nicht weltweiter Datenstand. Rechtsklick: direkter Abgleich. Audit lokal.")
+        status:SetText(string.format(T("SYNC_STATUS_COUNTS"),known,OH.Roster:Count(),current,other,unknown,#(s.partners or {}),U.Ago(s.lastReceived),U.Ago(s.lastAck)))
+        counts:SetText(string.format(T("SYNC_DATA_COUNTS"),U.Count(g.records),U.Count(g.recipes),U.Count(g.linkEntries),#g.events,U.Count(g.bank and g.bank.tabs or {}),OH.Comm:Pending(s.PREFIX),U.Count(s.pending),h.acked,h.retries,h.failed,h.rejected,h.conflicts))
+        hint:SetText((s.discoveryState and T(s.discoveryState).." · " or "")..(newer and (string.format(T("SYNC_NEW_VERSION"),newer)..". ") or "")..T("SYNC_ACK_HINT"))
         if mode=="audit" then
             local entries={} for _,r in ipairs(g.audit or {}) do if query=="" or U.Contains(r.action.." "..r.target.." "..(r.actor or ""),query) then entries[#entries+1]=r end end logs:SetItems(entries)
         else logs:SetItems({}) list:SetItems(rows) end

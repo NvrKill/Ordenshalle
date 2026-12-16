@@ -140,7 +140,7 @@ msg({t="B",mid="invalid",o=b,r={v=now,pr={c={}}}},b,"WHISPER") eq(sent[#sent][1]
 -- Multiple peer selection; includes GM and two distinct members.
 Sync.pending={} timers={} Sync:Hello()
 for _,peer in ipairs({b,a,a,officer2,e}) do msg({t="I",ver="0.3.0",n=10},peer,"WHISPER") end
-advance(6) eq(#Sync.partners,3,"up to three distinct peers")
+advance(9) eq(#Sync.partners,3,"up to three distinct peers")
 -- Officer notes and revocation.
 OH.guild.config={v=now,by=officer,permissions={["2"]={notesRead=true,notesWrite=true}}}
 local long=string.rep("x",1800)

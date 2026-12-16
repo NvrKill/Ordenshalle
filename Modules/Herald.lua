@@ -11,6 +11,19 @@ local QUIET_AFTER_LOGIN = 20
 local toasts, active = {}, {}
 local loginTime = 0
 local anchor
+local loginQueue={}
+local MAX_LOGIN_QUEUE=40
+local function pumpLogins()
+    if not OH.guild or not OH.settings.herald.login then loginQueue={}; return end
+    if OH.Immersion and not OH.Immersion:CanToast() then
+        if OH.Immersion.Settings and not OH.Immersion:Settings().toasts then loginQueue={} end
+        return
+    end
+    while #active<MAX_TOASTS and #loginQueue>0 do
+        local e=table.remove(loginQueue,1)
+        if GetTime()-e.at<120 then Herald:Show(e.title,e.text,e.icon,e.sound) end
+    end
+end
 local dings = {}   -- [name .. level] = true, so a ding is announced once
 
 local function createAnchor()
@@ -122,16 +135,18 @@ end
 ---------------------------------------------------------------------------
 local function onOnline(name)
     if not OH.settings.herald.login or Util.IsMe(name) then return end
-    if GetTime() - loginTime < QUIET_AFTER_LOGIN then return end
     local main = OH.Players:MainOf(name)
     local title = OH.UI:NameText(main, true) .. " " .. T("ist online")
-    local text = main ~= name and ("auf " .. OH.UI:NameText(name, false)) or (OH.Roster:Get(name) and OH.Roster:Get(name).zone or "")
+    local text = main ~= name and (T("HERALD_ON_CHARACTER") .. " " .. OH.UI:NameText(name, false)) or (OH.Roster:Get(name) and OH.Roster:Get(name).zone or "")
     local comment = OH.Profile:Comment(main)
     if comment and main == name then text = comment end
-    Herald:Show(title, text, classIcon(name), SOUNDKIT.TELL_MESSAGE)
+    if #loginQueue>=MAX_LOGIN_QUEUE then table.remove(loginQueue,1) end
+    loginQueue[#loginQueue+1]={name=name,title=title,text=text,icon=classIcon(name),sound=SOUNDKIT and SOUNDKIT.TELL_MESSAGE,at=GetTime()}
+    pumpLogins()
 end
 
 local function onOffline(name)
+    for i=#loginQueue,1,-1 do if loginQueue[i].name==name then table.remove(loginQueue,i) end end
     if not OH.settings.herald.logout or Util.IsMe(name) then return end
     Herald:Show(OH.UI:NameText(name, true) .. " " .. T("ist offline"), "", classIcon(name))
 end
@@ -160,6 +175,8 @@ end)
 
 function Herald:OnInit()
     OH:Listen("MEMBER_ONLINE", onOnline)
+    OH:Listen("GUILD_LEFT",function() loginQueue={} end)
+    OH.Every(1,pumpLogins)
     OH:Listen("MEMBER_OFFLINE", onOffline)
     OH:Listen("ROSTER_DIFF", onRosterDiff)
     OH:Listen("SYNC_MESSAGE", function(kind, data, sender)

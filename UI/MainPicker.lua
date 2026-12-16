@@ -19,7 +19,7 @@ local function refresh()
     table.sort(rows,function(a,b) return Util.Lower(a.name)<Util.Lower(b.name) end)
     list:SetItems(rows)
     list:Select(state.selected)
-    caption:SetText(#rows.." Charaktere · Auswahl: "..(state.selected and Util.ShortName(state.selected) or "–"))
+    caption:SetText(#rows.." "..T("Charaktere").." · "..T("Auswahl")..": "..(state.selected and Util.ShortName(state.selected) or "–"))
     save:SetEnabled(state.selected~=nil)
 end
 local function submit(value)
@@ -40,7 +40,7 @@ local function create()
     frame:SetScript("OnDragStart",frame.StartMoving)
     frame:SetScript("OnDragStop",frame.StopMovingOrSizing)
     if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(frame) end
-    if frame.SetTitle then frame:SetTitle("Main auswählen") end
+    if frame.SetTitle then frame:SetTitle(T("HQ_SELECT_MAIN")) end
     tinsert(UISpecialFrames,"OrdenshalleMainPicker")
     local parent=frame.Inset or frame
     status=UI.Label(parent,"", "GameFontNormalSmall")

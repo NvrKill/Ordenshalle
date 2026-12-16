@@ -32,7 +32,7 @@ UI:RegisterTab({
 
         -- Left: professions in the guild
         local professions = UI.List(panel, {
-            identity = function(entry) return entry.name end,
+            identity = function(entry) return entry.id end,
             columns = {
                 { key = "name", title = T("Beruf"), width = 160, sort = false },
                 { key = "count", title = T("Anzahl"), width = 54, align = "CENTER", sort = false },
@@ -42,7 +42,7 @@ UI:RegisterTab({
                 row.cells.count:SetText(#entry.members)
             end,
             onClick = function(entry)
-                selectedProfession = entry.name
+                selectedProfession = entry.id
                 mode = "profession"
                 panel.refresh()
             end,
@@ -92,7 +92,7 @@ UI:RegisterTab({
                 row.cells.crafters:SetText(table.concat(names, ", "))
             end,
             onClick = function(entry)
-                panel.info:SetText("Frage Blizzard nach allen Gildies mit diesem Rezept …")
+                panel.info:SetText(T("PROF_QUERY_HINT"))
                 local asked = OH.Professions:QueryNative(entry.skillLine, entry.recipeID, function(list)
                     local names = {}
                     for _, crafter in ipairs(list) do
@@ -100,7 +100,7 @@ UI:RegisterTab({
                         if crafter.online then label = label .. Util.Colored("•", Util.GREEN) end
                         names[#names + 1] = label
                     end
-                    panel.info:SetText(entry.name .. ": " .. (#names > 0 and table.concat(names, ", ") or "niemand gefunden"))
+                    panel.info:SetText(entry.name .. ": " .. (#names > 0 and table.concat(names, ", ") or T("PROF_NO_CRAFTERS")))
                 end)
                 if not asked then panel.info:SetText("") end
             end,
@@ -124,7 +124,7 @@ UI:RegisterTab({
                 row.cells.name:SetText(memberRowName(entry.name))
                 row.cells.label:SetText(entry.label or (C_Spell and C_Spell.GetSpellName(entry.recipeID)) or "?")
                 local ready = (entry.readyAt or 0) <= Util.Now()
-                row.cells.ready:SetText(ready and Util.Colored("bereit", Util.GREEN) or Util.DateTime(entry.readyAt))
+                row.cells.ready:SetText(ready and Util.Colored(T("PROF_READY"), Util.GREEN) or Util.DateTime(entry.readyAt))
             end,
             onClick = function(entry) UI:ShowMember(entry.name) end,
         })
@@ -138,7 +138,8 @@ UI:RegisterTab({
             if not OH.guild then return end
             local overview = OH.Professions:Overview()
             professions:SetItems(overview)
-            if not selectedProfession and overview[1] then selectedProfession = overview[1].name end
+            local found=false; for _,entry in ipairs(overview) do if entry.id==selectedProfession then found=true; break end end
+            if not found then selectedProfession=overview[1] and overview[1].id end
             professions:Select(selectedProfession)
 
             members.frame:SetShown(mode == "profession")
@@ -148,17 +149,17 @@ UI:RegisterTab({
             if mode == "profession" then
                 local entries = {}
                 for _, entry in ipairs(overview) do
-                    if entry.name == selectedProfession then entries = entry.members end
+                    if entry.id == selectedProfession then entries = entry.members end
                 end
                 members:SetItems(entries)
-                panel.info:SetText("Hauptberufe kennt das Spiel von allen. Nebenberufe, Rezepte und Abklingzeiten kommen von Gildies mit Addon (Berufsfenster einmal öffnen).")
+                panel.info:SetText(T("PROF_DATA_HINT"))
             elseif mode == "search" then
                 local results = OH.Professions:Search(searchText)
                 recipes:SetItems(results)
-                panel.info:SetText(#results .. " Treffer · Klick auf ein Rezept fragt Blizzard nach allen Gildies, die es können (auch ohne Addon).")
+                panel.info:SetText(string.format(T("PROF_SEARCH_HINT"),#results))
             else
                 cooldowns:SetItems(OH.Professions:Cooldowns())
-                panel.info:SetText("Abklingzeiten werden beim Öffnen des Berufsfensters erfasst.")
+                panel.info:SetText(T("PROF_COOLDOWN_HINT"))
             end
         end
     end,

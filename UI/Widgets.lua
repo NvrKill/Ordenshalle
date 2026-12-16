@@ -56,7 +56,7 @@ function UI.Edit(parent, width, maxBytes)
     if maxBytes then edit:SetMaxBytes(maxBytes + 1) end
     edit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     edit:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
-    return edit
+    return UI.TrackInput(edit)
 end
 
 function UI.MultiEdit(parent, width, height, maxBytes)
@@ -66,7 +66,7 @@ function UI.MultiEdit(parent, width, height, maxBytes)
     scroll.EditBox:SetFontObject("ChatFontNormal")
     if maxBytes then scroll.EditBox:SetMaxBytes(maxBytes + 1) end
     if scroll.CharCount then scroll.CharCount:Hide() end
-    return scroll, scroll.EditBox
+    return scroll, UI.TrackInput(scroll.EditBox)
 end
 
 function UI.Search(parent, width, onChange)
@@ -75,7 +75,7 @@ function UI.Search(parent, width, onChange)
     box:HookScript("OnTextChanged", function(self)
         OH.Debounce("UI.search." .. tostring(self), 0.15, function() onChange(self:GetText() or "") end)
     end)
-    return box
+    return UI.TrackInput(box)
 end
 
 function UI.Section(parent, text)
@@ -265,10 +265,11 @@ function List:Layout()
     self:FitColumns()
     local height = self.frame:GetHeight() - UI.HEADER_HEIGHT - 2
     local count = math.max(1, math.floor(height / self.rowHeight))
-    for i = 1, count do
-        if not self.rows[i] then self:CreateRow(i) end
+    -- Only allocate row frames for actual visible items (not empty slots).
+    for i = count + 1, #self.rows do
+        self.rows[i].item = nil
+        self.rows[i]:Hide()
     end
-    for i = count + 1, #self.rows do self.rows[i]:Hide() end
     self.visibleRows = count
     self:Update()
 end
@@ -307,12 +308,14 @@ function List:Update()
     for i = 1, self.visibleRows do
         local row = self.rows[i]
         local item = self.items[offset + i]
-        row.item = item
         if item then
+            row = row or self:CreateRow(i)
+            row.item = item
             row.selected:SetShown(self.selected ~= nil and self.selected == (self.opts.identity and self.opts.identity(item) or item))
             self.opts.render(row, item)
             row:Show()
-        else
+        elseif row then
+            row.item = nil
             row:Hide()
         end
     end

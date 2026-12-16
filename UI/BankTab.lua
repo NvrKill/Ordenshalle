@@ -7,7 +7,8 @@ local Util = OH.Util
 
 local function money(copper)
     if C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString then return C_CurrencyInfo.GetCoinTextureString(copper or 0) end
-    return tostring(math.floor((copper or 0) / 10000)) .. "g"
+    copper=copper or 0
+    return string.format("%dg %ds %dc",math.floor(copper/10000),math.floor(copper/100)%100,copper%100)
 end
 
 local function itemLabel(itemID)
@@ -15,7 +16,8 @@ local function itemLabel(itemID)
     local icon = C_Item.GetItemIconByID(itemID)
     local quality = C_Item.GetItemQualityByID(itemID)
     local color = quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
-    local text = name or ("Gegenstand " .. itemID)
+    if not name and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
+    local text = name or (T("Gegenstand") .. " #" .. itemID)
     if color and color.hex then text = color.hex .. text .. "|r" end
     return (icon and Util.Texture(icon, 14) .. " " or "") .. text
 end
@@ -41,31 +43,35 @@ UI:RegisterTab({
     label = "Gildenbank",
     build = function(panel)
         local filter, tabFilter = "", nil
-
+        local context=OH.guildKey
+        local function tabName(index, snapshot)
+            local t=snapshot and snapshot.tabs and snapshot.tabs[index]
+            return t and t.n or (T("Fach") .. " " .. index)
+        end
         local search = UI.Search(panel, 180, function(text)
             filter = Util.Trim(text)
             panel.refresh()
         end)
         search:SetPoint("TOPLEFT", panel, "TOPLEFT", 8, -2)
-
         local tabButton = UI.Button(panel, T("Alle Fächer"), 130, function(self)
             local snapshot = OH.Bank:Snapshot()
             local choices = { { label = T("Alle Fächer"), value = 0 } }
-            for index, tab in pairs(snapshot and snapshot.tabs or {}) do
-                choices[#choices + 1] = { label = tab.n or ("Fach " .. index), value = index }
-            end
+            for index in pairs(snapshot and snapshot.tabs or {}) do choices[#choices+1]={label=tabName(index,snapshot),value=index} end
             table.sort(choices, function(a, b) return a.value < b.value end)
             UI.ChoiceMenu(self, T("Fach"), choices, function() return tabFilter or 0 end, function(value)
                 tabFilter = value ~= 0 and value or nil
-                self:SetText(value == 0 and "Alle Fächer" or (snapshot.tabs[value].n or ("Fach " .. value)))
+                self:SetText(value == 0 and T("Alle Fächer") or tabName(value,snapshot))
                 panel.refresh()
             end)
         end)
         tabButton:SetPoint("LEFT", search, "RIGHT", 8, 0)
+        -- Explicit panel-relative anchor, independent of the legacy list layout.
+        local logButton=UI.FlatButton(panel,T("BL_LOG"),200,24,function() UI:Toggle("banklog") end)
+        logButton:SetPoint("TOPLEFT",panel,"TOPLEFT",350,0)
 
         panel.status = UI.Label(panel, "", "GameFontHighlightSmall")
         panel.status:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 6, 6)
-        panel.status:SetPoint("RIGHT", panel, "RIGHT", -260, 0)
+        panel.status:SetPoint("RIGHT", panel, "RIGHT", -8, 0)
 
         local items = UI.List(panel, {
             sortKey = "name",
@@ -122,7 +128,8 @@ UI:RegisterTab({
         wishes:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", 0, 24)
 
         panel.refresh = function()
-            if not OH.guild then return end
+            if context~=OH.guildKey then context=OH.guildKey; tabFilter=nil; tabButton:SetText(T("Alle Fächer")) end
+            if not OH.guild then items:SetItems({}); wishes:SetItems({}); panel.status:SetText(""); return end
             local snapshot = OH.Bank:Snapshot()
             items:SetItems(OH.Bank:Items(filter, tabFilter))
             local wishList = OH.Bank:AllWishes()
@@ -137,7 +144,6 @@ UI:RegisterTab({
                 panel.status:SetText(T("Kein Bestand. Bank öffnen; nur freigegebene Fächer werden geteilt."))
             end
         end
-        OH:Listen("BANK_WISHES_UPDATED", function() if panel:IsVisible() then panel.refresh() end end)
     end,
     refresh = function(panel) panel.refresh() end,
 })

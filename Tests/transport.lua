@@ -8,6 +8,7 @@ function OH:RegisterEvent() end
 function OH:Listen(k,fn) self.listeners[k]=fn end
 function OH.SafeCall(fn,...) return fn(...) end
 OH.Roster={IsLoaded=function() return true end,Get=function(_,n) if n=="Peer-Realm" or n=="Other-Realm" then return {online=true} end end}
+function OH.Roster:CanWhisper(n) local m=self:Get(n); return m~=nil and m.online==true end
 local frames={}
 local status=0
 C_ChatInfo={RegisterAddonMessagePrefix=function() return true end,SendAddonMessage=function(prefix,text,channel,target)
