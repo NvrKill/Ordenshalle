@@ -44,7 +44,7 @@ local ticker
 local lastPrune = -math.huge
 local pumping = false
 
-Comm.stats = { sent = 0, received = 0, throttled = 0, dropped = 0 }
+Comm.stats = { sent = 0, received = 0, throttled = 0, dropped = 0, offlineRejected = 0, offlineCancelled = 0, nativeOffline = 0 }
 
 local RESULT_SUCCESS = 0
 local RESULT_THROTTLE = { [3] = true, [8] = true }   -- AddonMessageThrottle, ChannelThrottle
@@ -114,6 +114,7 @@ local function discardWhispers(predicate)
                 table.remove(q.items,i)
                 item.cancelled=true
                 Comm.stats.dropped=Comm.stats.dropped+1
+                Comm.stats.offlineCancelled=Comm.stats.offlineCancelled+1
                 removed[#removed+1]=item
             end
         end
@@ -150,6 +151,7 @@ local function pumpImpl()
                     if not ok or allowed ~= true then status,reason = "drop","GUARD_REJECTED" end
                 end
                 if not status then status,reason = sendRaw(prefix, item.chunks[item.index], item.channel, item.target) end
+                if reason=="TARGET_OFFLINE" then Comm.stats.nativeOffline=Comm.stats.nativeOffline+1 end
                 if item.cancelled then
                     -- A synchronous native failure event may already have removed
                     -- this item. Never remove the next message in its place.
@@ -213,6 +215,7 @@ function Comm:Send(prefix, data, channel, target, urgent, onDone, guard)
         target=OH.Util.FullName(target)
         if not target or target == OH.playerName then return false,"INVALID_TARGET" end
         if not self:CanWhisper(target) then
+            self.stats.offlineRejected=self.stats.offlineRejected+1
             self:DiscardTarget(target)
             return false,"TARGET_UNAVAILABLE"
         end

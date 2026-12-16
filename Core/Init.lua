@@ -6,13 +6,14 @@ OH.name = ADDON
 OH.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "dev"
 OH.media = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 OH.modules = {}
+OH.moduleHealth = {}
 
 local unpack, select, type, pairs, ipairs = unpack, select, type, pairs, ipairs
 
 ---------------------------------------------------------------------------
 -- Error-safe calls: one broken module must not take the others down.
 ---------------------------------------------------------------------------
-OH.runtimeStats = { errors = 0, debounceScheduled = 0, debounceCancelled = 0, debounceExecuted = 0 }
+OH.runtimeStats = { errors = 0, eventRegistrationFailures = 0, debounceScheduled = 0, debounceCancelled = 0, debounceExecuted = 0 }
 local function errorHandler(err)
     OH.runtimeStats.errors = OH.runtimeStats.errors + 1
     local handler = geterrorhandler and geterrorhandler()
@@ -44,7 +45,7 @@ function OH:RegisterEvent(event, fn)
     if not list then
         list = {}
         local ok = pcall(eventFrame.RegisterEvent, eventFrame, event)
-        if not ok then return false end
+        if not ok then OH.runtimeStats.eventRegistrationFailures=OH.runtimeStats.eventRegistrationFailures+1; return false end
         eventHandlers[event] = list
     end
     list[#list + 1] = fn
@@ -113,7 +114,10 @@ end
 local function forEachModule(method, ...)
     for _, module in ipairs(OH.modules) do
         if type(module[method]) == "function" then
-            OH.SafeCall(module[method], module, ...)
+            local ok = OH.SafeCall(module[method], module, ...)
+            local health = OH.moduleHealth[module.name] or {}
+            health[method] = ok==true
+            OH.moduleHealth[module.name] = health
         end
     end
 end
