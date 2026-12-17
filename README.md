@@ -132,6 +132,21 @@ Once the addon is installed and enabled, open Ordenshalle by clicking the minima
 | **Game** | World of Warcraft Forever |
 | **Interface Version** | `16001` |
 | **Addon Language** | German |
+| **Supportet languages** | English (US) |
+|  | English (UK) |
+|  | French |
+|  | Spanish |
+|  | Spanish (Latin America) |
+|  | Portuguese |
+|  | Italian |
+|  | Russian |
+|  | Ukrainian |
+|  | Polish |
+|  | Turkish |
+|  | Chinese (Simplified) |
+|  | Chinese (Traditional) |
+|  | Japanese |
+|  | Korean |
 | **Development Status** | Active development |
 | **External Dependencies** | None |
 
